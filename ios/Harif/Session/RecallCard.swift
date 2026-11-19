@@ -107,7 +107,7 @@ struct RecallCard: View {
         ZStack {
             if front {
                 Aurora(tones: item.realm.tones, speed: 1.6, energy: 1.7)
-                    .foil(strength: 1.1, lean: drag)
+                    .foil(strength: 0.6, lean: drag)
             } else {
                 Rectangle()
                     .fill(LinearGradient(colors: [.white, item.realm.tones[2].opacity(0.75)], startPoint: .top, endPoint: .bottom))

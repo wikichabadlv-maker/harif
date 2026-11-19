@@ -24,7 +24,8 @@ targets:
         CFBundleLocalizations: [he]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: LaunchGround
         NSMicrophoneUsageDescription: המיקרופון משמש לתרגול דיבור. ההקלטה מעובדת על המכשיר.
         NSSpeechRecognitionUsageDescription: זיהוי הדיבור הופך את מה שאמרת לטקסט, על המכשיר עצמו.
         UISupportedInterfaceOrientations:
@@ -33,3 +34,4 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: app.harif.ios
         TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

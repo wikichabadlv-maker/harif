@@ -177,7 +177,7 @@ struct HomeView: View {
     private func tile(symbol: String, title: String, line: String, tones: [Color], seed: Double) -> some View {
         ZStack(alignment: .bottomLeading) {
             Aurora(tones: tones, speed: 1.4 + seed * 0.15, energy: 1.5)
-                .foil(strength: 0.9)
+                .foil(strength: 0.45)
             VStack(alignment: .leading, spacing: 4) {
                 Image(systemName: symbol)
                     .font(.system(size: 34, weight: .bold))

@@ -25,7 +25,7 @@ struct Sky: View {
 
     private func draw(_ context: inout GraphicsContext, _ size: CGSize, _ time: Double) {
         let centre = CGPoint(x: size.width / 2, y: size.height / 2)
-        let radius = min(size.width, size.height * 1.5) * 0.46
+        let radius = min(size.width, size.height * 1.5) * 0.56
         let spin = time * 0.10
         // The galaxy is a disc seen from above and to the side; tilting the
         // phone changes the angle it is seen from.
@@ -48,11 +48,11 @@ struct Sky: View {
         // A glowing core.
         let core = radius * 0.5
         context.fill(Path(ellipseIn: CGRect(x: centre.x - core, y: centre.y - core * 0.6, width: core * 2, height: core * 1.2)),
-                     with: .radialGradient(Gradient(colors: [.white.opacity(0.30), Palette.night[2].opacity(0.16), .clear]),
+                     with: .radialGradient(Gradient(colors: [Color(hex: 0xFFE9C9).opacity(0.55), Palette.night[2].opacity(0.30), .clear]),
                                            center: centre, startRadius: 0, endRadius: core))
 
         // The stars to come: two spiral arms of dust.
-        for index in 0..<260 {
+        for index in 0..<420 {
             let seed = Double(index)
             let along = unit(seed * 12.9898)
             let arm = Double(index % 2) * .pi
@@ -60,8 +60,8 @@ struct Sky: View {
             let angle = arm + along * 5.2 + (unit(seed * 78.233) - 0.5) * 0.9
             let lift = (unit(seed * 39.425) - 0.5) * 0.10
             let (point, depth) = project(r, angle, lift)
-            let glow = 0.25 + 0.35 * (0.5 + 0.5 * sin(time * (0.5 + along) + seed))
-            let dot = 0.6 + 1.3 * depth * unit(seed * 3.3)
+            let glow = 0.45 + 0.45 * (0.5 + 0.5 * sin(time * (0.5 + along) + seed))
+            let dot = 0.8 + 1.9 * depth * unit(seed * 3.3)
             context.fill(Path(ellipseIn: CGRect(x: point.x - dot, y: point.y - dot, width: dot * 2, height: dot * 2)),
                          with: .color(.white.opacity(glow * depth)))
         }
