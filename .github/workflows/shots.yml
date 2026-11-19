@@ -5,10 +5,10 @@ on:
     inputs:
       shots:
         description: "Screens to capture: name|launch arguments, separated by semicolons"
-        default: "home|;session-task|-screen session;session-card|-screen session -stage 1;session-answer|-screen session -stage 1 -turned YES;realm|-screen realm;settings|-screen settings"
+        default: "home|-nocurtain YES;session-task|-nocurtain YES -screen session;session-card|-nocurtain YES -screen session -stage 1;realm|-nocurtain YES -screen realm;settings|-nocurtain YES -screen settings;launch||10;card|-nocurtain YES -screen session -stage 1 -demo YES|14"
       dark:
         description: Capture in dark mode as well (yes/no)
-        default: "yes"
+        default: "no"
 
 permissions:
   contents: write
@@ -59,15 +59,24 @@ jobs:
           mkdir -p shots
           fresh=1
           capture() {
+            # An item is name|launch arguments|frames. With a frame count the
+            # pictures start at once and follow each other, to show motion.
             IFS=';' read -ra items <<< "$SHOTS"
             for item in "${items[@]}"; do
-              name="${item%%|*}"
-              args="${item#*|}"
+              IFS='|' read -r name args frames <<< "$item"
               xcrun simctl terminate "$device" app.harif.ios >/dev/null 2>&1 || true
               xcrun simctl launch "$device" app.harif.ios $args
-              if [ -n "$fresh" ]; then sleep 14; fresh=""; else sleep 6; fi
-              xcrun simctl io "$device" screenshot "shots/$name$1.png"
-              sips -Z 1500 "shots/$name$1.png" >/dev/null
+              if [ -n "$frames" ]; then
+                if [ -n "$fresh" ]; then sleep 6; fresh=""; fi
+                for n in $(seq -w 1 "$frames"); do
+                  xcrun simctl io "$device" screenshot "shots/$name-$n$1.png" >/dev/null 2>&1
+                done
+                for n in $(seq -w 1 "$frames"); do sips -Z 900 "shots/$name-$n$1.png" >/dev/null; done
+              else
+                if [ -n "$fresh" ]; then sleep 14; fresh=""; else sleep 7; fi
+                xcrun simctl io "$device" screenshot "shots/$name$1.png"
+                sips -Z 1500 "shots/$name$1.png" >/dev/null
+              fi
             done
           }
           xcrun simctl ui "$device" appearance light

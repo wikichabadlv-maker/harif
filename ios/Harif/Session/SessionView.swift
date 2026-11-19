@@ -19,11 +19,11 @@ struct SessionView: View {
 
     var body: some View {
         ZStack {
-            Aurora(tones: finished ? Palette.night : stage.tones)
+            Aurora(tones: finished ? Palette.night : stage.tones, speed: 1.2, energy: 1.2)
+                .shockwave(trigger: celebrate)
                 .ignoresSafeArea()
-                .animation(.smooth(duration: 0.9), value: index)
-            Fireflies()
-                .ignoresSafeArea()
+                .id(finished ? "end" : stage.id)
+                .transition(.opacity.animation(.easeInOut(duration: 0.9)))
 
             VStack(spacing: 18) {
                 header
@@ -34,14 +34,14 @@ struct SessionView: View {
                     content
                         .id(stage.id)
                         .transition(.asymmetric(
-                            insertion: .offset(x: -60).combined(with: .opacity),
-                            removal: .offset(x: 60).combined(with: .opacity)))
+                            insertion: .scale(scale: 1.5).combined(with: .opacity),
+                            removal: .scale(scale: 0.5).combined(with: .opacity)))
                 }
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 12)
 
-            Sparks(trigger: celebrate, colors: [.white, .yellow, stage.tones[2]])
+            Sparks(trigger: celebrate, colors: [.white, .yellow, stage.tones[2], stage.tones[1]])
         }
         .navigationBarBackButtonHidden()
         .toolbar(.hidden, for: .tabBar)
@@ -75,8 +75,9 @@ struct SessionView: View {
                         .font(.title3.weight(.bold))
                         .symbolEffect(.bounce, value: index)
                     Text(stage.title)
-                        .font(.title2.weight(.heavy))
-                        .contentTransition(.opacity)
+                        .font(.system(.title, design: .rounded, weight: .black))
+                        .id(stage.id)
+                        .transition(.blurReplace)
                     Spacer()
                     Text("\(stage.minutes) דק׳")
                         .font(.footnote.weight(.semibold))
@@ -104,13 +105,19 @@ struct SessionView: View {
         } else {
             VStack(spacing: 20) {
                 Spacer()
-                Image(systemName: stage.symbol)
-                    .font(.system(size: 64, weight: .bold))
-                    .foregroundStyle(.white)
-                    .symbolEffect(.breathe)
+                ZStack {
+                    Pulse(color: stage.tones[2])
+                        .frame(width: 280, height: 280)
+                    Image(systemName: stage.symbol)
+                        .font(.system(size: 92, weight: .black))
+                        .foregroundStyle(.white)
+                        .shadow(color: stage.tones[2], radius: 30)
+                        .symbolEffect(.breathe)
+                }
                 Text(stage.promise)
-                    .font(.title3.weight(.semibold))
+                    .font(.system(.title3, design: .rounded, weight: .bold))
                     .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.4), radius: 8)
                     .multilineTextAlignment(.center)
                 Spacer()
                 Button {
@@ -144,13 +151,18 @@ struct SessionView: View {
     private var ending: some View {
         VStack(spacing: 18) {
             Spacer()
-            Image(systemName: "checkmark.seal.fill")
-                .font(.system(size: 84, weight: .bold))
-                .foregroundStyle(.white)
-                .symbolEffect(.bounce, value: finished)
+            ZStack {
+                Pulse(color: Palette.night[2])
+                    .frame(width: 300, height: 300)
+                Image(systemName: "checkmark.seal.fill")
+                    .font(.system(size: 110, weight: .black))
+                    .foregroundStyle(.white)
+                    .shadow(color: Palette.night[2], radius: 34)
+                    .symbolEffect(.bounce, value: finished)
+            }
             Text("הסשן הושלם")
-                .font(.largeTitle.weight(.heavy))
-                .foregroundStyle(.white)
+                .font(.system(size: 44, weight: .black, design: .rounded))
+                .shine()
             Text(answered == 0 ? "לא היו היום חזרות." : "\(answered) שליפות מהזיכרון.")
                 .font(.title3)
                 .foregroundStyle(.white.opacity(0.85))
@@ -192,12 +204,10 @@ struct ReviewDeck: View {
                 RecallCard(item: items[position]) { recall in
                     library.record(recall, for: items[position].id)
                     onAnswer(recall != .again)
-                    withAnimation(.spring(duration: 0.55, bounce: 0.25)) { position += 1 }
+                    position += 1
                 }
                 .id(items[position].id)
-                .transition(.asymmetric(
-                    insertion: .scale(scale: 0.85).combined(with: .opacity).combined(with: .offset(y: 40)),
-                    removal: .offset(x: 420).combined(with: .opacity)))
+                .transition(.identity)
                 Spacer(minLength: 0)
             } else {
                 Spacer()
@@ -234,9 +244,8 @@ struct MoreView: View {
 
     var body: some View {
         ZStack {
-            Aurora(tones: Palette.night)
-                .ignoresSafeArea()
-            Fireflies()
+            Aurora(tones: Palette.night, speed: 1.2, energy: 1.2)
+                .shockwave(trigger: celebrate)
                 .ignoresSafeArea()
             ReviewDeck(items: items, emptyLine: "עוד אין פריטים שנלמדו. אחרי הסשן הראשון יהיה כאן במה להמשיך.") { correct in
                 if correct { celebrate += 1 }

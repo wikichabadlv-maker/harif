@@ -39,6 +39,11 @@ struct SettingsView: View {
                     }
                 }
             }
+            .scrollContentBackground(.hidden)
+            .background {
+                Aurora(tones: Palette.night, speed: 0.6, energy: 0.7)
+                    .ignoresSafeArea()
+            }
             .navigationTitle("הגדרות")
         }
         .task(id: "\(reminderOn)-\(reminderMinutes)") {

@@ -1,10 +1,13 @@
 import SwiftUI
 
 struct HomeView: View {
+    var opened = true
+
     @EnvironmentObject private var library: Library
     @Namespace private var space
     @State private var shown = false
     @State private var path: [Route] = []
+    @State private var counted = 0
 
     enum Route: Hashable {
         case session(Length)
@@ -16,27 +19,28 @@ struct HomeView: View {
         NavigationStack(path: $path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    greeting
-                        .arrives(shown, order: 0)
                     hero
-                        .arrives(shown, order: 1)
                     Text("העולמות")
-                        .font(.title2.weight(.heavy))
-                        .padding(.top, 6)
-                        .arrives(shown, order: 2)
+                        .font(.system(size: 28, weight: .heavy, design: .rounded))
+                        .shine()
+                        .arrives(shown, order: 3)
                     LazyVGrid(columns: [GridItem(.flexible(), spacing: 14), GridItem(.flexible())], spacing: 14) {
                         ForEach(Array(Realm.allCases.enumerated()), id: \.element) { index, realm in
-                            realmCard(realm)
-                                .arrives(shown, order: 3 + index)
+                            realmCard(realm, index)
+                                .arrives(shown, order: 4 + index)
                         }
                         moreCard
-                            .arrives(shown, order: 3 + Realm.allCases.count)
+                            .arrives(shown, order: 4 + Realm.allCases.count)
                     }
                 }
                 .padding(.horizontal, 20)
-                .padding(.bottom, 30)
+                .padding(.bottom, 40)
             }
-            .background(backdrop)
+            .scrollIndicators(.hidden)
+            .background {
+                Aurora(tones: Palette.night, speed: 0.8)
+                    .ignoresSafeArea()
+            }
             .navigationDestination(for: Route.self) { route in
                 switch route {
                 case .session(let length):
@@ -51,8 +55,10 @@ struct HomeView: View {
                 }
             }
         }
-        .onAppear {
+        .onChange(of: opened, initial: true) { _, value in
+            guard value else { return }
             shown = true
+            withAnimation(.spring(duration: 1.4, bounce: 0.2).delay(0.5)) { counted = library.due().count }
             switch Stagehand.screen {
             case "session": path = [.session(.full)]
             case "realm": path = [.realm(.english)]
@@ -60,28 +66,6 @@ struct HomeView: View {
             default: break
             }
         }
-    }
-
-    private var backdrop: some View {
-        ZStack(alignment: .top) {
-            Color(.systemGroupedBackground)
-            Aurora(tones: Palette.night, speed: 0.6)
-                .frame(height: 330)
-                .mask(LinearGradient(colors: [.black, .black.opacity(0)], startPoint: .top, endPoint: .bottom))
-                .opacity(0.55)
-        }
-        .ignoresSafeArea()
-    }
-
-    private var greeting: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: "he"))))
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
-            Text(hello)
-                .font(.system(size: 40, weight: .heavy, design: .rounded))
-        }
-        .padding(.top, 8)
     }
 
     private var hello: String {
@@ -93,49 +77,60 @@ struct HomeView: View {
         }
     }
 
-    // MARK: Today's session
+    // MARK: The sky and today's session
 
     private var hero: some View {
-        let due = library.due().count
-        return VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Text("הסשן של היום")
-                    .font(.footnote.weight(.bold))
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(.white.opacity(0.2), in: Capsule())
-                Spacer()
-                Image(systemName: "sparkles")
-                    .font(.title2)
-                    .symbolEffect(.variableColor.iterative.reversing)
+        VStack(alignment: .leading, spacing: 0) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(Date.now.formatted(.dateTime.weekday(.wide).day().month(.wide).locale(Locale(identifier: "he"))))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.7))
+                Text(hello)
+                    .font(.system(size: 46, weight: .black, design: .rounded))
+                    .shine()
             }
-            Spacer(minLength: 36)
-            Text(due == 0 ? "הכול בזיכרון" : "\(due) פריטים מחכים")
-                .font(.system(size: 34, weight: .heavy, design: .rounded))
-                .contentTransition(.numericText())
-            Text("חצי מהזמן אנגלית מדוברת, ואחריה סיפור, חזרות ומתמטיקה.")
-                .font(.callout)
-                .opacity(0.85)
-            Strip(count: Length.full.stages.count, current: 0, fill: 0)
-                .padding(.vertical, 4)
-            GlassEffectContainer(spacing: 12) {
-                HStack(spacing: 12) {
-                    start(.full, "חצי שעה", "play.fill")
-                    start(.short, "עשר דקות", "hare.fill")
+            .padding(.top, 6)
+            .arrives(shown, order: 0)
+
+            Sky(items: library.items, strength: { library.strength(of: $0) })
+                .frame(height: 300)
+                .padding(.horizontal, -20)
+                .scaleEffect(shown ? 1 : 0.3)
+                .opacity(shown ? 1 : 0)
+                .animation(.spring(duration: 1.6, bounce: 0.25).delay(0.15), value: shown)
+                .visualEffect { content, proxy in
+                    // The galaxy sinks back and dims as the page scrolls over it.
+                    let moved = min(0, proxy.frame(in: .scrollView).minY - 90)
+                    return content
+                        .scaleEffect(1 + moved / 900)
+                        .opacity(1 + moved / 260)
+                        .blur(radius: -moved / 40)
                 }
+
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .firstTextBaseline, spacing: 10) {
+                    Text("\(counted)")
+                        .font(.system(size: 64, weight: .black, design: .rounded))
+                        .contentTransition(.numericText(value: Double(counted)))
+                        .shine()
+                    Text(counted == 0 ? "הכול בזיכרון" : "כוכבים מחכים לך")
+                        .font(.title2.weight(.bold))
+                        .foregroundStyle(.white)
+                }
+                Text("כל כוכב הוא דבר שלמדת. כוכב שמהבהב מבקש חזרה, רגע לפני שיישכח.")
+                    .font(.callout)
+                    .foregroundStyle(.white.opacity(0.75))
+                GlassEffectContainer(spacing: 12) {
+                    HStack(spacing: 12) {
+                        start(.full, "חצי שעה", "play.fill")
+                        start(.short, "עשר דקות", "hare.fill")
+                    }
+                }
+                .padding(.top, 4)
             }
+            .arrives(shown, order: 2)
+            .matchedTransitionSource(id: "hero", in: space)
         }
-        .foregroundStyle(.white)
-        .padding(22)
-        .background {
-            ZStack {
-                Aurora(tones: Palette.night)
-                Fireflies(count: 22)
-            }
-            .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
-        }
-        .shadow(color: Palette.night[1].opacity(0.45), radius: 28, y: 16)
-        .matchedTransitionSource(id: "hero", in: space)
     }
 
     private func start(_ length: Length, _ title: String, _ symbol: String) -> some View {
@@ -145,37 +140,24 @@ struct HomeView: View {
             Label(title, systemImage: symbol)
                 .font(.headline)
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 8)
+                .padding(.vertical, 10)
         }
-        .buttonStyle(.glass)
+        .buttonStyle(.glassProminent)
+        .tint(length == .full ? Palette.night[2].opacity(0.85) : Palette.night[1].opacity(0.85))
     }
 
     // MARK: Realms
 
-    private func realmCard(_ realm: Realm) -> some View {
+    private func realmCard(_ realm: Realm, _ index: Int) -> some View {
         Button {
             path.append(.realm(realm))
         } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                Image(systemName: realm.symbol)
-                    .font(.title2.weight(.bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 48, height: 48)
-                    .background(realm.gradient, in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-                    .shadow(color: realm.tint.opacity(0.5), radius: 10, y: 6)
-                Spacer(minLength: 8)
-                Text(realm.name)
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                Text(library.count(in: realm) == 0 ? "בקרוב" : "\(library.count(in: realm)) פריטים")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity, minHeight: 124, alignment: .leading)
-            .padding(16)
-            .glassPane(cornerRadius: 26, tint: realm.tint)
+            tile(symbol: realm.symbol, title: realm.name,
+                 line: library.count(in: realm) == 0 ? "בקרוב" : "\(library.count(in: realm)) כוכבים",
+                 tones: realm.tones, seed: Double(index))
         }
         .buttonStyle(.pressable)
+        .floats(Double(index) * 0.7)
         .matchedTransitionSource(id: realm.id, in: space)
     }
 
@@ -183,27 +165,44 @@ struct HomeView: View {
         Button {
             path.append(.more)
         } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                Image(systemName: "infinity")
-                    .font(.title2.weight(.bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 48, height: 48)
-                    .background(LinearGradient(colors: [Palette.night[2], Palette.night[1]], startPoint: .top, endPoint: .bottom),
-                                in: RoundedRectangle(cornerRadius: 15, style: .continuous))
-                Spacer(minLength: 8)
-                Text("עוד")
-                    .font(.headline)
-                    .foregroundStyle(.primary)
-                Text("להמשיך בלי הגבלה")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-            .frame(maxWidth: .infinity, minHeight: 124, alignment: .leading)
-            .padding(16)
-            .glassPane(cornerRadius: 26)
+            tile(symbol: "infinity", title: "עוד", line: "להמשיך בלי הגבלה",
+                 tones: [Color(hex: 0x151538), Color(hex: 0x4B4BD6), Color(hex: 0xF27BD0)], seed: 9)
         }
         .buttonStyle(.pressable)
+        .floats(3.3)
         .matchedTransitionSource(id: "more", in: space)
+    }
+
+    /// A small window into a realm: its own nebula, under a holographic sheen.
+    private func tile(symbol: String, title: String, line: String, tones: [Color], seed: Double) -> some View {
+        ZStack(alignment: .bottomLeading) {
+            Aurora(tones: tones, speed: 1.4 + seed * 0.15, energy: 1.5)
+                .foil(strength: 0.9)
+            VStack(alignment: .leading, spacing: 4) {
+                Image(systemName: symbol)
+                    .font(.system(size: 34, weight: .bold))
+                    .foregroundStyle(.white)
+                    .shadow(color: tones[2], radius: 14)
+                    .symbolEffect(.breathe.plain.byLayer)
+                Spacer(minLength: 20)
+                Text(title)
+                    .font(.system(.title3, design: .rounded, weight: .heavy))
+                    .foregroundStyle(.white)
+                Text(line)
+                    .font(.footnote.weight(.medium))
+                    .foregroundStyle(.white.opacity(0.75))
+            }
+            .padding(16)
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 158)
+        .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        .overlay {
+            RoundedRectangle(cornerRadius: 28, style: .continuous)
+                .strokeBorder(LinearGradient(colors: [.white.opacity(0.55), .white.opacity(0.05), tones[2].opacity(0.4)],
+                                             startPoint: .topLeading, endPoint: .bottomTrailing), lineWidth: 1.2)
+        }
+        .shadow(color: tones[1].opacity(0.55), radius: 22, y: 12)
     }
 }
 
@@ -218,65 +217,72 @@ struct RealmView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                ZStack(alignment: .bottomLeading) {
-                    Aurora(tones: realm.tones)
-                    Fireflies(count: 18)
-                    VStack(alignment: .leading, spacing: 6) {
+                VStack(alignment: .leading, spacing: 6) {
+                    ZStack {
+                        Pulse(color: realm.tones[2])
+                            .frame(width: 150, height: 150)
                         Image(systemName: realm.symbol)
-                            .font(.system(size: 44, weight: .bold))
+                            .font(.system(size: 54, weight: .bold))
+                            .foregroundStyle(.white)
+                            .shadow(color: realm.tones[2], radius: 20)
                             .symbolEffect(.bounce, value: shown)
-                        Text(realm.name)
-                            .font(.system(size: 38, weight: .heavy, design: .rounded))
                     }
-                    .foregroundStyle(.white)
-                    .padding(22)
+                    .frame(maxWidth: .infinity)
+                    Text(realm.name)
+                        .font(.system(size: 44, weight: .black, design: .rounded))
+                        .shine(realm.tones)
                 }
-                .frame(height: 230)
-                .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
+                .arrives(shown, order: 0)
 
                 if items.isEmpty {
                     Text("התוכן של העולם הזה ייכנס בשלב שלו בבנייה.")
                         .font(.callout)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(.white.opacity(0.75))
                         .padding(.top, 8)
                 }
                 ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
                     row(item)
-                        .arrives(shown, order: index)
+                        .arrives(shown, order: index + 1)
                 }
             }
             .padding(20)
         }
-        .background(Color(.systemGroupedBackground))
+        .scrollIndicators(.hidden)
+        .background {
+            Aurora(tones: realm.tones, energy: 1.2)
+                .ignoresSafeArea()
+        }
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { shown = true }
     }
 
     private func row(_ item: Item) -> some View {
         let strength = library.strength(of: item)
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: 10) {
             Text(item.prompt)
                 .font(.headline)
+                .foregroundStyle(.white)
             HStack(spacing: 10) {
                 Capsule()
-                    .fill(realm.tint.opacity(0.18))
+                    .fill(.white.opacity(0.16))
                     .overlay(alignment: .leading) {
                         GeometryReader { box in
                             Capsule()
-                                .fill(realm.gradient)
-                                .frame(width: box.size.width * (shown ? strength : 0))
-                                .animation(.spring(duration: 0.9, bounce: 0.2).delay(0.15), value: shown)
+                                .fill(LinearGradient(colors: [realm.tones[2], .white], startPoint: .leading, endPoint: .trailing))
+                                .frame(width: box.size.width * (shown ? max(strength, 0.03) : 0))
+                                .shadow(color: realm.tones[2], radius: 6)
+                                .animation(.spring(duration: 1.1, bounce: 0.25).delay(0.3), value: shown)
                         }
                     }
                     .frame(height: 7)
                 Text(item.reviews == 0 ? "חדש" : "\(Int((strength * 100).rounded()))%")
-                    .font(.footnote.weight(.semibold))
-                    .foregroundStyle(.secondary)
+                    .font(.footnote.weight(.bold))
+                    .foregroundStyle(.white.opacity(0.8))
                     .frame(width: 44, alignment: .trailing)
             }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .glassPane(cornerRadius: 22)
     }
 }
