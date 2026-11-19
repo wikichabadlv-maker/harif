@@ -6,13 +6,13 @@ enum Recall: Int, Codable {
 }
 
 /// Where an item stands in its life.
-enum Stage: Int, Codable {
+enum Phase: Int, Codable {
     case learning = 1, review, relearning
 }
 
 /// What the scheduler remembers about one item.
 struct Trace: Codable, Equatable {
-    var stage: Stage = .learning
+    var stage: Phase = .learning
     var step: Int? = 0
     var stability: Double?
     var difficulty: Double?
