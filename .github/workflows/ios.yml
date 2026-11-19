@@ -59,12 +59,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release delete latest --yes --cleanup-tag || true
+          # The main branch is the version in use; any other branch is a preview.
+          if [ "$GITHUB_REF_NAME" = "main" ]; then tag=latest; label="חריף"; else tag=preview; label="חריף · תצוגה מקדימה"; fi
+          gh release delete "$tag" --yes --cleanup-tag || true
           sleep 3
-          gh release create latest Harif.ipa \
+          gh release create "$tag" Harif.ipa \
             --target "$GITHUB_SHA" \
-            --title "חריף · בנייה $GITHUB_RUN_NUMBER" \
-            --notes "הגרסה העדכנית להתקנה דרך SideStore."
+            --title "$label · בנייה $GITHUB_RUN_NUMBER" \
+            --notes "להתקנה דרך SideStore."
 
       - uses: actions/upload-artifact@v4
         with:

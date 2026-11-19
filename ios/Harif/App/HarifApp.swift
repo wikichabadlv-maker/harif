@@ -4,8 +4,9 @@ import SwiftUI
 struct HarifApp: App {
     var body: some Scene {
         WindowGroup {
-            TrialView()
+            RootView()
                 .environment(\.layoutDirection, .rightToLeft)
+                .environment(\.locale, Locale(identifier: "he"))
         }
     }
 }

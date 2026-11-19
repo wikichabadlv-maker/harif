@@ -11,8 +11,7 @@ struct TrialView: View {
     private let task = "Tell me about a book you would like to write, and why. Speak for about one minute."
 
     var body: some View {
-        NavigationStack {
-            ScrollView {
+        ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     intro
                     speakCard
@@ -22,11 +21,10 @@ struct TrialView: View {
                     if !coach.reply.isEmpty { answerCard("תגובה בדמות", coach.reply, coach.replySeconds) }
                     reportButton
                 }
-                .padding(20)
-            }
-            .background(backdrop)
-            .navigationTitle("בדיקת היתכנות")
+            .padding(20)
         }
+        .background(backdrop)
+        .navigationTitle("בדיקת היתכנות")
         .tint(.indigo)
         .onAppear { coach.check() }
     }
