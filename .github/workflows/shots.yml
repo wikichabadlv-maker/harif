@@ -1,0 +1,84 @@
+name: צילומי מסך
+
+on:
+  workflow_dispatch:
+    inputs:
+      shots:
+        description: "Screens to capture: name|launch arguments, separated by semicolons"
+        default: "home|;session-task|-screen session;session-card|-screen session -stage 1;session-answer|-screen session -stage 1 -turned YES;realm|-screen realm;settings|-screen settings"
+      dark:
+        description: Capture in dark mode as well (yes/no)
+        default: "yes"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shots
+  cancel-in-progress: true
+
+jobs:
+  shots:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select the newest Xcode
+        run: |
+          newest=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$newest"
+
+      - name: Build for the simulator
+        working-directory: ios
+        run: |
+          which xcodegen || brew install xcodegen
+          xcodegen generate
+          set -o pipefail
+          xcodebuild build -project Harif.xcodeproj -scheme Harif -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO \
+            EXCLUDED_ARCHS=x86_64 SWIFT_COMPILATION_MODE=wholemodule \
+            | tee build.log | grep -E "error:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" build.log
+
+      - name: Capture
+        env:
+          SHOTS: ${{ inputs.shots }}
+          DARK: ${{ inputs.dark }}
+        run: |
+          app=ios/build/Build/Products/Debug-iphonesimulator/Harif.app
+          device=$(xcrun simctl list devices available | grep -E "iPhone 1[67] Pro Max" | head -1 | grep -oE "[0-9A-F-]{36}")
+          if [ -z "$device" ]; then
+            device=$(xcrun simctl list devices available | grep -E "iPhone" | head -1 | grep -oE "[0-9A-F-]{36}")
+          fi
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl install "$device" "$app"
+          xcrun simctl status_bar "$device" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+          mkdir -p shots
+          fresh=1
+          capture() {
+            IFS=';' read -ra items <<< "$SHOTS"
+            for item in "${items[@]}"; do
+              name="${item%%|*}"
+              args="${item#*|}"
+              xcrun simctl terminate "$device" app.harif.ios >/dev/null 2>&1 || true
+              xcrun simctl launch "$device" app.harif.ios $args
+              if [ -n "$fresh" ]; then sleep 14; fresh=""; else sleep 6; fi
+              xcrun simctl io "$device" screenshot "shots/$name$1.png"
+              sips -Z 1500 "shots/$name$1.png" >/dev/null
+            done
+          }
+          xcrun simctl ui "$device" appearance light
+          capture ""
+          if [ "$DARK" = "yes" ]; then
+            xcrun simctl ui "$device" appearance dark
+            capture "-dark"
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots
+          path: shots
+          retention-days: 7

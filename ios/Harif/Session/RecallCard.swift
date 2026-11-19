@@ -6,8 +6,8 @@ struct RecallCard: View {
     let item: Item
     var onAnswer: (Recall) -> Void
 
-    @State private var turned = false
-    @State private var angle = 0.0
+    @State private var turned = Stagehand.turned
+    @State private var angle = Stagehand.turned ? 180.0 : 0.0
     @State private var drag: CGSize = .zero
 
     var body: some View {

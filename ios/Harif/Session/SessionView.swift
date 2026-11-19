@@ -8,7 +8,7 @@ struct SessionView: View {
     @EnvironmentObject private var library: Library
     @Environment(\.dismiss) private var dismiss
 
-    @State private var index = 0
+    @State private var index = Stagehand.stage
     @State private var stageStart = Date.now
     @State private var finished = false
     @State private var answered = 0

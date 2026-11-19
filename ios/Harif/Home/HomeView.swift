@@ -51,7 +51,15 @@ struct HomeView: View {
                 }
             }
         }
-        .onAppear { shown = true }
+        .onAppear {
+            shown = true
+            switch Stagehand.screen {
+            case "session": path = [.session(.full)]
+            case "realm": path = [.realm(.english)]
+            case "more": path = [.more]
+            default: break
+            }
+        }
     }
 
     private var backdrop: some View {
