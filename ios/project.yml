@@ -1,0 +1,35 @@
+name: Harif
+options:
+  bundleIdPrefix: app.harif
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: he
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.0.1"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Harif:
+    type: application
+    platform: iOS
+    sources:
+      - Harif
+    info:
+      path: Harif/Info.plist
+      properties:
+        CFBundleDisplayName: חריף
+        CFBundleDevelopmentRegion: he
+        CFBundleLocalizations: [he]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: המיקרופון משמש לתרגול דיבור. ההקלטה מעובדת על המכשיר.
+        NSSpeechRecognitionUsageDescription: זיהוי הדיבור הופך את מה שאמרת לטקסט, על המכשיר עצמו.
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: app.harif.ios
+        TARGETED_DEVICE_FAMILY: "1"

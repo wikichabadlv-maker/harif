@@ -1,0 +1,4 @@
+*.xcodeproj
+Harif/Info.plist
+build/
+DerivedData/
