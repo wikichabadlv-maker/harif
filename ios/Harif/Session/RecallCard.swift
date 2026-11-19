@@ -59,7 +59,7 @@ struct RecallCard: View {
     private func face(front: Bool) -> some View {
         ZStack {
             RoundedRectangle(cornerRadius: 34, style: .continuous)
-                .fill(front ? AnyShapeStyle(item.realm.gradient) : AnyShapeStyle(.background))
+                .fill(front ? AnyShapeStyle(item.realm.gradient) : AnyShapeStyle(LinearGradient(colors: [.white, item.realm.tones[2].opacity(0.55)], startPoint: .top, endPoint: .bottom)))
             if front {
                 Fireflies(count: 14)
                     .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
@@ -67,7 +67,7 @@ struct RecallCard: View {
             VStack(spacing: 14) {
                 Label(item.realm.name, systemImage: item.realm.symbol)
                     .font(.footnote.weight(.semibold))
-                    .foregroundStyle(front ? AnyShapeStyle(.white.opacity(0.8)) : AnyShapeStyle(item.realm.tint))
+                    .foregroundStyle(front ? AnyShapeStyle(.white.opacity(0.8)) : AnyShapeStyle(item.realm.tones[0]))
                 Spacer(minLength: 0)
                 if front {
                     Text(item.prompt)
@@ -80,11 +80,12 @@ struct RecallCard: View {
                         .font(.system(.largeTitle, design: .rounded, weight: .bold))
                         .multilineTextAlignment(.center)
                         .minimumScaleFactor(0.5)
+                        .foregroundStyle(Palette.ink)
                         .environment(\.layoutDirection, item.answerIsEnglish ? .leftToRight : .rightToLeft)
                     if let note = item.note {
                         Text(note)
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
+                            .font(.callout.weight(.medium))
+                            .foregroundStyle(Palette.ink.opacity(0.6))
                             .multilineTextAlignment(.center)
                     }
                 }

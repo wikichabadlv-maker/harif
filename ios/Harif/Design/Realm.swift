@@ -49,6 +49,8 @@ enum Palette {
     /// The colours of the home screen: a night sky that is not any one realm.
     static let night: [Color] = [Color(hex: 0x0B0A2A), Color(hex: 0x3A1D8A), Color(hex: 0xE0568F)]
     static let ink = Color(hex: 0x0A0920)
+    /// The accent for controls: bright enough to read on a dark ground.
+    static let glow = Color(hex: 0x8E7BFF)
 }
 
 extension Color {

@@ -14,6 +14,6 @@ struct RootView: View {
             }
         }
         .environmentObject(library)
-        .tint(Palette.night[1])
+        .tint(Palette.glow)
     }
 }

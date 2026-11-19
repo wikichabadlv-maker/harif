@@ -52,6 +52,7 @@ struct SessionView: View {
                 } label: {
                     Image(systemName: "xmark")
                 }
+                .tint(.white)
             }
         }
         .sensoryFeedback(.success, trigger: celebrate)
