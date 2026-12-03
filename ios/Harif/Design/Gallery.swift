@@ -19,6 +19,10 @@ enum Gallery {
     /// The accent of controls: vermilion by day, ochre by night.
     static let accent = Color(light: 0xE8452C, dark: 0xF2C14E)
 
+    /// Text on top of the accent, and on top of ink.
+    static let onAccent = Color(light: 0xFFFFFF, dark: 0x17130E)
+    static let onInk = Color(light: 0xF3EEE4, dark: 0x0E0C09)
+
     static func color(of world: Atom.World) -> Color {
         switch world {
         case .history: blue
@@ -136,5 +140,13 @@ struct WorldTile: View {
         }
         .frame(width: 150, height: 190)
         .clipShape(.rect(cornerRadius: 26))
+    }
+}
+
+extension View {
+    /// A prominent glass button in one of the palette's colours, with a label
+    /// colour that stays readable on it in light and in dark.
+    func prominent(_ tint: Color, text: Color = .white) -> some View {
+        buttonStyle(.glassProminent).tint(tint).foregroundStyle(text)
     }
 }

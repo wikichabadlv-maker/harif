@@ -49,8 +49,7 @@ struct MathProbe: View {
                 Button { check() } label: {
                     Text("בדוק").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
-                .buttonStyle(.glassProminent)
-                .tint(Gallery.ink)
+                .prominent(Gallery.ink, text: Gallery.onInk)
                 .disabled(typed.isEmpty)
             }
         }

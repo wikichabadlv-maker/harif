@@ -83,8 +83,7 @@ struct TodayView: View {
                 Spacer()
                 Button("התחל", action: start)
                     .font(.headline)
-                    .buttonStyle(.glassProminent)
-                    .tint(Gallery.red)
+                    .prominent(Gallery.red, text: .white)
                     .disabled(due + fresh == 0)
             }
             .padding(.top, 6)

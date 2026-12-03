@@ -13,6 +13,7 @@ struct StudyView: View {
     @State private var picked: String?
     @State private var placed: Int?
     @State private var anchors: [Atom] = []
+    @State private var options: [String] = []
     /// When the learner first committed to an answer.
     @State private var committed: Date?
     /// The verdict of an exercise that checks itself.
@@ -36,7 +37,10 @@ struct StudyView: View {
                 let probe = mind.state(atom.id).nextProbe(available: available(for: atom))
                 ScrollView { question(atom, probe) }
                     .id(atom.id)
-                    .onAppear { anchors = mind.anchors(for: atom) }
+                    .onAppear {
+                        anchors = mind.anchors(for: atom)
+                        options = (atom.lures.prefix(3) + [atom.answer]).shuffled()
+                    }
                     .transition(.asymmetric(insertion: .move(edge: .leading).combined(with: .opacity),
                                             removal: .move(edge: .trailing).combined(with: .opacity)))
             } else {
@@ -44,7 +48,7 @@ struct StudyView: View {
                 Text("סיימת להיום").font(Gallery.serif(34))
                 Text("מחר בבוקר נבדוק מה נשאר.").foregroundStyle(Gallery.quiet).padding(.top, 4)
                 Spacer()
-                Button("סגור") { dismiss() }.buttonStyle(.glassProminent).tint(Gallery.red).padding(24)
+                Button("סגור") { dismiss() }.prominent(Gallery.red, text: .white).padding(24)
             }
         }
         .foregroundStyle(Gallery.ink)
@@ -67,7 +71,7 @@ struct StudyView: View {
                     Button { record(atom, correct: solved, probe: .recall) } label: {
                         Text("הבא").frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
-                    .buttonStyle(.glassProminent).tint(Gallery.ink)
+                    .prominent(Gallery.ink, text: Gallery.onInk)
                 }
             } else {
                 facts(atom, probe)
@@ -112,10 +116,9 @@ struct StudyView: View {
                 probeView
                 if let placed {
                     Button("הבא") { record(atom, correct: placed == probeView.answer, probe: probe) }
-                        .buttonStyle(.glassProminent).tint(Gallery.ink).frame(maxWidth: .infinity)
+                        .prominent(Gallery.ink, text: Gallery.onInk).frame(maxWidth: .infinity)
                 }
             } else if probe == .recognize {
-                let options = (atom.lures.prefix(3) + [atom.answer]).sorted()
                 ForEach(options, id: \.self) { option in
                     Button {
                         guard picked == nil else { return }
@@ -129,7 +132,7 @@ struct StudyView: View {
                 }
                 if let picked {
                     Button("הבא") { record(atom, correct: picked == atom.answer, probe: probe) }
-                        .buttonStyle(.glassProminent).tint(Gallery.ink).frame(maxWidth: .infinity)
+                        .prominent(Gallery.ink, text: Gallery.onInk).frame(maxWidth: .infinity)
                 }
             } else if !revealed {
                 if atom.world == .english {
@@ -153,7 +156,7 @@ struct StudyView: View {
                 } label: {
                     Text("נזכרתי, להראות").frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
-                .buttonStyle(.glassProminent).tint(Gallery.ink)
+                .prominent(Gallery.ink, text: Gallery.onInk)
             } else {
                 HStack(spacing: 12) {
                     Button { record(atom, correct: false, probe: probe) } label: {
@@ -163,7 +166,7 @@ struct StudyView: View {
                     Button { record(atom, correct: true, probe: probe) } label: {
                         Text("ידעתי").frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
-                    .buttonStyle(.glassProminent).tint(Gallery.green)
+                    .prominent(Gallery.green, text: .white)
                 }
             }
         }

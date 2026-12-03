@@ -63,8 +63,7 @@ struct ChronicleView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 8)
             }
-            .buttonStyle(.glassProminent)
-            .tint(Gallery.accent)
+            .prominent(Gallery.accent, text: Gallery.onAccent)
             .disabled(!ready)
         }
         .padding(22)
@@ -236,8 +235,11 @@ struct ChronicleTable: View {
                     }
                 }
             }
-            .frame(height: 104)
+            .frame(height: 132)
 
+            Spacer(minLength: 0)
+            Text(chain.isEmpty ? "הקש על קלף כדי להניח אותו על הציר" : "הקש על קלף בציר כדי להחזיר אותו")
+                .font(.footnote).foregroundStyle(Gallery.quiet)
             Spacer(minLength: 0)
 
             Text("היד שלך").font(.caption.bold()).foregroundStyle(Gallery.quiet)
@@ -246,7 +248,7 @@ struct ChronicleTable: View {
                 HStack(spacing: 8) {
                     ForEach(run.hand.filter { card in !chain.contains { $0.id == card.id } }) { card in
                         ChronicleCard(card: card)
-                            .frame(width: 92, height: 128)
+                            .frame(width: 108, height: 150)
                             .onTapGesture {
                                 guard chain.count < 5 else { return }
                                 withAnimation(Gallery.land) { chain.append(card) }
@@ -271,8 +273,7 @@ struct ChronicleTable: View {
                 Button(action: play) {
                     Text("הנח על הציר").frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
-                .buttonStyle(.glassProminent)
-                .tint(Gallery.accent)
+                .prominent(Gallery.accent, text: Gallery.onAccent)
                 .disabled(chain.count < 2)
             }
             .font(.headline)
@@ -339,8 +340,7 @@ struct ChronicleTable: View {
             } label: {
                 Text("המשך").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
             }
-            .buttonStyle(.glassProminent)
-            .tint(Gallery.ink)
+            .prominent(Gallery.ink, text: Gallery.onInk)
         }
     }
 
@@ -358,8 +358,7 @@ struct ChronicleTable: View {
                     }
                     Spacer()
                     Button("\(Chronicle.Run.relicPrice)") { withAnimation(Gallery.snap) { run.buy(relic) } }
-                        .buttonStyle(.glassProminent)
-                        .tint(Gallery.ochre)
+                        .prominent(Gallery.ochre, text: Color(hex: 0x17130E))
                         .disabled(run.coins < Chronicle.Run.relicPrice)
                 }
                 .padding(16)
@@ -383,8 +382,7 @@ struct ChronicleTable: View {
             } label: {
                 Text("לעידן הבא").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
             }
-            .buttonStyle(.glassProminent)
-            .tint(Gallery.ink)
+            .prominent(Gallery.ink, text: Gallery.onInk)
         }
     }
 
@@ -419,8 +417,7 @@ struct ChronicleTable: View {
             Button { end(run) } label: {
                 Text("סיום").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
             }
-            .buttonStyle(.glassProminent)
-            .tint(Gallery.accent)
+            .prominent(Gallery.accent, text: Gallery.onAccent)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
