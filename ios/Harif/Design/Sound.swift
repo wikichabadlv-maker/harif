@@ -22,6 +22,36 @@ final class Sound {
 
     static func play(_ effect: Effect) { shared.play(effect) }
 
+    // MARK: The crier's voice
+
+    private let crier = AVSpeechSynthesizer()
+
+    static var crierMuted: Bool {
+        get { UserDefaults.standard.bool(forKey: "crier.off") }
+        set {
+            UserDefaults.standard.set(newValue, forKey: "crier.off")
+            if newValue { shared.crier.stopSpeaking(at: .immediate) }
+        }
+    }
+
+    /// Says a line aloud in the phone's best Hebrew voice, if it has one.
+    static func announce(_ text: String) { shared.announce(text) }
+
+    private func announce(_ text: String) {
+        guard !Self.muted, !Self.crierMuted else { return }
+        let hebrew = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "he-IL" }
+        guard let voice = hebrew.max(by: { $0.quality.rawValue < $1.quality.rawValue }) else { return }
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
+        crier.stopSpeaking(at: .immediate)
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = voice
+        utterance.rate = 0.53
+        utterance.pitchMultiplier = 0.82
+        crier.speak(utterance)
+    }
+
+    static func hush() { shared.crier.stopSpeaking(at: .immediate) }
+
     private struct Note {
         var from: Double
         var to: Double

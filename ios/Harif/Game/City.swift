@@ -314,6 +314,7 @@ final class City: ObservableObject {
     func say(_ text: String) {
         withAnimation(Gallery.snap) { line = text }
         lastSpoke = .now
+        if !staged { Sound.announce(text) }
     }
 
     func build(_ kind: CityKind, at plot: Int) -> Bool {
@@ -400,8 +401,8 @@ final class City: ObservableObject {
                 withAnimation(Gallery.land) { bags[pick.key] = (kind.coins * Double(pick.value.level) * 25).rounded() + 5 }
             }
         }
-        if Date.now.timeIntervalSince(lastSpoke) > 9, line != nil { withAnimation(Gallery.snap) { line = nil } }
-        if Date.now.timeIntervalSince(lastSpoke) > 45 {
+        if Date.now.timeIntervalSince(lastSpoke) > 11, line != nil { withAnimation(Gallery.snap) { line = nil } }
+        if Date.now.timeIntervalSince(lastSpoke) > 80 {
             say(mood < 0.4 ? Crier.pick(Crier.sad) : Crier.pick(Crier.idle))
         }
         if ticks % 10 == 0 { save() }
@@ -439,6 +440,7 @@ struct CityGame: View {
     @StateObject private var city = City()
     @State private var building: Plot?
     @State private var inspecting: Plot?
+    @State private var voiced = !Sound.crierMuted
     private let clock = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     struct Plot: Identifiable { let id: Int }
@@ -462,7 +464,10 @@ struct CityGame: View {
         .foregroundStyle(.white)
         .preferredColorScheme(.dark)
         .onReceive(clock) { _ in city.tick() }
-        .onDisappear { city.save() }
+        .onDisappear {
+            city.save()
+            Sound.hush()
+        }
         .sheet(item: $building) { plot in
             CityShop(city: city, plot: plot.id) { building = nil }
                 .presentationDetents([.height(360)])
@@ -576,6 +581,13 @@ struct CityGame: View {
                 }
                 .shadow(color: .black.opacity(0.6), radius: 4, y: 1)
                 Spacer()
+                Button {
+                    voiced.toggle()
+                    Sound.crierMuted = !voiced
+                } label: {
+                    Image(systemName: voiced ? "speaker.wave.2.fill" : "speaker.slash.fill").padding(8)
+                }
+                .buttonStyle(.glass)
                 HStack(spacing: 6) {
                     Image(systemName: "circle.hexagongrid.circle.fill").foregroundStyle(Gallery.ochre)
                     Text(City.short(city.state.coins)).font(Gallery.display(26)).monospacedDigit()
