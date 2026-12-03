@@ -7,6 +7,7 @@ struct TodayView: View {
     @Environment(\.colorScheme) private var scheme
     @State private var studying: StudyPlan?
     @State private var path = NavigationPath()
+    @State private var talking: Talk?
 
     var body: some View {
         let due = mind.due().count
@@ -54,6 +55,13 @@ struct TodayView: View {
                         .padding(.horizontal, 16)
                     }
 
+                    if let talk = Talk.next {
+                        Text("שיחה של היום").font(Gallery.serif(24)).padding(.horizontal, 22).padding(.top, 6)
+                        Button { talking = talk } label: { TalkCard(talk: talk, wide: true) }
+                            .buttonStyle(.plain)
+                            .padding(.horizontal, 16)
+                    }
+
                     let dives = mind.units.filter(\.isDeep)
                     if !dives.isEmpty {
                         Text("העמקות").font(Gallery.serif(24)).padding(.horizontal, 22).padding(.top, 6)
@@ -80,6 +88,7 @@ struct TodayView: View {
         .fullScreenCover(item: $studying) { plan in
             StudyView(plan: plan)
         }
+        .fullScreenCover(item: $talking) { TalkView(talk: $0) }
         .task { mind.maintain() }
         .onAppear {
             // Photograph hook: open straight onto one kind of question.
@@ -87,6 +96,7 @@ struct TodayView: View {
                 switch Stagehand.screen {
                 case "world": path.append(Atom.World.allCases[min(Stagehand.stage, 3)])
                 case "story": path.append("history-deep-1-revolution")
+                case "talk": talking = Talk.all.first
                 case "reader": path.append(Stagehand.stage == 1 ? "english-01" : "history-04")
                 default: break
                 }

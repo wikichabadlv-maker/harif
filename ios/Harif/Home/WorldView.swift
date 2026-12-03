@@ -6,6 +6,7 @@ struct WorldView: View {
     var world: Atom.World
     @EnvironmentObject private var mind: Mind
     @State private var studying: StudyPlan?
+    @State private var talking: Talk?
 
     var body: some View {
         let units = mind.units.filter { $0.world == world || $0.atoms.contains { $0.world == world } }
@@ -43,6 +44,21 @@ struct WorldView: View {
                 .buttonStyle(.plain)
                 .disabled(known.isEmpty)
                 .padding(.horizontal, 16)
+
+                if world == .english, !Talk.all.isEmpty {
+                    Text("שיחות").font(Gallery.serif(24)).padding(.horizontal, 20).padding(.top, 6)
+                    Text("בלי שאלות: מקשיבים, חוזרים בקול, ואז משחקים את התפקיד שלך.")
+                        .font(.footnote).foregroundStyle(Gallery.quiet).padding(.horizontal, 20)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 12) {
+                            ForEach(Talk.all) { talk in
+                                Button { talking = talk } label: { TalkCard(talk: talk) }.buttonStyle(.plain)
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                    }
+                    Text("יחידות").font(Gallery.serif(24)).padding(.horizontal, 20).padding(.top, 6)
+                }
 
                 ForEach(units) { unit in
                     let atoms = unit.atoms.filter { $0.world == world }
@@ -90,6 +106,7 @@ struct WorldView: View {
         .background(Gallery.paper)
         .foregroundStyle(Gallery.ink)
         .fullScreenCover(item: $studying) { StudyView(plan: $0) }
+        .fullScreenCover(item: $talking) { TalkView(talk: $0) }
     }
 }
 

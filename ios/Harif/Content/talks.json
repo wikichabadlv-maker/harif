@@ -1,0 +1,718 @@
+[
+ {
+  "id": "cafe",
+  "title": "קפה ומשהו קטן",
+  "place": "בבית קפה",
+  "image": "talk-cafe",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hi there. What can I get for you?",
+    "he": "שלום. מה אפשר להביא לך?"
+   },
+   {
+    "who": "B",
+    "en": "Could I have a large coffee with milk, please?",
+    "he": "אפשר לקבל קפה גדול עם חלב, בבקשה?"
+   },
+   {
+    "who": "A",
+    "en": "Sure. Anything to eat with that?",
+    "he": "בטח. משהו לאכול עם זה?"
+   },
+   {
+    "who": "B",
+    "en": "What would you recommend?",
+    "he": "על מה היית ממליץ?"
+   },
+   {
+    "who": "A",
+    "en": "The cheesecake is really popular.",
+    "he": "עוגת הגבינה מאוד פופולרית."
+   },
+   {
+    "who": "B",
+    "en": "Sounds good. I'll have a slice of that.",
+    "he": "נשמע טוב. אקח פרוסה."
+   },
+   {
+    "who": "A",
+    "en": "For here or to go?",
+    "he": "לשבת כאן או לקחת?"
+   },
+   {
+    "who": "B",
+    "en": "For here, please. Can I pay by card?",
+    "he": "לשבת כאן, בבקשה. אפשר לשלם בכרטיס?"
+   },
+   {
+    "who": "A",
+    "en": "Of course. That'll be nine fifty.",
+    "he": "כמובן. זה יוצא תשע חמישים."
+   },
+   {
+    "who": "B",
+    "en": "Here you go. Thanks a lot.",
+    "he": "בבקשה. תודה רבה."
+   }
+  ]
+ },
+ {
+  "id": "airport",
+  "title": "צ'ק־אין בשדה התעופה",
+  "place": "בדלפק חברת התעופה",
+  "image": "art-english-airport",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Good morning. Where are you flying to today?",
+    "he": "בוקר טוב. לאן אתה טס היום?"
+   },
+   {
+    "who": "B",
+    "en": "To New York. Here's my passport.",
+    "he": "לניו יורק. הנה הדרכון שלי."
+   },
+   {
+    "who": "A",
+    "en": "Thank you. Are you checking any bags?",
+    "he": "תודה. אתה שולח מזוודות לבטן המטוס?"
+   },
+   {
+    "who": "B",
+    "en": "Just this one. I'll keep the small bag with me.",
+    "he": "רק את זאת. את התיק הקטן אשאיר איתי."
+   },
+   {
+    "who": "A",
+    "en": "Did you pack your bags yourself?",
+    "he": "ארזת את המזוודות בעצמך?"
+   },
+   {
+    "who": "B",
+    "en": "Yes, I did. Is there any chance of an aisle seat?",
+    "he": "כן. יש סיכוי למושב ליד המעבר?"
+   },
+   {
+    "who": "A",
+    "en": "Let me check. Yes, I can give you 24C.",
+    "he": "תן לי לבדוק. כן, אני יכולה לתת לך את 24C."
+   },
+   {
+    "who": "B",
+    "en": "Perfect. Is the flight on time?",
+    "he": "מצוין. הטיסה יוצאת בזמן?"
+   },
+   {
+    "who": "A",
+    "en": "It's delayed by about half an hour. Boarding starts at ten.",
+    "he": "היא מתעכבת בערך בחצי שעה. העלייה למטוס מתחילה בעשר."
+   },
+   {
+    "who": "B",
+    "en": "No problem. Which gate is it?",
+    "he": "אין בעיה. איזה שער זה?"
+   },
+   {
+    "who": "A",
+    "en": "Gate B7. Have a nice flight.",
+    "he": "שער B7. טיסה נעימה."
+   }
+  ]
+ },
+ {
+  "id": "smalltalk",
+  "title": "שיחת חולין בכנס",
+  "place": "בהפסקת קפה בכנס",
+  "image": "talk-smalltalk",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hi, I don't think we've met. I'm Daniel.",
+    "he": "היי, לא נראה לי שנפגשנו. אני דניאל."
+   },
+   {
+    "who": "B",
+    "en": "Nice to meet you, Daniel. I'm Levi.",
+    "he": "נעים להכיר, דניאל. אני לוי."
+   },
+   {
+    "who": "A",
+    "en": "So, what do you do?",
+    "he": "אז במה אתה עוסק?"
+   },
+   {
+    "who": "B",
+    "en": "I research and write about Jewish history. What about you?",
+    "he": "אני חוקר וכותב על היסטוריה יהודית. ואתה?"
+   },
+   {
+    "who": "A",
+    "en": "I work in software. How did you get into history?",
+    "he": "אני עובד בתוכנה. איך הגעת להיסטוריה?"
+   },
+   {
+    "who": "B",
+    "en": "I've always been curious about how things really happened.",
+    "he": "תמיד הייתי סקרן לדעת איך הדברים קרו באמת."
+   },
+   {
+    "who": "A",
+    "en": "That sounds fascinating. Are you working on anything right now?",
+    "he": "נשמע מרתק. אתה עובד על משהו כרגע?"
+   },
+   {
+    "who": "B",
+    "en": "Yes, I'm putting together an encyclopedia. It's a long project.",
+    "he": "כן, אני מרכיב אנציקלופדיה. זה פרויקט ארוך."
+   },
+   {
+    "who": "A",
+    "en": "Wow. I'd love to hear more about it.",
+    "he": "וואו. אשמח לשמוע על זה עוד."
+   },
+   {
+    "who": "B",
+    "en": "Sure. Let's grab a coffee after the next talk.",
+    "he": "בשמחה. בוא נשתה קפה אחרי ההרצאה הבאה."
+   }
+  ]
+ },
+ {
+  "id": "directions",
+  "title": "איך מגיעים מכאן",
+  "place": "ברחוב, בעיר זרה",
+  "image": "talk-directions",
+  "lines": [
+   {
+    "who": "B",
+    "en": "Excuse me, could you help me? I think I'm lost.",
+    "he": "סליחה, תוכל לעזור לי? נראה לי שהלכתי לאיבוד."
+   },
+   {
+    "who": "A",
+    "en": "Sure. Where are you trying to go?",
+    "he": "בטח. לאן אתה מנסה להגיע?"
+   },
+   {
+    "who": "B",
+    "en": "I'm looking for the central library.",
+    "he": "אני מחפש את הספרייה המרכזית."
+   },
+   {
+    "who": "A",
+    "en": "Go straight for two blocks, then turn left at the lights.",
+    "he": "לך ישר שני רחובות, ואז פנה שמאלה ברמזור."
+   },
+   {
+    "who": "B",
+    "en": "Straight for two blocks, then left. Is it far?",
+    "he": "ישר שני רחובות ואז שמאלה. זה רחוק?"
+   },
+   {
+    "who": "A",
+    "en": "Not really. It's about ten minutes on foot.",
+    "he": "לא ממש. בערך עשר דקות ברגל."
+   },
+   {
+    "who": "B",
+    "en": "Is it on the right or on the left?",
+    "he": "זה בצד ימין או בצד שמאל?"
+   },
+   {
+    "who": "A",
+    "en": "On the right, next to a big bank. You can't miss it.",
+    "he": "בצד ימין, ליד בנק גדול. אי אפשר לפספס."
+   },
+   {
+    "who": "B",
+    "en": "Thank you so much. You've been very helpful.",
+    "he": "תודה רבה. עזרת לי מאוד."
+   },
+   {
+    "who": "A",
+    "en": "You're welcome. Enjoy your day.",
+    "he": "בבקשה. שיהיה לך יום נעים."
+   }
+  ]
+ },
+ {
+  "id": "hotel",
+  "title": "בעיה בחדר במלון",
+  "place": "בקבלה של המלון",
+  "image": "talk-hotel",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Good evening. How can I help you?",
+    "he": "ערב טוב. איך אפשר לעזור?"
+   },
+   {
+    "who": "B",
+    "en": "Hi. I'm in room 312, and the air conditioning isn't working.",
+    "he": "שלום. אני בחדר 312, והמזגן לא עובד."
+   },
+   {
+    "who": "A",
+    "en": "I'm sorry about that. Have you tried the remote control?",
+    "he": "אני מצטער על כך. ניסית את השלט?"
+   },
+   {
+    "who": "B",
+    "en": "Yes, I have, but nothing happens.",
+    "he": "כן, ניסיתי, אבל שום דבר לא קורה."
+   },
+   {
+    "who": "A",
+    "en": "I'll send someone up right away.",
+    "he": "אשלח מישהו למעלה מיד."
+   },
+   {
+    "who": "B",
+    "en": "Thanks. How long will it take?",
+    "he": "תודה. כמה זמן זה ייקח?"
+   },
+   {
+    "who": "A",
+    "en": "About fifteen minutes. Would you like to change rooms instead?",
+    "he": "בערך רבע שעה. אולי תעדיף להחליף חדר?"
+   },
+   {
+    "who": "B",
+    "en": "If it can't be fixed tonight, I'd rather move.",
+    "he": "אם אי אפשר לתקן את זה הלילה, אני מעדיף לעבור."
+   },
+   {
+    "who": "A",
+    "en": "That's fair. I'll let you know as soon as I hear back.",
+    "he": "הוגן. אעדכן אותך ברגע שאקבל תשובה."
+   },
+   {
+    "who": "B",
+    "en": "I appreciate it. By the way, what time is breakfast?",
+    "he": "אני מעריך את זה. דרך אגב, מתי ארוחת הבוקר?"
+   },
+   {
+    "who": "A",
+    "en": "From seven to ten, on the ground floor.",
+    "he": "משבע עד עשר, בקומת הקרקע."
+   }
+  ]
+ },
+ {
+  "id": "reschedule",
+  "title": "להזיז פגישה בטלפון",
+  "place": "שיחת טלפון",
+  "image": "talk-phone",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Hello, David speaking.",
+    "he": "שלום, מדבר דוד."
+   },
+   {
+    "who": "B",
+    "en": "Hi David, it's Levi. Is this a good time?",
+    "he": "היי דוד, זה לוי. זה זמן טוב?"
+   },
+   {
+    "who": "A",
+    "en": "Sure, go ahead.",
+    "he": "בטח, דבר."
+   },
+   {
+    "who": "B",
+    "en": "I'm calling about our meeting on Tuesday. Something has come up.",
+    "he": "אני מתקשר בקשר לפגישה שלנו ביום שלישי. צץ משהו."
+   },
+   {
+    "who": "A",
+    "en": "Oh, I see. Do you need to cancel?",
+    "he": "אה, הבנתי. אתה צריך לבטל?"
+   },
+   {
+    "who": "B",
+    "en": "Not cancel, just move it. Would Wednesday work for you?",
+    "he": "לא לבטל, רק להזיז. יום רביעי מתאים לך?"
+   },
+   {
+    "who": "A",
+    "en": "Wednesday morning is full, but I'm free after two.",
+    "he": "רביעי בבוקר מלא, אבל אני פנוי אחרי שתיים."
+   },
+   {
+    "who": "B",
+    "en": "Three o'clock would be perfect.",
+    "he": "שלוש יהיה מושלם."
+   },
+   {
+    "who": "A",
+    "en": "Great. I'll send you a new invitation.",
+    "he": "מעולה. אשלח לך זימון חדש."
+   },
+   {
+    "who": "B",
+    "en": "Thanks for being so flexible. See you on Wednesday.",
+    "he": "תודה על הגמישות. נתראה ביום רביעי."
+   }
+  ]
+ },
+ {
+  "id": "disagree",
+  "title": "לא להסכים בנימוס",
+  "place": "בישיבת צוות",
+  "image": "talk-meeting",
+  "lines": [
+   {
+    "who": "A",
+    "en": "I think we should publish everything next week.",
+    "he": "אני חושב שכדאי לפרסם הכול בשבוע הבא."
+   },
+   {
+    "who": "B",
+    "en": "I see your point, but I'm not sure we're ready.",
+    "he": "אני מבין את הנקודה שלך, אבל אני לא בטוח שאנחנו מוכנים."
+   },
+   {
+    "who": "A",
+    "en": "Why not? Most of the work is done.",
+    "he": "למה לא? רוב העבודה גמורה."
+   },
+   {
+    "who": "B",
+    "en": "That's true. Still, some of the sources haven't been checked yet.",
+    "he": "נכון. ובכל זאת, חלק מהמקורות עדיין לא נבדקו."
+   },
+   {
+    "who": "A",
+    "en": "How long would that take?",
+    "he": "כמה זמן זה ייקח?"
+   },
+   {
+    "who": "B",
+    "en": "Two more weeks, I'd say. I'd rather be late than wrong.",
+    "he": "עוד שבועיים, הייתי אומר. אני מעדיף לאחר מאשר לטעות."
+   },
+   {
+    "who": "A",
+    "en": "Fair enough. Could we publish part of it now?",
+    "he": "הוגן. אפשר לפרסם חלק כבר עכשיו?"
+   },
+   {
+    "who": "B",
+    "en": "That could work. Let's start with the parts we're sure about.",
+    "he": "זה יכול לעבוד. בוא נתחיל בחלקים שאנחנו בטוחים בהם."
+   },
+   {
+    "who": "A",
+    "en": "Agreed. Can you make a list by Thursday?",
+    "he": "מוסכם. תוכל להכין רשימה עד יום חמישי?"
+   },
+   {
+    "who": "B",
+    "en": "Sure. I'll get back to you by then.",
+    "he": "בטח. אחזור אליך עד אז."
+   }
+  ]
+ },
+ {
+  "id": "shabbat",
+  "title": "להסביר מה זה שבת",
+  "place": "עם עמית לעבודה",
+  "image": "talk-shabbat",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Are you coming to the team dinner on Friday night?",
+    "he": "אתה בא לארוחת הצוות ביום שישי בערב?"
+   },
+   {
+    "who": "B",
+    "en": "Thanks for asking, but I can't. I keep Shabbat.",
+    "he": "תודה ששאלת, אבל אני לא יכול. אני שומר שבת."
+   },
+   {
+    "who": "A",
+    "en": "Oh, right. What does that mean exactly?",
+    "he": "אה, נכון. מה זה אומר בדיוק?"
+   },
+   {
+    "who": "B",
+    "en": "From Friday evening until Saturday night, I don't work, drive or use my phone.",
+    "he": "מיום שישי בערב ועד מוצאי שבת אני לא עובד, לא נוהג ולא משתמש בטלפון."
+   },
+   {
+    "who": "A",
+    "en": "Not even your phone? Isn't that hard?",
+    "he": "אפילו לא בטלפון? זה לא קשה?"
+   },
+   {
+    "who": "B",
+    "en": "Honestly, it's the best part of my week. It's a day with my family and no screens.",
+    "he": "בכנות, זה החלק הכי טוב בשבוע שלי. יום עם המשפחה ובלי מסכים."
+   },
+   {
+    "who": "A",
+    "en": "That actually sounds nice. What do you do all day?",
+    "he": "זה דווקא נשמע נחמד. מה אתם עושים כל היום?"
+   },
+   {
+    "who": "B",
+    "en": "We pray, we have long meals, we sing, and we study together.",
+    "he": "מתפללים, אוכלים סעודות ארוכות, שרים ולומדים יחד."
+   },
+   {
+    "who": "A",
+    "en": "Could we do lunch next week instead?",
+    "he": "אפשר לעשות ארוחת צהריים בשבוע הבא במקום?"
+   },
+   {
+    "who": "B",
+    "en": "I'd love that. How about Monday?",
+    "he": "אשמח מאוד. מה דעתך על יום שני?"
+   }
+  ]
+ },
+ {
+  "id": "doctor",
+  "title": "אצל הרופא",
+  "place": "במרפאה",
+  "image": "talk-doctor",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Good morning. What seems to be the problem?",
+    "he": "בוקר טוב. מה הבעיה?"
+   },
+   {
+    "who": "B",
+    "en": "I've had a sore throat and a headache for three days.",
+    "he": "יש לי כאב גרון וכאב ראש כבר שלושה ימים."
+   },
+   {
+    "who": "A",
+    "en": "Do you have a fever?",
+    "he": "יש לך חום?"
+   },
+   {
+    "who": "B",
+    "en": "I had one yesterday, but it's gone down.",
+    "he": "היה לי אתמול, אבל הוא ירד."
+   },
+   {
+    "who": "A",
+    "en": "Are you taking any medication?",
+    "he": "אתה לוקח תרופות כלשהן?"
+   },
+   {
+    "who": "B",
+    "en": "Only something for the pain. And I'm allergic to penicillin.",
+    "he": "רק משהו נגד כאבים. ואני אלרגי לפניצילין."
+   },
+   {
+    "who": "A",
+    "en": "Good to know. Let me take a look at your throat.",
+    "he": "טוב לדעת. תן לי להסתכל על הגרון שלך."
+   },
+   {
+    "who": "B",
+    "en": "Is it anything serious?",
+    "he": "זה משהו רציני?"
+   },
+   {
+    "who": "A",
+    "en": "No, it's just a virus. Rest and drink a lot of water.",
+    "he": "לא, זה רק וירוס. תנוח ותשתה הרבה מים."
+   },
+   {
+    "who": "B",
+    "en": "How long until I feel better?",
+    "he": "כמה זמן עד שארגיש טוב יותר?"
+   },
+   {
+    "who": "A",
+    "en": "A few days. Come back if it gets worse.",
+    "he": "כמה ימים. תחזור אם זה מחמיר."
+   }
+  ]
+ },
+ {
+  "id": "return",
+  "title": "להחזיר מוצר לחנות",
+  "place": "בחנות",
+  "image": "talk-shop",
+  "lines": [
+   {
+    "who": "B",
+    "en": "Hi, I bought this jacket last week, and I'd like to return it.",
+    "he": "שלום, קניתי את המעיל הזה בשבוע שעבר, ואני רוצה להחזיר אותו."
+   },
+   {
+    "who": "A",
+    "en": "Is there something wrong with it?",
+    "he": "יש בו בעיה כלשהי?"
+   },
+   {
+    "who": "B",
+    "en": "It's too small. I should have tried it on.",
+    "he": "הוא קטן מדי. הייתי צריך למדוד אותו."
+   },
+   {
+    "who": "A",
+    "en": "Do you have the receipt?",
+    "he": "יש לך את הקבלה?"
+   },
+   {
+    "who": "B",
+    "en": "Yes, here it is.",
+    "he": "כן, הנה היא."
+   },
+   {
+    "who": "A",
+    "en": "Would you like a refund or a different size?",
+    "he": "תרצה החזר כספי או מידה אחרת?"
+   },
+   {
+    "who": "B",
+    "en": "Do you have it in a large?",
+    "he": "יש לכם אותו במידה לארג'?"
+   },
+   {
+    "who": "A",
+    "en": "Let me check in the back. Yes, we have one left.",
+    "he": "תן לי לבדוק במחסן. כן, נשאר לנו אחד."
+   },
+   {
+    "who": "B",
+    "en": "Great, I'll take it. Is it the same price?",
+    "he": "מצוין, אקח אותו. זה אותו מחיר?"
+   },
+   {
+    "who": "A",
+    "en": "Exactly the same. You're all set.",
+    "he": "בדיוק אותו מחיר. הכול מסודר."
+   }
+  ]
+ },
+ {
+  "id": "book",
+  "title": "לספר על הרעיון שלך",
+  "place": "שיחה עם מכר חדש",
+  "image": "talk-book",
+  "lines": [
+   {
+    "who": "A",
+    "en": "Someone told me you're writing a book. What's it about?",
+    "he": "מישהו סיפר לי שאתה כותב ספר. על מה הוא?"
+   },
+   {
+    "who": "B",
+    "en": "It's about a group of people who kept their faith under a regime that tried to erase it.",
+    "he": "הוא על קבוצת אנשים ששמרו על אמונתם תחת שלטון שניסה למחוק אותה."
+   },
+   {
+    "who": "A",
+    "en": "Is it based on real events?",
+    "he": "הוא מבוסס על אירועים אמיתיים?"
+   },
+   {
+    "who": "B",
+    "en": "Completely. I spend most of my time checking sources.",
+    "he": "לגמרי. רוב הזמן שלי הולך על בדיקת מקורות."
+   },
+   {
+    "who": "A",
+    "en": "What's the hardest part?",
+    "he": "מה החלק הכי קשה?"
+   },
+   {
+    "who": "B",
+    "en": "Deciding what to leave out. There are too many good stories.",
+    "he": "להחליט מה להשאיר בחוץ. יש יותר מדי סיפורים טובים."
+   },
+   {
+    "who": "A",
+    "en": "Can you give me one example?",
+    "he": "תוכל לתת לי דוגמה אחת?"
+   },
+   {
+    "who": "B",
+    "en": "There was a man who taught children in a cellar for twenty years and was never caught.",
+    "he": "היה אדם שלימד ילדים במרתף עשרים שנה ואף פעם לא נתפס."
+   },
+   {
+    "who": "A",
+    "en": "That's incredible. When will it be finished?",
+    "he": "זה לא ייאמן. מתי הוא יהיה גמור?"
+   },
+   {
+    "who": "B",
+    "en": "Hopefully by the end of next year. I'll let you know.",
+    "he": "אני מקווה שעד סוף השנה הבאה. אעדכן אותך."
+   }
+  ]
+ },
+ {
+  "id": "guest",
+  "title": "לארח אורח",
+  "place": "בבית, בערב",
+  "image": "talk-guest",
+  "lines": [
+   {
+    "who": "B",
+    "en": "Welcome! Come in. Did you find the place easily?",
+    "he": "ברוך הבא! תיכנס. מצאת את המקום בקלות?"
+   },
+   {
+    "who": "A",
+    "en": "Yes, no problem at all. What a lovely home.",
+    "he": "כן, בלי שום בעיה. איזה בית מקסים."
+   },
+   {
+    "who": "B",
+    "en": "Thank you. Make yourself at home. Can I get you something to drink?",
+    "he": "תודה. תרגיש בבית. אפשר להביא לך משהו לשתות?"
+   },
+   {
+    "who": "A",
+    "en": "Just water would be great, thanks.",
+    "he": "רק מים יהיה מצוין, תודה."
+   },
+   {
+    "who": "B",
+    "en": "Here you are. Dinner will be ready in a few minutes.",
+    "he": "בבקשה. ארוחת הערב תהיה מוכנה בעוד כמה דקות."
+   },
+   {
+    "who": "A",
+    "en": "It smells amazing. What are we having?",
+    "he": "הריח מדהים. מה אוכלים?"
+   },
+   {
+    "who": "B",
+    "en": "Chicken soup, then roast beef with potatoes. I hope you're hungry.",
+    "he": "מרק עוף, ואחריו צלי בקר עם תפוחי אדמה. אני מקווה שאתה רעב."
+   },
+   {
+    "who": "A",
+    "en": "Starving. Is there anything I can do to help?",
+    "he": "מת מרעב. יש משהו שאפשר לעזור בו?"
+   },
+   {
+    "who": "B",
+    "en": "Not at all. Just sit down and relax.",
+    "he": "ממש לא. רק שב ותירגע."
+   },
+   {
+    "who": "A",
+    "en": "Thank you for having me.",
+    "he": "תודה שהזמנת אותי."
+   },
+   {
+    "who": "B",
+    "en": "It's our pleasure. We're glad you could make it.",
+    "he": "העונג שלנו. אנחנו שמחים שהצלחת להגיע."
+   }
+  ]
+ }
+]

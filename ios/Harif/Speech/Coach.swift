@@ -83,6 +83,7 @@ final class Voice: ObservableObject {
     @Published var name = ""
     private let synthesizer = AVSpeechSynthesizer()
     private var voice: AVSpeechSynthesisVoice?
+    private let waiter = SpeechWaiter()
 
     init() {
         let english = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "en-US" || $0.language == "en-GB" }
@@ -98,6 +99,29 @@ final class Voice: ObservableObject {
         }
     }
 
+    /// Says a line and returns when it has been said, so a dialogue can be
+    /// played line after line. Two speakers are told apart by pitch.
+    func speak(_ text: String, pitch: Float = 1, slow: Bool = false) async {
+        guard !text.isEmpty else { return }
+        synthesizer.delegate = waiter
+        synthesizer.stopSpeaking(at: .immediate)
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+        try? AVAudioSession.sharedInstance().setActive(true)
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = voice
+        utterance.pitchMultiplier = pitch
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * (slow ? 0.8 : 0.95)
+        await withCheckedContinuation { (done: CheckedContinuation<Void, Never>) in
+            waiter.wait(for: utterance) { done.resume() }
+            synthesizer.speak(utterance)
+            // A voice that never reports back must not hold the lesson up.
+            let limit = 3 + Double(text.count) * 0.14
+            DispatchQueue.main.asyncAfter(deadline: .now() + limit) { [waiter] in waiter.finish(utterance) }
+        }
+    }
+
+    func hush() { synthesizer.stopSpeaking(at: .immediate) }
+
     func say(_ text: String) {
         guard !text.isEmpty else { return }
         synthesizer.stopSpeaking(at: .immediate)
@@ -107,5 +131,35 @@ final class Voice: ObservableObject {
         utterance.voice = voice
         utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.95
         synthesizer.speak(utterance)
+    }
+}
+
+/// Tells whoever is waiting that one particular line has been said.
+final class SpeechWaiter: NSObject, AVSpeechSynthesizerDelegate {
+    private var waiting: AVSpeechUtterance?
+    private var done: (() -> Void)?
+
+    func wait(for utterance: AVSpeechUtterance, done: @escaping () -> Void) {
+        // Whoever waited for an earlier line is let go first.
+        let earlier = self.done
+        waiting = utterance
+        self.done = done
+        earlier?()
+    }
+
+    func finish(_ utterance: AVSpeechUtterance) {
+        guard utterance === waiting else { return }
+        let done = self.done
+        waiting = nil
+        self.done = nil
+        done?()
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        DispatchQueue.main.async { self.finish(utterance) }
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
+        DispatchQueue.main.async { self.finish(utterance) }
     }
 }

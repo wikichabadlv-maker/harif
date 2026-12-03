@@ -19,7 +19,7 @@ targets:
     info:
       path: Harif/Info.plist
       properties:
-        CFBundleDisplayName: Harif
+        CFBundleDisplayName: Safra
         CFBundleDevelopmentRegion: he
         CFBundleLocalizations: [he]
         CFBundleShortVersionString: $(MARKETING_VERSION)
