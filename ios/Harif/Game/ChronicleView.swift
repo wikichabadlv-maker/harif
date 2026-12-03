@@ -45,16 +45,18 @@ struct ChronicleView: View {
             .padding(.top, 8)
             Text("כרוניקה")
                 .font(Gallery.display(76, light: true))
-                .foregroundStyle(Gallery.accent)
+                .foregroundStyle(Gallery.ochre)
+                .padding(.top, 70)
             Text("הנח עד חמישה קלפים על ציר הזמן, בסדר שבו הדברים קרו. ככל שהזיכרון חזק יותר, הקלף שווה יותר. קלף שהונח לא במקומו נסדק וחוזר ללימוד.")
                 .foregroundStyle(Gallery.quiet)
             Spacer()
-            HStack(spacing: -28) {
-                ForEach(Array(cards.sorted { $0.strength > $1.strength }.prefix(3).enumerated()), id: \.element.id) { index, card in
+            HStack(spacing: -34) {
+                ForEach(Array(cards.sorted { $0.strength > $1.strength }.prefix(5).enumerated()), id: \.element.id) { index, card in
                     ChronicleCard(card: card)
-                        .frame(width: 124, height: 172)
-                        .rotationEffect(.degrees(Double(index - 1) * 9))
-                        .offset(y: index == 1 ? -16 : 0)
+                        .frame(width: 112, height: 160)
+                        .rotationEffect(.degrees(Double(index - 2) * 8), anchor: .bottom)
+                        .offset(y: abs(Double(index - 2)) * 10)
+                        .zIndex(Double(index))
                         .shadow(color: .black.opacity(0.3), radius: 14, y: 10)
                 }
             }
@@ -80,8 +82,17 @@ struct ChronicleView: View {
         }
         .padding(22)
         .padding(.bottom, 70)
-        .foregroundStyle(Gallery.ink)
-        .background(Gallery.paper)
+        .foregroundStyle(.white)
+        .background {
+            ZStack {
+                Color(hex: 0x100D09)
+                if Juice.has("game-table") { Image("game-table").resizable().scaledToFill() }
+                LinearGradient(colors: [.black.opacity(0.35), .black.opacity(0.1), .black.opacity(0.6)],
+                               startPoint: .top, endPoint: .bottom)
+            }
+            .ignoresSafeArea()
+        }
+        .environment(\.colorScheme, .dark)
         .sheet(isPresented: $guide) { ChronicleGuide() }
     }
 }
@@ -137,44 +148,196 @@ struct ChronicleGuide: View {
     }
 }
 
-/// The face of one card. The year is drawn only after the card was played.
+/// The face of one card: cream paper, a band in the colour of its world, a
+/// wax seal with its power. The year is drawn only after the card was played.
 struct ChronicleCard: View {
     var card: Chronicle.Card
     var showsYear = false
     /// After scoring: was the card in its place.
     var verdict: Bool?
 
-    private var ink: Color { card.world == .math ? Color(hex: 0x17130E) : .white }
+    private var tint: Color { Gallery.color(of: card.world) }
+    private let paper = Color(hex: 0xF6F0E2)
+    private let ink = Color(hex: 0x17130E)
+
+    private var symbol: String {
+        switch card.world {
+        case .history: "building.columns.fill"
+        case .chabad: "flame.fill"
+        case .english: "text.bubble.fill"
+        case .math: "function"
+        }
+    }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .top) {
-                Text("\(card.power)").font(Gallery.display(22))
-                Spacer(minLength: 0)
-                if card.cracked { Image(systemName: "bolt.fill").font(.caption2) }
-                if let verdict {
-                    Image(systemName: verdict ? "checkmark.circle.fill" : "xmark.circle.fill").font(.footnote)
+        VStack(spacing: 0) {
+            ZStack(alignment: .topLeading) {
+                LinearGradient(colors: [tint, tint.opacity(0.72)], startPoint: .top, endPoint: .bottom)
+                Image(systemName: symbol)
+                    .font(.system(size: 30, weight: .bold))
+                    .foregroundStyle(.white.opacity(0.28))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                    .padding(6)
+                Text("\(card.power)")
+                    .font(Gallery.display(17))
+                    .foregroundStyle(ink)
+                    .frame(width: 34, height: 34)
+                    .background(Gallery.ochre, in: .circle)
+                    .overlay { Circle().strokeBorder(.white.opacity(0.7), lineWidth: 1.5) }
+                    .shadow(color: .black.opacity(0.25), radius: 2, y: 1)
+                    .padding(5)
+                if card.polish > 0 {
+                    Image(systemName: "sparkles").font(.caption2.bold()).foregroundStyle(.white)
+                        .frame(maxWidth: .infinity, alignment: .topTrailing).padding(6)
                 }
             }
+            .frame(maxHeight: .infinity)
+            VStack(spacing: 1) {
+                Text(card.title)
+                    .font(Gallery.serif(13, black: false))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.55)
+                if showsYear, let year = card.year {
+                    Text(year.yearLabel).font(Gallery.display(15)).lineLimit(1).minimumScaleFactor(0.5)
+                        .foregroundStyle(verdict == false ? Gallery.red : tint)
+                }
+            }
+            .padding(.horizontal, 5).padding(.vertical, 5)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .foregroundStyle(ink)
+            .background(paper)
+        }
+        .clipShape(.rect(cornerRadius: 12))
+        .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(paper, lineWidth: 2.5) }
+        .overlay(alignment: .center) {
+            if card.cracked || verdict == false {
+                Image(systemName: "bolt.fill").font(.title).foregroundStyle(.white.opacity(0.85))
+                    .shadow(radius: 3)
+            }
+        }
+        .overlay(alignment: .topTrailing) {
+            if let verdict {
+                Image(systemName: verdict ? "checkmark.circle.fill" : "xmark.circle.fill")
+                    .font(.title3).foregroundStyle(.white, verdict ? Gallery.green : Gallery.red)
+                    .offset(x: 5, y: -5)
+            }
+        }
+        .saturation(card.cracked || verdict == false ? 0.35 : 1)
+        .shadow(color: .black.opacity(0.35), radius: 5, y: 3)
+    }
+}
+
+/// The back of a card, shown before it is turned.
+struct CardBack: View {
+    var body: some View {
+        Group {
+            if Juice.has("game-back") {
+                Image("game-back").resizable().scaledToFill()
+            } else {
+                ZStack {
+                    Color(hex: 0x1F3F8F)
+                    Image(systemName: "hourglass").font(.title).foregroundStyle(Gallery.ochre)
+                }
+            }
+        }
+        .clipShape(.rect(cornerRadius: 12))
+        .overlay { RoundedRectangle(cornerRadius: 12).strokeBorder(Color(hex: 0xF6F0E2), lineWidth: 2.5) }
+        .shadow(color: .black.opacity(0.35), radius: 5, y: 3)
+    }
+}
+
+/// A chain just played, turned over card by card, with the score running up.
+struct ScoreReveal: View {
+    var result: Chronicle.Result
+    var cards: [Chronicle.Card]
+    var reached: Bool
+    var proceed: () -> Void
+    @State private var turned = 0
+    @State private var combos = 0
+    @State private var total = 0
+    @State private var done = false
+
+    var body: some View {
+        VStack(spacing: 14) {
+            HStack(spacing: 6) {
+                ForEach(Array(cards.enumerated()), id: \.element.id) { index, card in
+                    ZStack {
+                        if index < turned {
+                            ChronicleCard(card: card, showsYear: true, verdict: result.correct[index])
+                        } else {
+                            CardBack()
+                        }
+                    }
+                    .rotation3DEffect(.degrees(index < turned ? 0 : 180), axis: (x: 0, y: 1, z: 0))
+                    .offset(y: index < turned && result.correct[index] ? -6 : 0)
+                }
+            }
+            .frame(height: 150)
+            .environment(\.layoutDirection, .rightToLeft)
+
+            VStack(alignment: .leading, spacing: 8) {
+                ForEach(Array(result.combos.prefix(combos).enumerated()), id: \.offset) { _, combo in
+                    HStack {
+                        Image(systemName: combo.multiplier == 0 ? "flame" : "sparkles")
+                        Text(combo.name)
+                        Spacer()
+                        Text(combo.multiplier == 1 ? "+\(combo.bonus)" : "×\(combo.multiplier.formatted())")
+                            .font(Gallery.display(20))
+                    }
+                    .padding(.horizontal, 14).padding(.vertical, 9)
+                    .foregroundStyle(Color(hex: 0x17130E))
+                    .background(combo.multiplier == 0 ? Gallery.red.opacity(0.85) : Gallery.ochre, in: .capsule)
+                    .transition(.scale(scale: 0.6).combined(with: .opacity))
+                }
+                if done, !result.misplaced.isEmpty {
+                    Text("\(result.misplaced.count) קלפים לא במקומם. הם נסדקו ויחזרו ללימוד.")
+                        .font(.footnote).opacity(0.75)
+                }
+            }
+
             Spacer(minLength: 0)
-            Text(card.title)
-                .font(Gallery.serif(15, black: false))
-                .lineLimit(showsYear ? 3 : 4)
-                .minimumScaleFactor(0.6)
-            if showsYear, let year = card.year {
-                Text(year.yearLabel).font(Gallery.serif(17)).lineLimit(1).minimumScaleFactor(0.5)
+            CountUp(value: total, font: Gallery.display(96))
+                .scaleEffect(done ? 1 : 0.86)
+                .foregroundStyle(done && reached ? Gallery.ochre : .white)
+            if done, reached {
+                Text("היעד הושג").font(Gallery.serif(22)).foregroundStyle(Gallery.ochre)
+                    .transition(.scale.combined(with: .opacity))
             }
-        }
-        .padding(8)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
-        .foregroundStyle(ink)
-        .background(Gallery.color(of: card.world), in: .rect(cornerRadius: 14))
-        .overlay {
-            if verdict == false {
-                RoundedRectangle(cornerRadius: 14).strokeBorder(Gallery.ink, style: StrokeStyle(lineWidth: 2, dash: [5, 4]))
+            Spacer(minLength: 0)
+
+            Button(action: proceed) {
+                Text("המשך").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
             }
+            .prominent(Gallery.ochre, text: Color(hex: 0x17130E))
+            .opacity(done ? 1 : 0)
+            .disabled(!done)
         }
-        .saturation(card.cracked || verdict == false ? 0.45 : 1)
+        .overlay { if done, reached { Confetti() } }
+        .task {
+            var running = 0
+            for index in cards.indices {
+                try? await Task.sleep(for: .milliseconds(380))
+                withAnimation(.spring(duration: 0.45, bounce: 0.3)) { turned = index + 1 }
+                if result.correct[index] {
+                    running += cards[index].power
+                    total = min(running, max(result.base, 0))
+                    Juice.tap(.light)
+                } else {
+                    Juice.failure()
+                }
+            }
+            total = result.base
+            for index in result.combos.indices {
+                try? await Task.sleep(for: .milliseconds(420))
+                withAnimation(.spring(duration: 0.4, bounce: 0.45)) { combos = index + 1 }
+                Juice.tap(.medium)
+            }
+            try? await Task.sleep(for: .milliseconds(350))
+            total = result.score
+            withAnimation(.spring(duration: 0.5, bounce: 0.5)) { done = true }
+            if reached { Juice.success() }
+        }
     }
 }
 
@@ -188,6 +351,7 @@ struct ChronicleTable: View {
     @State private var hand = 0
     /// The bet: double if all in place, nothing if not.
     @State private var sure = false
+    @Namespace private var table
 
     /// What can be told about the laid chain without giving any year away.
     private var hints: [String] {
@@ -212,8 +376,20 @@ struct ChronicleTable: View {
         }
         .padding(16)
         .padding(.bottom, 70)
-        .foregroundStyle(Gallery.ink)
-        .background(Gallery.paper)
+        .foregroundStyle(.white)
+        .background {
+            // The table is always night, whatever the phone is set to.
+            ZStack {
+                Color(hex: 0x100D09)
+                if Juice.has("game-table") {
+                    Image("game-table").resizable().scaledToFill().opacity(0.9)
+                }
+                LinearGradient(colors: [.black.opacity(0.55), .black.opacity(0.15), .black.opacity(0.6)],
+                               startPoint: .top, endPoint: .bottom)
+            }
+            .ignoresSafeArea()
+        }
+        .environment(\.colorScheme, .dark)
         .onAppear {
             // Photograph hook: lay a few cards, and at stage 3 play them.
             guard Stagehand.screen == "game", Stagehand.stage >= 2 else { return }
@@ -300,15 +476,23 @@ struct ChronicleTable: View {
                 ForEach(0..<5, id: \.self) { slot in
                     if chain.indices.contains(slot) {
                         ChronicleCard(card: chain[slot])
-                            .onTapGesture { withAnimation(Gallery.snap) { _ = chain.remove(at: slot) } }
-                            .transition(.scale.combined(with: .opacity))
+                            .matchedGeometryEffect(id: chain[slot].id, in: table)
+                            .onTapGesture {
+                                Juice.tap(.soft)
+                                withAnimation(Gallery.land) { _ = chain.remove(at: slot) }
+                            }
                     } else {
-                        RoundedRectangle(cornerRadius: 14)
-                            .strokeBorder(Gallery.quiet.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [5, 5]))
+                        RoundedRectangle(cornerRadius: 12)
+                            .fill(.white.opacity(0.06))
+                            .overlay {
+                                RoundedRectangle(cornerRadius: 12)
+                                    .strokeBorder(.white.opacity(0.35), style: StrokeStyle(lineWidth: 1.5, dash: [5, 5]))
+                            }
+                            .overlay { Text("\(slot + 1)").font(Gallery.display(22)).opacity(0.3) }
                     }
                 }
             }
-            .frame(height: 132)
+            .frame(height: 150)
 
             Spacer(minLength: 0)
             if chain.isEmpty {
@@ -334,18 +518,29 @@ struct ChronicleTable: View {
             Text("היד שלך").font(.caption.bold()).foregroundStyle(Gallery.quiet)
                 .frame(maxWidth: .infinity, alignment: .leading)
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(run.hand.filter { card in !chain.contains { $0.id == card.id } }) { card in
+                let held = run.hand.filter { card in !chain.contains { $0.id == card.id } }
+                HStack(spacing: -14) {
+                    ForEach(Array(held.enumerated()), id: \.element.id) { index, card in
+                        // The hand is held as a fan.
+                        let lean = Double(index) - Double(held.count - 1) / 2
                         ChronicleCard(card: card)
-                            .frame(width: 108, height: 150)
+                            .matchedGeometryEffect(id: card.id, in: table)
+                            .frame(width: 104, height: 152)
+                            .rotationEffect(.degrees(lean * 3), anchor: .bottom)
+                            .offset(y: abs(lean) * 5)
+                            .zIndex(Double(index))
                             .onTapGesture {
                                 guard chain.count < 5 else { return }
+                                Juice.tap(.light)
                                 withAnimation(Gallery.land) { chain.append(card) }
                             }
+                            .transition(.asymmetric(insertion: .move(edge: .bottom).combined(with: .opacity), removal: .opacity))
                     }
                 }
-                .padding(.vertical, 4)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 12)
             }
+            .scrollClipDisabled()
 
             HStack(spacing: 12) {
                 Button {
@@ -397,50 +592,10 @@ struct ChronicleTable: View {
     // MARK: Scored
 
     private func scored(_ result: Chronicle.Result, _ cards: [Chronicle.Card]) -> some View {
-        VStack(spacing: 14) {
-            HStack(spacing: 6) {
-                ForEach(Array(cards.enumerated()), id: \.element.id) { index, card in
-                    ChronicleCard(card: card, showsYear: true, verdict: result.correct[index])
-                }
-            }
-            .frame(height: 124)
-
-            VStack(alignment: .leading, spacing: 8) {
-                HStack {
-                    Text("כוח הקלפים")
-                    Spacer()
-                    Text("\(result.base)").bold()
-                }
-                ForEach(Array(result.combos.enumerated()), id: \.offset) { _, combo in
-                    HStack {
-                        Text(combo.name)
-                        Spacer()
-                        Text(combo.multiplier == 1 ? "+\(combo.bonus)" : "×\(combo.multiplier.formatted())")
-                            .bold()
-                            .foregroundStyle(Gallery.accent)
-                    }
-                }
-                if !result.misplaced.isEmpty {
-                    Text("\(result.misplaced.count) קלפים לא במקומם. הם נסדקו ויחזרו ללימוד.")
-                        .font(.footnote)
-                        .foregroundStyle(Gallery.quiet)
-                }
-            }
-            .padding(16)
-            .background(Gallery.raised, in: .rect(cornerRadius: 22))
-
-            Spacer(minLength: 0)
-            Text("\(result.score)").font(Gallery.display(88))
-            Spacer(minLength: 0)
-
-            Button {
-                withAnimation(Gallery.land) { run.proceed() }
-                dealt = .now
-                hand += 1
-            } label: {
-                Text("המשך").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
-            }
-            .prominent(Gallery.ink, text: Gallery.onInk)
+        ScoreReveal(result: result, cards: cards, reached: run.eraScore >= run.target) {
+            withAnimation(Gallery.land) { run.proceed() }
+            dealt = .now
+            hand += 1
         }
     }
 

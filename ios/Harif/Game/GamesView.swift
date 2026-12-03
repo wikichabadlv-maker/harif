@@ -46,9 +46,19 @@ struct GamesView: View {
                             .font(.caption.bold()).padding(.top, 4)
                     }
                     .padding(20)
-                    .frame(maxWidth: .infinity, minHeight: 190, alignment: .bottomLeading)
+                    .frame(maxWidth: .infinity, minHeight: 250, alignment: .bottomLeading)
                     .foregroundStyle(.white)
-                    .background(Gallery.red, in: .rect(cornerRadius: 30))
+                    .background {
+                        ZStack {
+                            Gallery.red
+                            if Juice.has("game-cover") {
+                                Image("game-cover").resizable().scaledToFill()
+                                LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)
+                            }
+                        }
+                    }
+                    .clipShape(.rect(cornerRadius: 30))
+                    .shadow(color: .black.opacity(0.25), radius: 14, y: 8)
                 }
                 .buttonStyle(.plain)
 
@@ -144,6 +154,15 @@ struct QuickGame<Content: View>: View {
     @State private var ends = Date.now
     @State private var best = 0
 
+    private var tint: Color {
+        switch bestKey {
+        case "duel.best", "memory.best": Gallery.blue
+        case "sprint.best", "letters.best": Gallery.ochre
+        case "builder.best", "year.best": Gallery.green
+        default: Gallery.red
+        }
+    }
+
     var body: some View {
         VStack(spacing: 16) {
             HStack {
@@ -188,7 +207,20 @@ struct QuickGame<Content: View>: View {
         }
         .padding(16)
         .foregroundStyle(Gallery.ink)
-        .background(Gallery.paper)
+        .background {
+            // Every quick game is played at night, lit in its own colour.
+            ZStack {
+                Color(hex: 0x100D09)
+                RadialGradient(colors: [tint.opacity(0.5), tint.opacity(0.12), .clear],
+                               center: .top, startRadius: 10, endRadius: 620)
+            }
+            .ignoresSafeArea()
+        }
+        .overlay { if over, score > 0, score >= best { Confetti() } }
+        .environment(\.colorScheme, .dark)
+        .onChange(of: score) { old, new in
+            if new > old { Juice.tap(.medium) } else { Juice.failure() }
+        }
         .task {
             best = UserDefaults.standard.integer(forKey: bestKey)
             // A game without a clock ends itself, by setting `over`.
