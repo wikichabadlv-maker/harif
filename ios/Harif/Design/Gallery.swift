@@ -48,13 +48,29 @@ enum Gallery {
 
     // MARK: Type
 
-    /// The headline face. Its files are licensed fonts that are added at build
-    /// time and never committed; without them the system face is used.
-    static var headlineFace: String? = nil
+    /// The faces. Headlines are set in Atlas, running text in the system face,
+    /// and the rare giant title or number in Oscar. The font files are
+    /// licensed: they are added at build time and never committed. A face
+    /// that is missing from the build falls back to the system face.
+    static let headlineFace = "AtlasDL3.1AAA-Black"
+    static let headlineBoldFace = "AtlasDL3.1AAA-Bold"
+    static let displayFace = "Oscarv2FM-Regular"
+    static let displayLightFace = "Oscarv3FM-Light"
 
+    private static func has(_ face: String) -> Bool { UIFont(name: face, size: 12) != nil }
+
+    /// A headline. The name is historical: the first headline face was a serif.
     static func serif(_ size: CGFloat, black: Bool = true) -> Font {
-        if let face = headlineFace { return .custom(face, size: size, relativeTo: .title) }
+        let face = black ? headlineFace : headlineBoldFace
+        if has(face) { return .custom(face, size: size, relativeTo: .title) }
         return .system(size: size, weight: black ? .black : .bold)
+    }
+
+    /// A giant title or number, for the few places that deserve one.
+    static func display(_ size: CGFloat, light: Bool = false) -> Font {
+        let face = light ? displayLightFace : displayFace
+        if has(face) { return .custom(face, size: size, relativeTo: .largeTitle) }
+        return .system(size: size, weight: light ? .thin : .heavy)
     }
 
     // MARK: Motion

@@ -30,7 +30,7 @@ struct TodayView: View {
             VStack(alignment: .leading, spacing: 18) {
                 HStack(alignment: .lastTextBaseline, spacing: 12) {
                     Text("\(mind.lockedCount)")
-                        .font(Gallery.serif(52))
+                        .font(Gallery.display(64))
                         .foregroundStyle(scheme == .dark ? Gallery.ochre : Gallery.ink)
                         .contentTransition(.numericText())
                     VStack(alignment: .leading, spacing: 2) {

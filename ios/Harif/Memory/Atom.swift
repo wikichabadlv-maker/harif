@@ -12,6 +12,9 @@ struct Atom: Codable, Identifiable, Equatable {
     /// The question side, in Hebrew unless the atom is about English.
     var cue: String
     var answer: String
+    /// A short name for the atom that does not give its year away: the face
+    /// of its card in the game and its label on a timeline.
+    var title: String?
     /// Wrong answers that are close enough to be tempting, for recognition.
     var lures: [String] = []
     /// A year when the atom has one; it places the atom on the timeline.

@@ -71,6 +71,25 @@ final class Mind: ObservableObject {
         return total / Double(studied.count)
     }
 
+    /// The studied atoms that can be played as cards: those with a year.
+    func cards(at now: Date = .now) -> [Chronicle.Card] {
+        atoms.compactMap { atom in
+            guard atom.year != nil, state(atom.id).mastery > .new else { return nil }
+            return Chronicle.Card(id: atom.id, title: atom.title ?? atom.answer, year: atom.year,
+                                  world: atom.world, tags: atom.tags, strength: strength(atom.id, at: now))
+        }
+    }
+
+    /// Atoms with a year from the same world, to place another atom between.
+    func anchors(for atom: Atom, count: Int = 4) -> [Atom] {
+        guard let year = atom.year else { return [] }
+        let pool = atoms.filter { $0.id != atom.id && $0.world == atom.world && $0.year != nil && $0.year != year }
+        let known = pool.filter { state($0.id).mastery > .new }
+        var seen = Set<Int>()
+        let distinct = (known.count >= count ? known : pool).shuffled().filter { seen.insert($0.year ?? 0).inserted }
+        return distinct.prefix(count).sorted { ($0.year ?? 0) < ($1.year ?? 0) }
+    }
+
     // MARK: Recording
 
     /// Records one answer: grades it from speed, moves the schedule and the
@@ -83,12 +102,13 @@ final class Mind: ObservableObject {
         let predicted = state.mastery == .new ? 0 : scheduler.retrievability(state.trace, at: now)
         let gap = state.trace.lastReview.map { now.timeIntervalSince($0) / 86_400 } ?? 0
 
-        // In the game an answer counts as evidence but does not reschedule a
-        // memory that is not yet due, so play never spoils the spacing.
+        // In the game an answer is always logged, but it only moves the
+        // schedule and the mastery ladder when the memory was due anyway or
+        // when it failed, so play never spoils the spacing or fakes mastery.
         if !inGame || state.trace.due <= now || recall == .again {
             state.trace = scheduler.review(state.trace, recall, at: now)
+            state.advance(recall: recall, probe: probe, gapDays: gap, day: Self.dayKey(now))
         }
-        state.advance(recall: recall, probe: probe, gapDays: gap, day: Self.dayKey(now))
         states[id] = state
         log.append(ReviewEvent(atom: id, at: now, probe: probe, recall: recall,
                                latency: latency, predicted: predicted, inGame: inGame))

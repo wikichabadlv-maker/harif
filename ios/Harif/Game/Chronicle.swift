@@ -38,6 +38,16 @@ struct Chronicle {
         case loudVoice
         /// Cards with a strength under 50% score as if they were at 80%.
         case secondChance
+        /// One more hand in every era.
+        case archive
+        /// One more swap in every era.
+        case quill
+        /// "One generation" multiplies by 3 instead of 1.5.
+        case hourglass
+        /// Cause and effect is worth double.
+        case seal
+        /// The first card of the chain scores double power.
+        case lantern
 
         var title: String {
             switch self {
@@ -46,18 +56,54 @@ struct Chronicle {
             case .longThread: "חוט ארוך"
             case .loudVoice: "קול רם"
             case .secondChance: "הזדמנות שנייה"
+            case .archive: "ארכיון"
+            case .quill: "קולמוס"
+            case .hourglass: "שעון חול"
+            case .seal: "חותם"
+            case .lantern: "פנס"
+            }
+        }
+
+        var detail: String {
+            switch self {
+            case .revolutionMap: "אירועים מ־1789 עד 1815 שווים פי שלושה"
+            case .candle: "כל קלף חב״ד מוסיף חצי למכפיל"
+            case .longThread: "שרשרת מושלמת של חמישה מוכפלת שוב פי שניים"
+            case .loudVoice: "קלף אנגלית שנאמר בקול שווה כפול"
+            case .secondChance: "זיכרון חלש משחק כאילו היה חזק"
+            case .archive: "יד נוספת בכל עידן"
+            case .quill: "החלפה נוספת בכל עידן"
+            case .hourglass: "״דור אחד״ מכפיל פי שלושה"
+            case .seal: "״סיבה ותוצאה״ שווה כפול"
+            case .lantern: "הקלף הראשון בשרשרת שווה כפול"
             }
         }
     }
 
     /// A twist on the boss era (every third era).
     enum Twist: String, CaseIterable, Codable {
-        /// Years are hidden on the cards in hand.
+        /// No swaps in this era: you play what you are dealt.
         case fog
-        /// Each hand must be played within 30 seconds.
+        /// Each hand must be played within 40 seconds.
         case clock
-        /// English cards can only be played by saying them aloud.
+        /// The chain is laid backwards, latest first.
         case mirror
+
+        var title: String {
+            switch self {
+            case .fog: "ערפל"
+            case .clock: "שעון"
+            case .mirror: "מראה"
+            }
+        }
+
+        var detail: String {
+            switch self {
+            case .fog: "אין החלפות בעידן הזה"
+            case .clock: "40 שניות לכל יד"
+            case .mirror: "מניחים מהמאוחר אל המוקדם"
+            }
+        }
     }
 
     /// One combination found in a played chain.
@@ -90,7 +136,7 @@ struct Chronicle {
         }
         let placed = chain.enumerated().filter { correct[$0.offset] }.map(\.element)
         var base = 0
-        for card in placed {
+        for (index, card) in placed.enumerated() {
             var power = card.power
             if relics.contains(.secondChance) && card.strength < 0.5 && !card.cracked {
                 power = 10 + 32
@@ -101,6 +147,7 @@ struct Chronicle {
             if relics.contains(.revolutionMap), let year = card.year, (1789...1815).contains(year) {
                 power *= 3
             }
+            if relics.contains(.lantern) && index == 0 { power *= 2 }
             base += power
         }
 
@@ -110,7 +157,7 @@ struct Chronicle {
             let centuries = Set(years.map { $0 / 100 })
             if centuries.count == 1 { combos.append(Combo(name: "אותה מאה", bonus: 0, multiplier: 2)) }
             if let first = years.first, let last = years.last, last - first <= 25 {
-                combos.append(Combo(name: "דור אחד", bonus: 0, multiplier: 1.5))
+                combos.append(Combo(name: "דור אחד", bonus: 0, multiplier: relics.contains(.hourglass) ? 3 : 1.5))
             }
         }
         // Shared tags: a person, a court, a war. Each tag on 2+ cards adds +30.
@@ -127,7 +174,7 @@ struct Chronicle {
                 if ids.contains(effect),
                    let causeAt = placed.firstIndex(where: { $0.id == card.id }),
                    let effectAt = placed.firstIndex(where: { $0.id == effect }), causeAt < effectAt {
-                    combos.append(Combo(name: "סיבה ותוצאה", bonus: 80, multiplier: 1))
+                    combos.append(Combo(name: "סיבה ותוצאה", bonus: relics.contains(.seal) ? 160 : 80, multiplier: 1))
                 }
             }
         }
