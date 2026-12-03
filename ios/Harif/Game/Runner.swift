@@ -501,7 +501,8 @@ struct RunnerGame: View {
             let fade = min(1, (92 - ahead) / 30)
             for side in [-1.0, 1.0] {
                 let pick = abs(index &* 7 &+ (side > 0 ? 3 : 0)) % 4
-                let name = "run-side-\(stopLook.side)-\(pick)"
+                // Until every region has its own paintings, borrow the nearest older street.
+                let name = [stopLook.side, 1, 0].map { "run-side-\($0)-\(pick)" }.first { Juice.has($0) } ?? ""
                 // Each painting is the near corner of a house: three wide, five tall.
                 let high = laneWidth * 4.6 * s
                 let width = high * 0.6
