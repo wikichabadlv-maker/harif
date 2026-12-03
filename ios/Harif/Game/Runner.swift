@@ -367,6 +367,7 @@ struct RunnerGame: View {
             ("world", 0, .start, 0), ("world", 4, .atlas, 0), ("world", 7, .end, 330), ("world", 12, .run, 300),
             ("israel", 4, .start, 0), ("usa", 5, .end, 300), ("capitals", 30, .start, 0), ("israel", 6, .atlas, 0),
             ("usa", 1, .start, 0), ("israel", 5, .end, 200), ("capitals", 3, .end, 260), ("israel", 0, .run, 300),
+            ("world", 7, .run, 300), ("world", 10, .run, 320), ("world", 13, .run, 300),
         ]
         let photo = table[min(table.count - 1, max(0, Stagehand.stage))]
         RunnerRoute.current = RunnerRoute.journeys.first { $0.id == photo.road } ?? RunnerRoute.journeys[0]

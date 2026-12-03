@@ -98,7 +98,7 @@ struct RunnerClimate {
     var style: Int
 
     static let all: [RunnerClimate] = [
-        RunnerClimate(skyTop: 0x4FA3E8, skyLow: 0xFBE3B4, haze: 0xF6E0B4, ground: 0xD9B36A, road: 0xE7CF9C, kerb: 0xC59B55,
+        RunnerClimate(skyTop: 0x4FA3E8, skyLow: 0xFBE3B4, haze: 0xF6E0B4, ground: 0xC9A562, road: 0xD4BB88, kerb: 0xC59B55,
                       sun: 0xFFF1D0, sunPower: 1150, fill: 0xFFE2B8, fillPower: 520,
                       walls: [0xE8C27A, 0xDDB368, 0xF0D49A, 0xD6A65C], roofs: [0xC98F4A, 0xB9793C], trim: 0x2F6FDE, style: 0),
         RunnerClimate(skyTop: 0x2F6FDE, skyLow: 0xCFE4F8, haze: 0xD5E6F2, ground: 0x76A65A, road: 0xB7A486, kerb: 0x8A7A62,
@@ -297,6 +297,7 @@ final class RunnerWorld {
     private var clips: [String: SCNAnimationPlayer] = [:]
     private var pose = ""
     private var protos: [String: SCNNode] = [:]
+    private var crowd: [SCNNode] = []
     private var arms: [SCNNode] = []
     private var legs: [SCNNode] = []
     private let scarf = SCNNode()
@@ -340,8 +341,8 @@ final class RunnerWorld {
         lens.zFar = 520
         lens.wantsHDR = true
         lens.wantsExposureAdaptation = false
-        lens.bloomIntensity = 0.55
-        lens.bloomThreshold = 0.82
+        lens.bloomIntensity = 0.35
+        lens.bloomThreshold = 1.0
         lens.bloomBlurRadius = 10
         lens.screenSpaceAmbientOcclusionIntensity = 0.9
         lens.screenSpaceAmbientOcclusionRadius = 1.6
@@ -457,6 +458,7 @@ final class RunnerWorld {
         }
 
         buildHero()
+        gather()
         scene.rootNode.addChildNode(hero)
         scene.fogDensityExponent = 1.4
     }
@@ -553,6 +555,29 @@ final class RunnerWorld {
         feet.position = v3(0, 0.08, 0.2)
         feet.addParticleSystem(dust)
         hero.addChildNode(feet)
+    }
+
+    /// People on the pavement, who wave as the courier passes.
+    private func gather() {
+        let shirts = [0xE8452C, 0xF2C14E, 0x3FBF7F, 0xF3EEE4]
+        for index in 0..<4 {
+            guard let loaded = Models.load("courier") else { return }
+            let node = loaded.node
+            Models.finish(node) { name, material in
+                if name == "Green" { material.diffuse.contents = ui(shirts[index]) }
+                if name == "LightGreen" { material.diffuse.contents = Self.mix(shirts[index], 0xFFFFFF, 0.3) }
+            }
+            node.childNode(withName: "Backpack", recursively: true)?.isHidden = true
+            if let player = loaded.clips[index % 2 == 0 ? "Wave" : "Idle"] {
+                player.animation.usesSceneTimeBase = false
+                node.addAnimationPlayer(player, forKey: "stand")
+                player.play()
+            }
+            let holder = SCNNode()
+            holder.addChildNode(node)
+            scene.rootNode.addChildNode(holder)
+            crowd.append(holder)
+        }
     }
 
     // MARK: Pieces of the street
@@ -904,6 +929,14 @@ final class RunnerWorld {
         }
 
         street(model, origin: origin)
+        for (index, person) in crowd.enumerated() {
+            let period = 64.0, offset = Double(index) * 16 + 9
+            let turn = ((model.distance - 6 - offset) / period).rounded(.up)
+            let place = turn * period + offset
+            let side = scatter(Int(turn), index + 40) % 2 == 0 ? -1.0 : 1.0
+            person.position = v3(side * 5.4, 0.22, model.distance - place)
+            person.eulerAngles = v3(0, side < 0 ? .pi / 2 : -.pi / 2, 0)
+        }
         signposts(model, from: from, to: to)
         items(model, time: time)
         courier(model, time: time)
