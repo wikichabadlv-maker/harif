@@ -112,7 +112,8 @@
     "h4-independence"
    ],
    "weaklySourced": false,
-   "title": "כיבוש הבסטיליה"
+   "title": "כיבוש הבסטיליה",
+   "image": "art-h4-bastille"
   },
   {
    "id": "h4-rights",
@@ -351,7 +352,8 @@
    ],
    "confusables": [],
    "weaklySourced": false,
-   "title": "מוסקבה עולה באש"
+   "title": "מוסקבה עולה באש",
+   "image": "art-h4-retreat"
   },
   {
    "id": "h4-waterloo",
@@ -599,7 +601,8 @@
    ],
    "confusables": [],
    "weaklySourced": false,
-   "title": "הדפסת התניא"
+   "title": "הדפסת התניא",
+   "image": "art-world-chabad"
   },
   {
    "id": "c4-gaon",
@@ -644,7 +647,8 @@
     "h4-egypt"
    ],
    "weaklySourced": false,
-   "title": "המאסר הראשון של אדמו״ר הזקן"
+   "title": "המאסר הראשון של אדמו״ר הזקן",
+   "image": "art-c4-arrest"
   },
   {
    "id": "c4-arrest2",

@@ -46,7 +46,8 @@ enum Gallery {
         switch world {
         case .history: "art-h4-bastille"
         case .chabad: "art-world-chabad"
-        case .english, .math: nil
+        case .english: "art-world-english"
+        case .math: "art-world-math"
         }
     }
 

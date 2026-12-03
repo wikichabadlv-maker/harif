@@ -58,6 +58,14 @@ struct StudyView: View {
     @ViewBuilder
     private func question(_ atom: Atom, _ probe: Probe) -> some View {
         VStack(alignment: .leading, spacing: 16) {
+            if let image = atom.image {
+                Image(image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 230)
+                    .frame(maxWidth: .infinity)
+                    .clipShape(.rect(cornerRadius: 26))
+            }
             Text(Gallery.name(of: atom.world))
                 .font(.caption.weight(.heavy))
                 .foregroundStyle(Gallery.color(of: atom.world))
