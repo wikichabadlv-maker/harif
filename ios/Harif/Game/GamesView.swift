@@ -64,7 +64,7 @@ struct GamesView: View {
                 Button { playing = .runner } label: {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("השליח").font(Gallery.serif(40)).shadow(color: .black.opacity(0.8), radius: 6, y: 2)
-                        Text("ריצה בלי סוף בשלושה נתיבים, מהעת העתיקה ועד ימינו. קופצים, מחליקים, אוספים מטבעות, והם עוברים לקופת העיר.")
+                        Text("ריצה סביב העולם האמיתי, מעיר לעיר: מירושלים לקהיר, לרומא, לניו יורק ועד סידני. מפה, מרחקים, ואימפריות שנעלמו. המטבעות עוברים לקופת העיר.")
                             .font(.subheadline).opacity(0.9)
                             .multilineTextAlignment(.leading)
                         if runnerBest > 0 { Text("השיא שלך: \(runnerBest)").font(.caption.bold()).padding(.top, 2) }

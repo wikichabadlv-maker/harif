@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// "השליח": an endless runner, plainly a game. A courier runs a letter down
-/// one long road that passes through four ages. Swipe sideways to change
-/// lane, up to jump, down to slide. Coins go to the city's treasury.
+/// "השליח": an endless runner, plainly a game. A courier carries a letter
+/// around the real world, city to city. Swipe sideways to change lane, up
+/// to jump, down to slide. Coins go to the city's treasury.
 final class RunnerModel {
     enum Kind { case barrel, cart, barrier, beam, coin, magnet, boots, scroll }
 
@@ -33,8 +33,10 @@ final class RunnerModel {
     private var spawned = 30.0
     private var last: Date?
 
-    static let eraLength = 450.0
-    var era: Int { Int(distance / Self.eraLength) % 4 }
+    /// One leg of the journey, from a city to the next.
+    static let legLength = 420.0
+    var leg: Int { Int(distance / Self.legLength) }
+    var into: Double { distance.truncatingRemainder(dividingBy: Self.legLength) / Self.legLength }
     var score: Int { Int(distance) + coins * 5 + scrolls * 50 }
 
     func reset(shield: Bool) {
@@ -169,31 +171,58 @@ final class RunnerModel {
     }
 }
 
+/// How a part of the world looks from the road.
+private struct RunnerLook {
+    var sky: [Color]
+    var backdrop: String?
+    /// Where the painted skyline meets the ground, from the top of its picture.
+    var horizon = 0.63
+    var ground: [Color]
+    var road: [Color]
+    var verge: Color
+    var haze: Color
+    var side: Int
+
+    static let all: [RunnerLook] = [
+        RunnerLook(sky: [Color(hex: 0xF9DEB5), Color(hex: 0xF9DEB5)], backdrop: "run-sky-0", horizon: 0.63,
+                   ground: [Color(hex: 0xE2B866), Color(hex: 0xD9AC58)], road: [Color(hex: 0xEED9A8), Color(hex: 0xE7CF99)],
+                   verge: Color(hex: 0xC9984A), haze: Color(hex: 0xF6E3B0), side: 0),
+        RunnerLook(sky: [Color(hex: 0x3673E7), Color(hex: 0x3673E7)], backdrop: "run-sky-1", horizon: 0.63,
+                   ground: [Color(hex: 0x7FA860), Color(hex: 0x739C56)], road: [Color(hex: 0xC2AC88), Color(hex: 0xB8A17D)],
+                   verge: Color(hex: 0x8C7A5E), haze: Color(hex: 0xDCE8C8), side: 1),
+        RunnerLook(sky: [Color(hex: 0xF45C2C), Color(hex: 0xF45C2C)], backdrop: "run-sky-2", horizon: 0.563,
+                   ground: [Color(hex: 0x8A6F5E), Color(hex: 0x7F6555)], road: [Color(hex: 0x9A8F86), Color(hex: 0x90857C)],
+                   verge: Color(hex: 0x5E4C42), haze: Color(hex: 0xF2A05A), side: 2),
+        RunnerLook(sky: [Color(hex: 0x0A42C4), Color(hex: 0x0A42C4)], backdrop: "run-sky-3", horizon: 0.558,
+                   ground: [Color(hex: 0x262B42), Color(hex: 0x21263B)], road: [Color(hex: 0x40455C), Color(hex: 0x3A3F55)],
+                   verge: Color(hex: 0x14182A), haze: Color(hex: 0x2A3A8A), side: 3),
+        RunnerLook(sky: [Color(hex: 0x2F7FE0), Color(hex: 0xCFE6F8)], backdrop: nil,
+                   ground: [Color(hex: 0x6FB06A), Color(hex: 0x63A45F)], road: [Color(hex: 0x8E9199), Color(hex: 0x85888F)],
+                   verge: Color(hex: 0xD8D2C4), haze: Color(hex: 0xDDEEF8), side: 3),
+    ]
+}
+
 struct RunnerGame: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("runner.best") private var best = 0
+    /// The city the courier last reached; the next run sets out from it.
+    @AppStorage("runner.at") private var at = 0
+    @AppStorage("runner.stamps") private var stamps = "jerusalem"
     @State private var model = RunnerModel()
     @State private var over = false
     @State private var started = false
     @State private var record = false
     @State private var swiped = false
     @State private var banked = 0
+    @State private var origin = 0
+    @State private var seenLeg = 0
+    @State private var arrival: RunnerStop?
+    @State private var atlas = false
+    @State private var then = false
 
-    private static let eras = ["העת העתיקה", "ימי הביניים", "עידן התעשייה", "ימינו"]
-    private static let skies: [[Color]] = [
-        [Color(hex: 0xF2C14E), Color(hex: 0xF6E3B0)],
-        [Color(hex: 0x2F6FDE), Color(hex: 0xBFD6F5)],
-        [Color(hex: 0xE8452C), Color(hex: 0xF2C14E)],
-        [Color(hex: 0x0E1430), Color(hex: 0x2F3F8F)],
-    ]
-    private static let grounds: [Color] = [Color(hex: 0xD9A857), Color(hex: 0x6F9A5B), Color(hex: 0x7A6A5E), Color(hex: 0x2B2F45)]
-    private static let roads: [Color] = [Color(hex: 0xE9CF95), Color(hex: 0xB9A07A), Color(hex: 0x8C8279), Color(hex: 0x3D4257)]
-    private static let scenery: [[String]] = [
-        ["city-a-house", "city-a-palms", "city-a-market", "city-a-villa", "city-a-well", "city-a-gate"],
-        ["city-m-house", "city-m-garden", "city-m-market", "city-m-forge", "city-m-fountain", "city-m-castle"],
-        ["city-i-house", "city-i-park", "city-i-shop", "city-i-factory", "city-i-bandstand", "city-i-station"],
-        ["city-n-flats", "city-n-plaza", "city-n-super", "city-n-office", "city-n-playground", "city-n-tower"],
-    ]
+    private var visited: Set<String> { Set(stamps.split(separator: ",").map(String.init)) }
+    private var from: RunnerStop { RunnerRoute.stop(origin + model.leg) }
+    private var to: RunnerStop { RunnerRoute.stop(origin + model.leg + 1) }
 
     var body: some View {
         ZStack {
@@ -208,19 +237,26 @@ struct RunnerGame: View {
             .contentShape(.rect)
             .gesture(swipe)
 
-            VStack {
+            VStack(spacing: 10) {
                 hud
+                if let arrival { arrivalCard(arrival).transition(.move(edge: .top).combined(with: .opacity)) }
                 Spacer()
                 if !started { startCard }
             }
             .padding(.horizontal, 16)
             if over { endCard }
-            if over && record { Confetti() }
+            if over && record { Confetti().allowsHitTesting(false) }
         }
         .environment(\.layoutDirection, .leftToRight)
         .preferredColorScheme(.dark)
         .foregroundStyle(.white)
         .onAppear(perform: stage)
+        .onDisappear { Sound.hush() }
+        .sheet(isPresented: $atlas) {
+            RouteAtlas(at: at, visited: visited)
+                .presentationDetents([.large])
+                .presentationBackground(.ultraThinMaterial)
+        }
     }
 
     // MARK: Input
@@ -245,6 +281,10 @@ struct RunnerGame: View {
         started = true
         over = false
         record = false
+        then = false
+        origin = at
+        seenLeg = 0
+        arrival = nil
         let inspired = Date.now.timeIntervalSince1970 - UserDefaults.standard.double(forKey: City.inspiredKey) < 7200
         model.reset(shield: inspired)
     }
@@ -267,13 +307,44 @@ struct RunnerGame: View {
             withAnimation(Gallery.land.delay(0.5)) { over = true }
         case .none: break
         }
+        if model.running, model.leg != seenLeg {
+            seenLeg = model.leg
+            arrive()
+        }
+    }
+
+    /// The courier has run into the next city on the road.
+    private func arrive() {
+        let stop = from
+        at = ((origin + model.leg) % RunnerRoute.stops.count + RunnerRoute.stops.count) % RunnerRoute.stops.count
+        if !visited.contains(stop.id) { stamps += "," + stop.id }
+        model.flash = 0.7
+        Juice.success()
+        Sound.play(.cheer)
+        Sound.announce("הגעת ל" + stop.name + ", " + stop.country)
+        withAnimation(Gallery.land) { arrival = stop }
+        Task {
+            try? await Task.sleep(for: .seconds(6))
+            if arrival == stop { withAnimation(Gallery.snap) { arrival = nil } }
+        }
     }
 
     private func stage() {
         guard Stagehand.screen == "runner" else { return }
+        let photo = Stagehand.stage
+        origin = [0, 0, 3, 6, 0, 0, 7, 12][min(7, photo)]
+        at = origin
+        stamps = RunnerRoute.stops.prefix(max(1, origin + 1)).map(\.id).joined(separator: ",")
+        guard photo != 4 else { return }
+        if photo == 5 {
+            stamps = RunnerRoute.stops.prefix(5).map(\.id).joined(separator: ",")
+            at = 4
+            atlas = true
+            return
+        }
         started = true
-        model.reset(shield: Stagehand.stage == 1)
-        model.distance = [120, 620, 1080][min(2, Stagehand.stage)]
+        model.reset(shield: photo == 1)
+        model.distance = [130, 250, 300, 180, 0, 0, 330, 300][min(7, photo)]
         // A few frames of world so the photograph has things in it.
         var clock = Date.now
         _ = model.step(to: clock)
@@ -283,140 +354,299 @@ struct RunnerGame: View {
             if model.crashed { model.crashed = false; model.running = true }
         }
         model.running = false
+        if photo == 3 {
+            arrival = from
+        }
+        if photo == 6 {
+            seenLeg = 0
+            banked = 23
+            over = true
+        }
     }
 
     // MARK: Drawing
 
     private func draw(_ context: inout GraphicsContext, _ size: CGSize, _ now: Date) {
         let w = size.width, h = size.height
-        let horizon = h * 0.40, feet = h * 0.84
-        let era = model.era
-        let into = model.distance.truncatingRemainder(dividingBy: RunnerModel.eraLength) / RunnerModel.eraLength
-
-        // Sky, far skyline, ground.
-        context.fill(Path(CGRect(x: 0, y: 0, width: w, height: horizon + 2)),
-                     with: .linearGradient(Gradient(colors: Self.skies[era]), startPoint: .zero, endPoint: CGPoint(x: 0, y: horizon)))
-        let backdrop = "run-sky-\(era)"
-        if Juice.has(backdrop) {
-            let side = max(w, horizon * 2)
-            context.draw(Image(backdrop), in: CGRect(x: (w - side) / 2, y: horizon - side / 2, width: side, height: side))
-        }
-        context.fill(Path(CGRect(x: 0, y: horizon, width: w, height: h - horizon)), with: .color(Self.grounds[era]))
+        let horizon = h * 0.37, feet = h * 0.84
+        let time = now.timeIntervalSinceReferenceDate
+        let into = model.into
+        let here = RunnerLook.all[from.look], there = RunnerLook.all[to.look]
+        // The land changes halfway between two cities.
+        let look = into < 0.5 ? here : there
+        let blend = min(1, max(0, (into - 0.42) / 0.16))
+        let laneWidth = w * 0.29
+        let camera = model.x * 0.32
 
         func scale(_ z: Double) -> Double { 6 / (6 + max(-2.2, z)) }
         func ground(_ z: Double) -> Double { horizon + (feet - horizon) * scale(z) }
-        let laneWidth = w * 0.30
+        func across(_ lanes: Double, _ z: Double) -> Double { w / 2 + (lanes - camera) * laneWidth * scale(z) }
 
-        // The road, and its stripes rushing by.
-        var road = Path()
-        let far = scale(95), near = scale(-4)
-        road.move(to: CGPoint(x: w / 2 - laneWidth * 1.6 * far, y: ground(95)))
-        road.addLine(to: CGPoint(x: w / 2 + laneWidth * 1.6 * far, y: ground(95)))
-        road.addLine(to: CGPoint(x: w / 2 + laneWidth * 1.6 * near, y: ground(-4)))
-        road.addLine(to: CGPoint(x: w / 2 - laneWidth * 1.6 * near, y: ground(-4)))
-        road.closeSubpath()
-        context.fill(road, with: .color(Self.roads[era]))
-        let offset = model.distance.truncatingRemainder(dividingBy: 6)
-        var z = 96.0 - offset
+        // Sky and the painted skyline, one fading into the next.
+        func sky(_ canvas: GraphicsContext, _ look: RunnerLook, _ opacity: Double) {
+            guard opacity > 0 else { return }
+            var layer = canvas
+            layer.opacity = opacity
+            layer.fill(Path(CGRect(x: 0, y: 0, width: w, height: horizon + 2)),
+                       with: .linearGradient(Gradient(colors: look.sky), startPoint: .zero, endPoint: CGPoint(x: 0, y: horizon)))
+            if let name = look.backdrop, Juice.has(name) {
+                let side = w * 1.16
+                let rect = CGRect(x: (w - side) / 2 - camera * 10, y: horizon - side * look.horizon, width: side, height: side)
+                var clipped = layer
+                clipped.clip(to: Path(CGRect(x: 0, y: 0, width: w, height: horizon + 1)))
+                clipped.draw(Image(name), in: rect)
+            } else {
+                // Open sky: a low sun, drifting clouds and far hills.
+                let sun = CGRect(x: w * 0.68 - camera * 6, y: horizon - w * 0.5, width: w * 0.2, height: w * 0.2)
+                layer.fill(Path(ellipseIn: sun.insetBy(dx: -w * 0.1, dy: -w * 0.1)), with: .radialGradient(
+                    Gradient(colors: [.white.opacity(0.55), .clear]), center: CGPoint(x: sun.midX, y: sun.midY), startRadius: w * 0.06, endRadius: w * 0.2))
+                layer.fill(Path(ellipseIn: sun), with: .color(Color(hex: 0xFFF3C4)))
+                for index in 0..<5 {
+                    let seed = Double(index)
+                    let p = (time * (0.006 + seed * 0.002) + seed * 0.23).truncatingRemainder(dividingBy: 1)
+                    let cw = w * (0.3 + seed * 0.05)
+                    let cx = -cw + p * (w + 2 * cw), cy = horizon * (0.18 + seed * 0.13)
+                    for puff in 0..<3 {
+                        let rect = CGRect(x: cx + Double(puff) * cw * 0.26, y: cy - Double(puff % 2) * cw * 0.07, width: cw * 0.5, height: cw * 0.2)
+                        layer.fill(Path(ellipseIn: rect), with: .color(.white.opacity(0.8)))
+                    }
+                }
+                for (index, tone) in [Color(hex: 0x7FA7C9), Color(hex: 0x5E8E72)].enumerated() {
+                    var hills = Path()
+                    let base = horizon + 2, tall = w * (0.13 - Double(index) * 0.05)
+                    hills.move(to: CGPoint(x: -20, y: base))
+                    var x = -20.0
+                    while x <= w + 20 {
+                        let wave = sin(x / w * (5 + Double(index) * 3) + Double(index) * 2 + camera * 0.2) * 0.5 + 0.5
+                        hills.addLine(to: CGPoint(x: x, y: base - tall * (0.35 + 0.65 * wave)))
+                        x += 12
+                    }
+                    hills.addLine(to: CGPoint(x: w + 20, y: base))
+                    hills.closeSubpath()
+                    layer.fill(hills, with: .color(tone))
+                }
+            }
+        }
+        sky(context, here, 1)
+        sky(context, there, blend)
+
+        // The landmark of the city ahead grows on the horizon.
+        if Juice.has(to.art), into > 0.12 {
+            let grow = min(1, (into - 0.12) / 0.88)
+            let side = w * (0.26 + 0.5 * grow * grow)
+            var layer = context
+            layer.opacity = min(1, (into - 0.12) * 5) * (0.72 + 0.28 * grow)
+            layer.draw(Image(to.art), in: CGRect(x: w / 2 - side / 2 - camera * 14, y: horizon + 3 - side * 0.97, width: side, height: side))
+        }
+
+        // The ground in bands that rush toward the runner, then verge and road.
+        let stride = 5.0
+        let shift = model.distance.truncatingRemainder(dividingBy: stride * 2)
+        var z = 100.0 - shift
+        var band = 0
         while z > -4 {
-            let a = scale(z), b = scale(z - 2.2)
+            let top = ground(z), bottom = ground(z - stride)
+            context.fill(Path(CGRect(x: 0, y: top, width: w, height: bottom - top + 1)), with: .color(look.ground[band % 2]))
+            z -= stride
+            band += 1
+        }
+        func strip(_ left: Double, _ right: Double, _ from: Double, _ to: Double) -> Path {
+            var path = Path()
+            path.move(to: CGPoint(x: across(left, from), y: ground(from)))
+            path.addLine(to: CGPoint(x: across(right, from), y: ground(from)))
+            path.addLine(to: CGPoint(x: across(right, to), y: ground(to)))
+            path.addLine(to: CGPoint(x: across(left, to), y: ground(to)))
+            path.closeSubpath()
+            return path
+        }
+        context.fill(strip(-2.05, 2.05, 100, -4), with: .color(look.verge))
+        z = 100.0 - shift
+        band = 0
+        while z > -4 {
+            context.fill(strip(-1.55, 1.55, z, z - stride - 0.05), with: .color(look.road[band % 2]))
+            z -= stride
+            band += 1
+        }
+        for edge in [-1.55, 1.55] {
+            context.fill(strip(edge - 0.04, edge + 0.04, 100, -4), with: .color(.white.opacity(0.55)))
+        }
+        let dash = model.distance.truncatingRemainder(dividingBy: 6)
+        z = 96.0 - dash
+        while z > -4 {
             for line in [-0.5, 0.5] {
-                var stripe = Path()
-                stripe.move(to: CGPoint(x: w / 2 + laneWidth * line * a - 2 * a, y: ground(z)))
-                stripe.addLine(to: CGPoint(x: w / 2 + laneWidth * line * a + 2 * a, y: ground(z)))
-                stripe.addLine(to: CGPoint(x: w / 2 + laneWidth * line * b + 2 * b, y: ground(z - 2.2)))
-                stripe.addLine(to: CGPoint(x: w / 2 + laneWidth * line * b - 2 * b, y: ground(z - 2.2)))
-                stripe.closeSubpath()
-                context.fill(stripe, with: .color(.white.opacity(0.35)))
+                context.fill(strip(line - 0.025, line + 0.025, z, z - 2.4), with: .color(.white.opacity(0.42)))
             }
             z -= 6
         }
+        // Distance melts into haze at the horizon.
+        context.fill(Path(CGRect(x: 0, y: horizon, width: w, height: h * 0.11)),
+                     with: .linearGradient(Gradient(colors: [look.haze.opacity(0.95), look.haze.opacity(0)]),
+                                           startPoint: CGPoint(x: 0, y: horizon), endPoint: CGPoint(x: 0, y: horizon + h * 0.11)))
 
         // Everything standing on the world, far to near.
         struct Sprite { var z: Double; var draw: (inout GraphicsContext) -> Void }
         var sprites: [Sprite] = []
 
-        // Roadside buildings, borrowed from the city.
-        let spacing = 11.0
-        let first = (model.distance / spacing).rounded(.down)
-        for step in 0..<9 {
+        // Houses along both sides, painted from the road's own eye level.
+        let spacing = 7.0
+        let first = (model.distance / spacing).rounded(.down) - 1
+        for step in 0..<14 {
             let index = Int(first) + step
-            let at = Double(index) * spacing
-            let ahead = at - model.distance
+            let place = Double(index) * spacing
+            let ahead = place - model.distance
+            guard ahead > -3.5, ahead < 92 else { continue }
             let s = scale(ahead)
-            let pieceEra = Int(at / RunnerModel.eraLength) % 4
-            let names = Self.scenery[pieceEra]
+            let legAt = place / RunnerModel.legLength
+            let stopLook = RunnerLook.all[RunnerRoute.stop(origin + Int(legAt.rounded())).look]
+            let fade = min(1, (92 - ahead) / 30)
             for side in [-1.0, 1.0] {
-                let name = names[abs(index * 7 + (side > 0 ? 3 : 0)) % names.count]
-                let width = w * 0.62 * s
-                let cx = w / 2 + side * laneWidth * 2.55 * s
-                let rect = CGRect(x: cx - width / 2, y: ground(ahead) - width * 0.86, width: width, height: width)
-                sprites.append(Sprite(z: ahead + 0.01) { context in
-                    if Juice.has(name) { context.draw(Image(name), in: rect) }
-                    else {
-                        context.fill(Path(roundedRect: rect.insetBy(dx: width * 0.2, dy: width * 0.15), cornerRadius: 6 * s),
-                                     with: .color(.black.opacity(0.18)))
+                let pick = abs(index &* 7 &+ (side > 0 ? 3 : 0)) % 4
+                let name = "run-side-\(stopLook.side)-\(pick)"
+                let width = laneWidth * 3.5 * s
+                let inner = across(side * 2.0, ahead)
+                let base = ground(ahead)
+                let rect = CGRect(x: side < 0 ? inner - width : inner, y: base - width * 0.985, width: width, height: width)
+                sprites.append(Sprite(z: ahead + 0.02) { context in
+                    var layer = context
+                    layer.opacity = fade
+                    if Juice.has(name) {
+                        if side > 0 {
+                            layer.translateBy(x: rect.midX, y: 0)
+                            layer.scaleBy(x: -1, y: 1)
+                            layer.draw(Image(name), in: CGRect(x: -rect.width / 2, y: rect.minY, width: rect.width, height: rect.height))
+                        } else {
+                            layer.draw(Image(name), in: rect)
+                        }
+                    } else {
+                        // Until the painting arrives: a plain wall with a roof, in the place's colours.
+                        let wall = CGRect(x: side < 0 ? inner - width * 0.8 : inner, y: base - width * 0.55, width: width * 0.8, height: width * 0.55)
+                        layer.fill(Path(wall), with: .color(stopLook.verge))
+                        layer.fill(Path(CGRect(x: wall.minX, y: wall.minY - width * 0.08, width: wall.width, height: width * 0.09)), with: .color(.black.opacity(0.3)))
                     }
                 })
+                // A tree, a torch or a lamp at the kerb between the houses.
+                let prop = "run-prop-\(stopLook.side)"
+                if Juice.has(prop) {
+                    let between = ahead + spacing / 2
+                    let ps = scale(between)
+                    let tall = laneWidth * 2.3 * ps
+                    let px = across(side * 1.82, between)
+                    let prect = CGRect(x: px - tall / 2, y: ground(between) - tall * 0.98, width: tall, height: tall)
+                    sprites.append(Sprite(z: between) { context in
+                        var layer = context
+                        layer.opacity = fade
+                        layer.draw(Image(prop), in: prect)
+                    })
+                }
             }
+        }
+
+        // Road signs counting down the real kilometres to the next city.
+        let total = RunnerRoute.km(from, to)
+        let signEvery = RunnerModel.legLength / 4
+        let legStart = Double(model.leg) * RunnerModel.legLength
+        for mark in 1...3 {
+            let place = legStart + Double(mark) * signEvery
+            let ahead = place - model.distance
+            guard ahead > -2, ahead < 70 else { continue }
+            let s = scale(ahead)
+            let left = total * (1 - Double(mark) / 4)
+            let x = across(1.86, ahead), base = ground(ahead)
+            let name = to.name
+            sprites.append(Sprite(z: ahead + 0.01) { context in
+                let unit = laneWidth * s
+                let board = CGRect(x: x - unit * 0.1, y: base - unit * 1.95, width: unit * 1.3, height: unit * 0.74)
+                context.fill(Path(CGRect(x: x - unit * 0.04, y: base - unit * 1.3, width: unit * 0.08, height: unit * 1.3)), with: .color(Color(hex: 0x4A3A2A)))
+                context.fill(Path(roundedRect: board, cornerRadius: unit * 0.1), with: .color(Color(hex: 0x17130E)))
+                context.stroke(Path(roundedRect: board.insetBy(dx: unit * 0.03, dy: unit * 0.03), cornerRadius: unit * 0.08), with: .color(Gallery.ochre), lineWidth: max(0.6, unit * 0.025))
+                guard unit > 22 else { return }
+                context.draw(Text(name).font(.system(size: unit * 0.26, weight: .black)).foregroundColor(.white),
+                             at: CGPoint(x: board.midX, y: board.minY + board.height * 0.33))
+                context.draw(Text(RunnerRoute.number(left) + " ק״מ").font(.system(size: unit * 0.2, weight: .heavy)).foregroundColor(Gallery.ochre),
+                             at: CGPoint(x: board.midX, y: board.minY + board.height * 0.72))
+            })
         }
 
         for item in model.items where !item.taken || item.kind == .barrel || item.kind == .cart {
             let ahead = item.z - model.distance
             guard ahead < 92 else { continue }
             let s = scale(ahead)
-            let cx = w / 2 + Double(item.lane - 1) * laneWidth * s
+            let cx = across(Double(item.lane - 1), ahead)
             let base = ground(ahead)
             let kind = item.kind
             let lift = item.lift
-            let spin = now.timeIntervalSinceReferenceDate * 4 + item.z
+            let spin = time * 4 + item.z
             let smashed = item.taken
+            let fade = min(1, (92 - ahead) / 20)
             sprites.append(Sprite(z: ahead) { context in
-                func art(_ name: String, width: Double, height: Double, up: Double = 0, tint: Color, round: Double = 8) {
-                    let rect = CGRect(x: cx - width * s / 2, y: base - (height + up) * s, width: width * s, height: height * s)
-                    if Juice.has(name) { context.draw(Image(name), in: rect) }
-                    else { context.fill(Path(roundedRect: rect, cornerRadius: round * s), with: .color(tint)) }
-                }
                 let unit = laneWidth
                 var layer = context
-                if smashed { layer.opacity = 0.25 }
+                layer.opacity = smashed ? 0.25 : fade
+                func shadow(_ width: Double) {
+                    let rect = CGRect(x: cx - width * s / 2, y: base - width * s * 0.09, width: width * s, height: width * s * 0.2)
+                    layer.fill(Path(ellipseIn: rect), with: .color(.black.opacity(0.26)))
+                }
+                func art(_ name: String, width: Double, height: Double, up: Double = 0, tint: Color, round: Double = 8) {
+                    let rect = CGRect(x: cx - width * s / 2, y: base - (height + up) * s, width: width * s, height: height * s)
+                    if Juice.has(name) { layer.draw(Image(name), in: rect) }
+                    else { layer.fill(Path(roundedRect: rect, cornerRadius: round * s), with: .color(tint)) }
+                }
                 switch kind {
                 case .barrel:
-                    let rect = CGRect(x: cx - unit * 0.42 * s, y: base - unit * 0.84 * s, width: unit * 0.84 * s, height: unit * 0.84 * s)
-                    if Juice.has("run-barrel") { layer.draw(Image("run-barrel"), in: rect) }
-                    else { layer.fill(Path(roundedRect: rect, cornerRadius: 12 * s), with: .color(Color(hex: 0x8A5A2B))) }
+                    shadow(unit * 0.8)
+                    art("run-barrel", width: unit * 0.8, height: unit * 0.8, tint: Color(hex: 0x8A5A2B), round: 12)
                 case .cart:
-                    let rect = CGRect(x: cx - unit * 0.5 * s, y: base - unit * 0.95 * s, width: unit * s, height: unit * s)
-                    if Juice.has("run-cart") { layer.draw(Image("run-cart"), in: rect) }
-                    else { layer.fill(Path(roundedRect: rect, cornerRadius: 10 * s), with: .color(Color(hex: 0x6B4423))) }
-                case .barrier: art("run-barrier", width: unit * 1.02, height: unit * 0.6, tint: Gallery.red)
-                case .beam: art("run-beam", width: unit * 1.02, height: unit * 1.02, up: unit * 0.25, tint: Color(hex: 0x6B4423).opacity(0.9))
+                    shadow(unit * 0.95)
+                    art("run-cart", width: unit * 0.98, height: unit * 0.98, tint: Color(hex: 0x6B4423), round: 10)
+                case .barrier:
+                    shadow(unit * 0.95)
+                    art("run-barrier", width: unit * 1.0, height: unit * 1.0, tint: Gallery.red)
+                case .beam:
+                    art("run-beam", width: unit * 1.06, height: unit * 1.06, up: unit * 0.02, tint: Color(hex: 0x6B4423).opacity(0.9))
                 case .coin:
                     let radius = unit * 0.15 * s
-                    let squash = abs(cos(spin))
-                    let center = CGPoint(x: cx, y: base - (unit * 0.3 + lift * unit * 0.55) * s)
-                    let rect = CGRect(x: center.x - radius * max(0.15, squash), y: center.y - radius, width: radius * 2 * max(0.15, squash), height: radius * 2)
-                    context.fill(Path(ellipseIn: rect), with: .color(Gallery.ochre))
-                    context.stroke(Path(ellipseIn: rect), with: .color(.white.opacity(0.85)), lineWidth: max(0.5, 1.6 * s))
-                case .magnet: art("run-magnet", width: unit * 0.5, height: unit * 0.5, up: unit * 0.25, tint: Gallery.red, round: 20)
-                case .boots: art("run-boots", width: unit * 0.5, height: unit * 0.5, up: unit * 0.25, tint: Gallery.blue, round: 20)
-                case .scroll: art("run-scroll", width: unit * 0.5, height: unit * 0.5, up: unit * 0.25, tint: Juice.paper, round: 20)
+                    let squash = max(0.18, abs(cos(spin)))
+                    let centre = CGPoint(x: cx, y: base - (unit * 0.34 + lift * unit * 0.55) * s)
+                    if lift < 0.2 {
+                        layer.fill(Path(ellipseIn: CGRect(x: cx - radius * 0.7, y: base - radius * 0.2, width: radius * 1.4, height: radius * 0.4)), with: .color(.black.opacity(0.2)))
+                    }
+                    let rect = CGRect(x: centre.x - radius * squash, y: centre.y - radius, width: radius * 2 * squash, height: radius * 2)
+                    layer.fill(Path(ellipseIn: rect), with: .linearGradient(Gradient(colors: [Color(hex: 0xFFE28A), Color(hex: 0xE2A21E)]),
+                                                                           startPoint: CGPoint(x: rect.minX, y: rect.minY), endPoint: CGPoint(x: rect.maxX, y: rect.maxY)))
+                    layer.stroke(Path(ellipseIn: rect), with: .color(Color(hex: 0x9A6A0C)), lineWidth: max(0.5, 1.4 * s))
+                    layer.stroke(Path(ellipseIn: rect.insetBy(dx: rect.width * 0.2, dy: rect.height * 0.2)), with: .color(.white.opacity(0.7)), lineWidth: max(0.4, 1.1 * s))
+                case .magnet: art("run-magnet", width: unit * 0.56, height: unit * 0.56, up: unit * 0.25 + sin(spin) * unit * 0.04, tint: Gallery.red, round: 20)
+                case .boots: art("run-boots", width: unit * 0.56, height: unit * 0.56, up: unit * 0.25 + sin(spin) * unit * 0.04, tint: Gallery.blue, round: 20)
+                case .scroll: art("run-scroll", width: unit * 0.56, height: unit * 0.56, up: unit * 0.25 + sin(spin) * unit * 0.04, tint: Juice.paper, round: 20)
                 }
             })
         }
 
         // The courier.
-        let tall = laneWidth * 1.25
-        let px = w / 2 + model.x * laneWidth
+        let tall = laneWidth * 1.3
+        let px = across(model.x, 0)
         let lift = model.height * laneWidth * 0.62
-        let stride = Int(model.distance / 1.4) % 2 == 0
-        let pose = model.crashed ? "run-slide" : (model.height > 0.05 ? "run-jump" : (model.slide > 0 ? "run-slide" : (stride ? "run-a" : "run-b")))
+        let stride2 = Int(model.distance / 1.4) % 2 == 0
+        let pose = model.crashed ? "run-slide" : (model.height > 0.05 ? "run-jump" : (model.slide > 0 ? "run-slide" : (stride2 ? "run-a" : "run-b")))
         let low = model.slide > 0 && model.height <= 0.05
         let glow = model.boots > 0
+        let moving = model.running
         sprites.append(Sprite(z: 0) { context in
-            let shadow = CGRect(x: px - tall * 0.26, y: feet - tall * 0.05, width: tall * 0.52, height: tall * 0.12)
-            context.fill(Path(ellipseIn: shadow), with: .color(.black.opacity(0.28)))
-            let bob = stride ? 0.0 : tall * 0.025
+            let squash = 1 - min(0.5, lift / (tall * 1.4))
+            let shadow = CGRect(x: px - tall * 0.26 * squash, y: feet - tall * 0.05, width: tall * 0.52 * squash, height: tall * 0.12 * squash)
+            context.fill(Path(ellipseIn: shadow), with: .color(.black.opacity(0.3)))
+            if moving, lift < 2 {
+                // Dust kicked up by his heels.
+                for puff in 0..<4 {
+                    let p = (time * 2.6 + Double(puff) / 4).truncatingRemainder(dividingBy: 1)
+                    let radius = tall * (0.04 + 0.09 * p)
+                    let side = puff % 2 == 0 ? -1.0 : 1.0
+                    let centre = CGPoint(x: px + side * tall * (0.1 + 0.16 * p), y: feet + tall * 0.02 + p * tall * 0.2)
+                    context.fill(Path(ellipseIn: CGRect(x: centre.x - radius, y: centre.y - radius * 0.6, width: radius * 2, height: radius * 1.2)),
+                                 with: .color(.white.opacity(0.4 * (1 - p))))
+                }
+            }
+            let bob = stride2 ? 0.0 : tall * 0.025
             let rect = CGRect(x: px - tall / 2, y: feet - tall - lift + bob, width: tall, height: tall)
             if glow {
                 context.fill(Path(ellipseIn: rect.insetBy(dx: -8, dy: -8)), with: .radialGradient(
@@ -434,10 +664,20 @@ struct RunnerGame: View {
 
         for sprite in sprites.sorted(by: { $0.z > $1.z }) { sprite.draw(&context) }
 
-        // Haze where one age gives way to the next, and the flash of a smash.
-        if into > 0.94 || into < 0.03 {
-            let strength = into > 0.9 ? (into - 0.94) / 0.06 : (0.03 - into) / 0.03
-            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white.opacity(0.55 * strength)))
+        // Wind at the edges once he is really moving.
+        let rush = min(1, max(0, (model.speed - 13) / 10))
+        if rush > 0, moving {
+            for index in 0..<10 {
+                let seed = Double(index)
+                let p = (time * (1.6 + seed * 0.13) + seed * 0.37).truncatingRemainder(dividingBy: 1)
+                let side = index % 2 == 0 ? -1.0 : 1.0
+                let angle = (0.25 + 0.5 * (seed / 10)) * .pi / 2
+                let near = 0.45 + 0.55 * p, far = near + 0.1
+                var streak = Path()
+                streak.move(to: CGPoint(x: w / 2 + side * cos(angle) * w * near, y: horizon + sin(angle) * (h - horizon) * near - h * 0.2 * (1 - p)))
+                streak.addLine(to: CGPoint(x: w / 2 + side * cos(angle) * w * far, y: horizon + sin(angle) * (h - horizon) * far - h * 0.2 * (1 - p)))
+                context.stroke(streak, with: .color(.white.opacity(0.22 * rush * p)), style: StrokeStyle(lineWidth: 2, lineCap: .round))
+            }
         }
         if model.flash > 0 {
             context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(.white.opacity(0.5 * model.flash)))
@@ -453,7 +693,12 @@ struct RunnerGame: View {
                 HStack(spacing: 8) {
                     VStack(alignment: .leading, spacing: 0) {
                         Text("\(model.score)").font(Gallery.display(34)).monospacedDigit()
-                        Text(Self.eras[model.era]).font(.caption.weight(.heavy)).opacity(0.85)
+                        if started {
+                            let left = RunnerRoute.km(from, to) * (1 - model.into)
+                            Text("\(to.name) · \(RunnerRoute.number(left)) ק״מ")
+                                .font(.caption.weight(.heavy)).opacity(0.9)
+                                .environment(\.layoutDirection, .rightToLeft)
+                        }
                     }
                     .shadow(color: .black.opacity(0.6), radius: 4, y: 1)
                     Spacer()
@@ -466,6 +711,9 @@ struct RunnerGame: View {
                     .padding(.horizontal, 12).padding(.vertical, 7)
                     .background(.black.opacity(0.5), in: .capsule)
                 }
+            }
+            if !started || over {
+                Button { atlas = true } label: { Image(systemName: "globe.europe.africa.fill").padding(8) }.buttonStyle(.glass)
             }
         }
         .padding(.top, 6)
@@ -481,52 +729,134 @@ struct RunnerGame: View {
         .background(.black.opacity(0.5), in: .circle)
     }
 
-    private var startCard: some View {
-        VStack(spacing: 8) {
-            Text("השליח").font(Gallery.display(54))
-            Text("מכתב אחד, דרך אחת, ארבעה עידנים.").font(.headline)
-            Text("החלק לצדדים כדי לעבור נתיב, למעלה כדי לקפוץ, למטה כדי להחליק.")
-                .font(.subheadline).opacity(0.85).multilineTextAlignment(.center)
-            if best > 0 { Text("השיא שלך: \(best)").font(.caption.bold()).padding(.top, 2) }
-            Text("החלק כדי לצאת לדרך").font(.subheadline.weight(.heavy))
-                .padding(.horizontal, 18).padding(.vertical, 10)
-                .background(Gallery.ochre, in: .capsule).foregroundStyle(Juice.ink)
-                .padding(.top, 6)
+    /// A postcard that drops in when a city is reached. The run goes on under it.
+    private func arrivalCard(_ stop: RunnerStop) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            if Juice.has(stop.art) {
+                Image(stop.art).resizable().scaledToFit().frame(width: 62, height: 62)
+            }
+            VStack(alignment: .leading, spacing: 3) {
+                Text("הגעת ל" + stop.name + "!").font(Gallery.serif(24))
+                Text("\(stop.country) · \(stop.continent)").font(.caption.weight(.heavy)).foregroundStyle(Gallery.red)
+                Text(stop.crossing + ".").font(.footnote.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                if let fact = stop.facts.first {
+                    Text(fact).font(.footnote).opacity(0.8).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 0)
         }
-        .padding(22)
+        .foregroundStyle(Juice.ink)
+        .padding(14)
+        .background(Juice.paper, in: .rect(cornerRadius: 22))
+        .shadow(color: .black.opacity(0.35), radius: 12, y: 6)
+        .environment(\.layoutDirection, .rightToLeft)
+        .allowsHitTesting(false)
+    }
+
+    private func legLine(_ a: RunnerStop, _ b: RunnerStop) -> String {
+        "\(RunnerRoute.number(RunnerRoute.km(a, b))) ק״מ \(RunnerRoute.heading(a, b)) · \(b.country), \(b.continent)"
+    }
+
+    private var startCard: some View {
+        let a = RunnerRoute.stop(at), b = RunnerRoute.stop(at + 1)
+        return VStack(spacing: 10) {
+            RouteMap(at: at, visited: visited)
+                .frame(height: 190)
+                .clipShape(.rect(cornerRadius: 20))
+                .environment(\.layoutDirection, .leftToRight)
+            VStack(spacing: 4) {
+                Text("השליח").font(Gallery.display(44))
+                Text("מכתב מ" + a.name + " אל " + b.name).font(.headline)
+                Text(legLine(a, b)).font(.subheadline.weight(.semibold)).foregroundStyle(Gallery.ochre)
+                Text("החלק לצדדים כדי לעבור נתיב, למעלה כדי לקפוץ, למטה כדי להחליק.")
+                    .font(.footnote).opacity(0.8).multilineTextAlignment(.center)
+                HStack(spacing: 14) {
+                    if best > 0 { Text("השיא שלך: \(best)").font(.caption.bold()) }
+                    Text("\(visited.count) מתוך \(RunnerRoute.stops.count) ערים").font(.caption.bold())
+                }
+                .opacity(0.85)
+                Text("החלק כדי לצאת לדרך").font(.subheadline.weight(.heavy))
+                    .padding(.horizontal, 18).padding(.vertical, 10)
+                    .background(Gallery.ochre, in: .capsule).foregroundStyle(Juice.ink)
+                    .padding(.top, 4)
+            }
+        }
+        .padding(14)
         .frame(maxWidth: .infinity)
-        .background(.black.opacity(0.6), in: .rect(cornerRadius: 28))
-        .padding(.bottom, 40)
+        .background(.black.opacity(0.66), in: .rect(cornerRadius: 28))
+        .padding(.bottom, 30)
         .environment(\.layoutDirection, .rightToLeft)
         .allowsHitTesting(false)
     }
 
     private var endCard: some View {
-        ZStack {
+        let reached = RunnerRoute.stop(at), next = RunnerRoute.stop(at + 1)
+        let old = PastState.byId[reached.past]
+        return ZStack {
             Color.black.opacity(0.55).ignoresSafeArea()
-            VStack(spacing: 10) {
-                Text(record ? "שיא חדש!" : "המכתב יחכה לסיבוב הבא").font(Gallery.serif(26)).foregroundStyle(Gallery.ochre)
-                CountUp(value: model.score, font: Gallery.display(72))
-                Text("\(Int(model.distance)) מטרים, עד \(Self.eras[model.era])").font(.subheadline).opacity(0.8)
-                if banked > 0 {
-                    Label("\(banked) מטבעות עברו לקופת עיר הדורות", systemImage: "circle.hexagongrid.circle.fill")
-                        .font(.footnote.weight(.heavy)).foregroundStyle(Gallery.ochre)
+            ScrollView {
+                VStack(spacing: 10) {
+                    Text(record ? "שיא חדש!" : (seenLeg > 0 ? "הגעת עד " + reached.name : "המכתב יחכה לסיבוב הבא"))
+                        .font(Gallery.serif(26)).foregroundStyle(Gallery.ochre)
+                    CountUp(value: model.score, font: Gallery.display(60))
+                    if banked > 0 {
+                        Label("\(banked) מטבעות עברו לקופת עיר הדורות", systemImage: "circle.hexagongrid.circle.fill")
+                            .font(.footnote.weight(.heavy)).foregroundStyle(Gallery.ochre)
+                    }
+                    RouteMap(at: at, progress: then ? 0 : model.into, visited: visited, past: then ? reached.past : nil)
+                        .frame(height: 190)
+                        .clipShape(.rect(cornerRadius: 20))
+                        .environment(\.layoutDirection, .leftToRight)
+                    if old != nil {
+                        Picker("", selection: $then) {
+                            Text("היום").tag(false)
+                            Text("אז").tag(true)
+                        }
+                        .pickerStyle(.segmented)
+                    }
+                    VStack(alignment: .leading, spacing: 5) {
+                        if then, let old {
+                            Text(old.name + " · " + old.year).font(.headline)
+                            Text(old.text).font(.callout).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                        } else {
+                            Text(reached.name + " · " + reached.country).font(.headline)
+                            ForEach(reached.facts, id: \.self) { fact in
+                                Text(fact).font(.callout).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
+                            }
+                            Text("הלאה: " + next.name + ", " + legLine(reached, next))
+                                .font(.footnote.weight(.heavy)).foregroundStyle(Gallery.red)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .foregroundStyle(Juice.ink)
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Juice.paper, in: .rect(cornerRadius: 18))
+                    Button { begin() } label: {
+                        Text("להמשיך אל " + next.name).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .prominent(Gallery.ochre, text: Juice.ink)
+                    HStack(spacing: 10) {
+                        Button { atlas = true } label: {
+                            Label("האטלס", systemImage: "globe.europe.africa.fill").frame(maxWidth: .infinity).padding(.vertical, 6)
+                        }
+                        .buttonStyle(.glass)
+                        Button { dismiss() } label: {
+                            Text("יציאה").frame(maxWidth: .infinity).padding(.vertical, 6)
+                        }
+                        .buttonStyle(.glass)
+                    }
                 }
-                Button { begin() } label: {
-                    Text("עוד ריצה").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
-                }
-                .prominent(Gallery.ochre, text: Juice.ink)
-                .padding(.top, 8)
-                Button { dismiss() } label: {
-                    Text("יציאה").frame(maxWidth: .infinity).padding(.vertical, 6)
-                }
-                .buttonStyle(.glass)
+                .padding(20)
+                .background(Color(hex: 0x17130E).opacity(0.94), in: .rect(cornerRadius: 30))
+                .overlay { RoundedRectangle(cornerRadius: 30).strokeBorder(Gallery.ochre.opacity(0.4), lineWidth: 1) }
+                .padding(.horizontal, 20)
+                .padding(.vertical, 60)
+                .environment(\.layoutDirection, .rightToLeft)
             }
-            .padding(24)
-            .background(Color(hex: 0x17130E).opacity(0.94), in: .rect(cornerRadius: 30))
-            .overlay { RoundedRectangle(cornerRadius: 30).strokeBorder(Gallery.ochre.opacity(0.4), lineWidth: 1) }
-            .padding(.horizontal, 28)
-            .environment(\.layoutDirection, .rightToLeft)
+            .scrollIndicators(.hidden)
+            .scrollBounceBehavior(.basedOnSize)
         }
         .transition(.opacity)
     }
