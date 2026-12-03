@@ -289,7 +289,7 @@ struct RouteMap: View {
                 east = max(from.lon, toLon) + pad
                 south = min(from.lat, to.lat) - pad
                 north = max(from.lat, to.lat) + pad
-            } else if kind != .world || RunnerRoute.current.id == "israel" {
+            } else if kind != .world {
                 let lons = RunnerRoute.stops.map(\.lon), lats = RunnerRoute.stops.map(\.lat)
                 let pad = kind == .israel ? 0.5 : 5.0
                 west = (lons.min() ?? 0) - pad
@@ -299,7 +299,9 @@ struct RouteMap: View {
             }
             let flat = wholeWorld && old == nil && kind == .world
             let squeeze = flat ? 1 : cos((south + north) / 2 * .pi / 180)
-            let fit = max(size.width / ((east - west) * squeeze), size.height / (north - south))
+            let wide = size.width / ((east - west) * squeeze), tall = size.height / (north - south)
+            // A whole country is shown whole; a stretch of road fills its frame.
+            let fit = wholeWorld && old == nil && kind != .world ? min(wide, tall) : max(wide, tall)
             let midLon = (west + east) / 2, midLat = (south + north) / 2
             func place(_ lon: Double, _ lat: Double) -> CGPoint {
                 CGPoint(x: size.width / 2 + (lon - midLon) * squeeze * fit, y: size.height / 2 - (lat - midLat) * fit)
@@ -329,7 +331,8 @@ struct RouteMap: View {
                 let path = country.path.applying(transform)
                 let ours = country.code == "ISR" || country.code == "PSX"
                 context.fill(path, with: .color(ours ? Color(hex: 0xF3EEE4) : Color(hex: 0xDDD3BD)))
-                if !ours { context.stroke(path, with: .color(ink.opacity(0.4)), lineWidth: 0.8) }
+                // The two outlines of the land do not quite meet; a stroke of its own colour closes the seam.
+                context.stroke(path, with: .color(ours ? Color(hex: 0xF3EEE4) : ink.opacity(0.4)), lineWidth: ours ? 1.6 : 0.8)
             }
             for water in close where water.code == "~water" {
                 context.fill(water.path.applying(transform), with: .color(Color(hex: 0x2A62C9)))
@@ -372,7 +375,7 @@ struct RouteMap: View {
                 guard wholeWorld || index == ((at % count) + count) % count else { continue }
                 var line = Path()
                 line.move(to: place(a.lon, a.lat))
-                line.addLine(to: place(b.lon, b.lat))
+                line.addLine(to: place(wholeWorld ? b.lon : toLon, b.lat))
                 let walked = visited.contains(a.id) && visited.contains(b.id) && index != ((at % count) + count) % count
                 context.stroke(line, with: .color(walked ? Gallery.red : Color(hex: 0x17130E).opacity(0.75)),
                                style: StrokeStyle(lineWidth: wholeWorld ? 1.6 : 2.6, lineCap: .round, dash: walked ? [] : [2, 6]))
@@ -401,6 +404,7 @@ struct RouteMap: View {
                     let above = stop.lat >= (stop.id == from.id ? to.lat : from.lat)
                     var centre = CGPoint(x: point.x, y: point.y + (above ? -1 : 1) * (radius + box.height / 2 + 5))
                     centre.x = min(size.width - box.width / 2 - 8, max(box.width / 2 + 8, centre.x))
+                    centre.y = min(size.height - box.height / 2 - 6, max(box.height / 2 + 6, centre.y))
                     let plate = CGRect(x: centre.x - box.width / 2 - 7, y: centre.y - box.height / 2 - 3, width: box.width + 14, height: box.height + 6)
                     context.fill(Path(roundedRect: plate, cornerRadius: plate.height / 2), with: .color(Color(hex: 0x17130E).opacity(0.85)))
                     context.draw(resolved, at: centre)
@@ -428,7 +432,7 @@ struct RouteAtlas: View {
                     Button { dismiss() } label: { Image(systemName: "xmark").padding(8) }.buttonStyle(.glass)
                 }
                 RouteMap(at: at, visited: visited, wholeWorld: true)
-                    .frame(height: 210)
+                    .frame(height: RunnerRoute.current.map == .israel ? 360 : 210)
                     .clipShape(.rect(cornerRadius: 22))
                     .environment(\.layoutDirection, .leftToRight)
                 ForEach(Array(RunnerRoute.stops.enumerated()), id: \.element.id) { index, stop in
