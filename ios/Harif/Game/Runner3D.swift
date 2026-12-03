@@ -940,8 +940,8 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
         climate = look
         let place = RunnerClimate.all[look]
         // A photographed sky lights the land it hangs over (Poly Haven panoramas, public domain).
-        let heaven = ["clear", "dusk", "dusk", "night", "day"][look]
-        let horizon = [0xB9C3CE, 0xA9AEA8, 0xB7A690, 0x23252F, 0x9CA1AE][look]
+        let heaven = ["day", "dusk", "dusk", "night", "day"][look]
+        let horizon = [0xC9C2B0, 0xA9AEA8, 0xB7A690, 0x23252F, 0x9CA1AE][look]
         if let far = Self.picture("sky-" + heaven), let near = Self.picture("env-" + heaven) {
             scene.background.contents = far
             scene.lightingEnvironment.contents = near
@@ -959,13 +959,13 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
         sun.light?.intensity = CGFloat(place.sunPower * 0.8)
         fill.light?.color = ui(place.fill)
         fill.light?.intensity = CGFloat(place.fillPower * 0.3)
-        scene.lightingEnvironment.intensity = place.night ? 0.7 : 1.15
+        scene.lightingEnvironment.intensity = place.night ? 1.1 : (look == 0 ? 1.45 : 1.15)
 
         let surface = ["road-sand", "road-cobble", "road-asphalt", "road-asphalt", "road-asphalt"][look]
         let asphalt = matte(Self.picture(surface) ?? Paint.road(place.road, night: place.night))
         asphalt.normal.contents = Self.picture(surface + "-n")
         asphalt.roughness.contents = NSNumber(value: place.night ? 0.38 : (look == 0 ? 0.95 : 0.72))
-        if place.night { asphalt.multiply.contents = ui(0x8088A8) }
+        if place.night { asphalt.multiply.contents = ui(0xA8B0D0) }
         for property in [asphalt.diffuse, asphalt.normal] {
             property.wrapS = .repeat
             property.wrapT = .repeat
@@ -1034,10 +1034,10 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
             landmarkArt = to.art
             landmark.geometry?.firstMaterial?.diffuse.contents = UIImage(named: to.art)
         }
-        if UIImage(named: to.art) != nil, into > 0.1 {
+        if UIImage(named: to.art) != nil, into > 0.1, !RunnerClimate.all[climate < 0 ? 0 : climate].night {
             let near = min(1, (into - 0.1) / 0.9)
             landmark.isHidden = false
-            let size = 0.75 + 0.55 * near
+            let size = 0.5 + 0.3 * near
             landmark.scale = v3(size, size, 1)
             landmark.position = v3(0, 60 * size - 2, -300 + 150 * near * near)
             landmark.opacity = CGFloat(min(1, (into - 0.1) * 6))
