@@ -40,10 +40,7 @@ struct SettingsView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background {
-                Aurora(tones: Palette.night, speed: 0.6, energy: 0.7)
-                    .ignoresSafeArea()
-            }
+            .background(Gallery.paper)
             .navigationTitle("הגדרות")
         }
         .task(id: "\(reminderOn)-\(reminderMinutes)") {

@@ -1,0 +1,487 @@
+{
+ "unit": 2,
+ "title": "להחזיק שיחה",
+ "years": "30 מהלכים שמשאירים אותך בשיחה",
+ "atoms": [
+  {
+   "id": "e2-opinion",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבעיניי זו הייתה טעות.",
+   "answer": "In my opinion, it was a mistake.",
+   "lures": [
+    "On my opinion, it was a mistake.",
+    "By my opinion, it was mistake.",
+    "In my eyes, it was a mistake."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "in my opinion, או פשוט I think. 'בעיניי' לא מתורגם מילולית."
+  },
+  {
+   "id": "e2-point",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nמה שאני מנסה לומר הוא שזה לא פשוט.",
+   "answer": "What I'm trying to say is that it's not simple.",
+   "lures": [
+    "What I try to say is that not simple.",
+    "That I'm trying to say is it's not simple.",
+    "What I'm trying to tell is that it's not simple."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "פתיחה שימושית כשנתקעים: What I'm trying to say is..."
+  },
+  {
+   "id": "e2-mean",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאתה מבין למה אני מתכוון?",
+   "answer": "Do you see what I mean?",
+   "lures": [
+    "You understand to what I mean?",
+    "Do you see what I'm meaning?",
+    "Are you understanding my meaning?"
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "what I mean, בלי to ובלי ing."
+  },
+  {
+   "id": "e2-word",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאיך קוראים לזה... המילה בורחת לי.",
+   "answer": "What's it called... the word escapes me.",
+   "lures": [
+    "How it's called... the word runs from me.",
+    "How do you call it... the word is escaping to me.",
+    "What it's called... I lost the word."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "What's it called? ולא How it's called. מרוויח זמן בלי לעצור את השיחה."
+  },
+  {
+   "id": "e2-again",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאפשר לחזור על זה, בבקשה?",
+   "answer": "Could you say that again, please?",
+   "lures": [
+    "Can you repeat again on that, please?",
+    "Could you tell that again, please?",
+    "You can say it one more, please?"
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "say that again. repeat מספיק לבד: Could you repeat that?"
+  },
+  {
+   "id": "e2-slower",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאתה יכול לדבר קצת יותר לאט?",
+   "answer": "Could you speak a bit more slowly?",
+   "lures": [
+    "Can you talk little more slow?",
+    "Could you speak a bit more slower?",
+    "Could you speak more in slow?"
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "more slowly; אי אפשר more slower."
+  },
+  {
+   "id": "e2-agree-part",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מסכים איתך עד נקודה מסוימת.",
+   "answer": "I agree with you up to a point.",
+   "lures": [
+    "I'm agree with you until a point.",
+    "I agree you up to point.",
+    "I agree with you till some point."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "up to a point: הסכמה חלקית מנומסת."
+  },
+  {
+   "id": "e2-disagree",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני רואה את זה אחרת.",
+   "answer": "I see it differently.",
+   "lures": [
+    "I see it different way.",
+    "I'm seeing it other.",
+    "I look on it differently."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "דרך רכה לחלוק בלי לומר you're wrong."
+  },
+  {
+   "id": "e2-depends-who",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה תלוי את מי שואלים.",
+   "answer": "It depends on who you ask.",
+   "lures": [
+    "It depends who you are asking to.",
+    "It's depend on who do you ask.",
+    "It depends on whom you ask to."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "depends on + who you ask, בסדר מילים של משפט רגיל, לא של שאלה."
+  },
+  {
+   "id": "e2-example",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nתן לי לתת לך דוגמה.",
+   "answer": "Let me give you an example.",
+   "lures": [
+    "Let me to give you example.",
+    "Give me to give you an example.",
+    "Let me give to you an example."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "let me + פועל. give you an example, בלי to."
+  },
+  {
+   "id": "e2-other-words",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבמילים אחרות, זה לא יקרה.",
+   "answer": "In other words, it's not going to happen.",
+   "lures": [
+    "By other words, it will not to happen.",
+    "In another words, it's not going happen.",
+    "With other words, it won't happening."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "in other words. ו־going to לעתיד שכבר ברור."
+  },
+  {
+   "id": "e2-true-but",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה נכון, אבל יש גם צד שני.",
+   "answer": "That's true, but there's another side to it.",
+   "lures": [
+    "It's true, but have also second side.",
+    "That's truth, but there is other side for it.",
+    "That's right, but it has also a second side."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "there's another side to it: ביטוי שלם ששווה לזכור כיחידה."
+  },
+  {
+   "id": "e2-not-sure",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני לא בטוח שהבנתי את השאלה.",
+   "answer": "I'm not sure I understood the question.",
+   "lures": [
+    "I'm not sure that I understand the question right.",
+    "I not sure I understood the question.",
+    "I'm not sure if I understood on the question."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "I'm not sure + משפט. that אפשר להשמיט."
+  },
+  {
+   "id": "e2-back-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאם נחזור למה שאמרת קודם...",
+   "answer": "Going back to what you said earlier...",
+   "lures": [
+    "If we return to what you said before it...",
+    "Returning on what you told earlier...",
+    "If we back to what you said earlier..."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "going back to...: דרך טבעית לחזור לנקודה קודמת."
+  },
+  {
+   "id": "e2-by-the-way",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nדרך אגב, קראת את המאמר?",
+   "answer": "By the way, did you read the article?",
+   "lures": [
+    "In the way, you read the article?",
+    "By the way, have you readed the article?",
+    "On the way, did you read the article?"
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "by the way. on the way זה 'בדרך' ממש."
+  },
+  {
+   "id": "e2-as-far",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלמיטב ידיעתי, הוא עדיין שם.",
+   "answer": "As far as I know, he's still there.",
+   "lures": [
+    "As much as I know, he still there.",
+    "For my best knowledge, he's still there.",
+    "As far I know, he is there still."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "as far as I know: נוסחה קבועה."
+  },
+  {
+   "id": "e2-no-wonder",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלא פלא שהוא התעצבן.",
+   "answer": "No wonder he got upset.",
+   "lures": [
+    "Not wonder that he was nervous.",
+    "No wonder he became nervous.",
+    "It's no wonder he got nervous on it."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "'התעצבן' = got upset או got angry. nervous פירושו לחוץ, לא עצבני."
+  },
+  {
+   "id": "e2-used-get",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני עדיין לא רגיל לדבר אנגלית.",
+   "answer": "I'm still not used to speaking English.",
+   "lures": [
+    "I still don't use to speak English.",
+    "I'm still not used to speak English.",
+    "I'm not still used speaking English."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "be used to + ing = להיות רגיל ל. שונה מ־used to + פועל (הרגל בעבר)."
+  },
+  {
+   "id": "e2-get-better",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהאנגלית שלי משתפרת.",
+   "answer": "My English is getting better.",
+   "lures": [
+    "My English becomes more good.",
+    "My English is improving itself.",
+    "My English getting better."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "get + תואר = להיעשות: getting better, getting late, getting tired."
+  },
+  {
+   "id": "e2-turns-out",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהתברר שהוא צדק.",
+   "answer": "It turned out he was right.",
+   "lures": [
+    "It was cleared that he was right.",
+    "It turned that he right.",
+    "It came out he was right."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "it turned out (that)...: 'התברר ש'."
+  },
+  {
+   "id": "e2-supposed",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהייתי אמור להתקשר אליו אתמול.",
+   "answer": "I was supposed to call him yesterday.",
+   "lures": [
+    "I should to call him yesterday.",
+    "I was suppose to call to him yesterday.",
+    "I had supposed call him yesterday."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "be supposed to = אמור ל. בעבר: was supposed to."
+  },
+  {
+   "id": "e2-should-have",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהייתי צריך להגיד משהו.",
+   "answer": "I should have said something.",
+   "lures": [
+    "I should to say something.",
+    "I should said something.",
+    "I needed say something."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "חרטה על העבר: should have + V3."
+  },
+  {
+   "id": "e2-wish",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהלוואי שהיה לי יותר זמן.",
+   "answer": "I wish I had more time.",
+   "lures": [
+    "I wish I have more time.",
+    "I hope I had more time.",
+    "I wish I would have more time."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "wish על ההווה בא עם עבר: I wish I had, I wish I knew."
+  },
+  {
+   "id": "e2-would-rather",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מעדיף להישאר בבית.",
+   "answer": "I'd rather stay home.",
+   "lures": [
+    "I'd rather to stay at home.",
+    "I prefer stay home.",
+    "I'd rather staying home."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "would rather + פועל בסיס, בלי to."
+  },
+  {
+   "id": "e2-no-matter",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלא משנה מה תגיד, הוא לא ישתכנע.",
+   "answer": "No matter what you say, he won't be convinced.",
+   "lures": [
+    "Doesn't matter what you will say, he won't convince.",
+    "No matter what you'll say, he will not be convince.",
+    "Not matter what you say, he won't convinced."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "no matter what + הווה, גם כשמדברים על העתיד."
+  },
+  {
+   "id": "e2-the-more",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nככל שאני קורא יותר, אני מבין פחות.",
+   "answer": "The more I read, the less I understand.",
+   "lures": [
+    "As more I read, less I understand.",
+    "The more I read, I understand less.",
+    "How much I read more, I understand less."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "the more..., the less...: שני החלקים מתחילים ב־the."
+  },
+  {
+   "id": "e2-worth",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nשווה לקרוא את הספר הזה.",
+   "answer": "This book is worth reading.",
+   "lures": [
+    "This book is worth to read.",
+    "This book worths reading.",
+    "It's worth to read this book."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "worth + ing."
+  },
+  {
+   "id": "e2-mind",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאכפת לך אם אפתח את החלון?",
+   "answer": "Do you mind if I open the window?",
+   "lures": [
+    "Do you mind that I'll open the window?",
+    "Is it care you if I open the window?",
+    "Do you mind if I will open the window?"
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "Do you mind if + הווה. והתשובה 'בסדר' היא No, not at all."
+  },
+  {
+   "id": "e2-afford",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני לא יכול להרשות לעצמי לטעות.",
+   "answer": "I can't afford to make a mistake.",
+   "lures": [
+    "I can't allow myself do a mistake.",
+    "I can't afford making mistake.",
+    "I can't afford to do a mistake."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "afford to + פועל; ו־make a mistake."
+  },
+  {
+   "id": "e2-happen-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבמקרה פגשתי אותו ברחוב.",
+   "answer": "I happened to meet him on the street.",
+   "lures": [
+    "I by chance met him in street.",
+    "I happened meeting him on the street.",
+    "It happened me to meet him on the street."
+   ],
+   "tags": [
+    "שיחה"
+   ],
+   "why": "happen to + פועל = במקרה."
+  }
+ ]
+}

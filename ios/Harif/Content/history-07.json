@@ -1,0 +1,551 @@
+{
+ "unit": 7,
+ "title": "בין שתי מלחמות ומלחמת העולם השנייה",
+ "years": "1918 עד 1945",
+ "atoms": [
+  {
+   "id": "h7-versailles",
+   "world": "history",
+   "kind": "date",
+   "title": "חוזה ורסאי",
+   "cue": "באיזו שנה נחתם חוזה ורסאי?",
+   "answer": "1919",
+   "year": 1919,
+   "tags": [
+    "גרמניה",
+    "cause:h7-hitler"
+   ],
+   "why": "גרמניה הואשמה במלחמה וחויבה בפיצויים; ההשפלה הזינה את עליית הנאצים.",
+   "lures": [
+    "1908",
+    "1926",
+    "1939"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Treaty_of_Versailles"
+  },
+  {
+   "id": "c7-rashab",
+   "world": "chabad",
+   "kind": "date",
+   "title": "הסתלקות הרש\"ב",
+   "cue": "מתי והיכן הסתלק אדמו\"ר הרש\"ב?",
+   "answer": "ב' ניסן תר\"פ (1920), ברוסטוב",
+   "year": 1920,
+   "tags": [
+    "רש\"ב",
+    "cause:c7-rayatz"
+   ],
+   "why": "בנו יחידו הריי\"צ קיבל את הנשיאות תחת השלטון הסובייטי.",
+   "lures": [
+    "י\"ג תשרי תרמ\"ג (1882), בליובאוויטש",
+    "ב' ניסן תרע\"ו (1915), בליובאוויטש",
+    "י' שבט תש\"י (1950), בניו יורק"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sholom_Dovber_Schneersohn"
+  },
+  {
+   "id": "h7-mandate",
+   "world": "history",
+   "kind": "date",
+   "title": "המנדט הבריטי",
+   "cue": "באיזו שנה הוחלט בסן רמו למסור לבריטניה את המנדט על ארץ ישראל?",
+   "answer": "1920",
+   "year": 1920,
+   "tags": [
+    "בריטניה",
+    "ארץ ישראל",
+    "ציונות"
+   ],
+   "why": "הצהרת בלפור קיבלה תוקף בינלאומי.",
+   "lures": [
+    "1914",
+    "1929",
+    "1905"
+   ],
+   "source": "https://en.wikipedia.org/wiki/San_Remo_conference"
+  },
+  {
+   "id": "h7-ussr",
+   "world": "history",
+   "kind": "date",
+   "title": "הקמת ברית המועצות",
+   "cue": "באיזו שנה הוקמה ברית המועצות?",
+   "answer": "1922",
+   "year": 1922,
+   "tags": [
+    "רוסיה"
+   ],
+   "why": "אחרי ניצחון הבולשביקים במלחמת האזרחים.",
+   "lures": [
+    "1916",
+    "1931",
+    "1907"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Soviet_Union"
+  },
+  {
+   "id": "h7-mussolini",
+   "world": "history",
+   "kind": "date",
+   "title": "המצעד על רומא",
+   "cue": "באיזו שנה עלה מוסוליני לשלטון ב'מצעד על רומא'?",
+   "answer": "1922",
+   "year": 1922,
+   "tags": [
+    "איטליה"
+   ],
+   "why": "הדיקטטורה הפשיסטית הראשונה.",
+   "lures": [
+    "1916",
+    "1931",
+    "1907"
+   ],
+   "source": "https://en.wikipedia.org/wiki/March_on_Rome"
+  },
+  {
+   "id": "h7-lenin",
+   "world": "history",
+   "kind": "date",
+   "title": "מות לנין",
+   "cue": "באיזו שנה מת לנין?",
+   "answer": "1924",
+   "year": 1924,
+   "tags": [
+    "רוסיה"
+   ],
+   "why": "סטלין גבר על טרוצקי במאבק הירושה.",
+   "lures": [
+    "1918",
+    "1933",
+    "1909"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+  },
+  {
+   "id": "c7-rayatz",
+   "world": "chabad",
+   "kind": "date",
+   "title": "מאסר הריי\"צ וגאולתו",
+   "cue": "באיזו שנה נאסר אדמו\"ר הריי\"צ בלנינגרד, ובאילו תאריכים נגאל?",
+   "answer": "1927; י\"ב וי\"ג תמוז תרפ\"ז",
+   "year": 1927,
+   "tags": [
+    "ריי\"צ",
+    "רוסיה"
+   ],
+   "why": "נאסר על פעילותו להחזקת היהדות; גזר דין המוות הומר בגלות והוא שוחרר.",
+   "lures": [
+    "1927; י\"ט כסלו תרפ\"ח",
+    "1920; י\"ב וי\"ג תמוז תר\"פ",
+    "1940; ט' אדר שני ת\"ש"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Yosef_Yitzchak_Schneersohn"
+  },
+  {
+   "id": "c7-wedding",
+   "world": "chabad",
+   "kind": "date",
+   "title": "חתונת הרבי",
+   "cue": "באיזה תאריך והיכן נישאו הרבי והרבנית חיה מושקא?",
+   "answer": "י\"ד כסלו תרפ\"ט (1928), בוורשה",
+   "year": 1928,
+   "tags": [
+    "הרבי",
+    "ריי\"צ"
+   ],
+   "why": "בחצר ישיבת תומכי תמימים; הרבי אמר שזה היום שקישר אותו עם החסידים.",
+   "lures": [
+    "י\"ד כסלו תרפ\"ט (1928), בריגה",
+    "י\"א ניסן תרפ\"ח (1928), בוורשה",
+    "י\"ט כסלו תר\"ץ (1929), בברלין"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Menachem_Mendel_Schneerson"
+  },
+  {
+   "id": "h7-crash",
+   "world": "history",
+   "kind": "date",
+   "title": "קריסת וול סטריט",
+   "cue": "באיזו שנה קרסה הבורסה בוול סטריט?",
+   "answer": "1929",
+   "year": 1929,
+   "tags": [
+    "אמריקה",
+    "cause:h7-hitler"
+   ],
+   "why": "תחילת השפל הגדול בכל העולם.",
+   "lures": [
+    "1918",
+    "1936",
+    "1949"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929"
+  },
+  {
+   "id": "h7-hebron",
+   "world": "history",
+   "kind": "date",
+   "title": "מאורעות תרפ\"ט",
+   "cue": "באיזו שנה נטבחו יהודי חברון?",
+   "answer": "1929",
+   "year": 1929,
+   "tags": [
+    "ארץ ישראל",
+    "יהודים"
+   ],
+   "why": "67 נרצחו, והיישוב היהודי העתיק בעיר, ובו קהילת חב\"ד, נעקר.",
+   "lures": [
+    "1918",
+    "1936",
+    "1949"
+   ],
+   "source": "https://en.wikipedia.org/wiki/1929_Hebron_massacre"
+  },
+  {
+   "id": "h7-hitler",
+   "world": "history",
+   "kind": "date",
+   "title": "היטלר עולה לשלטון",
+   "cue": "באיזה תאריך מונה היטלר לקנצלר גרמניה?",
+   "answer": "30 בינואר 1933",
+   "year": 1933,
+   "tags": [
+    "גרמניה",
+    "שואה",
+    "cause:h7-nuremberg"
+   ],
+   "why": "בתוך חודשים בוטלה הדמוקרטיה.",
+   "lures": [
+    "30 בינואר 1939",
+    "9 בנובמבר 1938",
+    "1 בספטמבר 1933"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Adolf_Hitler's_rise_to_power"
+  },
+  {
+   "id": "h7-nuremberg",
+   "world": "history",
+   "kind": "date",
+   "title": "חוקי נירנברג",
+   "cue": "באיזו שנה נחקקו חוקי נירנברג?",
+   "answer": "1935",
+   "year": 1935,
+   "tags": [
+    "גרמניה",
+    "שואה",
+    "יהודים"
+   ],
+   "why": "היהודים נושלו מאזרחותם.",
+   "lures": [
+    "1924",
+    "1942",
+    "1955"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Nuremberg_Laws"
+  },
+  {
+   "id": "h7-spain",
+   "world": "history",
+   "kind": "date",
+   "title": "מלחמת האזרחים בספרד",
+   "cue": "באיזו שנה פרצה מלחמת האזרחים בספרד?",
+   "answer": "1936",
+   "year": 1936,
+   "tags": [
+    "ספרד"
+   ],
+   "why": "פרנקו, בסיוע היטלר ומוסוליני, ניצח ב־1939.",
+   "lures": [
+    "1930",
+    "1945",
+    "1921"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Spanish_Civil_War"
+  },
+  {
+   "id": "h7-purge",
+   "world": "history",
+   "kind": "date",
+   "title": "הטיהורים של סטלין",
+   "cue": "באיזו שנה הגיע לשיאו 'הטרור הגדול' של סטלין?",
+   "answer": "1937",
+   "year": 1937,
+   "tags": [
+    "רוסיה"
+   ],
+   "why": "מאות אלפים הוצאו להורג, ובהם רבנים וחסידים רבים.",
+   "lures": [
+    "1926",
+    "1944",
+    "1957"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Great_Purge"
+  },
+  {
+   "id": "h7-kristallnacht",
+   "world": "history",
+   "kind": "date",
+   "title": "ליל הבדולח",
+   "cue": "באיזה תאריך התרחש ליל הבדולח?",
+   "answer": "9 בנובמבר 1938",
+   "year": 1938,
+   "tags": [
+    "גרמניה",
+    "שואה",
+    "יהודים"
+   ],
+   "why": "מאות בתי כנסת נשרפו ברחבי גרמניה ואוסטריה.",
+   "lures": [
+    "9 בנובמבר 1935",
+    "1 בספטמבר 1939",
+    "30 בינואר 1938"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Kristallnacht"
+  },
+  {
+   "id": "h7-ww2",
+   "world": "history",
+   "kind": "date",
+   "title": "פרוץ מלחמת העולם השנייה",
+   "cue": "באיזה תאריך פלשה גרמניה לפולין?",
+   "answer": "1 בספטמבר 1939",
+   "year": 1939,
+   "tags": [
+    "מלחמת העולם השנייה",
+    "גרמניה",
+    "פולין"
+   ],
+   "why": "שבוע אחרי הסכם ריבנטרופ־מולוטוב.",
+   "lures": [
+    "1 בספטמבר 1938",
+    "22 ביוני 1941",
+    "3 בספטמבר 1940"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Invasion_of_Poland"
+  },
+  {
+   "id": "c7-america",
+   "world": "chabad",
+   "kind": "date",
+   "title": "הריי\"צ מגיע לארצות הברית",
+   "cue": "באיזה תאריך הגיע אדמו\"ר הריי\"צ לניו יורק?",
+   "answer": "ט' אדר שני ת\"ש (1940)",
+   "year": 1940,
+   "tags": [
+    "ריי\"צ",
+    "אמריקה"
+   ],
+   "why": "חולץ מוורשה הכבושה; הכריז ש'אמריקה אינה שונה'.",
+   "lures": [
+    "כ\"ח סיוון תש\"א (1941)",
+    "י\"ב תמוז תרפ\"ז (1927)",
+    "י' שבט תש\"י (1950)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Yosef_Yitzchak_Schneersohn"
+  },
+  {
+   "id": "h7-barbarossa",
+   "world": "history",
+   "kind": "date",
+   "title": "מבצע ברברוסה",
+   "cue": "באיזה תאריך פלשה גרמניה לברית המועצות?",
+   "answer": "22 ביוני 1941",
+   "year": 1941,
+   "tags": [
+    "מלחמת העולם השנייה",
+    "רוסיה",
+    "גרמניה",
+    "שואה"
+   ],
+   "why": "עם הפלישה התחיל הרצח ההמוני של היהודים.",
+   "lures": [
+    "22 ביוני 1940",
+    "1 בספטמבר 1941",
+    "7 בדצמבר 1941"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Operation_Barbarossa"
+  },
+  {
+   "id": "c7-rebbe-america",
+   "world": "chabad",
+   "kind": "date",
+   "title": "הרבי מגיע לארצות הברית",
+   "cue": "באיזה תאריך הגיעו הרבי והרבנית לניו יורק?",
+   "answer": "כ\"ח סיוון תש\"א (1941)",
+   "year": 1941,
+   "tags": [
+    "הרבי",
+    "אמריקה"
+   ],
+   "why": "ניצלו מצרפת הכבושה דרך ליסבון.",
+   "lures": [
+    "ט' אדר שני ת\"ש (1940)",
+    "י\"א ניסן תש\"א (1941)",
+    "י' שבט תשי\"א (1951)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Menachem_Mendel_Schneerson"
+  },
+  {
+   "id": "h7-pearl",
+   "world": "history",
+   "kind": "date",
+   "title": "פרל הרבור",
+   "cue": "באיזה תאריך תקפה יפן את פרל הרבור?",
+   "answer": "7 בדצמבר 1941",
+   "year": 1941,
+   "tags": [
+    "מלחמת העולם השנייה",
+    "אמריקה",
+    "יפן"
+   ],
+   "why": "ארצות הברית נכנסה למלחמה.",
+   "lures": [
+    "7 בדצמבר 1939",
+    "6 ביוני 1941",
+    "22 ביוני 1941"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor"
+  },
+  {
+   "id": "h7-wannsee",
+   "world": "history",
+   "kind": "date",
+   "title": "ועידת ואנזה",
+   "cue": "באיזו שנה תואם 'הפתרון הסופי' בוועידת ואנזה?",
+   "answer": "1942",
+   "year": 1942,
+   "tags": [
+    "שואה",
+    "גרמניה"
+   ],
+   "why": "ינואר 1942: 15 פקידים בכירים, ישיבה של כשעה וחצי.",
+   "lures": [
+    "1936",
+    "1951",
+    "1927"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Wannsee_Conference"
+  },
+  {
+   "id": "h7-stalingrad",
+   "world": "history",
+   "kind": "date",
+   "title": "סטלינגרד",
+   "cue": "באיזו שנה נכנע הצבא הגרמני בסטלינגרד?",
+   "answer": "1943",
+   "year": 1943,
+   "tags": [
+    "מלחמת העולם השנייה",
+    "רוסיה"
+   ],
+   "why": "נקודת המפנה בחזית המזרח.",
+   "lures": [
+    "1932",
+    "1950",
+    "1963"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Stalingrad"
+  },
+  {
+   "id": "h7-ghetto",
+   "world": "history",
+   "kind": "date",
+   "title": "מרד גטו ורשה",
+   "cue": "באיזו שנה פרץ מרד גטו ורשה?",
+   "answer": "1943",
+   "year": 1943,
+   "tags": [
+    "שואה",
+    "פולין",
+    "יהודים"
+   ],
+   "why": "בערב פסח; הלוחמים החזיקו מעמד כמעט חודש.",
+   "lures": [
+    "1932",
+    "1950",
+    "1963"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Warsaw_Ghetto_Uprising"
+  },
+  {
+   "id": "h7-dday",
+   "world": "history",
+   "kind": "date",
+   "title": "הפלישה לנורמנדי",
+   "cue": "באיזה תאריך נחתו בעלות הברית בנורמנדי?",
+   "answer": "6 ביוני 1944",
+   "year": 1944,
+   "tags": [
+    "מלחמת העולם השנייה",
+    "צרפת"
+   ],
+   "why": "הנחיתה הגדולה בהיסטוריה פתחה חזית שנייה במערב.",
+   "lures": [
+    "6 ביוני 1943",
+    "8 במאי 1944",
+    "7 בדצמבר 1944"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Normandy_landings"
+  },
+  {
+   "id": "c7-levik",
+   "world": "chabad",
+   "kind": "date",
+   "title": "הסתלקות רבי לוי יצחק",
+   "cue": "מתי והיכן הסתלק רבי לוי יצחק שניאורסון, אביו של הרבי?",
+   "answer": "כ' אב תש\"ד (1944), באלמא אטא",
+   "year": 1944,
+   "tags": [
+    "הרבי"
+   ],
+   "why": "רבה של יקטרינוסלב, שנאסר והוגלה בידי הסובייטים.",
+   "lures": [
+    "ו' תשרי תשכ\"ה (1964), בניו יורק",
+    "כ' אב תרצ\"ט (1939), ביקטרינוסלב",
+    "ב' ניסן תר\"פ (1920), ברוסטוב"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Levi_Yitzchak_Schneerson"
+  },
+  {
+   "id": "h7-ve",
+   "world": "history",
+   "kind": "date",
+   "title": "כניעת גרמניה",
+   "cue": "באיזה תאריך נכנעה גרמניה הנאצית?",
+   "answer": "8 במאי 1945",
+   "year": 1945,
+   "tags": [
+    "מלחמת העולם השנייה",
+    "גרמניה"
+   ],
+   "why": "ששה מיליון יהודים נרצחו בשואה.",
+   "lures": [
+    "8 במאי 1944",
+    "6 באוגוסט 1945",
+    "11 בנובמבר 1945"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Victory_in_Europe_Day"
+  },
+  {
+   "id": "h7-hiroshima",
+   "world": "history",
+   "kind": "date",
+   "title": "הירושימה",
+   "cue": "באיזה תאריך הוטלה פצצת האטום על הירושימה?",
+   "answer": "6 באוגוסט 1945",
+   "year": 1945,
+   "tags": [
+    "מלחמת העולם השנייה",
+    "יפן",
+    "אמריקה"
+   ],
+   "why": "יפן נכנעה כעבור תשעה ימים.",
+   "lures": [
+    "8 במאי 1945",
+    "7 בדצמבר 1945",
+    "6 ביוני 1944"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki"
+  }
+ ]
+}

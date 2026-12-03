@@ -10,7 +10,7 @@ struct MathProbe: View {
     @State private var typed = ""
     @State private var verdict: Bool?
 
-    private let keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "/", "0", "⌫"]
+    private let keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "/"]
 
     var body: some View {
         VStack(spacing: 18) {
@@ -46,11 +46,17 @@ struct MathProbe: View {
                         .buttonStyle(.glass)
                     }
                 }
-                Button { check() } label: {
-                    Text("בדוק").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                HStack(spacing: 10) {
+                    Button { press("⌫") } label: {
+                        Image(systemName: "delete.backward").font(.title3).padding(.vertical, 8).padding(.horizontal, 10)
+                    }
+                    .buttonStyle(.glass)
+                    Button { check() } label: {
+                        Text("בדוק").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .prominent(Gallery.ink, text: Gallery.onInk)
+                    .disabled(typed.isEmpty)
                 }
-                .prominent(Gallery.ink, text: Gallery.onInk)
-                .disabled(typed.isEmpty)
             }
         }
         .environment(\.layoutDirection, .leftToRight)
@@ -63,7 +69,8 @@ struct MathProbe: View {
     private func press(_ key: String) {
         switch key {
         case "⌫": if !typed.isEmpty { typed.removeLast() }
-        case "/": if !typed.isEmpty && !typed.contains("/") { typed.append(key) }
+        case "/": if !typed.isEmpty && !typed.contains("/") && !typed.contains(".") { typed.append(key) }
+        case ".": if !typed.isEmpty && !typed.contains(".") && !typed.contains("/") { typed.append(key) }
         default: if typed.count < 9 { typed.append(key) }
         }
     }

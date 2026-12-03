@@ -8,53 +8,72 @@ struct TodayView: View {
     @State private var studying: StudyPlan?
 
     var body: some View {
-        let due = mind.due()
-        let fresh = mind.fresh(limit: 8)
-        ScrollView {
-            ZStack(alignment: .top) {
-                ArtHeader(image: scheme == .dark ? "art-c4-arrest" : "art-h4-retreat")
-                VStack(alignment: .leading, spacing: 0) {
-                    Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide))
-                        .font(.footnote.weight(.bold))
-                        .padding(.horizontal, 10).padding(.vertical, 4)
-                        .glassEffect(.regular, in: .capsule)
-                        .padding(.top, 70)
-                    Spacer(minLength: 120)
-                    session(due: due.count, fresh: fresh.count) {
-                        studying = StudyPlan(atoms: due + fresh)
-                    }
-                }
-                .padding(.horizontal, 16)
-            }
-
-            VStack(alignment: .leading, spacing: 18) {
-                HStack(alignment: .lastTextBaseline, spacing: 12) {
-                    Text("\(mind.lockedCount)")
-                        .font(Gallery.display(64))
-                        .foregroundStyle(scheme == .dark ? Gallery.ochre : Gallery.ink)
-                        .contentTransition(.numericText())
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("מקובעים לטווח ארוך").foregroundStyle(Gallery.quiet)
-                        Text("תחזית זכירה \(Int((mind.forecast() * 100).rounded()))%").bold()
-                    }
-                    .font(.subheadline)
-                }
-                .padding(.horizontal, 22)
-
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
-                        ForEach(Atom.World.allCases, id: \.self) { world in
-                            WorldTile(world: world, detail: detail(for: world))
-                        }
+        let due = mind.due().count
+        NavigationStack {
+            ScrollView {
+                ZStack(alignment: .top) {
+                    ArtHeader(image: scheme == .dark ? "art-c4-arrest" : "art-h4-retreat")
+                    VStack(alignment: .leading, spacing: 0) {
+                        Text(Date.now, format: .dateTime.weekday(.wide).day().month(.wide))
+                            .font(.footnote.weight(.bold))
+                            .padding(.horizontal, 10).padding(.vertical, 4)
+                            .glassEffect(.regular, in: .capsule)
+                            .padding(.top, 70)
+                        Spacer(minLength: 120)
+                        session(due: due)
                     }
                     .padding(.horizontal, 16)
                 }
+
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack(alignment: .lastTextBaseline, spacing: 12) {
+                        Text("\(mind.lockedCount)")
+                            .font(Gallery.display(64))
+                            .foregroundStyle(scheme == .dark ? Gallery.ochre : Gallery.ink)
+                            .contentTransition(.numericText())
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("מקובעים לטווח ארוך").foregroundStyle(Gallery.quiet)
+                            Text(mind.studiedCount == 0
+                                 ? "מתחילים היום"
+                                 : "תחזית זכירה \(Int((mind.forecast() * 100).rounded()))%").bold()
+                        }
+                        .font(.subheadline)
+                    }
+                    .padding(.horizontal, 22)
+
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 12) {
+                            ForEach(Atom.World.allCases, id: \.self) { world in
+                                NavigationLink(value: world) {
+                                    WorldTile(world: world, detail: detail(for: world))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                    }
+
+                    let dives = mind.units.filter(\.isDeep)
+                    if !dives.isEmpty {
+                        Text("העמקות").font(Gallery.serif(24)).padding(.horizontal, 22).padding(.top, 6)
+                        ForEach(dives) { unit in
+                            NavigationLink(value: unit.id) { DiveRow(unit: unit) }
+                                .buttonStyle(.plain)
+                                .padding(.horizontal, 16)
+                        }
+                    }
+                }
+                .padding(.top, 16)
+                .padding(.bottom, 120)
             }
-            .padding(.top, 16)
-            .padding(.bottom, 120)
+            .ignoresSafeArea(edges: .top)
+            .background(Gallery.paper)
+            .foregroundStyle(Gallery.ink)
+            .navigationDestination(for: Atom.World.self) { WorldView(world: $0) }
+            .navigationDestination(for: String.self) { id in
+                if let unit = mind.units.first(where: { $0.id == id }) { StoryView(unit: unit) }
+            }
         }
-        .ignoresSafeArea(edges: .top)
-        .background(Gallery.paper)
         .fullScreenCover(item: $studying) { plan in
             StudyView(plan: plan)
         }
@@ -67,25 +86,30 @@ struct TodayView: View {
             case 1: pick = mind.atoms.filter { $0.world == .math }
             case 2: pick = mind.atoms.filter { $0.world == .english }
             case 3: pick = mind.due()
+            case 4: pick = mind.atoms.filter { $0.audio != nil }
+            case 5: pick = mind.atoms.filter { $0.image != nil }
             default: pick = mind.fresh(limit: 8)
             }
             studying = StudyPlan(atoms: Array(pick.prefix(8)))
         }
     }
 
-    private func session(due: Int, fresh: Int, start: @escaping () -> Void) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
+    private func session(due: Int) -> some View {
+        let waiting = !mind.plan(minutes: 10).isEmpty
+        return VStack(alignment: .leading, spacing: 6) {
             Text("הסשן של היום").font(.caption.weight(.heavy)).opacity(0.7)
-            Text(due + fresh == 0 ? "הכול מחוזק להיום" : "\(due) זיכרונות לחזק\nו־\(fresh) חדשים")
+            Text(!waiting ? "הכול מחוזק להיום" : (due > 0 ? "\(due) זיכרונות לחזק\nוחומר חדש" : "חומר חדש מחכה לך"))
                 .font(Gallery.serif(28))
                 .lineSpacing(-2)
-            HStack {
+            HStack(spacing: 10) {
                 Spacer()
-                Button("התחל", action: start)
-                    .font(.headline)
+                Button("10 דק׳") { studying = StudyPlan(atoms: mind.plan(minutes: 10)) }
+                    .buttonStyle(.glass)
+                Button("30 דק׳") { studying = StudyPlan(atoms: mind.plan(minutes: 30)) }
                     .prominent(Gallery.red, text: .white)
-                    .disabled(due + fresh == 0)
             }
+            .font(.headline)
+            .disabled(!waiting)
             .padding(.top, 6)
         }
         .foregroundStyle(Gallery.ink)
@@ -106,4 +130,31 @@ struct TodayView: View {
 struct StudyPlan: Identifiable {
     let id = UUID()
     var atoms: [Atom]
+}
+
+/// One deep dive in a list: its picture, its name and whether it was read.
+struct DiveRow: View {
+    var unit: StudyUnit
+    @EnvironmentObject private var mind: Mind
+
+    var body: some View {
+        HStack(spacing: 14) {
+            if let art = unit.art {
+                Image(art).resizable().scaledToFill()
+                    .frame(width: 84, height: 84)
+                    .clipShape(.rect(cornerRadius: 20))
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(unit.title).font(Gallery.serif(20))
+                Text(unit.years).font(.footnote).foregroundStyle(Gallery.quiet)
+                Text(mind.read.contains(unit.id) ? "נקרא · \(unit.atoms.count) פריטים בזיכרון" : "\((unit.story ?? []).count) פרקים · כ־\(max((unit.story ?? []).count, 1)) דקות")
+                    .font(.caption.bold())
+                    .foregroundStyle(Gallery.color(of: unit.world))
+            }
+            Spacer(minLength: 0)
+            Image(systemName: "chevron.backward").foregroundStyle(Gallery.quiet)
+        }
+        .padding(12)
+        .background(Gallery.raised, in: .rect(cornerRadius: 26))
+    }
 }

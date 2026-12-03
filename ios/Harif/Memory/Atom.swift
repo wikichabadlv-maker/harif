@@ -36,6 +36,9 @@ struct Atom: Codable, Identifiable, Equatable {
     /// For a skill rather than a fact: the key of the exercise maker
     /// (see `MathDrill`). The answer is then made fresh at every asking.
     var generator: String?
+    /// An English sentence to be heard rather than read. The cue then asks
+    /// what was said, and the answer is its meaning.
+    var audio: String?
 
     enum World: String, Codable, CaseIterable {
         case history, chabad, english, math
@@ -66,6 +69,7 @@ extension Atom {
         weaklySourced = try box.decodeIfPresent(Bool.self, forKey: .weaklySourced) ?? false
         confusables = try box.decodeIfPresent([String].self, forKey: .confusables) ?? []
         generator = try box.decodeIfPresent(String.self, forKey: .generator)
+        audio = try box.decodeIfPresent(String.self, forKey: .audio)
     }
 }
 

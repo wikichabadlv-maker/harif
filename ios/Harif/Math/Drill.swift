@@ -15,15 +15,26 @@ struct MathProblem: Equatable {
         return mine.0 * theirs.1 == theirs.0 * mine.1
     }
 
+    /// A typed number as a fraction: "12", "3/4" or "2.75".
     private static func value(_ text: String) -> (Int, Int)? {
-        let parts = text.split(separator: "/").map { Int($0) }
+        let parts = text.split(separator: "/", omittingEmptySubsequences: false).map(decimal)
         switch parts.count {
-        case 1: return parts[0].map { ($0, 1) }
+        case 1: return parts[0]
         case 2:
-            guard let top = parts[0], let bottom = parts[1], bottom != 0 else { return nil }
-            return (top, bottom)
+            guard let top = parts[0], let bottom = parts[1], bottom.0 != 0 else { return nil }
+            return (top.0 * bottom.1, top.1 * bottom.0)
         default: return nil
         }
+    }
+
+    private static func decimal(_ text: Substring) -> (Int, Int)? {
+        let pieces = text.split(separator: ".", omittingEmptySubsequences: false)
+        guard pieces.count <= 2, let whole = Int(pieces[0].isEmpty ? "0" : pieces[0]) else { return nil }
+        guard pieces.count == 2 else { return (whole, 1) }
+        guard pieces[1].count <= 4, let part = Int(pieces[1].isEmpty ? "0" : pieces[1]) else { return nil }
+        var scale = 1
+        for _ in 0..<pieces[1].count { scale *= 10 }
+        return (whole * scale + part, scale)
     }
 }
 
@@ -31,6 +42,11 @@ struct MathProblem: Equatable {
 /// (`Atom.generator`), so the memory engine schedules skills like facts.
 /// Keys: "add1", "times:6x7", "pct10" and so on.
 enum MathDrill {
+    /// A number of tenths written as a decimal: 35 is "3.5", 40 is "4".
+    private static func tenths(_ value: Int) -> String {
+        value % 10 == 0 ? "\(value / 10)" : "\(value / 10).\(value % 10)"
+    }
+
     static func problem(for key: String, using rng: inout some RandomNumberGenerator) -> MathProblem {
         func pick(_ range: ClosedRange<Int>) -> Int { Int.random(in: range, using: &rng) }
         func flip() -> Bool { Bool.random(using: &rng) }
@@ -114,6 +130,52 @@ enum MathDrill {
         case "pctWhat":
             let percent = [10, 20, 25, 40, 50, 75][pick(0...5)], whole = pick(1...15) * 20
             return MathProblem(text: "\(whole * percent / 100) הם כמה אחוזים מ־\(whole)?", answer: "\(percent)")
+        case "decAdd":
+            let a = pick(11...95), b = pick(12...89)
+            return MathProblem(text: "\(tenths(a)) + \(tenths(b))", answer: tenths(a + b))
+        case "decSub":
+            let b = pick(12...58), result = pick(6...39)
+            return MathProblem(text: "\(tenths(b + result)) − \(tenths(b))", answer: tenths(result))
+        case "decMul":
+            let a = pick(12...98), by = flip() ? 10 : 100
+            return MathProblem(text: "\(tenths(a)) × \(by)", answer: "\(a * by / 10)")
+        case "half":
+            let a = pick(11...49) * 2 + 1
+            return MathProblem(text: "חצי של \(a)", answer: tenths(a * 5))
+        case "round":
+            let a = pick(1_130...9_870), to = flip() ? 100 : 1_000
+            return MathProblem(text: "עגל את \(a) ל\(to == 100 ? "מאות" : "אלפים")", answer: "\((a + to / 2) / to * to)")
+        case "order":
+            let a = pick(2...9), b = pick(2...9), c = pick(2...9)
+            return flip() ? MathProblem(text: "\(a) + \(b) × \(c)", answer: "\(a + b * c)")
+                          : MathProblem(text: "(\(a) + \(b)) × \(c)", answer: "\((a + b) * c)")
+        case "square":
+            let a = pick(4...15)
+            return MathProblem(text: "\(a)²", answer: "\(a * a)")
+        case "average":
+            let mean = pick(6...40), spread = pick(1...5)
+            return MathProblem(text: "הממוצע של \(mean - spread), \(mean) ו־\(mean + spread)", answer: "\(mean)")
+        case "average2":
+            let mean = pick(14...60), low = pick(1...6), high = pick(1...6)
+            return MathProblem(text: "הממוצע של \(mean - low - high), \(mean + low) ו־\(mean + high)", answer: "\(mean)")
+        case "unitPrice":
+            let count = pick(3...8), price = pick(4...15)
+            return MathProblem(text: "\(count) ב־\(count * price) ₪. כמה עולה אחד?", answer: "\(price)")
+        case "scale":
+            let price = pick(3...15), have = pick(2...5), want = pick(6...9)
+            return MathProblem(text: "\(have) עולים \(have * price) ₪. כמה עולים \(want)?", answer: "\(want * price)")
+        case "vat":
+            let a = pick(1...12) * 50
+            return MathProblem(text: "\(a) ₪ ועוד מע״מ 18%", answer: "\(a + a * 18 / 100)")
+        case "tip":
+            let a = pick(4...30) * 10
+            return MathProblem(text: "טיפ של 15% על \(a) ₪", answer: tenths(a * 15 / 10))
+        case "minutes":
+            let hours = pick(1...3), minutes = pick(1...11) * 5, more = pick(3...11) * 5
+            return MathProblem(text: "\(hours):\(minutes < 10 ? "0" : "")\(minutes) שעות ועוד \(more) דקות. כמה דקות בסך הכול?", answer: "\(hours * 60 + minutes + more)")
+        case "pctUp":
+            let percent = [10, 20, 25, 50][pick(0...3)], a = pick(2...20) * 20
+            return MathProblem(text: "\(a) עלה ב־\(percent)%. כמה עכשיו?", answer: "\(a + a * percent / 100)")
         default:
             let a = pick(2...9), b = pick(2...9)
             return MathProblem(text: "\(a) + \(b)", answer: "\(a + b)")

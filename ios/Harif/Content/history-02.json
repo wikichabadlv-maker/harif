@@ -1,0 +1,470 @@
+{
+ "unit": 2,
+ "title": "ימי הביניים",
+ "years": "500 עד 1450",
+ "atoms": [
+  {
+   "id": "h2-hijra",
+   "world": "history",
+   "kind": "date",
+   "title": "ההג'רה",
+   "cue": "באיזו שנה היגר מוחמד ממכה למדינה, תחילת הלוח המוסלמי?",
+   "answer": "622",
+   "year": 622,
+   "tags": [
+    "אסלאם",
+    "cause:h2-jerusalem638"
+   ],
+   "why": "בתוך מאה שנה שלט האסלאם מספרד ועד הודו.",
+   "lures": [
+    "616",
+    "631",
+    "607"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hijrah"
+  },
+  {
+   "id": "h2-jerusalem638",
+   "world": "history",
+   "kind": "date",
+   "title": "הכיבוש המוסלמי של ירושלים",
+   "cue": "באיזו שנה כבשו המוסלמים את ירושלים מידי הביזנטים?",
+   "answer": "638",
+   "year": 638,
+   "tags": [
+    "אסלאם",
+    "ירושלים"
+   ],
+   "why": "הח'ליף עומר; ליהודים הותר לחזור לעיר אחרי מאות שנים.",
+   "lures": [
+    "632",
+    "647",
+    "623"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(636–637)"
+  },
+  {
+   "id": "h2-tours",
+   "world": "history",
+   "kind": "date",
+   "title": "קרב טור",
+   "cue": "באיזו שנה עצר שארל מרטל את הצבא המוסלמי בקרב טור (פואטייה)?",
+   "answer": "732",
+   "year": 732,
+   "tags": [
+    "אסלאם",
+    "צרפת"
+   ],
+   "why": "גבול ההתפשטות המוסלמית במערב אירופה.",
+   "lures": [
+    "726",
+    "741",
+    "717"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Tours"
+  },
+  {
+   "id": "h2-charlemagne",
+   "world": "history",
+   "kind": "date",
+   "title": "הכתרת קרל הגדול",
+   "cue": "באיזו שנה הוכתר קרל הגדול לקיסר בידי האפיפיור?",
+   "answer": "800",
+   "year": 800,
+   "tags": [
+    "צרפת",
+    "גרמניה"
+   ],
+   "why": "ביום חג המולד ברומא; ניסיון להחיות את קיסרות המערב.",
+   "lures": [
+    "794",
+    "809",
+    "785"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Charlemagne"
+  },
+  {
+   "id": "h2-saadia",
+   "world": "history",
+   "kind": "date",
+   "title": "רב סעדיה גאון",
+   "cue": "באיזו שנה נפטר רב סעדיה גאון?",
+   "answer": "942",
+   "year": 942,
+   "tags": [
+    "בבל",
+    "תורה"
+   ],
+   "why": "ראש ישיבת סורא; נאבק בקראים וכתב את 'אמונות ודעות'.",
+   "lures": [
+    "936",
+    "951",
+    "927"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Saadia_Gaon"
+  },
+  {
+   "id": "h2-rashi",
+   "world": "history",
+   "kind": "date",
+   "title": "הולדת רש\"י",
+   "cue": "באיזו שנה נולד רש\"י?",
+   "answer": "1040",
+   "year": 1040,
+   "tags": [
+    "צרפת",
+    "תורה"
+   ],
+   "why": "רבי שלמה יצחקי מטרואה; נפטר ב־1105.",
+   "lures": [
+    "1135",
+    "1105",
+    "940"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rashi"
+  },
+  {
+   "id": "h2-hastings",
+   "world": "history",
+   "kind": "date",
+   "title": "הכיבוש הנורמני",
+   "cue": "באיזו שנה כבש ויליאם הכובש את אנגליה בקרב הייסטינגס?",
+   "answer": "1066",
+   "year": 1066,
+   "tags": [
+    "בריטניה"
+   ],
+   "why": "הפלישה המוצלחת האחרונה לאנגליה; שינתה את שפתה ואת שלטונה.",
+   "lures": [
+    "1060",
+    "1075",
+    "1051"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Hastings"
+  },
+  {
+   "id": "h2-tatnu",
+   "world": "history",
+   "kind": "date",
+   "title": "גזירות תתנ\"ו",
+   "cue": "באיזו שנה נטבחו קהילות הריין (שפייר, וורמס ומגנצא) בידי הצלבנים?",
+   "answer": "1096",
+   "year": 1096,
+   "tags": [
+    "גרמניה",
+    "יהודים",
+    "מסעי הצלב"
+   ],
+   "why": "בדרכם למזרח פגעו ההמונים בקהילות אשכנז; רבים מתו על קידוש השם.",
+   "lures": [
+    "1090",
+    "1105",
+    "1081"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Rhineland_massacres"
+  },
+  {
+   "id": "h2-crusade",
+   "world": "history",
+   "kind": "date",
+   "title": "הצלבנים כובשים את ירושלים",
+   "cue": "באיזו שנה כבשו הצלבנים את ירושלים?",
+   "answer": "1099",
+   "year": 1099,
+   "tags": [
+    "מסעי הצלב",
+    "ירושלים",
+    "cause:h2-saladin"
+   ],
+   "why": "סוף מסע הצלב הראשון; יהודי העיר ומוסלמיה נטבחו.",
+   "lures": [
+    "1088",
+    "1106",
+    "1119"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099)"
+  },
+  {
+   "id": "h2-saladin",
+   "world": "history",
+   "kind": "date",
+   "title": "צלאח א־דין בירושלים",
+   "cue": "באיזו שנה כבש צלאח א־דין את ירושלים מהצלבנים?",
+   "answer": "1187",
+   "year": 1187,
+   "tags": [
+    "מסעי הצלב",
+    "ירושלים",
+    "אסלאם"
+   ],
+   "why": "אחרי קרב קרני חיטין.",
+   "lures": [
+    "1176",
+    "1194",
+    "1207"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1187)"
+  },
+  {
+   "id": "h2-rambam",
+   "world": "history",
+   "kind": "date",
+   "title": "פטירת הרמב\"ם",
+   "cue": "באיזו שנה נפטר הרמב\"ם?",
+   "answer": "1204",
+   "year": 1204,
+   "tags": [
+    "מצרים",
+    "תורה"
+   ],
+   "why": "נולד בקורדובה, חי במצרים; 'משנה תורה' ו'מורה נבוכים'.",
+   "lures": [
+    "1105",
+    "1270",
+    "1135"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maimonides"
+  },
+  {
+   "id": "h2-magna",
+   "world": "history",
+   "kind": "date",
+   "title": "המגנה כרטה",
+   "cue": "באיזו שנה נאלץ המלך ג'ון לחתום על המגנה כרטה?",
+   "answer": "1215",
+   "year": 1215,
+   "tags": [
+    "בריטניה",
+    "רעיונות"
+   ],
+   "why": "גם המלך כפוף לחוק: אבן יסוד לשלטון מוגבל.",
+   "lures": [
+    "1204",
+    "1222",
+    "1235"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Magna_Carta"
+  },
+  {
+   "id": "h2-genghis",
+   "world": "history",
+   "kind": "date",
+   "title": "מות ג'ינגיס חאן",
+   "cue": "באיזו שנה מת ג'ינגיס חאן?",
+   "answer": "1227",
+   "year": 1227,
+   "tags": [
+    "מונגולים",
+    "cause:h2-baghdad"
+   ],
+   "why": "הקים את האימפריה היבשתית הרצופה הגדולה בהיסטוריה.",
+   "lures": [
+    "1216",
+    "1234",
+    "1247"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Genghis_Khan"
+  },
+  {
+   "id": "h2-talmud-burn",
+   "world": "history",
+   "kind": "date",
+   "title": "שריפת התלמוד בפריז",
+   "cue": "באיזו שנה נשרפו בפריז עשרות קרונות של כתבי יד של התלמוד?",
+   "answer": "1242",
+   "year": 1242,
+   "tags": [
+    "צרפת",
+    "יהודים"
+   ],
+   "why": "אחרי 'משפט התלמוד' ב־1240.",
+   "lures": [
+    "1236",
+    "1251",
+    "1227"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Disputation_of_Paris"
+  },
+  {
+   "id": "h2-baghdad",
+   "world": "history",
+   "kind": "date",
+   "title": "חורבן בגדאד",
+   "cue": "באיזו שנה החריבו המונגולים את בגדאד?",
+   "answer": "1258",
+   "year": 1258,
+   "tags": [
+    "מונגולים",
+    "אסלאם"
+   ],
+   "why": "סוף הח'ליפות העבאסית ותור הזהב של האסלאם.",
+   "lures": [
+    "1252",
+    "1267",
+    "1243"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Baghdad"
+  },
+  {
+   "id": "h2-ramban",
+   "world": "history",
+   "kind": "date",
+   "title": "ויכוח ברצלונה",
+   "cue": "באיזו שנה התווכח הרמב\"ן עם המומר פבלו כריסטיאני בברצלונה?",
+   "answer": "1263",
+   "year": 1263,
+   "tags": [
+    "ספרד",
+    "יהודים",
+    "תורה"
+   ],
+   "why": "הרמב\"ן ניצח, נאלץ לגלות, ועלה לארץ ישראל.",
+   "lures": [
+    "1252",
+    "1270",
+    "1283"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Disputation_of_Barcelona"
+  },
+  {
+   "id": "h2-england",
+   "world": "history",
+   "kind": "date",
+   "title": "גירוש אנגליה",
+   "cue": "באיזו שנה גורשו היהודים מאנגליה?",
+   "answer": "1290",
+   "year": 1290,
+   "tags": [
+    "בריטניה",
+    "יהודים",
+    "גירושים"
+   ],
+   "why": "אדוארד הראשון; יהודים לא הורשו לחזור עד 1656.",
+   "lures": [
+    "1284",
+    "1299",
+    "1275"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Edict_of_Expulsion"
+  },
+  {
+   "id": "h2-france",
+   "world": "history",
+   "kind": "date",
+   "title": "גירוש צרפת",
+   "cue": "באיזו שנה גירש פיליפ היפה את יהודי צרפת?",
+   "answer": "1306",
+   "year": 1306,
+   "tags": [
+    "צרפת",
+    "יהודים",
+    "גירושים"
+   ],
+   "why": "רכושם הוחרם לאוצר המלך.",
+   "lures": [
+    "1300",
+    "1315",
+    "1291"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Great_Exile_of_1306"
+  },
+  {
+   "id": "h2-100",
+   "world": "history",
+   "kind": "date",
+   "title": "מלחמת מאה השנים",
+   "cue": "באיזו שנה פרצה מלחמת מאה השנים בין אנגליה לצרפת?",
+   "answer": "1337",
+   "year": 1337,
+   "tags": [
+    "צרפת",
+    "בריטניה"
+   ],
+   "why": "נמשכה, בהפסקות, עד 1453.",
+   "lures": [
+    "1326",
+    "1344",
+    "1357"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hundred_Years'_War"
+  },
+  {
+   "id": "h2-plague",
+   "world": "history",
+   "kind": "date",
+   "title": "המוות השחור",
+   "cue": "באיזו שנה הגיע המוות השחור לשיאו באירופה?",
+   "answer": "1348",
+   "year": 1348,
+   "tags": [
+    "אירופה",
+    "יהודים"
+   ],
+   "why": "בין שליש לחצי מתושבי אירופה מתו; היהודים הואשמו בהרעלת בארות וקהילות רבות הושמדו.",
+   "lures": [
+    "1342",
+    "1357",
+    "1333"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Black_Death"
+  },
+  {
+   "id": "h2-joan",
+   "world": "history",
+   "kind": "date",
+   "title": "ז'אן ד'ארק",
+   "cue": "באיזו שנה הועלתה ז'אן ד'ארק על המוקד?",
+   "answer": "1431",
+   "year": 1431,
+   "tags": [
+    "צרפת"
+   ],
+   "why": "נערה כפרית שהובילה את צבא צרפת; הייתה בת 19.",
+   "lures": [
+    "1420",
+    "1438",
+    "1451"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Joan_of_Arc"
+  },
+  {
+   "id": "h2-constantinople",
+   "world": "history",
+   "kind": "date",
+   "title": "נפילת קונסטנטינופול",
+   "cue": "באיזו שנה כבשו העות'מאנים את קונסטנטינופול?",
+   "answer": "1453",
+   "year": 1453,
+   "tags": [
+    "האימפריה העות'מאנית"
+   ],
+   "why": "סוף האימפריה הביזנטית אחרי יותר מאלף שנה.",
+   "lures": [
+    "1442",
+    "1460",
+    "1473"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+  },
+  {
+   "id": "h2-gutenberg",
+   "world": "history",
+   "kind": "date",
+   "title": "הדפוס של גוטנברג",
+   "cue": "בערך מתי הדפיס גוטנברג את התנ\"ך שלו, הספר המודפס הגדול הראשון באירופה?",
+   "answer": "1455",
+   "year": 1455,
+   "tags": [
+    "המצאות",
+    "גרמניה"
+   ],
+   "why": "ספר שהעתקתו נמשכה שנים הודפס במאות עותקים.",
+   "lures": [
+    "1444",
+    "1462",
+    "1475"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
+  }
+ ]
+}

@@ -1,0 +1,564 @@
+{
+ "unit": 3,
+ "title": "העולם נפתח",
+ "years": "1450 עד 1760",
+ "atoms": [
+  {
+   "id": "h3-spain",
+   "world": "history",
+   "kind": "date",
+   "title": "גירוש ספרד",
+   "cue": "באיזו שנה גורשו היהודים מספרד?",
+   "answer": "1492",
+   "year": 1492,
+   "tags": [
+    "ספרד",
+    "יהודים",
+    "גירושים",
+    "cause:h3-portugal"
+   ],
+   "why": "צו אלהמברה של פרדיננד ואיזבלה; המגורשים התפזרו לפורטוגל, לצפון אפריקה ולאימפריה העות'מאנית.",
+   "lures": [
+    "1486",
+    "1501",
+    "1477"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Alhambra_Decree"
+  },
+  {
+   "id": "h3-columbus",
+   "world": "history",
+   "kind": "date",
+   "title": "קולומבוס מגיע לאמריקה",
+   "cue": "באיזו שנה הגיע קולומבוס לאמריקה?",
+   "answer": "1492",
+   "year": 1492,
+   "tags": [
+    "ספרד",
+    "אמריקה",
+    "גילויים"
+   ],
+   "why": "חיפש דרך להודו ומצא יבשת; הפליג ימים ספורים אחרי מועד הגירוש.",
+   "lures": [
+    "1486",
+    "1501",
+    "1477"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"
+  },
+  {
+   "id": "h3-portugal",
+   "world": "history",
+   "kind": "date",
+   "title": "גזירת השמד בפורטוגל",
+   "cue": "באיזו שנה נכפתה הטבילה על יהודי פורטוגל?",
+   "answer": "1497",
+   "year": 1497,
+   "tags": [
+    "יהודים",
+    "גירושים"
+   ],
+   "why": "במקום לגרש, המלך מנואל הטביל בכוח; מכאן האנוסים של פורטוגל.",
+   "lures": [
+    "1486",
+    "1504",
+    "1517"
+   ],
+   "source": "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Portugal"
+  },
+  {
+   "id": "h3-dagama",
+   "world": "history",
+   "kind": "date",
+   "title": "ואסקו דה גמה בהודו",
+   "cue": "באיזו שנה הגיע ואסקו דה גמה להודו בדרך הים?",
+   "answer": "1498",
+   "year": 1498,
+   "tags": [
+    "גילויים"
+   ],
+   "why": "סביב אפריקה; סחר התבלינים עבר לידי אירופה.",
+   "lures": [
+    "1492",
+    "1507",
+    "1483"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Vasco_da_Gama"
+  },
+  {
+   "id": "h3-ottoman",
+   "world": "history",
+   "kind": "date",
+   "title": "העות'מאנים כובשים את ארץ ישראל",
+   "cue": "באיזו שנה כבשו העות'מאנים את ארץ ישראל מידי הממלוכים?",
+   "answer": "1516",
+   "year": 1516,
+   "tags": [
+    "האימפריה העות'מאנית",
+    "ארץ ישראל"
+   ],
+   "why": "שלטו בה 400 שנה, עד 1917.",
+   "lures": [
+    "1510",
+    "1525",
+    "1501"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ottoman–Mamluk_War_(1516–1517)"
+  },
+  {
+   "id": "h3-luther",
+   "world": "history",
+   "kind": "date",
+   "title": "התזות של לותר",
+   "cue": "באיזו שנה פרסם מרטין לותר את 95 התזות?",
+   "answer": "1517",
+   "year": 1517,
+   "tags": [
+    "גרמניה",
+    "רעיונות",
+    "cause:h3-30"
+   ],
+   "why": "תחילת הרפורמציה; הנצרות המערבית נחצתה לקתולים ולפרוטסטנטים.",
+   "lures": [
+    "1506",
+    "1524",
+    "1537"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Ninety-five_Theses"
+  },
+  {
+   "id": "h3-magellan",
+   "world": "history",
+   "kind": "date",
+   "title": "המסע של מגלן",
+   "cue": "באיזו שנה הושלמה ההקפה הראשונה של כדור הארץ, במשלחת מגלן?",
+   "answer": "1522",
+   "year": 1522,
+   "tags": [
+    "גילויים",
+    "ספרד"
+   ],
+   "why": "מגלן עצמו נהרג בדרך; ספינה אחת מחמש חזרה.",
+   "lures": [
+    "1516",
+    "1531",
+    "1507"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Magellan_expedition"
+  },
+  {
+   "id": "h3-copernicus",
+   "world": "history",
+   "kind": "date",
+   "title": "קופרניקוס",
+   "cue": "באיזו שנה פרסם קופרניקוס את ספרו שלפיו כדור הארץ סובב את השמש?",
+   "answer": "1543",
+   "year": 1543,
+   "tags": [
+    "רעיונות"
+   ],
+   "why": "ראה אותו מודפס ביום מותו.",
+   "lures": [
+    "1532",
+    "1550",
+    "1563"
+   ],
+   "source": "https://en.wikipedia.org/wiki/De_revolutionibus_orbium_coelestium"
+  },
+  {
+   "id": "h3-shulchan",
+   "world": "history",
+   "kind": "date",
+   "title": "השולחן ערוך",
+   "cue": "באיזו שנה נדפס השולחן ערוך לראשונה?",
+   "answer": "1565",
+   "year": 1565,
+   "tags": [
+    "תורה",
+    "ארץ ישראל"
+   ],
+   "why": "רבי יוסף קארו כתבו בצפת; נדפס בוונציה.",
+   "lures": [
+    "1554",
+    "1572",
+    "1585"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shulchan_Aruch"
+  },
+  {
+   "id": "h3-arizal",
+   "world": "history",
+   "kind": "date",
+   "title": "פטירת האריז\"ל",
+   "cue": "באיזו שנה נפטר האריז\"ל בצפת?",
+   "answer": "1572",
+   "year": 1572,
+   "tags": [
+    "תורה",
+    "ארץ ישראל",
+    "חסידות"
+   ],
+   "why": "לימד בצפת כשנתיים בלבד; קבלתו נפוצה בידי רבי חיים ויטאל.",
+   "lures": [
+    "1566",
+    "1581",
+    "1557"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Isaac_Luria"
+  },
+  {
+   "id": "h3-armada",
+   "world": "history",
+   "kind": "date",
+   "title": "הארמדה הספרדית",
+   "cue": "באיזו שנה הובסה הארמדה הספרדית מול אנגליה?",
+   "answer": "1588",
+   "year": 1588,
+   "tags": [
+    "ספרד",
+    "בריטניה"
+   ],
+   "why": "תחילת שקיעתה של ספרד ועלייתה של אנגליה כמעצמה ימית.",
+   "lures": [
+    "1582",
+    "1597",
+    "1573"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Spanish_Armada"
+  },
+  {
+   "id": "h3-maharal",
+   "world": "history",
+   "kind": "date",
+   "title": "פטירת המהר\"ל",
+   "cue": "באיזו שנה נפטר המהר\"ל מפראג?",
+   "answer": "1609",
+   "year": 1609,
+   "tags": [
+    "תורה"
+   ],
+   "why": "מאבות אבותיו של אדמו\"ר הזקן לפי מסורת חב\"ד.",
+   "lures": [
+    "1598",
+    "1616",
+    "1629"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Judah_Loew_ben_Bezalel"
+  },
+  {
+   "id": "h3-galileo",
+   "world": "history",
+   "kind": "date",
+   "title": "הטלסקופ של גלילאו",
+   "cue": "באיזו שנה כיוון גלילאו טלסקופ לשמיים וגילה את ירחי צדק?",
+   "answer": "1610",
+   "year": 1610,
+   "tags": [
+    "רעיונות"
+   ],
+   "why": "ב־1633 אילצה אותו האינקוויזיציה לחזור בו.",
+   "lures": [
+    "1604",
+    "1619",
+    "1595"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+   "id": "h3-30",
+   "world": "history",
+   "kind": "date",
+   "title": "מלחמת שלושים השנים",
+   "cue": "באיזו שנה פרצה מלחמת שלושים השנים?",
+   "answer": "1618",
+   "year": 1618,
+   "tags": [
+    "גרמניה",
+    "cause:h3-westphalia"
+   ],
+   "why": "מלחמת דת שהחריבה את גרמניה.",
+   "lures": [
+    "1612",
+    "1627",
+    "1603"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Thirty_Years'_War"
+  },
+  {
+   "id": "h3-mayflower",
+   "world": "history",
+   "kind": "date",
+   "title": "המייפלאואר",
+   "cue": "באיזו שנה הגיעה המייפלאואר לאמריקה?",
+   "answer": "1620",
+   "year": 1620,
+   "tags": [
+    "אמריקה",
+    "בריטניה"
+   ],
+   "why": "פוריטנים שחיפשו חופש דת ייסדו את פלימות'.",
+   "lures": [
+    "1614",
+    "1629",
+    "1605"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mayflower"
+  },
+  {
+   "id": "h3-westphalia",
+   "world": "history",
+   "kind": "date",
+   "title": "שלום וסטפליה",
+   "cue": "באיזו שנה נחתם שלום וסטפליה?",
+   "answer": "1648",
+   "year": 1648,
+   "tags": [
+    "גרמניה",
+    "רעיונות"
+   ],
+   "why": "סיים את מלחמת שלושים השנים וקבע את עקרון ריבונות המדינה.",
+   "lures": [
+    "1642",
+    "1657",
+    "1633"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Peace_of_Westphalia"
+  },
+  {
+   "id": "h3-tach",
+   "world": "history",
+   "kind": "date",
+   "title": "גזירות ת\"ח ות\"ט",
+   "cue": "באיזו שנה פרצו פרעות חמלניצקי ביהודי אוקראינה?",
+   "answer": "1648",
+   "year": 1648,
+   "tags": [
+    "יהודים",
+    "פולין",
+    "cause:h3-shabtai"
+   ],
+   "why": "עשרות אלפים נהרגו ומאות קהילות חרבו.",
+   "lures": [
+    "1642",
+    "1657",
+    "1633"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Khmelnytsky_Uprising"
+  },
+  {
+   "id": "h3-charles",
+   "world": "history",
+   "kind": "date",
+   "title": "הוצאת צ'רלס הראשון להורג",
+   "cue": "באיזו שנה הוצא להורג מלך אנגליה צ'רלס הראשון?",
+   "answer": "1649",
+   "year": 1649,
+   "tags": [
+    "בריטניה"
+   ],
+   "why": "הפרלמנט בראשות קרומוול ניצח במלחמת האזרחים.",
+   "lures": [
+    "1638",
+    "1656",
+    "1669"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Execution_of_Charles_I"
+  },
+  {
+   "id": "h3-return",
+   "world": "history",
+   "kind": "date",
+   "title": "שיבת היהודים לאנגליה",
+   "cue": "באיזו שנה הותר ליהודים לשוב לאנגליה?",
+   "answer": "1656",
+   "year": 1656,
+   "tags": [
+    "בריטניה",
+    "יהודים"
+   ],
+   "why": "מנשה בן ישראל שכנע את קרומוול.",
+   "lures": [
+    "1650",
+    "1665",
+    "1641"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Resettlement_of_the_Jews_in_England"
+  },
+  {
+   "id": "h3-shabtai",
+   "world": "history",
+   "kind": "date",
+   "title": "התאסלמות שבתי צבי",
+   "cue": "באיזו שנה התאסלם משיח השקר שבתי צבי?",
+   "answer": "1666",
+   "year": 1666,
+   "tags": [
+    "יהודים",
+    "האימפריה העות'מאנית"
+   ],
+   "why": "ההתלהבות שסחפה את העולם היהודי הפכה למשבר עמוק.",
+   "lures": [
+    "1660",
+    "1675",
+    "1651"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sabbatai_Zevi"
+  },
+  {
+   "id": "h3-newton",
+   "world": "history",
+   "kind": "date",
+   "title": "'העקרונות' של ניוטון",
+   "cue": "באיזו שנה פרסם ניוטון את 'העקרונות המתמטיים', עם חוקי התנועה והכבידה?",
+   "answer": "1687",
+   "year": 1687,
+   "tags": [
+    "רעיונות",
+    "בריטניה"
+   ],
+   "why": "אותו חוק מפיל תפוח ומחזיק את הירח במסלולו.",
+   "lures": [
+    "1676",
+    "1694",
+    "1707"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Philosophiæ_Naturalis_Principia_Mathematica"
+  },
+  {
+   "id": "h3-glorious",
+   "world": "history",
+   "kind": "date",
+   "title": "המהפכה המהוללת",
+   "cue": "באיזו שנה הודח ג'יימס השני ב'מהפכה המהוללת'?",
+   "answer": "1688",
+   "year": 1688,
+   "tags": [
+    "בריטניה",
+    "רעיונות"
+   ],
+   "why": "הפרלמנט גבר על המלך כמעט בלי שפיכות דמים.",
+   "lures": [
+    "1682",
+    "1697",
+    "1673"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Glorious_Revolution"
+  },
+  {
+   "id": "c3-besht-born",
+   "world": "chabad",
+   "kind": "date",
+   "title": "הולדת הבעל שם טוב",
+   "cue": "באיזה תאריך, לפי המסורת, נולד הבעל שם טוב?",
+   "answer": "ח\"י אלול תנ\"ח (1698)",
+   "year": 1698,
+   "tags": [
+    "חסידות"
+   ],
+   "why": "ח\"י אלול, שבו נולד כעבור 47 שנה גם אדמו\"ר הזקן.",
+   "lures": [
+    "י\"ט כסלו תנ\"ח (1698)",
+    "ח\"י אלול תק\"ה (1745)",
+    "ח\"י אלול תצ\"ד (1734)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Baal_Shem_Tov"
+  },
+  {
+   "id": "h3-petersburg",
+   "world": "history",
+   "kind": "date",
+   "title": "ייסוד פטרבורג",
+   "cue": "באיזו שנה ייסד פטר הגדול את סנקט פטרבורג?",
+   "answer": "1703",
+   "year": 1703,
+   "tags": [
+    "רוסיה"
+   ],
+   "why": "'חלון לאירופה' שנבנה על ביצות.",
+   "lures": [
+    "1692",
+    "1710",
+    "1723"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Saint_Petersburg"
+  },
+  {
+   "id": "h3-louis14",
+   "world": "history",
+   "kind": "date",
+   "title": "מות לואי ה־14",
+   "cue": "באיזו שנה מת לואי ה־14, 'מלך השמש'?",
+   "answer": "1715",
+   "year": 1715,
+   "tags": [
+    "צרפת"
+   ],
+   "why": "מלך 72 שנה ובנה את ורסאי.",
+   "lures": [
+    "1704",
+    "1722",
+    "1735"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Louis_XIV"
+  },
+  {
+   "id": "c3-besht-revealed",
+   "world": "chabad",
+   "kind": "date",
+   "title": "התגלות הבעל שם טוב",
+   "cue": "באיזו שנה, לפי המסורת, התגלה הבעל שם טוב?",
+   "answer": "1734 (תצ\"ד)",
+   "year": 1734,
+   "tags": [
+    "חסידות"
+   ],
+   "why": "ביום הולדתו ה־36, ח\"י אלול תצ\"ד.",
+   "lures": [
+    "1698 (תנ\"ח)",
+    "1745 (תק\"ה)",
+    "1760 (תק\"ך)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Baal_Shem_Tov"
+  },
+  {
+   "id": "c3-alter-born",
+   "world": "chabad",
+   "kind": "date",
+   "title": "הולדת אדמו\"ר הזקן",
+   "cue": "באיזה תאריך נולד אדמו\"ר הזקן?",
+   "answer": "ח\"י אלול תק\"ה (1745)",
+   "year": 1745,
+   "tags": [
+    "אדמו\"ר הזקן",
+    "חסידות"
+   ],
+   "why": "בליאזנא.",
+   "lures": [
+    "ח\"י אלול תנ\"ח (1698)",
+    "י\"ט כסלו תק\"ה (1745)",
+    "ט' כסלו תקל\"ד (1773)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shneur_Zalman_of_Liadi"
+  },
+  {
+   "id": "h3-7years",
+   "world": "history",
+   "kind": "date",
+   "title": "מלחמת שבע השנים",
+   "cue": "באיזו שנה פרצה מלחמת שבע השנים?",
+   "answer": "1756",
+   "year": 1756,
+   "tags": [
+    "בריטניה",
+    "צרפת"
+   ],
+   "why": "מלחמה בארבע יבשות; בריטניה יצאה ממנה שליטת צפון אמריקה והודו.",
+   "lures": [
+    "1750",
+    "1765",
+    "1741"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Seven_Years'_War"
+  }
+ ]
+}

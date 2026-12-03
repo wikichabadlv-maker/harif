@@ -21,7 +21,7 @@ struct PlaceProbe: View {
                     HStack {
                         Text(anchors[gap].title ?? anchors[gap].answer).font(.callout.weight(.semibold))
                         Spacer()
-                        Text(String(anchors[gap].year ?? 0)).font(Gallery.serif(17))
+                        Text((anchors[gap].year ?? 0).yearLabel).font(Gallery.serif(17))
                     }
                     .padding(.horizontal, 16).padding(.vertical, 12)
                     .background(Gallery.raised, in: .rect(cornerRadius: 16))
@@ -60,7 +60,7 @@ struct PlaceProbe: View {
         HStack {
             Text(text).font(.callout.bold())
             Spacer()
-            if let year { Text(String(year)).font(Gallery.serif(17)) }
+            if let year { Text(year.yearLabel).font(Gallery.serif(17)) }
         }
         .foregroundStyle(.white)
         .padding(.horizontal, 16).padding(.vertical, 12)

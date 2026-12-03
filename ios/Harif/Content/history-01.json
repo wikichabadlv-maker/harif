@@ -1,0 +1,509 @@
+{
+ "unit": 1,
+ "title": "העולם העתיק",
+ "years": "עד שנת 500",
+ "atoms": [
+  {
+   "id": "h1-pyramid",
+   "world": "history",
+   "kind": "date",
+   "title": "הפירמידה הגדולה בגיזה",
+   "cue": "בערך מתי נבנתה הפירמידה הגדולה בגיזה?",
+   "answer": "בערך 2560 לפנה״ס",
+   "year": -2560,
+   "tags": [
+    "מצרים"
+   ],
+   "why": "קברו של פרעה ח'ופו; במשך כמעט 4,000 שנה המבנה הגבוה בעולם.",
+   "lures": [
+    "בערך 1250 לפנה״ס",
+    "בערך 4000 לפנה״ס",
+    "בערך 600 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+  },
+  {
+   "id": "h1-hammurabi",
+   "world": "history",
+   "kind": "date",
+   "title": "חוקי חמורבי",
+   "cue": "בערך מתי חוקק חמורבי מלך בבל את קובץ החוקים שלו?",
+   "answer": "בערך 1750 לפנה״ס",
+   "year": -1754,
+   "tags": [
+    "מסופוטמיה"
+   ],
+   "why": "אחד מקובצי החוקים הכתובים הקדומים, חקוק על אבן: 'עין תחת עין'.",
+   "lures": [
+    "בערך 3000 לפנה״ס",
+    "בערך 900 לפנה״ס",
+    "בערך 500 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+  },
+  {
+   "id": "h1-david",
+   "world": "history",
+   "kind": "date",
+   "title": "דוד מולך בירושלים",
+   "cue": "בערך מתי מלך דוד בירושלים?",
+   "answer": "בערך 1000 לפנה״ס",
+   "year": -1000,
+   "tags": [
+    "ישראל",
+    "ירושלים"
+   ],
+   "why": "לפי המקובל במחקר, סביב שנת 1000 לפנה״ס; ירושלים נעשית בירת הממלכה.",
+   "lures": [
+    "בערך 1500 לפנה״ס",
+    "בערך 700 לפנה״ס",
+    "בערך 2000 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/David"
+  },
+  {
+   "id": "h1-samaria",
+   "world": "history",
+   "kind": "date",
+   "title": "גלות עשרת השבטים",
+   "cue": "באיזו שנה כבשה אשור את שומרון והגלתה את ממלכת ישראל?",
+   "answer": "722 לפנה״ס",
+   "year": -722,
+   "tags": [
+    "ישראל",
+    "אשור",
+    "cause:h1-churban1"
+   ],
+   "why": "ממלכת הצפון נעלמה; יהודה נשארה לבדה מול המעצמות.",
+   "lures": [
+    "762 לפנה״ס",
+    "662 לפנה״ס",
+    "832 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Assyrian_captivity"
+  },
+  {
+   "id": "h1-churban1",
+   "world": "history",
+   "kind": "date",
+   "title": "חורבן בית ראשון",
+   "cue": "באיזו שנה, לפי המניין המקובל במחקר, חרב בית המקדש הראשון?",
+   "answer": "586 לפנה״ס",
+   "year": -586,
+   "tags": [
+    "ישראל",
+    "בבל",
+    "ירושלים",
+    "cause:h1-cyrus"
+   ],
+   "why": "נבוכדנצר מלך בבל שרף את המקדש והגלה את יהודה. (לפי סדר עולם: 422 לפנה״ס.)",
+   "lures": [
+    "626 לפנה״ס",
+    "526 לפנה״ס",
+    "696 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(587_BC)"
+  },
+  {
+   "id": "h1-confucius",
+   "world": "history",
+   "kind": "date",
+   "title": "קונפוציוס",
+   "cue": "באיזו שנה נולד קונפוציוס?",
+   "answer": "551 לפנה״ס",
+   "year": -551,
+   "tags": [
+    "סין",
+    "רעיונות"
+   ],
+   "why": "תורתו על סדר, כבוד ומשפחה עיצבה את סין במשך אלפיים וחמש מאות שנה.",
+   "lures": [
+    "591 לפנה״ס",
+    "491 לפנה״ס",
+    "661 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Confucius"
+  },
+  {
+   "id": "h1-cyrus",
+   "world": "history",
+   "kind": "date",
+   "title": "הצהרת כורש",
+   "cue": "באיזו שנה התיר כורש מלך פרס ליהודים לשוב ולבנות את המקדש?",
+   "answer": "538 לפנה״ס",
+   "year": -538,
+   "tags": [
+    "ישראל",
+    "פרס",
+    "cause:h1-bayit2"
+   ],
+   "why": "פרס כבשה את בבל, וכורש אפשר לעמים הגולים לחזור לארצותיהם.",
+   "lures": [
+    "578 לפנה״ס",
+    "478 לפנה״ס",
+    "648 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Edict_of_Cyrus"
+  },
+  {
+   "id": "h1-bayit2",
+   "world": "history",
+   "kind": "date",
+   "title": "חנוכת בית שני",
+   "cue": "באיזו שנה נחנך בית המקדש השני?",
+   "answer": "516 לפנה״ס",
+   "year": -516,
+   "tags": [
+    "ישראל",
+    "ירושלים",
+    "פרס"
+   ],
+   "why": "שבעים שנה אחרי החורבן, בימי דריווש.",
+   "lures": [
+    "556 לפנה״ס",
+    "456 לפנה״ס",
+    "626 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Second_Temple"
+  },
+  {
+   "id": "h1-marathon",
+   "world": "history",
+   "kind": "date",
+   "title": "קרב מרתון",
+   "cue": "באיזו שנה הביסו האתונאים את הפרסים במרתון?",
+   "answer": "490 לפנה״ס",
+   "year": -490,
+   "tags": [
+    "יוון",
+    "פרס"
+   ],
+   "why": "ניצחון של עיר קטנה על אימפריה; לפי המסורת רץ שליח לאתונה לבשר, ומכאן ריצת המרתון.",
+   "lures": [
+    "530 לפנה״ס",
+    "430 לפנה״ס",
+    "600 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Marathon"
+  },
+  {
+   "id": "h1-socrates",
+   "world": "history",
+   "kind": "date",
+   "title": "מות סוקרטס",
+   "cue": "באיזו שנה הוצא סוקרטס להורג באתונה?",
+   "answer": "399 לפנה״ס",
+   "year": -399,
+   "tags": [
+    "יוון",
+    "רעיונות"
+   ],
+   "why": "הואשם בהשחתת הנוער ושתה רעל; תלמידו אפלטון הנציח את דבריו.",
+   "lures": [
+    "439 לפנה״ס",
+    "339 לפנה״ס",
+    "509 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Socrates"
+  },
+  {
+   "id": "h1-alexander",
+   "world": "history",
+   "kind": "date",
+   "title": "מות אלכסנדר הגדול",
+   "cue": "באיזו שנה מת אלכסנדר הגדול?",
+   "answer": "323 לפנה״ס",
+   "year": -323,
+   "tags": [
+    "יוון",
+    "פרס"
+   ],
+   "why": "מת בבבל בגיל 32 אחרי שכבש את האימפריה הפרסית; ממלכתו התפרקה בין מצביאיו.",
+   "lures": [
+    "363 לפנה״ס",
+    "263 לפנה״ס",
+    "433 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+  },
+  {
+   "id": "h1-qin",
+   "world": "history",
+   "kind": "date",
+   "title": "איחוד סין",
+   "cue": "באיזו שנה איחד צ'ין שה־חואנג את סין והיה לקיסרה הראשון?",
+   "answer": "221 לפנה״ס",
+   "year": -221,
+   "tags": [
+    "סין"
+   ],
+   "why": "החל בבניית החומה הגדולה ונקבר עם צבא חיילי החרס.",
+   "lures": [
+    "261 לפנה״ס",
+    "161 לפנה״ס",
+    "331 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Qin_Shi_Huang"
+  },
+  {
+   "id": "h1-maccabees",
+   "world": "history",
+   "kind": "date",
+   "title": "מרד החשמונאים",
+   "cue": "באיזו שנה פרץ מרד החשמונאים?",
+   "answer": "167 לפנה״ס",
+   "year": -167,
+   "tags": [
+    "ישראל",
+    "יוון",
+    "cause:h1-chanuka"
+   ],
+   "why": "גזירות אנטיוכוס על הדת הביאו את מתתיהו ובניו למרוד.",
+   "lures": [
+    "207 לפנה״ס",
+    "107 לפנה״ס",
+    "277 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maccabean_Revolt"
+  },
+  {
+   "id": "h1-chanuka",
+   "world": "history",
+   "kind": "date",
+   "title": "טיהור המקדש",
+   "cue": "באיזו שנה טיהרו החשמונאים את המקדש, האירוע שעליו נקבע חנוכה?",
+   "answer": "164 לפנה״ס",
+   "year": -164,
+   "tags": [
+    "ישראל",
+    "ירושלים"
+   ],
+   "why": "שלוש שנים אחרי שחולל המקדש.",
+   "lures": [
+    "204 לפנה״ס",
+    "104 לפנה״ס",
+    "274 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Hanukkah"
+  },
+  {
+   "id": "h1-carthage",
+   "world": "history",
+   "kind": "date",
+   "title": "חורבן קרתגו",
+   "cue": "באיזו שנה החריבה רומא את קרתגו?",
+   "answer": "146 לפנה״ס",
+   "year": -146,
+   "tags": [
+    "רומא"
+   ],
+   "why": "סוף המלחמות הפוניות; רומא נעשתה שליטת הים התיכון.",
+   "lures": [
+    "186 לפנה״ס",
+    "86 לפנה״ס",
+    "256 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Third_Punic_War"
+  },
+  {
+   "id": "h1-pompey",
+   "world": "history",
+   "kind": "date",
+   "title": "פומפיוס כובש את ירושלים",
+   "cue": "באיזו שנה כבש פומפיוס את ירושלים והכפיף את יהודה לרומא?",
+   "answer": "63 לפנה״ס",
+   "year": -63,
+   "tags": [
+    "רומא",
+    "ישראל",
+    "ירושלים",
+    "cause:h1-churban2"
+   ],
+   "why": "מלחמת האחים החשמונאים הזמינה את רומא פנימה.",
+   "lures": [
+    "103 לפנה״ס",
+    "3 לפנה״ס",
+    "173 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(63_BC)"
+  },
+  {
+   "id": "h1-caesar",
+   "world": "history",
+   "kind": "date",
+   "title": "רצח יוליוס קיסר",
+   "cue": "באיזו שנה נרצח יוליוס קיסר?",
+   "answer": "44 לפנה״ס",
+   "year": -44,
+   "tags": [
+    "רומא",
+    "cause:h1-augustus"
+   ],
+   "why": "נדקר בסנאט באידו של מרץ; הרפובליקה לא שרדה אחריו.",
+   "lures": [
+    "84 לפנה״ס",
+    "-16 לפנה״ס",
+    "154 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar"
+  },
+  {
+   "id": "h1-augustus",
+   "world": "history",
+   "kind": "date",
+   "title": "אוגוסטוס, הקיסר הראשון",
+   "cue": "באיזו שנה נעשה אוקטביאנוס ל'אוגוסטוס', הקיסר הראשון של רומא?",
+   "answer": "27 לפנה״ס",
+   "year": -27,
+   "tags": [
+    "רומא"
+   ],
+   "why": "סוף הרפובליקה ותחילת הקיסרות.",
+   "lures": [
+    "67 לפנה״ס",
+    "-33 לפנה״ס",
+    "137 לפנה״ס"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Augustus"
+  },
+  {
+   "id": "h1-churban2",
+   "world": "history",
+   "kind": "date",
+   "title": "חורבן בית שני",
+   "cue": "באיזו שנה חרב בית המקדש השני?",
+   "answer": "70",
+   "year": 70,
+   "tags": [
+    "ישראל",
+    "רומא",
+    "ירושלים"
+   ],
+   "why": "טיטוס כבש את ירושלים אחרי ארבע שנות מרד.",
+   "lures": [
+    "68",
+    "135",
+    "63"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(70_CE)"
+  },
+  {
+   "id": "h1-masada",
+   "world": "history",
+   "kind": "date",
+   "title": "נפילת מצדה",
+   "cue": "באיזו שנה נפלה מצדה?",
+   "answer": "73",
+   "year": 73,
+   "tags": [
+    "ישראל",
+    "רומא"
+   ],
+   "why": "המעוז האחרון של המרד הגדול.",
+   "lures": [
+    "70",
+    "135",
+    "66"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Masada"
+  },
+  {
+   "id": "h1-barkochba",
+   "world": "history",
+   "kind": "date",
+   "title": "מרד בר כוכבא",
+   "cue": "באיזו שנה פרץ מרד בר כוכבא?",
+   "answer": "132",
+   "year": 132,
+   "tags": [
+    "ישראל",
+    "רומא"
+   ],
+   "why": "נמשך עד 135; אחריו שינה אדריאנוס את שם הארץ ל'פלשתינה'.",
+   "lures": [
+    "70",
+    "115",
+    "200"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Bar_Kokhba_revolt"
+  },
+  {
+   "id": "h1-mishna",
+   "world": "history",
+   "kind": "date",
+   "title": "חתימת המשנה",
+   "cue": "בערך מתי חתם רבי יהודה הנשיא את המשנה?",
+   "answer": "בערך שנת 200",
+   "year": 200,
+   "tags": [
+    "ישראל",
+    "תורה"
+   ],
+   "why": "התורה שבעל פה נערכה לשישה סדרים.",
+   "lures": [
+    "בערך שנת 70",
+    "בערך שנת 500",
+    "בערך שנת 350"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Mishnah"
+  },
+  {
+   "id": "h1-milan",
+   "world": "history",
+   "kind": "date",
+   "title": "צו מילאנו",
+   "cue": "באיזו שנה התיר קונסטנטינוס את הנצרות ב'צו מילאנו'?",
+   "answer": "313",
+   "year": 313,
+   "tags": [
+    "רומא"
+   ],
+   "why": "הדת הנרדפת נעשתה בתוך דורות לדת האימפריה.",
+   "lures": [
+    "476",
+    "70",
+    "395"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Edict_of_Milan"
+  },
+  {
+   "id": "h1-rome",
+   "world": "history",
+   "kind": "date",
+   "title": "נפילת רומא המערבית",
+   "cue": "באיזו שנה נפלה האימפריה הרומית המערבית?",
+   "answer": "476",
+   "year": 476,
+   "tags": [
+    "רומא"
+   ],
+   "why": "המצביא הגרמאני אודואקר הדיח את הקיסר האחרון; מכאן מונים את ימי הביניים.",
+   "lures": [
+    "410",
+    "313",
+    "622"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire"
+  },
+  {
+   "id": "h1-talmud",
+   "world": "history",
+   "kind": "date",
+   "title": "חתימת התלמוד הבבלי",
+   "cue": "בערך מתי נחתם התלמוד הבבלי?",
+   "answer": "בערך שנת 500",
+   "year": 500,
+   "tags": [
+    "בבל",
+    "תורה"
+   ],
+   "why": "רבינא ורב אשי, ואחריהם הסבוראים.",
+   "lures": [
+    "בערך שנת 200",
+    "בערך שנת 800",
+    "בערך שנת 350"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Talmud"
+  }
+ ]
+}

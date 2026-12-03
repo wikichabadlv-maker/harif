@@ -1,0 +1,528 @@
+{
+ "unit": 8,
+ "title": "המלחמה הקרה ומדינת ישראל",
+ "years": "1945 עד 1991",
+ "atoms": [
+  {
+   "id": "h8-india",
+   "world": "history",
+   "kind": "date",
+   "title": "עצמאות הודו",
+   "cue": "באיזו שנה קיבלה הודו עצמאות מבריטניה?",
+   "answer": "1947",
+   "year": 1947,
+   "tags": [
+    "בריטניה"
+   ],
+   "why": "תת־היבשת חולקה להודו ולפקיסטן.",
+   "lures": [
+    "1936",
+    "1954",
+    "1967"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Partition_of_India"
+  },
+  {
+   "id": "h8-partition",
+   "world": "history",
+   "kind": "date",
+   "title": "החלטת החלוקה",
+   "cue": "באיזה תאריך הצביע האו\"ם בעד תוכנית החלוקה?",
+   "answer": "כ\"ט בנובמבר 1947",
+   "year": 1947,
+   "tags": [
+    "ארץ ישראל",
+    "ציונות",
+    "cause:h8-israel"
+   ],
+   "why": "33 בעד, 13 נגד.",
+   "lures": [
+    "ה' באייר 1948",
+    "ב' בנובמבר 1917",
+    "כ\"ט בנובמבר 1948"
+   ],
+   "source": "https://en.wikipedia.org/wiki/United_Nations_Partition_Plan_for_Palestine"
+  },
+  {
+   "id": "h8-israel",
+   "world": "history",
+   "kind": "date",
+   "title": "הכרזת המדינה",
+   "cue": "באיזה תאריך הוכרזה מדינת ישראל?",
+   "answer": "ה' באייר תש\"ח (14 במאי 1948)",
+   "year": 1948,
+   "tags": [
+    "ארץ ישראל",
+    "ציונות"
+   ],
+   "why": "למחרת פלשו צבאות ערב.",
+   "lures": [
+    "כ\"ט בנובמבר 1947",
+    "ה' באייר תש\"ט (1949)",
+    "כ\"ח באייר תשכ\"ז (1967)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Israeli_Declaration_of_Independence"
+  },
+  {
+   "id": "h8-nato",
+   "world": "history",
+   "kind": "date",
+   "title": "הקמת נאט\"ו",
+   "cue": "באיזו שנה הוקמה ברית נאט\"ו?",
+   "answer": "1949",
+   "year": 1949,
+   "tags": [
+    "המלחמה הקרה",
+    "אמריקה"
+   ],
+   "why": "ברית ההגנה של המערב מול ברית המועצות.",
+   "lures": [
+    "1938",
+    "1956",
+    "1969"
+   ],
+   "source": "https://en.wikipedia.org/wiki/NATO"
+  },
+  {
+   "id": "h8-china",
+   "world": "history",
+   "kind": "date",
+   "title": "סין הקומוניסטית",
+   "cue": "באיזו שנה הכריז מאו על הרפובליקה העממית של סין?",
+   "answer": "1949",
+   "year": 1949,
+   "tags": [
+    "סין",
+    "המלחמה הקרה"
+   ],
+   "why": "אחרי ניצחון הקומוניסטים במלחמת האזרחים.",
+   "lures": [
+    "1938",
+    "1956",
+    "1969"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Proclamation_of_the_People's_Republic_of_China"
+  },
+  {
+   "id": "c8-kfar",
+   "world": "chabad",
+   "kind": "date",
+   "title": "ייסוד כפר חב\"ד",
+   "cue": "באיזו שנה נוסד כפר חב\"ד?",
+   "answer": "1949 (תש\"ט)",
+   "year": 1949,
+   "tags": [
+    "ריי\"צ",
+    "ארץ ישראל"
+   ],
+   "why": "בהוראת אדמו\"ר הריי\"צ, בידי פליטים חסידים מרוסיה.",
+   "lures": [
+    "1940 (ת\"ש)",
+    "1951 (תשי\"א)",
+    "1967 (תשכ\"ז)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Kfar_Chabad"
+  },
+  {
+   "id": "c8-rayatz",
+   "world": "chabad",
+   "kind": "date",
+   "title": "הסתלקות הריי\"צ",
+   "cue": "באיזה תאריך הסתלק אדמו\"ר הריי\"צ?",
+   "answer": "י' שבט תש\"י (1950)",
+   "year": 1950,
+   "tags": [
+    "ריי\"צ",
+    "cause:c8-rebbe"
+   ],
+   "why": "בניו יורק, עשר שנים אחרי בואו לאמריקה.",
+   "lures": [
+    "י' שבט תשי\"א (1951)",
+    "ב' ניסן תר\"פ (1920)",
+    "ט' אדר שני ת\"ש (1940)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Yosef_Yitzchak_Schneersohn"
+  },
+  {
+   "id": "h8-korea",
+   "world": "history",
+   "kind": "date",
+   "title": "מלחמת קוריאה",
+   "cue": "באיזו שנה פרצה מלחמת קוריאה?",
+   "answer": "1950",
+   "year": 1950,
+   "tags": [
+    "המלחמה הקרה",
+    "אמריקה"
+   ],
+   "why": "המלחמה ה'חמה' הראשונה של המלחמה הקרה; הסתיימה ב־1953 בלי הכרעה.",
+   "lures": [
+    "1944",
+    "1959",
+    "1935"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Korean_War"
+  },
+  {
+   "id": "c8-rebbe",
+   "world": "chabad",
+   "kind": "date",
+   "title": "הרבי מקבל את הנשיאות",
+   "cue": "באיזה תאריך קיבל הרבי את הנשיאות, במאמר 'באתי לגני'?",
+   "answer": "י' שבט תשי\"א (1951)",
+   "year": 1951,
+   "tags": [
+    "הרבי"
+   ],
+   "why": "שנה בדיוק אחרי הסתלקות חותנו.",
+   "lures": [
+    "י' שבט תש\"י (1950)",
+    "י\"א ניסן תשי\"א (1951)",
+    "כ\"ח סיוון תש\"א (1941)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Menachem_Mendel_Schneerson"
+  },
+  {
+   "id": "h8-stalin",
+   "world": "history",
+   "kind": "date",
+   "title": "מות סטלין",
+   "cue": "באיזו שנה מת סטלין?",
+   "answer": "1953",
+   "year": 1953,
+   "tags": [
+    "רוסיה",
+    "המלחמה הקרה"
+   ],
+   "why": "בעיצומה של 'עלילת הרופאים' נגד רופאים יהודים.",
+   "lures": [
+    "1942",
+    "1960",
+    "1973"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Joseph_Stalin"
+  },
+  {
+   "id": "h8-sinai",
+   "world": "history",
+   "kind": "date",
+   "title": "מבצע קדש",
+   "cue": "באיזו שנה נערך מבצע קדש (מלחמת סיני)?",
+   "answer": "1956",
+   "year": 1956,
+   "tags": [
+    "ארץ ישראל",
+    "מצרים"
+   ],
+   "why": "ישראל, בריטניה וצרפת נגד מצרים, אחרי הלאמת תעלת סואץ.",
+   "lures": [
+    "1950",
+    "1965",
+    "1941"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Suez_Crisis"
+  },
+  {
+   "id": "h8-sputnik",
+   "world": "history",
+   "kind": "date",
+   "title": "ספוטניק",
+   "cue": "באיזו שנה שיגרה ברית המועצות את ספוטניק, הלוויין הראשון?",
+   "answer": "1957",
+   "year": 1957,
+   "tags": [
+    "המלחמה הקרה",
+    "רוסיה",
+    "חלל",
+    "cause:h8-moon"
+   ],
+   "why": "תחילת המרוץ לחלל.",
+   "lures": [
+    "1946",
+    "1964",
+    "1977"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Sputnik_1"
+  },
+  {
+   "id": "h8-wall",
+   "world": "history",
+   "kind": "date",
+   "title": "בניית חומת ברלין",
+   "cue": "באיזו שנה נבנתה חומת ברלין?",
+   "answer": "1961",
+   "year": 1961,
+   "tags": [
+    "המלחמה הקרה",
+    "גרמניה",
+    "cause:h8-wallfall"
+   ],
+   "why": "מזרח גרמניה סגרה את הדרך למערב בתוך לילה.",
+   "lures": [
+    "1950",
+    "1968",
+    "1981"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Berlin_Wall"
+  },
+  {
+   "id": "h8-cuba",
+   "world": "history",
+   "kind": "date",
+   "title": "משבר הטילים בקובה",
+   "cue": "באיזו שנה התרחש משבר הטילים בקובה?",
+   "answer": "1962",
+   "year": 1962,
+   "tags": [
+    "המלחמה הקרה",
+    "אמריקה",
+    "רוסיה"
+   ],
+   "why": "13 ימים שבהם העולם עמד על סף מלחמה גרעינית.",
+   "lures": [
+    "1956",
+    "1971",
+    "1947"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+  },
+  {
+   "id": "h8-kennedy",
+   "world": "history",
+   "kind": "date",
+   "title": "רצח קנדי",
+   "cue": "באיזו שנה נרצח הנשיא קנדי?",
+   "answer": "1963",
+   "year": 1963,
+   "tags": [
+    "אמריקה"
+   ],
+   "why": "נורה בדאלאס ב־22 בנובמבר.",
+   "lures": [
+    "1952",
+    "1970",
+    "1983"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Assassination_of_John_F._Kennedy"
+  },
+  {
+   "id": "h8-sixday",
+   "world": "history",
+   "kind": "date",
+   "title": "מלחמת ששת הימים",
+   "cue": "באיזה חודש ובאיזו שנה פרצה מלחמת ששת הימים?",
+   "answer": "יוני 1967",
+   "year": 1967,
+   "tags": [
+    "ארץ ישראל",
+    "ירושלים",
+    "מצרים"
+   ],
+   "why": "ירושלים אוחדה; ימים ספורים לפני המלחמה פתח הרבי במבצע תפילין.",
+   "lures": [
+    "אוקטובר 1973",
+    "יוני 1956",
+    "מאי 1948"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Six-Day_War"
+  },
+  {
+   "id": "h8-moon",
+   "world": "history",
+   "kind": "date",
+   "title": "הנחיתה על הירח",
+   "cue": "באיזה תאריך נחת האדם על הירח?",
+   "answer": "20 ביולי 1969",
+   "year": 1969,
+   "tags": [
+    "אמריקה",
+    "חלל"
+   ],
+   "why": "ניל ארמסטרונג, אפולו 11.",
+   "lures": [
+    "20 ביולי 1967",
+    "4 באוקטובר 1957",
+    "12 באפריל 1961"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Apollo_11"
+  },
+  {
+   "id": "h8-kippur",
+   "world": "history",
+   "kind": "date",
+   "title": "מלחמת יום הכיפורים",
+   "cue": "באיזו שנה פרצה מלחמת יום הכיפורים?",
+   "answer": "1973",
+   "year": 1973,
+   "tags": [
+    "ארץ ישראל",
+    "מצרים",
+    "cause:h8-peace"
+   ],
+   "why": "מתקפת פתע של מצרים וסוריה.",
+   "lures": [
+    "1962",
+    "1980",
+    "1993"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Yom_Kippur_War"
+  },
+  {
+   "id": "h8-iran",
+   "world": "history",
+   "kind": "date",
+   "title": "המהפכה באיראן",
+   "cue": "באיזו שנה הפילה המהפכה האסלאמית את השאה באיראן?",
+   "answer": "1979",
+   "year": 1979,
+   "tags": [
+    "אסלאם"
+   ],
+   "why": "ח'ומייני הקים רפובליקה אסלאמית.",
+   "lures": [
+    "1968",
+    "1986",
+    "1999"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Iranian_Revolution"
+  },
+  {
+   "id": "h8-peace",
+   "world": "history",
+   "kind": "date",
+   "title": "השלום עם מצרים",
+   "cue": "באיזו שנה נחתם הסכם השלום בין ישראל למצרים?",
+   "answer": "1979",
+   "year": 1979,
+   "tags": [
+    "ארץ ישראל",
+    "מצרים"
+   ],
+   "why": "בגין וסאדאת, בתיווך קרטר.",
+   "lures": [
+    "1968",
+    "1986",
+    "1999"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Egypt–Israel_peace_treaty"
+  },
+  {
+   "id": "h8-chernobyl",
+   "world": "history",
+   "kind": "date",
+   "title": "צ'רנוביל",
+   "cue": "באיזו שנה התפוצץ הכור בצ'רנוביל?",
+   "answer": "1986",
+   "year": 1986,
+   "tags": [
+    "רוסיה"
+   ],
+   "why": "האסון הגרעיני החמור בהיסטוריה; חשף את ריקבון המשטר הסובייטי.",
+   "lures": [
+    "1980",
+    "1995",
+    "1971"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Chernobyl_disaster"
+  },
+  {
+   "id": "c8-sefarim",
+   "world": "chabad",
+   "kind": "date",
+   "title": "ה' טבת, ניצחון הספרים",
+   "cue": "באיזה תאריך נפסק בבית המשפט שספריית ליובאוויטש שייכת לחסידים?",
+   "answer": "ה' טבת תשמ\"ז (1987)",
+   "year": 1987,
+   "tags": [
+    "הרבי"
+   ],
+   "why": "'דידן נצח'; היום נקבע כחג הספרים.",
+   "lures": [
+    "י' שבט תשמ\"ז (1987)",
+    "ה' טבת תש\"ן (1990)",
+    "כ\"ב שבט תשמ\"ח (1988)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Library_of_Agudas_Chassidei_Chabad"
+  },
+  {
+   "id": "c8-rebbetzin",
+   "world": "chabad",
+   "kind": "date",
+   "title": "הסתלקות הרבנית חיה מושקא",
+   "cue": "באיזה תאריך הסתלקה הרבנית חיה מושקא?",
+   "answer": "כ\"ב שבט תשמ\"ח (1988)",
+   "year": 1988,
+   "tags": [
+    "הרבי"
+   ],
+   "why": "בתו של הריי\"צ ואשת הרבי.",
+   "lures": [
+    "י' שבט תש\"י (1950)",
+    "ו' תשרי תשכ\"ה (1964)",
+    "ה' טבת תשמ\"ז (1987)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Chaya_Mushka_Schneerson"
+  },
+  {
+   "id": "h8-wallfall",
+   "world": "history",
+   "kind": "date",
+   "title": "נפילת חומת ברלין",
+   "cue": "באיזה תאריך נפלה חומת ברלין?",
+   "answer": "9 בנובמבר 1989",
+   "year": 1989,
+   "tags": [
+    "המלחמה הקרה",
+    "גרמניה",
+    "cause:h8-ussr"
+   ],
+   "why": "המשטרים הקומוניסטיים במזרח אירופה קרסו בזה אחר זה.",
+   "lures": [
+    "9 בנובמבר 1991",
+    "13 באוגוסט 1961",
+    "3 באוקטובר 1990"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+  },
+  {
+   "id": "h8-gulf",
+   "world": "history",
+   "kind": "date",
+   "title": "מלחמת המפרץ",
+   "cue": "באיזו שנה נורו טילי סקאד מעיראק על ישראל, במלחמת המפרץ?",
+   "answer": "1991",
+   "year": 1991,
+   "tags": [
+    "ארץ ישראל",
+    "אמריקה"
+   ],
+   "why": "הרבי חזר והודיע שארץ ישראל היא המקום הבטוח ביותר.",
+   "lures": [
+    "1980",
+    "1998",
+    "2011"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Gulf_War"
+  },
+  {
+   "id": "h8-ussr",
+   "world": "history",
+   "kind": "date",
+   "title": "התפרקות ברית המועצות",
+   "cue": "באיזו שנה התפרקה ברית המועצות?",
+   "answer": "1991",
+   "year": 1991,
+   "tags": [
+    "רוסיה",
+    "המלחמה הקרה"
+   ],
+   "why": "סוף המלחמה הקרה; שערי ההגירה נפתחו ליהודים.",
+   "lures": [
+    "1980",
+    "1998",
+    "2011"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union"
+  }
+ ]
+}

@@ -98,7 +98,7 @@ struct ChronicleCard: View {
                 .lineLimit(4)
                 .minimumScaleFactor(0.6)
             if showsYear, let year = card.year {
-                Text(String(year)).font(Gallery.serif(17))
+                Text(year.yearLabel).font(Gallery.serif(17))
             }
         }
         .padding(8)
@@ -404,7 +404,7 @@ struct ChronicleTable: View {
                                 HStack {
                                     Text(atom.title ?? atom.cue)
                                     Spacer()
-                                    if let year = atom.year { Text(String(year)).bold() }
+                                    if let year = atom.year { Text(year.yearLabel).bold() }
                                 }
                                 .padding(12)
                                 .background(Gallery.raised, in: .rect(cornerRadius: 16))

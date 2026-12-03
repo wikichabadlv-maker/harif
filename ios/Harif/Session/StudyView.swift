@@ -1,13 +1,15 @@
 import SwiftUI
 
-/// One sitting: each atom is asked at the rung its memory has earned. For now
-/// two rungs are drawn, recognition and free recall; the others arrive with
-/// their own screens (timeline, map, family tree, speech).
+/// One sitting: each atom is asked at the rung its memory has earned:
+/// picking from options, free recall (spoken aloud for English), placing on a
+/// timeline, a fresh exercise for a skill, or listening.
 struct StudyView: View {
     var plan: StudyPlan
     @EnvironmentObject private var mind: Mind
     @Environment(\.dismiss) private var dismiss
     @State private var index = 0
+    /// Atoms added when the learner asks for more at the end.
+    @State private var extra: [Atom] = []
     @State private var shown = Date.now
     @State private var revealed = false
     @State private var picked: String?
@@ -21,14 +23,15 @@ struct StudyView: View {
     @StateObject private var listener = Listener()
     @StateObject private var voice = Voice()
 
-    private var atom: Atom? { plan.atoms.indices.contains(index) ? plan.atoms[index] : nil }
+    private var atoms: [Atom] { plan.atoms + extra }
+    private var atom: Atom? { atoms.indices.contains(index) ? atoms[index] : nil }
 
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
                 Button { dismiss() } label: { Image(systemName: "xmark").padding(8) }
                     .buttonStyle(.glass)
-                ProgressView(value: Double(index), total: Double(max(plan.atoms.count, 1)))
+                ProgressView(value: Double(index), total: Double(max(atoms.count, 1)))
                     .tint(Gallery.ink)
             }
             .padding(16)
@@ -36,19 +39,35 @@ struct StudyView: View {
             if let atom {
                 let probe = mind.state(atom.id).nextProbe(available: available(for: atom))
                 ScrollView { question(atom, probe) }
-                    .id(atom.id)
+                    .id("\(index)-\(atom.id)")
                     .onAppear {
                         anchors = mind.anchors(for: atom)
                         options = (atom.lures.prefix(3) + [atom.answer]).shuffled()
+                        if let audio = atom.audio { voice.say(audio) }
                     }
                     .transition(.asymmetric(insertion: .move(edge: .leading).combined(with: .opacity),
                                             removal: .move(edge: .trailing).combined(with: .opacity)))
             } else {
                 Spacer()
-                Text("סיימת להיום").font(Gallery.serif(34))
-                Text("מחר בבוקר נבדוק מה נשאר.").foregroundStyle(Gallery.quiet).padding(.top, 4)
+                Text("סיימת").font(Gallery.display(64))
+                Text("\(atoms.count) שאלות. מה שהתקשית בו יחזור מוקדם יותר.")
+                    .foregroundStyle(Gallery.quiet).padding(.top, 4)
                 Spacer()
-                Button("סגור") { dismiss() }.prominent(Gallery.red, text: .white).padding(24)
+                let more = mind.plan(minutes: 10).filter { next in !atoms.contains { $0.id == next.id } }
+                if !more.isEmpty {
+                    Button {
+                        withAnimation(Gallery.land) { extra += more }
+                    } label: {
+                        Text("עוד עשר דקות").frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.glass)
+                    .padding(.horizontal, 24)
+                }
+                Button { dismiss() } label: {
+                    Text("סגור").frame(maxWidth: .infinity).padding(.vertical, 6)
+                }
+                .prominent(Gallery.red, text: .white)
+                .padding(.horizontal, 24).padding(.vertical, 12)
             }
         }
         .foregroundStyle(Gallery.ink)
@@ -93,12 +112,22 @@ struct StudyView: View {
         Group {
             Text(probe == .place ? "איפה זה על ציר הזמן?" : atom.cue)
                 .font(Gallery.serif(28)).fixedSize(horizontal: false, vertical: true)
+            if let audio = atom.audio {
+                Button { voice.say(audio) } label: {
+                    Label("להשמיע שוב", systemImage: "speaker.wave.2.fill")
+                        .font(.headline).frame(maxWidth: .infinity).padding(.vertical, 14)
+                }
+                .buttonStyle(.glass)
+            }
             if probe == .place {
                 Text(atom.title ?? atom.answer).font(.title3.bold()).foregroundStyle(Gallery.accent)
             }
             if revealed || picked != nil || placed != nil {
                 VStack(alignment: .leading, spacing: 8) {
-                    if atom.world == .english {
+                    if let audio = atom.audio {
+                        Text(audio).font(.title3.bold()).environment(\.layoutDirection, .leftToRight)
+                        Text(atom.answer)
+                    } else if atom.world == .english {
                         HStack {
                             Text(atom.answer).font(.title3.bold())
                                 .environment(\.layoutDirection, .leftToRight)
@@ -143,7 +172,7 @@ struct StudyView: View {
                         .prominent(Gallery.ink, text: Gallery.onInk).frame(maxWidth: .infinity)
                 }
             } else if !revealed {
-                if atom.world == .english {
+                if atom.world == .english && atom.audio == nil {
                     // Saying it aloud is the point: speech is what is being trained.
                     Button { listener.toggle() } label: {
                         Label(listener.isListening ? "מקשיב, הקש לסיום" : "אמור את זה בקול",
@@ -195,6 +224,8 @@ struct StudyView: View {
     private func record(_ atom: Atom, correct: Bool, probe: Probe) {
         let latency = (committed ?? .now).timeIntervalSince(shown)
         mind.answer(atom.id, correct: correct, latency: latency, probe: probe)
+        // What was missed comes round once more before the sitting ends.
+        if !correct, atoms.filter({ $0.id == atom.id }).count < 2 { extra.append(atom) }
         withAnimation(Gallery.land) {
             index += 1
             revealed = false

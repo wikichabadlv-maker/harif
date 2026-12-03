@@ -5,6 +5,10 @@ import Foundation
 @MainActor
 final class Mind: ObservableObject {
     @Published private(set) var atoms: [Atom] = []
+    @Published private(set) var units: [StudyUnit] = []
+    /// Deep dives whose story was read to the end. Their atoms join the
+    /// daily sittings only from then on.
+    @Published private(set) var read: Set<String> = []
     @Published private(set) var states: [String: AtomState] = [:]
     @Published private(set) var log: [ReviewEvent] = []
     @Published private(set) var personal = Personal()
@@ -13,6 +17,7 @@ final class Mind: ObservableObject {
         var states: [String: AtomState]
         var log: [ReviewEvent]
         var personal: Personal
+        var read: Set<String>?
     }
 
     private let file: URL = {
@@ -28,12 +33,14 @@ final class Mind: ObservableObject {
     }
 
     init() {
-        atoms = StudyUnit.bundled().flatMap(\.atoms)
+        units = StudyUnit.bundled()
+        atoms = units.flatMap(\.atoms)
         if let data = try? Data(contentsOf: file),
            let saved = try? JSONDecoder().decode(Saved.self, from: data) {
             states = saved.states
             log = saved.log
             personal = saved.personal
+            read = saved.read ?? []
         }
         if Stagehand.demo { stageDemo() }
     }
@@ -71,10 +78,12 @@ final class Mind: ObservableObject {
     }
 
     /// Atoms never studied. Each world keeps the order of its units, and the
-    /// worlds take turns, so a sitting never gets stuck on one subject.
+    /// worlds take turns, so a sitting never gets stuck on one subject. The
+    /// atoms of a deep dive wait until its story has been read.
     func fresh(limit: Int) -> [Atom] {
+        let waiting = Set(units.filter { $0.isDeep && !read.contains($0.id) }.flatMap { $0.atoms.map(\.id) })
         var queues = Atom.World.allCases.map { world in
-            atoms.filter { $0.world == world && state($0.id).mastery == .new }
+            atoms.filter { $0.world == world && state($0.id).mastery == .new && !waiting.contains($0.id) }
         }
         var picked: [Atom] = []
         while picked.count < limit, queues.contains(where: { !$0.isEmpty }) {
@@ -83,6 +92,41 @@ final class Mind: ObservableObject {
             }
         }
         return picked
+    }
+
+    /// A sitting of about the given length: what is due first, most overdue
+    /// first, then new material. Ten minutes hold about thirty questions.
+    func plan(minutes: Int) -> [Atom] {
+        let room = minutes * 3
+        let due = Array(self.due().prefix(room * 3 / 4))
+        return due + fresh(limit: max(room - due.count, 0) / 3 + 4)
+    }
+
+    /// What to study from one unit now: its due atoms, then its new ones.
+    func plan(for unit: StudyUnit, limit: Int = 12) -> [Atom] {
+        let ids = Set(unit.atoms.map(\.id))
+        let due = self.due().filter { ids.contains($0.id) }
+        let new = unit.atoms.filter { state($0.id).mastery == .new }
+        return Array((due + new).prefix(limit))
+    }
+
+    func markRead(_ unit: StudyUnit) {
+        read.insert(unit.id)
+        save()
+    }
+
+    /// How much of a set of atoms was studied and how much is locked, 0 to 1.
+    func progress(_ atoms: [Atom]) -> (studied: Double, locked: Double) {
+        guard !atoms.isEmpty else { return (0, 0) }
+        let studied = atoms.filter { state($0.id).mastery > .new }.count
+        let locked = atoms.filter { state($0.id).mastery == .locked }.count
+        return (Double(studied) / Double(atoms.count), Double(locked) / Double(atoms.count))
+    }
+
+    /// How many studied atoms come due within the given number of days.
+    func dueWithin(days: Double, from now: Date = .now) -> Int {
+        let limit = now.addingTimeInterval(days * 86_400)
+        return states.values.filter { $0.mastery > .new && $0.trace.due <= limit }.count
     }
 
     var lockedCount: Int { states.values.filter { $0.mastery == .locked }.count }
@@ -166,7 +210,7 @@ final class Mind: ObservableObject {
     }
 
     private func save() {
-        let saved = Saved(states: states, log: log, personal: personal)
+        let saved = Saved(states: states, log: log, personal: personal, read: read)
         guard let data = try? JSONEncoder().encode(saved) else { return }
         try? data.write(to: file, options: .atomic)
     }

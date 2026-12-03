@@ -1,0 +1,407 @@
+{
+ "unit": 3,
+ "title": "להבין מהשמיעה",
+ "years": "25 משפטים בקצב של שיחה",
+ "atoms": [
+  {
+   "id": "e3-gonna",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אני הולך להביא קפה. רוצה משהו?",
+   "lures": [
+    "תפסתי קפה. רצית משהו?",
+    "אני אוהב קפה. יש לך משהו?"
+   ],
+   "audio": "I'm gonna grab a coffee. Do you want anything?",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "gonna = going to. grab = לקחת או להביא במהירות."
+  },
+  {
+   "id": "e3-wanna",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "רוצה לעבור על זה פעם נוספת?",
+   "lures": [
+    "אתה רוצה ללכת לשם עוד פעם?",
+    "רצית לסיים את זה בפעם אחת?"
+   ],
+   "audio": "Do you wanna go over it one more time?",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "wanna = want to. go over = לעבור על, לחזור על."
+  },
+  {
+   "id": "e3-figure",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אני לא מצליח להבין מה השתבש.",
+   "lures": [
+    "אני לא יכול לצייר את מה שהלך לאיבוד.",
+    "אני לא מוצא את מי שטעה."
+   ],
+   "audio": "I can't figure out what went wrong.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "figure out = להבין, לפענח. go wrong = להשתבש."
+  },
+  {
+   "id": "e3-run-out",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "נגמר לנו הזמן, אז בואו נסיים.",
+   "lures": [
+    "רצנו כל הזמן, אז בואו נארוז.",
+    "יש לנו עוד זמן, אז נמשיך."
+   ],
+   "audio": "We've run out of time, so let's wrap it up.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "run out of = להיגמר. wrap up = לסכם ולסיים."
+  },
+  {
+   "id": "e3-put-off",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "הוא ממשיך לדחות את זה לרגע האחרון.",
+   "lures": [
+    "הוא שומר את זה כבוי עד הדקה האחרונה.",
+    "הוא מניח את זה בצד כבר דקה."
+   ],
+   "audio": "He keeps putting it off until the last minute.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "put off = לדחות. keep + ing = להמשיך לעשות."
+  },
+  {
+   "id": "e3-come-up",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "צץ משהו, אז לא אוכל להגיע הערב.",
+   "lures": [
+    "משהו עלה למעלה, אז לא אכין את זה הערב.",
+    "באתי מוקדם, אז אני לא יכול להישאר."
+   ],
+   "audio": "Something came up, so I can't make it tonight.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "come up = לצוץ. make it = להצליח להגיע."
+  },
+  {
+   "id": "e3-get-along",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "בהתחלה הם לא הסתדרו, אבל עכשיו הם קרובים.",
+   "lures": [
+    "הם לא הלכו יחד בהתחלה, ועכשיו הם סגורים.",
+    "הם לא הגיעו ראשונים, אבל עכשיו הם קרובים לזה."
+   ],
+   "audio": "They didn't get along at first, but now they're close.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "get along = להסתדר עם מישהו. close = קרוב (גם רגשית)."
+  },
+  {
+   "id": "e3-look-into",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אבדוק את זה ואחזור אליך מחר.",
+   "lures": [
+    "אסתכל פנימה ואחזור הביתה מחר.",
+    "אראה את זה ואחזיר לך אותו מחר."
+   ],
+   "audio": "I'll look into it and get back to you tomorrow.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "look into = לבדוק, לברר. get back to = לחזור אל מישהו עם תשובה."
+  },
+  {
+   "id": "e3-turn-down",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "הציעו לה את המשרה, אבל היא דחתה אותה.",
+   "lures": [
+    "היא הציעה את העבודה, אבל הנמיכה אותה.",
+    "היא קיבלה את המשרה, אבל עזבה."
+   ],
+   "audio": "She was offered the job, but she turned it down.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "turn down = לדחות הצעה. was offered = סביל: הציעו לה."
+  },
+  {
+   "id": "e3-end-up",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "הלכנו לאיבוד ומצאנו את עצמנו בעיר אחרת לגמרי.",
+   "lures": [
+    "איבדנו משהו וסיימנו את העיר האחרת.",
+    "הפסדנו והגענו לסוף העיר."
+   ],
+   "audio": "We got lost and ended up in a completely different town.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "end up = למצוא את עצמך בסוף (במקום או במצב). get lost = ללכת לאיבוד."
+  },
+  {
+   "id": "e3-barely",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "בקושי שמעתי אותו בגלל הרעש.",
+   "lures": [
+    "שמעתי אותו בבירור מעל הרעש.",
+    "לא רציתי לשמוע אותו ברעש."
+   ],
+   "audio": "I could barely hear him over the noise.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "barely = בקושי. דומה ל־hardly."
+  },
+  {
+   "id": "e3-might",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "ייתכן שהוא שכח מהפגישה.",
+   "lures": [
+    "הוא היה חייב לשכוח את הפגישה.",
+    "הוא לא שכח את הפגישה."
+   ],
+   "audio": "He might have forgotten about the meeting.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "might have + V3 = ייתכן ש (בעבר)."
+  },
+  {
+   "id": "e3-must-have",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "בטח היית מותש אחרי הנסיעה הזאת.",
+   "lures": [
+    "אתה חייב להיות מותש אחרי הנסיעה.",
+    "היית צריך לנוח אחרי הנסיעה."
+   ],
+   "audio": "You must have been exhausted after that trip.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "must have + V3 = מסקנה על העבר: 'בטח'. לא חובה."
+  },
+  {
+   "id": "e3-unless",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "לא אלך אלא אם תבוא איתי.",
+   "lures": [
+    "לא אלך אם תבוא איתי.",
+    "אלך גם אם לא תבוא איתי."
+   ],
+   "audio": "I won't go unless you come with me.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "unless = אלא אם. הפוך מ־if."
+  },
+  {
+   "id": "e3-even-though",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "למרות שהיה מאוחר, הוא המשיך לעבוד.",
+   "lures": [
+    "כי היה מאוחר, הוא הפסיק לעבוד.",
+    "אפילו שהוא איחר, הוא שמר על העבודה."
+   ],
+   "audio": "Even though it was late, he kept working.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "even though = למרות ש. kept working = המשיך לעבוד."
+  },
+  {
+   "id": "e3-as-long",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אתה יכול לשאול את זה בתנאי שתחזיר.",
+   "lures": [
+    "אתה יכול ללוות את זה כמה זמן שתרצה.",
+    "אתה יכול לקחת את זה כל עוד זה ארוך."
+   ],
+   "audio": "You can borrow it as long as you bring it back.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "as long as = בתנאי ש, כל עוד."
+  },
+  {
+   "id": "e3-by-then",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "עד שהגענו, ההרצאה כבר התחילה.",
+   "lures": [
+    "בזמן שהגענו, ההרצאה עמדה להתחיל.",
+    "הגענו בזמן לתחילת ההרצאה."
+   ],
+   "audio": "By the time we arrived, the lecture had already started.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "by the time = עד ש. had started = כבר התחילה לפני כן."
+  },
+  {
+   "id": "e3-used-to-l",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "פעם הייתה חנות ספרים בפינה הזאת.",
+   "lures": [
+    "נהגו להשתמש בחנות הספרים בפינה.",
+    "יש חנות ספרים משומשים בפינה."
+   ],
+   "audio": "There used to be a bookstore on this corner.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "there used to be = פעם היה (ועכשיו אין)."
+  },
+  {
+   "id": "e3-rather",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "זה די יקר, האמת.",
+   "lures": [
+    "זה עדיף ויקר, בכנות.",
+    "זה ממש זול, למען האמת."
+   ],
+   "audio": "It's rather expensive, to be honest.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "rather לפני תואר = די, למדי. to be honest = האמת."
+  },
+  {
+   "id": "e3-fifteen",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "הרכבת יוצאת ברבע לתשע.",
+   "lures": [
+    "הרכבת יוצאת בתשע ורבע.",
+    "הרכבת עוזבת ברבעון התשיעי."
+   ],
+   "audio": "The train leaves at a quarter to nine.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "a quarter to nine = 8:45. a quarter past nine = 9:15."
+  },
+  {
+   "id": "e3-thirteen",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "זה עלה שלושה־עשר דולר, לא שלושים.",
+   "lures": [
+    "זה עלה שלושים דולר, לא שלושה־עשר.",
+    "זה עלה שלושה דולר, לא שלושים."
+   ],
+   "audio": "It cost thirteen dollars, not thirty.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "ב־thirteen הטעם בסוף (tin); ב־thirty הטעם בהתחלה והסוף קצר."
+  },
+  {
+   "id": "e3-cant",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אני לא יכול ביום שלישי, אבל יכול ביום רביעי.",
+   "lures": [
+    "אני יכול ביום שלישי, אבל לא ביום רביעי.",
+    "אני לא יכול לא בשלישי ולא ברביעי."
+   ],
+   "audio": "I can't make it on Tuesday, but I can on Wednesday.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "can't נאמר ארוך ומודגש; can בתוך משפט כמעט נבלע."
+  },
+  {
+   "id": "e3-would-you",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אכפת לך להנמיך את זה קצת?",
+   "lures": [
+    "היית רוצה להפוך את זה קצת?",
+    "אכפת לך לדחות את זה קצת?"
+   ],
+   "audio": "Would you mind turning that down a little?",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "turn down כאן = להנמיך. Would you mind + ing = בקשה מנומסת."
+  },
+  {
+   "id": "e3-ive-been",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "כבר מזמן רציתי לשאול אותך משהו.",
+   "lures": [
+    "התכוונתי למשהו כששאלתי אותך.",
+    "שאלו אותי למה התכוונת."
+   ],
+   "audio": "I've been meaning to ask you something.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "I've been meaning to = כבר זמן מה אני מתכוון ל."
+  },
+  {
+   "id": "e3-takes",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "לוקח זמן להתרגל לזה.",
+   "lures": [
+    "זה לוקח זמן להשתמש בזה.",
+    "צריך לקחת את זה בזמן."
+   ],
+   "audio": "It takes a while to get used to it.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "a while = זמן מה. get used to = להתרגל."
+  }
+ ]
+}
