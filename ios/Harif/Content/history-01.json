@@ -20,7 +20,8 @@
     "בערך 4000 לפנה״ס",
     "בערך 600 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+   "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+   "image": "art-h1-pyramid"
   },
   {
    "id": "h1-hammurabi",
@@ -39,7 +40,8 @@
     "בערך 900 לפנה״ס",
     "בערך 500 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+   "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
+   "image": "art-h1-hammurabi"
   },
   {
    "id": "h1-david",
@@ -184,7 +186,8 @@
     "430 לפנה״ס",
     "600 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Battle_of_Marathon"
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Marathon",
+   "image": "art-h1-marathon"
   },
   {
    "id": "h1-socrates",
@@ -483,7 +486,8 @@
     "313",
     "622"
    ],
-   "source": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire"
+   "source": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
+   "image": "art-h1-rome"
   },
   {
    "id": "h1-talmud",
