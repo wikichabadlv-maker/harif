@@ -220,7 +220,8 @@
     "1853",
     "1829"
    ],
-   "source": "https://en.wikipedia.org/wiki/Samuel_Morse"
+   "source": "https://en.wikipedia.org/wiki/Samuel_Morse",
+   "image": "art-h5-telegraph"
   },
   {
    "id": "h5-famine",
@@ -297,7 +298,8 @@
     "1857",
     "1833"
    ],
-   "source": "https://en.wikipedia.org/wiki/California_gold_rush"
+   "source": "https://en.wikipedia.org/wiki/California_gold_rush",
+   "image": "art-h5-goldrush"
   },
   {
    "id": "h5-crimea",
@@ -415,7 +417,8 @@
     "1868",
     "1881"
    ],
-   "source": "https://en.wikipedia.org/wiki/American_Civil_War"
+   "source": "https://en.wikipedia.org/wiki/American_Civil_War",
+   "image": "art-h5-civilwar"
   },
   {
    "id": "h5-emancipation",
@@ -492,7 +495,8 @@
     "1876",
     "1889"
    ],
-   "source": "https://en.wikipedia.org/wiki/Suez_Canal"
+   "source": "https://en.wikipedia.org/wiki/Suez_Canal",
+   "image": "art-h5-suez"
   },
   {
    "id": "h5-germany",

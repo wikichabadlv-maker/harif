@@ -4,7 +4,7 @@ import SwiftUI
 /// is played with what was already studied, so playing is also remembering.
 struct GamesView: View {
     enum Game: String, Identifiable {
-        case chronicle, duel, sprint, builder, quartet, memory, year, rain, letters, blocks
+        case chronicle, duel, sprint, builder, quartet, memory, year, rain, letters, blocks, city
         var id: String { rawValue }
     }
 
@@ -36,6 +36,28 @@ struct GamesView: View {
         return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
                 Text("משחקים").font(Gallery.display(60)).padding(.top, 30)
+
+                Button { playing = .city } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("עיר הדורות").font(Gallery.serif(40)).shadow(color: .black.opacity(0.8), radius: 6, y: 2)
+                        Text("בונים עיר מהבית הראשון ועד מגדל התצפית, ארבעה עידנים ברחוב אחד. העיר מרוויחה גם כשאתה לא שם, והכרוז לא שותק.")
+                            .font(.subheadline).opacity(0.9)
+                            .multilineTextAlignment(.leading)
+                    }
+                    .padding(20)
+                    .frame(maxWidth: .infinity, minHeight: 300, alignment: .bottomLeading)
+                    .foregroundStyle(.white)
+                    .background {
+                        ZStack {
+                            LinearGradient(colors: [Gallery.ochre, Gallery.green], startPoint: .top, endPoint: .bottom)
+                            if Juice.has("game-city") { Image("game-city").resizable().scaledToFill() }
+                            LinearGradient(colors: [.clear, .black.opacity(0.9)], startPoint: UnitPoint(x: 0.5, y: 0.4), endPoint: .bottom)
+                        }
+                    }
+                    .clipShape(.rect(cornerRadius: 30))
+                    .shadow(color: .black.opacity(0.25), radius: 14, y: 8)
+                }
+                .buttonStyle(.plain)
 
                 Button { withAnimation(Gallery.land) { chronicle = true } } label: {
                     VStack(alignment: .leading, spacing: 6) {
@@ -119,6 +141,7 @@ struct GamesView: View {
             case .rain: RainGame()
             case .letters: LettersGame()
             case .blocks: BlocksGame()
+            case .city: CityGame()
             case .chronicle: EmptyView()
             }
         }
@@ -133,6 +156,7 @@ struct GamesView: View {
             case "rain": playing = .rain
             case "letters": playing = .letters
             case "blocks": playing = .blocks
+            case "city": playing = .city
             default: break
             }
         }

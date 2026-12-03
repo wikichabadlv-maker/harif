@@ -137,7 +137,10 @@ struct StudyView: View {
                     .buttonStyle(.glass)
                     .padding(.horizontal, 24)
                 }
-                Button { dismiss() } label: {
+                Button {
+                    City.inspire()
+                    dismiss()
+                } label: {
                     Text("סגור").frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
                 .prominent(Gallery.red, text: .white)
