@@ -1,5 +1,6 @@
 import SwiftUI
 import SceneKit
+import GLTFKit2
 
 /// The courier's world in three dimensions: a real camera behind a real
 /// figure, streets with depth, sun, shadows and haze. `RunnerModel` still
@@ -12,9 +13,10 @@ private func ui(_ hex: Int, _ alpha: CGFloat = 1) -> UIColor {
 
 private func matte(_ contents: Any, emission: Any? = nil) -> SCNMaterial {
     let material = SCNMaterial()
-    material.lightingModel = .blinn
+    material.lightingModel = .physicallyBased
     material.diffuse.contents = contents
-    material.specular.contents = UIColor(white: 0.12, alpha: 1)
+    material.metalness.contents = NSNumber(value: 0.0)
+    material.roughness.contents = NSNumber(value: 0.8)
     if let emission { material.emission.contents = emission }
     return material
 }
@@ -33,6 +35,47 @@ private func scatter(_ a: Int, _ b: Int) -> Int {
     x = x &* 0xff51_afd7_ed55_8ccd
     x ^= x >> 33
     return Int(x % 1_000_003)
+}
+
+/// Sculpted models (public-domain packs by Quaternius), loaded from the bundle.
+private enum Models {
+    static func load(_ file: String) -> (node: SCNNode, clips: [String: SCNAnimationPlayer])? {
+        guard let url = Bundle.main.url(forResource: file, withExtension: "glb"),
+              let asset = try? GLTFAsset(url: url, options: [:]) else { return nil }
+        let source = GLTFSCNSceneSource(asset: asset)
+        guard let scene = source.defaultScene else { return nil }
+        let holder = SCNNode()
+        for child in scene.rootNode.childNodes { holder.addChildNode(child) }
+        var clips: [String: SCNAnimationPlayer] = [:]
+        for animation in source.animations {
+            let name = (animation.name as String?) ?? ""
+            clips[name.components(separatedBy: "|").last ?? name] = animation.animationPlayer
+        }
+        return (holder, clips)
+    }
+
+    static func finish(_ node: SCNNode, _ paint: (String, SCNMaterial) -> Void) {
+        node.enumerateHierarchy { child, _ in
+            for material in child.geometry?.materials ?? [] {
+                material.lightingModel = .physicallyBased
+                material.metalness.contents = NSNumber(value: 0.0)
+                material.roughness.contents = NSNumber(value: 0.82)
+                paint(material.name ?? "", material)
+            }
+        }
+    }
+
+    /// A still model standing on the ground. Anchored: its front wall sits on z = 0 and it runs back from there.
+    static func piece(_ kit: RunnerKit, anchored: Bool, paint: (String, SCNMaterial) -> Void = { _, _ in }) -> SCNNode? {
+        guard let loaded = load(kit.file) else { return nil }
+        let inner = loaded.node
+        inner.scale = v3(kit.scale, kit.scale, kit.scale)
+        inner.position = v3(-kit.mid * kit.scale, -kit.low * kit.scale, anchored ? -kit.front * kit.scale : 0)
+        finish(inner, paint)
+        let wrap = SCNNode()
+        wrap.addChildNode(inner)
+        return wrap.flattenedClone()
+    }
 }
 
 /// How a part of the world is lit and built.
@@ -250,6 +293,10 @@ final class RunnerWorld {
 
     private let hero = SCNNode()
     private let body = SCNNode()
+    private var rig: SCNNode?
+    private var clips: [String: SCNAnimationPlayer] = [:]
+    private var pose = ""
+    private var protos: [String: SCNNode] = [:]
     private var arms: [SCNNode] = []
     private var legs: [SCNNode] = []
     private let scarf = SCNNode()
@@ -276,7 +323,7 @@ final class RunnerWorld {
     private var climate = -1
     private var landmarkArt = ""
     private var houses: [Int: [SCNNode]] = [:]
-    private var greens: [Int: SCNNode] = [:]
+    private var greens: [Int: [SCNNode]] = [:]
     private let spark = Paint.dot()
 
     static let lane = 2.0
@@ -325,6 +372,9 @@ final class RunnerWorld {
         soft.type = .ambient
         fill.light = soft
         scene.rootNode.addChildNode(fill)
+        if let url = Bundle.main.url(forResource: "run-env", withExtension: "jpg"), let around = UIImage(contentsOfFile: url.path) {
+            scene.lightingEnvironment.contents = around
+        }
 
         // Ground, road and kerbs: long strips that slide under the runner and jump back a tile at a time.
         let earth = SCNPlane(width: 600, height: 620)
@@ -414,6 +464,26 @@ final class RunnerWorld {
     // MARK: The courier
 
     private func buildHero() {
+        if let loaded = Models.load("courier") {
+            let node = loaded.node
+            node.eulerAngles = v3(0, .pi, 0)
+            Models.finish(node) { _, material in material.roughness.contents = NSNumber(value: 0.7) }
+            hero.addChildNode(node)
+            rig = node
+            for key in ["Run", "Roll", "Death", "Idle"] {
+                guard let player = loaded.clips[key] else { continue }
+                player.animation.usesSceneTimeBase = false
+                player.animation.blendInDuration = 0.12
+                if key == "Death" || key == "Roll" {
+                    player.animation.repeatCount = 1
+                    player.animation.isRemovedOnCompletion = false
+                }
+                if key == "Roll" { player.speed = CGFloat(max(1, player.animation.duration / 0.75)) }
+                node.addAnimationPlayer(player, forKey: key)
+                player.stop()
+                clips[key] = player
+            }
+        }
         let coat = 0x2F6FDE, cap = 0xE2A93B, skin = 0xF0C9A0, trousers = 0xD9A441, leather = 0x7A4A22, red = 0xE8452C
 
         body.addChildNode(piece(SCNCapsule(capRadius: 0.27, height: 0.82), ui(coat), at: v3(0, 1.22, 0)))
@@ -454,7 +524,7 @@ final class RunnerWorld {
             legs.append(hip)
             body.addChildNode(hip)
         }
-        hero.addChildNode(body)
+        if rig == nil { hero.addChildNode(body) }
 
         dust.particleImage = spark
         dust.birthRate = 0
@@ -481,6 +551,68 @@ final class RunnerWorld {
     }
 
     // MARK: Pieces of the street
+
+    private func colours(_ look: Int, _ variant: Int) -> (String, SCNMaterial) -> Void {
+        let place = RunnerClimate.all[look]
+        let wall = place.walls[variant % place.walls.count]
+        let recolour = look == 0 || look == 3 || look == 4
+        return { name, material in
+            switch name {
+            case "Glass":
+                material.roughness.contents = NSNumber(value: 0.1)
+                material.metalness.contents = NSNumber(value: 0.75)
+                material.diffuse.contents = place.night ? ui(0x141A30) : ui(0x6FA3CF)
+                if place.night, variant % 3 != 2 { material.emission.contents = ui(variant % 2 == 0 ? 0xFFD98A : 0xBFE0FF) }
+            case "Windows" where look == 1:
+                material.roughness.contents = NSNumber(value: 0.15)
+                material.metalness.contents = NSNumber(value: 0.6)
+            case "Main" where recolour: material.diffuse.contents = ui(wall)
+            case "Bricks" where recolour: material.diffuse.contents = Self.mix(wall, 0x000000, 0.16)
+            case "Dark" where recolour: material.diffuse.contents = ui([0x9A7848, 0, 0, 0x141A30, 0x6E7682][look])
+            case "White" where look == 0: material.diffuse.contents = ui(0xF3E6C6)
+            default: break
+            }
+        }
+    }
+
+    /// The houses of a land, each with its street wall on z = 0.
+    private func homes(_ look: Int) -> [SCNNode] {
+        let kits = RunnerKit.houses[look]
+        let built = kits.enumerated().compactMap { Models.piece($0.element, anchored: true, paint: colours(look, $0.offset)) }
+        if built.count == kits.count { return built }
+        return (0..<4).map { variant in
+            let wrap = SCNNode()
+            let old = house(look, variant)
+            old.eulerAngles = v3(0, -.pi / 2, 0)
+            old.position = v3(0, 0, -3.3)
+            wrap.addChildNode(old)
+            return wrap
+        }
+    }
+
+    private func plants(_ look: Int) -> [SCNNode] {
+        let place = RunnerClimate.all[look]
+        let built = RunnerKit.greens[look].compactMap { kit -> SCNNode? in
+            guard let model = Models.piece(kit, anchored: false) else { return nil }
+            if kit.file.hasPrefix("sp_") {
+                let glow = ui(place.night ? 0xFFE2A0 : 0xFFF3C4)
+                for z in [-0.55, 0.55] {
+                    let lamp = piece(SCNSphere(radius: 0.17), glow, at: v3(0, 4.42, z), emission: place.night || look == 2 ? glow : nil)
+                    lamp.castsShadow = false
+                    model.addChildNode(lamp)
+                }
+            }
+            return model
+        }
+        return built.isEmpty ? [green(look)] : built
+    }
+
+    private func proto(_ kit: RunnerKit, paint: (String, SCNMaterial) -> Void = { _, _ in }) -> SCNNode? {
+        if let known = protos[kit.file] { return known.clone() }
+        guard let made = Models.piece(kit, anchored: false, paint: paint) else { return nil }
+        protos[kit.file] = made
+        return made.clone()
+    }
 
     private func house(_ look: Int, _ variant: Int) -> SCNNode {
         let climate = RunnerClimate.all[look]
@@ -603,6 +735,23 @@ final class RunnerWorld {
     private func thing(_ kind: RunnerModel.Kind) -> SCNNode {
         let node = SCNNode()
         switch kind {
+        case .barrel where proto(RunnerKit.barrel) != nil:
+            if let model = proto(RunnerKit.barrel) { node.addChildNode(model) }
+        case .cart where proto(RunnerKit.cart) != nil:
+            if let model = proto(RunnerKit.cart) { node.addChildNode(model) }
+        case .barrier where proto(RunnerKit.fence) != nil:
+            if let model = proto(RunnerKit.fence) { node.addChildNode(model) }
+        case .coin where proto(RunnerKit.coin) != nil:
+            let gold: (String, SCNMaterial) -> Void = { name, material in
+                material.diffuse.contents = ui(name == "Yellow" ? 0xF6C445 : 0xD99A1E)
+                material.metalness.contents = NSNumber(value: 1.0)
+                material.roughness.contents = NSNumber(value: 0.28)
+                material.emission.contents = ui(0x3A2600)
+            }
+            if let model = proto(RunnerKit.coin, paint: gold) {
+                model.position = v3(0, -0.31, 0)
+                node.addChildNode(model)
+            }
         case .barrel:
             node.addChildNode(piece(SCNCylinder(radius: 0.56, height: 1.15), ui(0xC98A3A), at: v3(0, 0.58, 0)))
             for level in [0.22, 0.58, 0.94] {
@@ -685,7 +834,8 @@ final class RunnerWorld {
         sun.light?.color = ui(place.sun)
         sun.light?.intensity = CGFloat(place.sunPower)
         fill.light?.color = ui(place.fill)
-        fill.light?.intensity = CGFloat(place.fillPower)
+        fill.light?.intensity = CGFloat(place.fillPower * 0.35)
+        scene.lightingEnvironment.intensity = place.night ? 0.55 : 1.5
 
         let asphalt = matte(Paint.road(place.road, night: place.night))
         asphalt.diffuse.wrapT = .repeat
@@ -773,25 +923,28 @@ final class RunnerWorld {
                     lots[side][slot].index = index * 8 + look
                     let holder = lots[side][slot].holder
                     holder.childNodes.forEach { $0.removeFromParentNode() }
-                    let variant = scatter(index, side) % 4
-                    if houses[look] == nil { houses[look] = (0..<4).map { house(look, $0) } }
-                    if let home = houses[look]?[variant].clone() {
-                        // Faces of the house turn to the street on either side.
-                        home.eulerAngles = v3(0, sign < 0 ? 0 : .pi, 0)
+                    if houses[look] == nil { houses[look] = homes(look) }
+                    let row = houses[look] ?? []
+                    if !row.isEmpty {
+                        // The street wall of the house turns to the road on either side.
+                        let home = row[scatter(index, side) % row.count].clone()
+                        home.eulerAngles = v3(0, sign < 0 ? .pi / 2 : -.pi / 2, 0)
                         holder.addChildNode(home)
                     }
                     let grown = props[side][slot].holder
                     grown.childNodes.forEach { $0.removeFromParentNode() }
                     if scatter(index, side + 7) % 3 != 0 {
-                        if greens[look] == nil { greens[look] = green(look) }
-                        if let plant = greens[look]?.clone() {
-                            plant.eulerAngles = v3(0, sign < 0 ? 0 : .pi, 0)
+                        if greens[look] == nil { greens[look] = plants(look) }
+                        let row = greens[look] ?? []
+                        if !row.isEmpty {
+                            let plant = row[scatter(index, side + 3) % row.count].clone()
+                            plant.eulerAngles = v3(0, Double(scatter(index, side + 5) % 6), 0)
                             grown.addChildNode(plant)
                         }
                     }
                 }
-                lots[side][slot].holder.position = v3(sign * 9.3, 0, -ahead)
-                props[side][slot].holder.position = v3(sign * 4.4, 0.22, -ahead - Self.pitch / 2)
+                lots[side][slot].holder.position = v3(sign * 6.4, 0, -ahead)
+                props[side][slot].holder.position = v3(sign * 4.7, 0.22, -ahead - Self.pitch / 2)
             }
         }
     }
@@ -895,6 +1048,17 @@ final class RunnerWorld {
         hero.position = v3(model.x * Self.lane, model.height * 1.35, 0)
         hero.eulerAngles = v3(0, -lean * 0.35, -lean * 0.3)
 
+        if rig != nil {
+            let state = model.crashed ? "Death" : (sliding ? "Roll" : (moving ? "Run" : "Idle"))
+            if state != pose {
+                clips[pose]?.stop(withBlendOutDuration: 0.12)
+                pose = state
+                clips[state]?.play()
+            }
+            clips["Run"]?.speed = grounded ? CGFloat(0.85 + model.speed * 0.025) : 0.4
+            dust.birthRate = moving && grounded ? (sliding ? 90 : 26) : 0
+            return
+        }
         var pitch = -0.2, lift = 0.0
         var leg = (swing * 1.0, -swing * 1.0), arm = (-swing * 1.1, swing * 1.1)
         if model.crashed {
