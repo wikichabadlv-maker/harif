@@ -23,7 +23,8 @@
     "1501",
     "1477"
    ],
-   "source": "https://en.wikipedia.org/wiki/Alhambra_Decree"
+   "source": "https://en.wikipedia.org/wiki/Alhambra_Decree",
+   "image": "art-h3-spain"
   },
   {
    "id": "h3-columbus",
@@ -226,7 +227,8 @@
     "1597",
     "1573"
    ],
-   "source": "https://en.wikipedia.org/wiki/Spanish_Armada"
+   "source": "https://en.wikipedia.org/wiki/Spanish_Armada",
+   "image": "art-h3-armada"
   },
   {
    "id": "h3-maharal",
@@ -426,7 +428,8 @@
     "1694",
     "1707"
    ],
-   "source": "https://en.wikipedia.org/wiki/Philosophiæ_Naturalis_Principia_Mathematica"
+   "source": "https://en.wikipedia.org/wiki/Philosophiæ_Naturalis_Principia_Mathematica",
+   "image": "art-h3-newton"
   },
   {
    "id": "h3-glorious",
@@ -484,7 +487,8 @@
     "1710",
     "1723"
    ],
-   "source": "https://en.wikipedia.org/wiki/Saint_Petersburg"
+   "source": "https://en.wikipedia.org/wiki/Saint_Petersburg",
+   "image": "art-h3-petersburg"
   },
   {
    "id": "h3-louis14",

@@ -23,7 +23,8 @@
    ],
    "confusables": [],
    "weaklySourced": false,
-   "title": "מסיבת התה של בוסטון"
+   "title": "מסיבת התה של בוסטון",
+   "image": "art-h4-tea"
   },
   {
    "id": "h4-independence",
@@ -46,7 +47,8 @@
     "h4-bastille"
    ],
    "weaklySourced": false,
-   "title": "הכרזת העצמאות של ארצות הברית"
+   "title": "הכרזת העצמאות של ארצות הברית",
+   "image": "art-h4-independence"
   },
   {
    "id": "h4-paris1783",
@@ -374,7 +376,8 @@
    ],
    "confusables": [],
    "weaklySourced": false,
-   "title": "קרב ווטרלו"
+   "title": "קרב ווטרלו",
+   "image": "art-h4-waterloo"
   },
   {
    "id": "h4-vienna",
@@ -519,7 +522,8 @@
    ],
    "confusables": [],
    "weaklySourced": false,
-   "title": "הפטנט של וואט על מנוע הקיטור"
+   "title": "הפטנט של וואט על מנוע הקיטור",
+   "image": "art-h4-watt"
   },
   {
    "id": "h4-louisiana",
