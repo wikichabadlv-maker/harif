@@ -4,7 +4,7 @@ import SwiftUI
 /// is played with what was already studied, so playing is also remembering.
 struct GamesView: View {
     enum Game: String, Identifiable {
-        case chronicle, duel, sprint, builder
+        case chronicle, duel, sprint, builder, quartet, memory, year, rain, letters
         var id: String { rawValue }
     }
 
@@ -15,6 +15,11 @@ struct GamesView: View {
     @AppStorage("sprint.best") private var sprintBest = 0
     @AppStorage("builder.best") private var builderBest = 0
     @AppStorage("chronicle.bestEra") private var bestEra = 0
+    @AppStorage("quartet.best") private var quartetBest = 0
+    @AppStorage("memory.best") private var memoryBest = 0
+    @AppStorage("year.best") private var yearBest = 0
+    @AppStorage("rain.best") private var rainBest = 0
+    @AppStorage("letters.best") private var lettersBest = 0
 
     var body: some View {
         if chronicle {
@@ -47,6 +52,19 @@ struct GamesView: View {
                 }
                 .buttonStyle(.plain)
 
+                Text("חידות").font(Gallery.serif(22)).padding(.top, 6)
+                tile("רביעיות", "שישה־עשר אריחים, ארבע קבוצות נסתרות. מה שייך למה: רבי, מאה, מלחמה?",
+                     "square.grid.2x2.fill", Gallery.red, quartetBest, locked: nil) { playing = .quartet }
+                tile("נחש את השנה", "שישה ניסיונות. כל ספרה נצבעת: במקומה, בשנה אבל לא כאן, או בכלל לא.",
+                     "number.square.fill", Gallery.green, yearBest, locked: nil) { playing = .year }
+                tile("זיכרון", "שנים־עשר קלפים הפוכים, שישה זוגות: אירוע ושנה, או משפט ותרגום.",
+                     "rectangle.on.rectangle.angled", Gallery.blue, memoryBest, locked: nil) { playing = .memory }
+                tile("אות אחר אות", "מילה חסרה במשפט באנגלית. נחש אותה אות־אות לפני שייגמרו שש הטעויות.",
+                     "character.cursor.ibeam", Gallery.ochre, lettersBest, locked: nil) { playing = .letters }
+
+                Text("מהירות").font(Gallery.serif(22)).padding(.top, 6)
+                tile("מטר מספרים", "תרגילים נופלים מלמעלה. הקלד תשובה והתרגיל מתפוצץ. שלושה שנופלים והמשחק נגמר.",
+                     "cloud.rain.fill", Gallery.blue, rainBest, locked: nil) { playing = .rain }
                 tile("מי קדם?", "שני אירועים, שישים שניות. הקש על המוקדם. כמה תספיק?",
                      "arrow.left.arrow.right", Gallery.blue, duelBest, locked: dated < 6 ? "ייפתח אחרי 6 פריטים עם תאריך" : nil) { playing = .duel }
                 tile("ספרינט חשבון", "שישים שניות של תרגילים ממה שכבר למדת. כל תשובה נכונה מאריכה את הרצף.",
@@ -64,6 +82,11 @@ struct GamesView: View {
             case .duel: DuelGame()
             case .sprint: SprintGame()
             case .builder: BuilderGame()
+            case .quartet: QuartetGame()
+            case .memory: MemoryGame()
+            case .year: YearGame()
+            case .rain: RainGame()
+            case .letters: LettersGame()
             case .chronicle: EmptyView()
             }
         }
@@ -72,6 +95,11 @@ struct GamesView: View {
             case "duel": playing = .duel
             case "sprint": playing = .sprint
             case "builder": playing = .builder
+            case "quartet": playing = .quartet
+            case "memory": playing = .memory
+            case "year": playing = .year
+            case "rain": playing = .rain
+            case "letters": playing = .letters
             default: break
             }
         }
@@ -122,7 +150,7 @@ struct QuickGame<Content: View>: View {
                 Button { dismiss() } label: { Image(systemName: "xmark").padding(8) }.buttonStyle(.glass)
                 Text(title).font(Gallery.serif(22))
                 Spacer()
-                if !over {
+                if !over, seconds > 0 {
                     Text(ends, style: .timer).monospacedDigit().font(.headline)
                         .padding(.horizontal, 12).padding(.vertical, 6)
                         .background(Gallery.raised, in: .capsule)
@@ -163,6 +191,8 @@ struct QuickGame<Content: View>: View {
         .background(Gallery.paper)
         .task {
             best = UserDefaults.standard.integer(forKey: bestKey)
+            // A game without a clock ends itself, by setting `over`.
+            guard seconds > 0 else { return }
             ends = Date.now.addingTimeInterval(Double(seconds))
             try? await Task.sleep(for: .seconds(seconds))
             if !Task.isCancelled { finish() }
