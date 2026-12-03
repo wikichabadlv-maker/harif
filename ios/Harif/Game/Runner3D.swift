@@ -464,7 +464,7 @@ final class RunnerWorld {
         dust.particleSizeVariation = 0.2
         dust.particleColor = UIColor(white: 1, alpha: 0.5)
         dust.particleVelocity = 1.2
-        dust.velocityVariation = 0.8
+        dust.particleVelocityVariation = 0.8
         dust.spreadingAngle = 50
         dust.emittingDirection = v3(0, 0.6, 1)
         dust.acceleration = v3(0, 0.6, 9)
@@ -876,7 +876,7 @@ final class RunnerWorld {
         burst.particleSizeVariation = 0.12
         burst.particleColor = ui(0xFFE08A)
         burst.particleVelocity = 4.5
-        burst.velocityVariation = 2
+        burst.particleVelocityVariation = 2
         burst.spreadingAngle = 180
         burst.acceleration = v3(0, -4, 10)
         burst.blendMode = .additive
