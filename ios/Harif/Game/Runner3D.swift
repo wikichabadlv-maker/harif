@@ -684,10 +684,36 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
         let built = kits.enumerated().compactMap { Models.piece($0.element, anchored: true, paint: colours(look, $0.offset)) }
         if built.count == kits.count {
             // Walls gather grime near the ground and stay cleaner higher up.
-            let grime = "float3 worldly = (scn_frame.inverseViewTransform * float4(_surface.position, 1.0)).xyz;\n_surface.diffuse.rgb *= mix(0.62, 1.0, smoothstep(0.0, 3.2, worldly.y));"
+            let head = """
+            float3 worldly = (scn_frame.inverseViewTransform * float4(_surface.position, 1.0)).xyz;
+            float3 facing = normalize((scn_frame.inverseViewTransform * float4(_surface.normal, 0.0)).xyz);
+            float3 local = worldly - scn_node.modelTransform[3].xyz;
+            float grime = mix(0.62, 1.0, smoothstep(0.0, 3.2, worldly.y));
+            """
+            // Courses of brick or dressed stone, drawn by arithmetic on where the wall is; they fade out with distance.
+            func courses(_ wide: Double, _ tall: Double, _ depth: Double) -> String {
+                head + """
+                float along = abs(facing.x) > abs(facing.z) ? local.z : local.x;
+                float row = floor(local.y / \(tall));
+                float u = along / \(wide) + 0.5 * fmod(row, 2.0);
+                float2 cell = float2(fract(u), fract(local.y / \(tall)));
+                float joint = smoothstep(0.0, 0.07, cell.x) * (1.0 - smoothstep(0.93, 1.0, cell.x)) * smoothstep(0.0, 0.13, cell.y) * (1.0 - smoothstep(0.87, 1.0, cell.y));
+                float tone = fract(sin(dot(float2(floor(u), row), float2(12.9898, 78.233))) * 43758.5453);
+                float closeby = clamp(1.0 - length(_surface.position) / 60.0, 0.0, 1.0) * step(abs(facing.y), 0.5);
+                float stone = (1.0 - \(depth) + \(depth) * joint) * (0.9 + 0.2 * tone);
+                _surface.diffuse.rgb *= grime * mix(1.0, stone, closeby);
+                """
+            }
+            let plain = head + "_surface.diffuse.rgb *= grime;"
+            let brick = courses(0.62, 0.26, 0.34), ashlar = courses(1.3, 0.55, 0.2)
             for house in built {
                 house.enumerateHierarchy { child, _ in
-                    for material in child.geometry?.materials ?? [] { material.shaderModifiers = [.surface: grime] }
+                    for material in child.geometry?.materials ?? [] {
+                        let name = material.name ?? ""
+                        let walls = name.contains("Brick") || name.contains("Stone") ? brick
+                            : (["Main", "Plaster", "Beige", "LightYellow"].contains(name) ? ashlar : plain)
+                        material.shaderModifiers = [.surface: walls]
+                    }
                 }
             }
             return built
