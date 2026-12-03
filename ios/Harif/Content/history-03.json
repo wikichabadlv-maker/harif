@@ -44,7 +44,8 @@
     "1501",
     "1477"
    ],
-   "source": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus"
+   "source": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus",
+   "image": "art-h3-columbus"
   },
   {
    "id": "h3-portugal",
@@ -124,7 +125,8 @@
     "1524",
     "1537"
    ],
-   "source": "https://en.wikipedia.org/wiki/Ninety-five_Theses"
+   "source": "https://en.wikipedia.org/wiki/Ninety-five_Theses",
+   "image": "art-h3-luther"
   },
   {
    "id": "h3-magellan",
@@ -262,7 +264,8 @@
     "1619",
     "1595"
    ],
-   "source": "https://en.wikipedia.org/wiki/Galileo_Galilei"
+   "source": "https://en.wikipedia.org/wiki/Galileo_Galilei",
+   "image": "art-h3-galileo"
   },
   {
    "id": "h3-30",
@@ -302,7 +305,8 @@
     "1629",
     "1605"
    ],
-   "source": "https://en.wikipedia.org/wiki/Mayflower"
+   "source": "https://en.wikipedia.org/wiki/Mayflower",
+   "image": "art-h3-mayflower"
   },
   {
    "id": "h3-westphalia",
