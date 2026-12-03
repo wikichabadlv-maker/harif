@@ -85,7 +85,7 @@ final class RunnerModel {
     func duck() {
         lock.lock(); defer { lock.unlock() }
         guard running else { return }
-        if height > 0.05 { rise = -14 } else { slide = 0.65 }
+        if height > 0.05 { rise = -14 } else { slide = 0.8 }
     }
 
     /// Advances the world to `now`. Returns what happened, for the haptics.

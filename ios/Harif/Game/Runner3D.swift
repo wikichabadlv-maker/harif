@@ -296,6 +296,7 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
     private var rig: SCNNode?
     private var clips: [String: SCNAnimationPlayer] = [:]
     private var pose = ""
+    private var sprint = false
     private var protos: [String: SCNNode] = [:]
     private var crowd: [SCNNode] = []
     private var arms: [SCNNode] = []
@@ -487,30 +488,56 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
     // MARK: The courier
 
     private func buildHero() {
-        if let loaded = Models.load("courier") {
+        // The detailed runner first; the simpler courier if it cannot be read.
+        let casts: [(file: String, clips: [String: String])] = [
+            ("runner", ["Run": "Sprint_Loop", "Roll": "Roll", "Death": "Death01", "Idle": "Idle_Loop", "Jump": "Jump_Loop"]),
+            ("courier", ["Run": "Run", "Roll": "Roll", "Death": "Death", "Idle": "Idle"]),
+        ]
+        for cast in casts {
+            guard rig == nil, let loaded = Models.load(cast.file) else { continue }
             let node = loaded.node
             node.eulerAngles = v3(0, .pi, 0)
-            Models.finish(node) { name, material in
-                material.roughness.contents = NSNumber(value: 0.7)
-                if name == "Green" { material.diffuse.contents = ui(0x2F6FDE) }
-                if name == "LightGreen" { material.diffuse.contents = ui(0x5C93F0) }
+            if cast.file == "runner" {
+                node.enumerateHierarchy { child, _ in
+                    for material in child.geometry?.materials ?? [] where material.name == "MI_Hair_1" {
+                        material.diffuse.contents = ui(0x2B1D12)
+                    }
+                }
+                if let back = node.childNode(withName: "spine_03", recursively: true) {
+                    // The mail bag, carried on the upper back.
+                    let bag = SCNNode()
+                    bag.transform = SCNMatrix4(m11: 1, m12: 0, m13: 0, m14: 0, m21: 0, m22: 0.9745, m23: 0.2246, m24: 0,
+                                               m31: 0, m32: -0.2246, m33: 0.9745, m34: 0, m41: 0, m42: 0.0943, m43: -0.1906, m44: 1)
+                    let leather = ui(0x7A4A22)
+                    bag.addChildNode(piece(SCNBox(width: 0.3, height: 0.36, length: 0.15, chamferRadius: 0.05), leather))
+                    bag.addChildNode(piece(SCNBox(width: 0.31, height: 0.13, length: 0.16, chamferRadius: 0.04), ui(0x8E5A2C), at: v3(0, 0.12, -0.005)))
+                    bag.addChildNode(piece(SCNBox(width: 0.06, height: 0.06, length: 0.02, chamferRadius: 0.01), ui(0xF2C14E), at: v3(0, 0.05, -0.085)))
+                    back.addChildNode(bag)
+                }
+            } else {
+                Models.finish(node) { name, material in
+                    material.roughness.contents = NSNumber(value: 0.7)
+                    if name == "Green" { material.diffuse.contents = ui(0x2F6FDE) }
+                    if name == "LightGreen" { material.diffuse.contents = ui(0x5C93F0) }
+                }
+                node.scale = v3(1.12, 1.12, 1.12)
             }
-            node.scale = v3(1.12, 1.12, 1.12)
             hero.addChildNode(node)
             rig = node
-            for key in ["Run", "Roll", "Death", "Idle"] {
-                guard let player = loaded.clips[key] else { continue }
+            for (key, clip) in cast.clips {
+                guard let player = loaded.clips[clip] else { continue }
                 player.animation.usesSceneTimeBase = false
-                player.animation.blendInDuration = 0.12
+                player.animation.blendInDuration = key == "Jump" ? 0.08 : 0.12
                 if key == "Death" || key == "Roll" {
                     player.animation.repeatCount = 1
                     player.animation.isRemovedOnCompletion = false
                 }
-                if key == "Roll" { player.speed = CGFloat(max(1, player.animation.duration / 0.75)) }
+                if key == "Roll" { player.speed = CGFloat(max(1, player.animation.duration / 0.85)) }
                 node.addAnimationPlayer(player, forKey: key)
                 player.stop()
                 clips[key] = player
             }
+            sprint = cast.file == "runner"
         }
         let coat = 0x2F6FDE, cap = 0xE2A93B, skin = 0xF0C9A0, trousers = 0xD9A441, leather = 0x7A4A22, red = 0xE8452C
 
@@ -1127,13 +1154,14 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
         hero.eulerAngles = v3(0, -lean * 0.35, -lean * 0.3)
 
         if rig != nil {
-            let state = model.crashed ? "Death" : (sliding ? "Roll" : (moving ? "Run" : "Idle"))
+            let air = !grounded && clips["Jump"] != nil
+            let state = model.crashed ? "Death" : (sliding ? "Roll" : (air ? "Jump" : (moving ? "Run" : "Idle")))
             if state != pose {
                 clips[pose]?.stop(withBlendOutDuration: 0.12)
                 pose = state
                 clips[state]?.play()
             }
-            clips["Run"]?.speed = grounded ? CGFloat(0.85 + model.speed * 0.025) : 0.4
+            clips["Run"]?.speed = sprint ? CGFloat(0.82 + model.speed * 0.014) : (grounded ? CGFloat(0.85 + model.speed * 0.025) : 0.4)
             dust.birthRate = moving && grounded ? (sliding ? 60 : 12) : 0
             return
         }
