@@ -42,6 +42,7 @@ struct LessonCard: View {
                 english(atom.answer)
             } else if atom.generator != nil {
                 Text(atom.title ?? atom.cue).font(Gallery.serif(32))
+                if let key = atom.generator, MathPicture.has(key) { MathPicture(key: key) }
             } else if atom.kind == .story {
                 // A story is simply told; what it is asked about comes later.
                 Text(atom.title ?? atom.cue).font(Gallery.serif(30)).fixedSize(horizontal: false, vertical: true)
