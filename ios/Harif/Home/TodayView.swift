@@ -6,10 +6,11 @@ struct TodayView: View {
     @EnvironmentObject private var mind: Mind
     @Environment(\.colorScheme) private var scheme
     @State private var studying: StudyPlan?
+    @State private var path = NavigationPath()
 
     var body: some View {
         let due = mind.due().count
-        NavigationStack {
+        NavigationStack(path: $path) {
             ScrollView {
                 ZStack(alignment: .top) {
                     ArtHeader(image: scheme == .dark ? "art-c4-arrest" : "art-h4-retreat")
@@ -71,7 +72,9 @@ struct TodayView: View {
             .foregroundStyle(Gallery.ink)
             .navigationDestination(for: Atom.World.self) { WorldView(world: $0) }
             .navigationDestination(for: String.self) { id in
-                if let unit = mind.units.first(where: { $0.id == id }) { StoryView(unit: unit) }
+                if let unit = mind.units.first(where: { $0.id == id }) {
+                    if unit.isDeep { StoryView(unit: unit) } else { UnitReader(unit: unit) }
+                }
             }
         }
         .fullScreenCover(item: $studying) { plan in
@@ -80,17 +83,29 @@ struct TodayView: View {
         .task { mind.maintain() }
         .onAppear {
             // Photograph hook: open straight onto one kind of question.
+            if path.isEmpty {
+                switch Stagehand.screen {
+                case "world": path.append(Atom.World.allCases[min(Stagehand.stage, 3)])
+                case "story": path.append("history-deep-1-revolution")
+                case "reader": path.append(Stagehand.stage == 1 ? "english-01" : "history-04")
+                default: break
+                }
+            }
             guard Stagehand.screen == "study", studying == nil else { return }
             let pick: [Atom]
+            var opening: StudyView.Step.Kind? = .ask
             switch Stagehand.stage {
+            case 6: pick = mind.atoms.filter { $0.image != nil }; opening = nil
+            case 7: pick = mind.atoms.filter { $0.world == .english }; opening = .match
+            case 8: pick = mind.atoms.filter { $0.world == .history }.shuffled(); opening = .order
             case 1: pick = mind.atoms.filter { $0.world == .math }
             case 2: pick = mind.atoms.filter { $0.world == .english }
             case 3: pick = mind.due()
             case 4: pick = mind.atoms.filter { $0.audio != nil }
             case 5: pick = mind.atoms.filter { $0.image != nil }
-            default: pick = mind.fresh(limit: 8)
+            default: pick = mind.fresh(limit: 8); opening = nil
             }
-            studying = StudyPlan(atoms: Array(pick.prefix(8)))
+            studying = StudyPlan(atoms: Array(pick.prefix(8)), opening: opening)
         }
     }
 
@@ -130,6 +145,8 @@ struct TodayView: View {
 struct StudyPlan: Identifiable {
     let id = UUID()
     var atoms: [Atom]
+    /// For photographs: open straight onto one kind of step.
+    var opening: StudyView.Step.Kind?
 }
 
 /// One deep dive in a list: its picture, its name and whether it was read.

@@ -46,9 +46,10 @@ struct WorldView: View {
                                  : "\(Int(progress.studied * 100))% נלמדו · \(Int(progress.locked * 100))% מקובעים")
                                 .font(.caption).foregroundStyle(Gallery.quiet)
                             Spacer()
-                            if unit.isDeep && !mind.read.contains(unit.id) {
-                                NavigationLink("לקרוא", value: unit.id).buttonStyle(.glass)
-                            } else {
+                            if atoms.contains(where: { $0.generator == nil }) {
+                                NavigationLink(unit.isDeep ? "לקרוא" : "לעיין", value: unit.id).buttonStyle(.glass)
+                            }
+                            if !unit.isDeep || mind.read.contains(unit.id) {
                                 Button("ללמוד") { studying = StudyPlan(atoms: mind.plan(for: unit).filter { $0.world == world }) }
                                     .buttonStyle(.glass)
                                     .disabled(mind.plan(for: unit).isEmpty)
@@ -129,5 +130,68 @@ struct StoryView: View {
         .foregroundStyle(Gallery.ink)
         .toolbar(.hidden, for: .tabBar)
         .fullScreenCover(item: $studying) { StudyView(plan: $0) }
+    }
+}
+
+/// A survey unit laid out to be read at leisure, with no questions: every
+/// fact in order, with its year, its story and its reason.
+struct UnitReader: View {
+    var unit: StudyUnit
+    @EnvironmentObject private var mind: Mind
+    @StateObject private var voice = Voice()
+
+    var body: some View {
+        let atoms = unit.atoms.filter { $0.generator == nil }
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(unit.title).font(Gallery.display(44)).padding(.top, 8)
+                Text(unit.years).font(Gallery.serif(18)).foregroundStyle(Gallery.color(of: unit.world))
+                ForEach(atoms) { atom in
+                    VStack(alignment: .leading, spacing: 8) {
+                        if let image = atom.image {
+                            Image(image).resizable().scaledToFill()
+                                .frame(height: 190).frame(maxWidth: .infinity)
+                                .clipShape(.rect(cornerRadius: 18))
+                        }
+                        HStack(alignment: .firstTextBaseline) {
+                            if let year = atom.year {
+                                Text(year.yearLabel).font(Gallery.display(24))
+                                    .foregroundStyle(Gallery.color(of: atom.world))
+                            }
+                            Spacer()
+                            Circle().fill(mind.state(atom.id).mastery == .locked ? Gallery.green
+                                          : (mind.state(atom.id).mastery > .new ? Gallery.ochre : Gallery.quiet.opacity(0.3)))
+                                .frame(width: 10, height: 10)
+                        }
+                        if atom.audio != nil || atom.world == .english {
+                            let text = atom.audio ?? atom.answer
+                            HStack(alignment: .top) {
+                                Text(text).font(Gallery.serif(20))
+                                    .environment(\.layoutDirection, .leftToRight)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                Button { voice.say(text) } label: { Image(systemName: "speaker.wave.2.fill") }
+                                    .buttonStyle(.glass)
+                            }
+                            Text(atom.audio != nil ? atom.answer : (atom.cue.split(separator: "\n").last.map(String.init) ?? atom.cue))
+                                .foregroundStyle(Gallery.quiet)
+                        } else {
+                            Text(atom.title ?? atom.cue).font(Gallery.serif(21))
+                            if atom.answer != atom.title, atom.answer != atom.year.map(String.init) {
+                                Text(atom.answer).bold()
+                            }
+                        }
+                        if let hook = atom.hook { Text(hook).font(.callout) }
+                        if let why = atom.why { Text(why).font(.callout).foregroundStyle(Gallery.quiet) }
+                    }
+                    .padding(16)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Gallery.raised, in: .rect(cornerRadius: 24))
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 120)
+        }
+        .background(Gallery.paper)
+        .foregroundStyle(Gallery.ink)
     }
 }

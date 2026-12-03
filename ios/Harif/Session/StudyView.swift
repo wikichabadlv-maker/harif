@@ -8,8 +8,8 @@ struct StudyView: View {
     @EnvironmentObject private var mind: Mind
     @Environment(\.dismiss) private var dismiss
     @State private var index = 0
-    /// Atoms added when the learner asks for more at the end.
-    @State private var extra: [Atom] = []
+    /// What the sitting is made of, in order: lessons, questions and games.
+    @State private var steps: [Step] = []
     @State private var shown = Date.now
     @State private var revealed = false
     @State private var picked: String?
@@ -23,40 +23,109 @@ struct StudyView: View {
     @StateObject private var listener = Listener()
     @StateObject private var voice = Voice()
 
-    private var atoms: [Atom] { plan.atoms + extra }
-    private var atom: Atom? { atoms.indices.contains(index) ? atoms[index] : nil }
+    /// One thing on the screen: a new atom being told, an atom being asked,
+    /// or a small game with a few atoms met earlier in the sitting.
+    struct Step: Identifiable {
+        enum Kind { case teach, ask, match, order }
+        let id = UUID()
+        var kind: Kind
+        var atoms: [Atom]
+    }
+
+    private var step: Step? { steps.indices.contains(index) ? steps[index] : nil }
+    private var asked: [Atom] { steps.filter { $0.kind == .ask }.flatMap(\.atoms) }
+
+    /// Lays a sitting out. New atoms are told first, three at a time, and
+    /// only then asked, so the question is a first recall and not a guess.
+    /// After every six questions comes a game with what was just met.
+    private func build(_ atoms: [Atom]) -> [Step] {
+        var steps: [Step] = []
+        var told: [Atom] = []
+        var met: [Atom] = []
+        var games = 0
+        func ask() {
+            steps += told.map { Step(kind: .ask, atoms: [$0]) }
+            met += told
+            told = []
+        }
+        func play() {
+            guard met.count >= 6 else { return }
+            var years = Set<Int>()
+            let dated = met.filter { $0.generator == nil && $0.title != nil && $0.year.map { years.insert($0).inserted } ?? false }
+            let english = met.filter { $0.world == .english && MatchProbe.fits($0) }
+            if dated.count >= 4, games % 2 == 0 {
+                steps.append(Step(kind: .order, atoms: Array(dated.suffix(4))))
+            } else if english.count >= 4 {
+                steps.append(Step(kind: .match, atoms: Array(english.suffix(4))))
+            } else if dated.count >= 4 {
+                steps.append(Step(kind: .match, atoms: Array(dated.suffix(4))))
+            } else {
+                return
+            }
+            games += 1
+            met = []
+        }
+        for atom in atoms {
+            if mind.state(atom.id).mastery == .new {
+                steps.append(Step(kind: .teach, atoms: [atom]))
+                told.append(atom)
+                if told.count == 3 { ask() }
+            } else {
+                steps.append(Step(kind: .ask, atoms: [atom]))
+                met.append(atom)
+            }
+            if told.isEmpty { play() }
+        }
+        ask()
+        play()
+        return steps
+    }
 
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 12) {
                 Button { dismiss() } label: { Image(systemName: "xmark").padding(8) }
                     .buttonStyle(.glass)
-                ProgressView(value: Double(index), total: Double(max(atoms.count, 1)))
+                ProgressView(value: Double(min(index, steps.count)), total: Double(max(steps.count, 1)))
                     .tint(Gallery.ink)
             }
             .padding(16)
 
-            if let atom {
-                let probe = mind.state(atom.id).nextProbe(available: available(for: atom))
-                ScrollView { question(atom, probe) }
-                    .id("\(index)-\(atom.id)")
-                    .onAppear {
-                        anchors = mind.anchors(for: atom)
-                        options = (atom.lures.prefix(3) + [atom.answer]).shuffled()
-                        if let audio = atom.audio { voice.say(audio) }
+            if let step, let atom = step.atoms.first {
+                ScrollView {
+                    switch step.kind {
+                    case .teach:
+                        LessonCard(atom: atom, voice: voice) { advance() }
+                    case .match:
+                        MatchProbe(atoms: step.atoms) { advance() }
+                    case .order:
+                        OrderProbe(atoms: step.atoms) { advance() }
+                    case .ask:
+                        question(atom, mind.state(atom.id).nextProbe(available: available(for: atom)))
+                            .onAppear {
+                                anchors = mind.anchors(for: atom)
+                                options = (atom.lures.prefix(3) + [atom.answer]).shuffled()
+                                if let audio = atom.audio { voice.say(audio) }
+                                shown = .now
+                            }
                     }
-                    .transition(.asymmetric(insertion: .move(edge: .leading).combined(with: .opacity),
-                                            removal: .move(edge: .trailing).combined(with: .opacity)))
+                }
+                .id(step.id)
+                .transition(.asymmetric(insertion: .move(edge: .leading).combined(with: .opacity),
+                                        removal: .move(edge: .trailing).combined(with: .opacity)))
+            } else if steps.isEmpty {
+                Spacer()
             } else {
                 Spacer()
                 Text("סיימת").font(Gallery.display(64))
-                Text("\(atoms.count) שאלות. מה שהתקשית בו יחזור מוקדם יותר.")
+                Text("\(asked.count) שאלות. מה שהתקשית בו יחזור מוקדם יותר.")
                     .foregroundStyle(Gallery.quiet).padding(.top, 4)
                 Spacer()
-                let more = mind.plan(minutes: 10).filter { next in !atoms.contains { $0.id == next.id } }
+                let more = mind.plan(minutes: 10).filter { next in !asked.contains { $0.id == next.id } }
                 if !more.isEmpty {
                     Button {
-                        withAnimation(Gallery.land) { extra += more }
+                        let next = build(more)
+                        withAnimation(Gallery.land) { steps += next }
                     } label: {
                         Text("עוד עשר דקות").frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
@@ -72,6 +141,20 @@ struct StudyView: View {
         }
         .foregroundStyle(Gallery.ink)
         .background(Gallery.paper)
+        .onAppear {
+            guard steps.isEmpty else { return }
+            switch plan.opening {
+            case .match?: steps = [Step(kind: .match, atoms: Array(plan.atoms.filter(MatchProbe.fits).prefix(4)))]
+            case .order?: steps = [Step(kind: .order, atoms: Array(plan.atoms.filter { $0.year != nil && $0.title != nil }.prefix(4)))]
+            case .ask?: steps = plan.atoms.map { Step(kind: .ask, atoms: [$0]) }
+            default: steps = build(plan.atoms)
+            }
+        }
+    }
+
+    /// Moves on from a lesson or a game; nothing is recorded for those.
+    private func advance() {
+        withAnimation(Gallery.land) { index += 1 }
     }
 
     @ViewBuilder
@@ -225,7 +308,7 @@ struct StudyView: View {
         let latency = (committed ?? .now).timeIntervalSince(shown)
         mind.answer(atom.id, correct: correct, latency: latency, probe: probe)
         // What was missed comes round once more before the sitting ends.
-        if !correct, atoms.filter({ $0.id == atom.id }).count < 2 { extra.append(atom) }
+        if !correct, asked.filter({ $0.id == atom.id }).count < 2 { steps.append(Step(kind: .ask, atoms: [atom])) }
         withAnimation(Gallery.land) {
             index += 1
             revealed = false

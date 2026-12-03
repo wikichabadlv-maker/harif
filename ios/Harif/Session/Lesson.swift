@@ -1,0 +1,88 @@
+import SwiftUI
+
+/// The first meeting with an atom. Nothing is asked: the fact is told, with
+/// its picture, its story and its reason. The question comes a little later
+/// in the same sitting, after a few other things have passed in between.
+struct LessonCard: View {
+    var atom: Atom
+    @ObservedObject var voice: Voice
+    var next: () -> Void
+
+    /// The Hebrew side of an English atom, without the standing question.
+    private var meaning: String {
+        atom.cue.split(separator: "\n").last.map(String.init) ?? atom.cue
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            if let image = atom.image {
+                Image(image)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 260)
+                    .frame(maxWidth: .infinity)
+                    .clipShape(.rect(cornerRadius: 26))
+            }
+            HStack(spacing: 8) {
+                Text("חדש")
+                    .font(.caption.weight(.heavy))
+                    .padding(.horizontal, 10).padding(.vertical, 4)
+                    .background(Gallery.color(of: atom.world), in: .capsule)
+                    .foregroundStyle(.white)
+                Text(Gallery.name(of: atom.world))
+                    .font(.caption.weight(.heavy))
+                    .foregroundStyle(Gallery.color(of: atom.world))
+            }
+
+            if let audio = atom.audio {
+                english(audio)
+                Text(atom.answer).font(.title3)
+            } else if atom.world == .english {
+                Text(meaning).font(.title3).foregroundStyle(Gallery.quiet)
+                english(atom.answer)
+            } else if atom.generator != nil {
+                Text(atom.title ?? atom.cue).font(Gallery.serif(32))
+            } else {
+                if let year = atom.year {
+                    Text(year.yearLabel).font(Gallery.display(56)).foregroundStyle(Gallery.color(of: atom.world))
+                }
+                Text(atom.title ?? atom.cue).font(Gallery.serif(30)).fixedSize(horizontal: false, vertical: true)
+                if atom.answer != atom.title, atom.answer != atom.year.map(String.init) {
+                    Text(atom.cue).font(.callout).foregroundStyle(Gallery.quiet)
+                    Text(atom.answer).font(.title3.bold())
+                }
+            }
+
+            if atom.hook != nil || atom.why != nil {
+                VStack(alignment: .leading, spacing: 8) {
+                    if let hook = atom.hook { Text(hook) }
+                    if let why = atom.why { Text(why) }
+                }
+                .lineSpacing(4)
+                .padding(18)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Gallery.raised, in: .rect(cornerRadius: 24))
+            }
+
+            Button(action: next) {
+                Text(atom.generator != nil ? "לנסות" : "הבנתי, הלאה").frame(maxWidth: .infinity).padding(.vertical, 6)
+            }
+            .prominent(Gallery.ink, text: Gallery.onInk)
+        }
+        .padding(22)
+        .onAppear {
+            if let audio = atom.audio { voice.say(audio) } else if atom.world == .english { voice.say(atom.answer) }
+        }
+    }
+
+    private func english(_ text: String) -> some View {
+        HStack(alignment: .top) {
+            Text(text).font(Gallery.serif(28))
+                .environment(\.layoutDirection, .leftToRight)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer()
+            Button { voice.say(text) } label: { Image(systemName: "speaker.wave.2.fill").padding(6) }
+                .buttonStyle(.glass)
+        }
+    }
+}
