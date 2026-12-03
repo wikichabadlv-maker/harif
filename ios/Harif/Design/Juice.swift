@@ -12,6 +12,11 @@ enum Juice {
     static func failure() { UINotificationFeedbackGenerator().notificationOccurred(.error) }
 
     /// True when the picture was bundled; art is optional everywhere.
+    /// Paper and ink that stay put in both colour schemes: game pieces are
+    /// physical things on a night table, not interface surfaces.
+    static let paper = Color(hex: 0xF3EEE4)
+    static let ink = Color(hex: 0x17130E)
+
     static func has(_ image: String) -> Bool { UIImage(named: image) != nil }
 }
 

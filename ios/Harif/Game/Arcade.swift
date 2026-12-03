@@ -96,8 +96,12 @@ struct QuartetGame: View {
                                 .minimumScaleFactor(0.6)
                                 .padding(4)
                                 .frame(maxWidth: .infinity, minHeight: 78)
-                                .foregroundStyle(on ? Gallery.onInk : Gallery.ink)
-                                .background(on ? Gallery.ink : Gallery.raised, in: .rect(cornerRadius: 16))
+                                .foregroundStyle(Juice.ink)
+                                .background(on ? Gallery.ochre : Juice.paper, in: .rect(cornerRadius: 14))
+                                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(.white.opacity(0.5), lineWidth: 1))
+                                .shadow(color: .black.opacity(0.45), radius: on ? 2 : 6, y: on ? 1 : 5)
+                                .scaleEffect(on ? 0.94 : 1)
+                                .animation(Gallery.snap, value: on)
                         }
                         .buttonStyle(.plain)
                     }
@@ -179,21 +183,28 @@ struct MemoryGame: View {
                         let up = open.contains(face.id) || matched.contains(face.atom)
                         Button { flip(face) } label: {
                             ZStack {
-                                RoundedRectangle(cornerRadius: 20)
-                                    .fill(matched.contains(face.atom) ? Gallery.green : (up ? Gallery.raised : Gallery.blue))
+                                RoundedRectangle(cornerRadius: 18)
+                                    .fill(matched.contains(face.atom) ? Gallery.green : (up ? Juice.paper : Gallery.blue))
+                                if !up, Juice.has("game-back") {
+                                    Image("game-back").resizable().scaledToFill()
+                                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                        .clipShape(.rect(cornerRadius: 18))
+                                }
+                                RoundedRectangle(cornerRadius: 18).strokeBorder(Juice.paper, lineWidth: 3)
                                 if up {
                                     Text(face.text)
                                         .font(.footnote.weight(.semibold))
                                         .multilineTextAlignment(.center)
                                         .minimumScaleFactor(0.5)
                                         .padding(6)
-                                        .foregroundStyle(matched.contains(face.atom) ? .white : Gallery.ink)
+                                        .foregroundStyle(matched.contains(face.atom) ? .white : Juice.ink)
                                         .environment(\.layoutDirection, face.english ? .leftToRight : .rightToLeft)
                                 } else {
                                     Image(systemName: "sparkle").font(.title2).foregroundStyle(.white.opacity(0.7))
                                 }
                             }
                             .frame(height: 118)
+                            .shadow(color: .black.opacity(0.45), radius: 6, y: 5)
                             .rotation3DEffect(.degrees(up ? 0 : 180), axis: (x: 0, y: 1, z: 0))
                         }
                         .buttonStyle(.plain)
@@ -277,8 +288,10 @@ struct YearGame: View {
                             Text(digit)
                                 .font(Gallery.display(26))
                                 .frame(width: 52, height: 48)
-                                .foregroundStyle(row < guesses.count ? .white : Gallery.ink)
-                                .background(row < guesses.count ? color(text, column) : Gallery.raised, in: .rect(cornerRadius: 12))
+                                .foregroundStyle(row < guesses.count ? .white : Juice.ink)
+                                .background(row < guesses.count ? color(text, column) : Juice.paper.opacity(row == guesses.count ? 1 : 0.35),
+                                            in: .rect(cornerRadius: 12))
+                                .shadow(color: .black.opacity(0.35), radius: 4, y: 3)
                         }
                         Image(systemName: arrow(row))
                             .font(.headline).frame(width: 26)
@@ -388,14 +401,16 @@ struct RainGame: View {
                 GeometryReader { box in
                     TimelineView(.animation) { clock in
                         ZStack(alignment: .topLeading) {
-                            RoundedRectangle(cornerRadius: 24).fill(Gallery.raised)
+                            RoundedRectangle(cornerRadius: 24).fill(.black.opacity(0.12))
+                            RoundedRectangle(cornerRadius: 24).strokeBorder(.white.opacity(0.15), lineWidth: 1)
                             ForEach(drops) { drop in
                                 let progress = clock.date.timeIntervalSince(drop.born) / drop.seconds
                                 Text(drop.problem.text)
-                                    .font(.headline)
-                                    .padding(.horizontal, 12).padding(.vertical, 8)
-                                    .foregroundStyle(.white)
-                                    .background(progress > 0.75 ? Gallery.red : Gallery.blue, in: .capsule)
+                                    .font(.title3.bold())
+                                    .padding(.horizontal, 14).padding(.vertical, 9)
+                                    .foregroundStyle(progress > 0.75 ? .white : Juice.ink)
+                                    .background(progress > 0.75 ? Gallery.red : Gallery.ochre, in: .capsule)
+                                    .shadow(color: (progress > 0.75 ? Gallery.red : Gallery.ochre).opacity(0.8), radius: 12)
                                     .position(x: box.size.width * (0.2 + 0.3 * Double(drop.lane)),
                                               y: 24 + (box.size.height - 48) * min(max(progress, 0), 1))
                             }

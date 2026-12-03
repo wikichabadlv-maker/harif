@@ -38,7 +38,7 @@ struct GamesView: View {
 
                 Button { withAnimation(Gallery.land) { chronicle = true } } label: {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("כרוניקה").font(Gallery.display(44, light: true))
+                        Text("כרוניקה").font(Gallery.serif(40)).shadow(color: .black.opacity(0.8), radius: 6, y: 2)
                         Text("משחק קלפים על ציר הזמן: שמונה עידנים, צירופים, שרידים והימורים על הזיכרון שלך.")
                             .font(.subheadline).opacity(0.9)
                             .multilineTextAlignment(.leading)
@@ -46,14 +46,14 @@ struct GamesView: View {
                             .font(.caption.bold()).padding(.top, 4)
                     }
                     .padding(20)
-                    .frame(maxWidth: .infinity, minHeight: 250, alignment: .bottomLeading)
+                    .frame(maxWidth: .infinity, minHeight: 300, alignment: .bottomLeading)
                     .foregroundStyle(.white)
                     .background {
                         ZStack {
                             Gallery.red
                             if Juice.has("game-cover") {
                                 Image("game-cover").resizable().scaledToFill()
-                                LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)
+                                LinearGradient(colors: [.clear, .black.opacity(0.92)], startPoint: UnitPoint(x: 0.5, y: 0.4), endPoint: .bottom)
                             }
                         }
                     }
@@ -309,6 +309,8 @@ struct DuelGame: View {
                         .foregroundStyle(.white)
                         .background(picked == nil ? Gallery.color(of: card.world) : (earlier ? Gallery.green : Gallery.red.opacity(0.6)),
                                     in: .rect(cornerRadius: 28))
+                        .overlay(RoundedRectangle(cornerRadius: 28).strokeBorder(Juice.paper, lineWidth: 5))
+                        .shadow(color: .black.opacity(0.5), radius: 10, y: 8)
                     }
                     .buttonStyle(.plain)
                 }
