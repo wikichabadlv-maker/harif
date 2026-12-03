@@ -81,7 +81,8 @@
     "809",
     "785"
    ],
-   "source": "https://en.wikipedia.org/wiki/Charlemagne"
+   "source": "https://en.wikipedia.org/wiki/Charlemagne",
+   "image": "art-h2-charlemagne"
   },
   {
    "id": "h2-saadia",
@@ -121,7 +122,8 @@
     "1105",
     "940"
    ],
-   "source": "https://en.wikipedia.org/wiki/Rashi"
+   "source": "https://en.wikipedia.org/wiki/Rashi",
+   "image": "art-h2-rashi"
   },
   {
    "id": "h2-hastings",
@@ -140,7 +142,8 @@
     "1075",
     "1051"
    ],
-   "source": "https://en.wikipedia.org/wiki/Battle_of_Hastings"
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Hastings",
+   "image": "art-h2-hastings"
   },
   {
    "id": "h2-tatnu",
@@ -182,7 +185,8 @@
     "1106",
     "1119"
    ],
-   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099)"
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099)",
+   "image": "art-h2-crusade"
   },
   {
    "id": "h2-saladin",
@@ -243,7 +247,8 @@
     "1222",
     "1235"
    ],
-   "source": "https://en.wikipedia.org/wiki/Magna_Carta"
+   "source": "https://en.wikipedia.org/wiki/Magna_Carta",
+   "image": "art-h2-magna"
   },
   {
    "id": "h2-genghis",
@@ -406,7 +411,8 @@
     "1357",
     "1333"
    ],
-   "source": "https://en.wikipedia.org/wiki/Black_Death"
+   "source": "https://en.wikipedia.org/wiki/Black_Death",
+   "image": "art-h2-plague"
   },
   {
    "id": "h2-joan",
@@ -444,7 +450,8 @@
     "1460",
     "1473"
    ],
-   "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople"
+   "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+   "image": "art-h2-constantinople"
   },
   {
    "id": "h2-gutenberg",
@@ -464,7 +471,8 @@
     "1462",
     "1475"
    ],
-   "source": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
+   "source": "https://en.wikipedia.org/wiki/Gutenberg_Bible",
+   "image": "art-h2-gutenberg"
   }
  ]
 }
