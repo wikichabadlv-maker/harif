@@ -21,7 +21,8 @@
     "1885",
     "1861"
    ],
-   "source": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell"
+   "source": "https://en.wikipedia.org/wiki/Alexander_Graham_Bell",
+   "image": "art-h6-telephone"
   },
   {
    "id": "h6-bulb",
@@ -41,7 +42,8 @@
     "1886",
     "1899"
    ],
-   "source": "https://en.wikipedia.org/wiki/Thomas_Edison"
+   "source": "https://en.wikipedia.org/wiki/Thomas_Edison",
+   "image": "art-h6-bulb"
   },
   {
    "id": "h6-alexander2",
@@ -262,7 +264,8 @@
     "1910",
     "1923"
    ],
-   "source": "https://en.wikipedia.org/wiki/Wright_brothers"
+   "source": "https://en.wikipedia.org/wiki/Wright_brothers",
+   "image": "art-h6-wright"
   },
   {
    "id": "h6-herzl",
@@ -400,7 +403,8 @@
     "1921",
     "1897"
    ],
-   "source": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic"
+   "source": "https://en.wikipedia.org/wiki/Sinking_of_the_Titanic",
+   "image": "art-h6-titanic"
   },
   {
    "id": "h6-beilis",
