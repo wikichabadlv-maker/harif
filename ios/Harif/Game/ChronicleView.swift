@@ -159,10 +159,10 @@ struct ChronicleCard: View {
             Spacer(minLength: 0)
             Text(card.title)
                 .font(Gallery.serif(15, black: false))
-                .lineLimit(4)
+                .lineLimit(showsYear ? 3 : 4)
                 .minimumScaleFactor(0.6)
             if showsYear, let year = card.year {
-                Text(year.yearLabel).font(Gallery.serif(17))
+                Text(year.yearLabel).font(Gallery.serif(17)).lineLimit(1).minimumScaleFactor(0.5)
             }
         }
         .padding(8)
