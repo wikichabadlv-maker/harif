@@ -89,7 +89,7 @@ final class RunnerModel {
     }
 
     /// Advances the world to `now`. Returns what happened, for the haptics.
-    enum Event { case none, coin, power, crash }
+    enum Event { case none, coin, power, scroll, crash }
 
     func step(to now: Date) -> Event {
         lock.lock(); defer { lock.unlock() }
@@ -128,7 +128,7 @@ final class RunnerModel {
                 case .coin: coins += 1; event = event == .none ? .coin : event
                 case .magnet: magnet = 8; event = .power
                 case .boots: boots = 6; event = .power
-                default: scrolls += 1; event = .power
+                default: scrolls += 1; event = .scroll
                 }
                 continue
             }
@@ -214,6 +214,8 @@ struct RunnerGame: View {
     @State private var solved = 0
     @State private var picked: String?
     @State private var falls = 0
+    @State private var note: String?
+    @State private var told = 0
     @AppStorage("runner.best") private var best = 0
     @AppStorage("runner.journey") private var journey = "world"
     /// The city the courier last reached on this road; the next run sets out from it.
@@ -249,6 +251,7 @@ struct RunnerGame: View {
             VStack(spacing: 10) {
                 hud
                 if let arrival { arrivalCard(arrival).transition(.move(edge: .top).combined(with: .opacity)) }
+                if let note, arrival == nil, started, !over { noteCard(note).transition(.move(edge: .top).combined(with: .opacity)) }
                 Spacer()
                 if !started {
                     roads
@@ -350,6 +353,7 @@ struct RunnerGame: View {
         arrival = nil
         falls = 0
         asks = []
+        note = nil
         let inspired = Date.now.timeIntervalSince1970 - UserDefaults.standard.double(forKey: City.inspiredKey) < 7200
         model.reset(shield: inspired)
     }
@@ -363,6 +367,10 @@ struct RunnerGame: View {
         case .power:
             Juice.tap(.heavy)
             Sound.play(.power)
+        case .scroll:
+            Juice.tap(.heavy)
+            Sound.play(.power)
+            unroll()
         case .crash:
             Juice.failure()
             Sound.play(.crash)
@@ -387,6 +395,37 @@ struct RunnerGame: View {
         }
     }
 
+    /// A scroll picked up on the road tells one thing about the city ahead, aloud, so the eyes stay on the road.
+    private func unroll() {
+        let facts = to.facts
+        guard !facts.isEmpty else { return }
+        let fact = facts[told % facts.count]
+        told += 1
+        Sound.announce(to.name + ". " + fact)
+        withAnimation(Gallery.land) { note = fact }
+        Task {
+            try? await Task.sleep(for: .seconds(6))
+            if note == fact { withAnimation(Gallery.snap) { note = nil } }
+        }
+    }
+
+    private func noteCard(_ fact: String) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "scroll.fill").foregroundStyle(Gallery.ochre)
+            VStack(alignment: .leading, spacing: 2) {
+                Text("מגילה: " + to.name).font(.caption.weight(.heavy)).foregroundStyle(Gallery.red)
+                Text(fact).font(.footnote.weight(.semibold)).fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(Juice.ink)
+        .padding(12)
+        .background(Juice.paper.opacity(0.94), in: .rect(cornerRadius: 18))
+        .shadow(color: .black.opacity(0.3), radius: 10, y: 5)
+        .environment(\.layoutDirection, .rightToLeft)
+        .allowsHitTesting(false)
+    }
+
     private func finish() {
         record = model.score > best
         if record { best = model.score }
@@ -403,11 +442,13 @@ struct RunnerGame: View {
         let stops = RunnerRoute.stops
         if let stop = stops.randomElement() {
             let land = RunnerRoute.current.id == "world" || RunnerRoute.current.id == "capitals"
-            let right = land ? stop.country : stop.landmark
-            let others = Set(stops.map { land ? $0.country : $0.landmark }).subtracting([right]).shuffled().prefix(3)
-            if others.count == 3 {
-                made.append(RunnerAsk(field: "גאוגרפיה", cue: land ? "באיזו מדינה נמצאת \(stop.name)?" : "מה מחכה לשליח ב\(stop.name)?",
-                                      answer: right, choices: ([right] + others).shuffled()))
+            let kind = land ? Int.random(in: 0..<3) : 2
+            let pick: (RunnerStop) -> String = { kind == 0 ? $0.country : (kind == 1 ? $0.continent : $0.landmark) }
+            let right = pick(stop)
+            let others = Set(stops.map(pick)).subtracting([right]).shuffled().prefix(3)
+            if others.count >= 2 {
+                let cue = kind == 0 ? "באיזו מדינה נמצאת \(stop.name)?" : (kind == 1 ? "באיזו יבשת נמצאת \(stop.name)?" : "מה מחכה לשליח ב\(stop.name)?")
+                made.append(RunnerAsk(field: "גאוגרפיה", cue: cue, answer: right, choices: ([right] + others).shuffled()))
             }
         }
         let names: [Atom.World: String] = [.history: "היסטוריה", .chabad: "חב״ד", .english: "אנגלית", .math: "חשבון"]
