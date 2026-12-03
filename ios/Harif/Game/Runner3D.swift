@@ -357,7 +357,7 @@ final class RunnerWorld {
         let daylight = SCNLight()
         daylight.type = .directional
         daylight.castsShadow = true
-        daylight.shadowMode = .deferred
+        daylight.shadowMode = .forward
         daylight.shadowColor = UIColor(white: 0, alpha: 0.42)
         daylight.shadowRadius = 4
         daylight.shadowSampleCount = 12
@@ -528,10 +528,10 @@ final class RunnerWorld {
 
         dust.particleImage = spark
         dust.birthRate = 0
-        dust.particleLifeSpan = 0.55
+        dust.particleLifeSpan = 0.4
         dust.particleLifeSpanVariation = 0.2
-        dust.particleSize = 0.34
-        dust.particleSizeVariation = 0.2
+        dust.particleSize = 0.16
+        dust.particleSizeVariation = 0.08
         dust.particleColor = UIColor(white: 1, alpha: 0.5)
         dust.particleVelocity = 1.2
         dust.particleVelocityVariation = 0.8
@@ -1056,7 +1056,7 @@ final class RunnerWorld {
                 clips[state]?.play()
             }
             clips["Run"]?.speed = grounded ? CGFloat(0.85 + model.speed * 0.025) : 0.4
-            dust.birthRate = moving && grounded ? (sliding ? 90 : 26) : 0
+            dust.birthRate = moving && grounded ? (sliding ? 60 : 12) : 0
             return
         }
         var pitch = -0.2, lift = 0.0
