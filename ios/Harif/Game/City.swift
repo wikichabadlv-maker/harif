@@ -494,8 +494,8 @@ struct CityGame: View {
         let rows = Int(ceil(Double(city.plots) / Double(City.columns)))
         return GeometryReader { geo in
             let step = geo.size.width / (Double(City.columns) + 0.6)
-            let size = step * 1.12
-            let drop = size * 0.5
+            let size = step * 1.04
+            let drop = size * 0.66
             ZStack(alignment: .topLeading) {
                 ForEach(0..<city.plots, id: \.self) { plot in
                     let row = plot / City.columns, column = plot % City.columns
@@ -509,8 +509,8 @@ struct CityGame: View {
         }
         .frame(height: {
             let width = UIScreen.main.bounds.width
-            let size = width / (Double(City.columns) + 0.6) * 1.12
-            return size * 0.5 * Double(rows) + size
+            let size = width / (Double(City.columns) + 0.6) * 1.04
+            return size * 0.66 * Double(rows) + size
         }())
         .environment(\.layoutDirection, .leftToRight)
     }
@@ -587,7 +587,7 @@ struct CityGame: View {
             HStack(spacing: 8) {
                 chip("person.2.fill", "\(city.people)", "תושבים")
                 chip(city.mood > 0.7 ? "face.smiling.inverse" : (city.mood > 0.4 ? "face.dashed.fill" : "cloud.rain.fill"),
-                     "\(Int(city.mood * 100))%", "מצב רוח", tint: city.mood > 0.7 ? Gallery.green : (city.mood > 0.4 ? Gallery.ochre : Gallery.red))
+                     "\(Int(city.mood * 100))%", "שמחה", tint: city.mood > 0.7 ? Gallery.green : (city.mood > 0.4 ? Gallery.ochre : Gallery.red))
                 chip("arrow.up.right.circle.fill", City.short(city.rate * 60), "לדקה", tint: Gallery.ochre)
                 if city.inspired { chip("sparkles", "×2", "השראה", tint: Gallery.red) }
             }
@@ -600,7 +600,9 @@ struct CityGame: View {
             Text(value).font(.subheadline.weight(.heavy)).monospacedDigit()
             Text(label).font(.caption2).opacity(0.75)
         }
-        .padding(.horizontal, 10).padding(.vertical, 6)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        .padding(.horizontal, 8).padding(.vertical, 6)
         .frame(maxWidth: .infinity)
         .background(.black.opacity(0.5), in: .capsule)
     }

@@ -85,7 +85,7 @@ final class RunnerModel {
         flash = max(0, flash - dt * 3)
 
         while spawned < distance + 95 { spawn() }
-        items.removeAll { $0.z < distance - 4 || ($0.taken && $0.kind != .barrel && $0.kind != .cart) }
+        items.removeAll { $0.z < distance - 1.6 || ($0.taken && $0.kind != .barrel && $0.kind != .cart) }
 
         for index in items.indices where !items[index].taken {
             let item = items[index]
@@ -303,7 +303,7 @@ struct RunnerGame: View {
         }
         context.fill(Path(CGRect(x: 0, y: horizon, width: w, height: h - horizon)), with: .color(Self.grounds[era]))
 
-        func scale(_ z: Double) -> Double { 6 / (6 + max(-5, z)) }
+        func scale(_ z: Double) -> Double { 6 / (6 + max(-2.2, z)) }
         func ground(_ z: Double) -> Double { horizon + (feet - horizon) * scale(z) }
         let laneWidth = w * 0.30
 
