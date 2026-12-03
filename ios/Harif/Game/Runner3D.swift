@@ -143,10 +143,10 @@ private enum Paint {
                 seed = seed &* 6_364_136_223_846_793_005 &+ 1_442_695_040_888_963_407
                 return CGFloat((seed >> 33) % 10_000) / 10_000
             }
-            for _ in 0..<1400 {
+            for _ in 0..<5000 {
                 let dark = next() > 0.5
-                context.setFillColor((dark ? UIColor.black : UIColor.white).withAlphaComponent(0.05 + 0.05 * next()).cgColor)
-                let side = 2 + next() * 5
+                context.setFillColor((dark ? UIColor.black : UIColor.white).withAlphaComponent(0.02 + 0.03 * next()).cgColor)
+                let side = 1 + next() * 2
                 context.fill(CGRect(x: next() * size.width, y: next() * size.height, width: side, height: side * (0.6 + next())))
             }
             let line = UIColor.white.withAlphaComponent(night ? 0.8 : 0.72).cgColor
@@ -938,7 +938,7 @@ final class RunnerWorld {
                     }
                     let grown = props[side][slot].holder
                     grown.childNodes.forEach { $0.removeFromParentNode() }
-                    if scatter(index, side + 7) % 3 != 0 {
+                    if scatter(index, side + 7) % 2 == 0 {
                         if greens[look] == nil { greens[look] = plants(look) }
                         let row = greens[look] ?? []
                         if !row.isEmpty {
