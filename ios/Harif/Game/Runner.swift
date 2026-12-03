@@ -232,7 +232,7 @@ struct RunnerGame: View {
                 let dx = value.translation.width, dy = value.translation.height
                 guard max(abs(dx), abs(dy)) > 22 else { return }
                 swiped = true
-                if abs(dx) > abs(dy) { model.move(dx > 0 ? 1 : -1) } else if dy < 0 { model.jump() } else { model.duck() }
+                if abs(dx) > abs(dy) { model.move(dx > 0 ? 1 : -1) } else if dy < 0 { model.jump(); Sound.play(.jump) } else { model.duck(); Sound.play(.slide) }
                 Juice.tap(.light)
             }
             .onEnded { _ in
@@ -251,10 +251,15 @@ struct RunnerGame: View {
 
     private func react(_ event: RunnerModel.Event) {
         switch event {
-        case .coin: Juice.tap(.soft)
-        case .power: Juice.tap(.heavy)
+        case .coin:
+            Juice.tap(.soft)
+            Sound.play(.coin)
+        case .power:
+            Juice.tap(.heavy)
+            Sound.play(.power)
         case .crash:
             Juice.failure()
+            Sound.play(.crash)
             record = model.score > best
             if record { best = model.score }
             banked = model.coins

@@ -303,6 +303,7 @@ final class City: ObservableObject {
             state.quest += 1
             party += 1
             Juice.success()
+            Sound.play(.cheer)
             say("משימה הושלמה! \(Self.short(quest.reward)) מטבעות לקופה. " + (self.quest.map { "הבא בתור: \($0.text)." } ?? ""))
         }
         save()
@@ -325,6 +326,7 @@ final class City: ObservableObject {
         state.coins -= cost
         withAnimation(Gallery.land) { state.lots[String(plot)] = .init(kind: kind.id, level: 1) }
         Juice.tap(.heavy)
+        Sound.play(kind.role == .wonder ? .cheer : .build)
         switch kind.role {
         case .home: say(Crier.pick(Crier.home))
         case .trade: say(Crier.pick(Crier.trade))
@@ -350,6 +352,7 @@ final class City: ObservableObject {
         state.coins -= cost
         withAnimation(Gallery.land) { state.lots[String(plot)]?.level += 1 }
         Juice.tap(.heavy)
+        Sound.play(.power)
         say(Crier.pick(Crier.upgrade))
         settle()
     }
@@ -370,6 +373,7 @@ final class City: ObservableObject {
         }
         party += 1
         Juice.success()
+        Sound.play(.cheer)
         say(Crier.pick(Crier.age) + " נפתחו בניינים חדשים ושישה מגרשים.")
         save()
     }
@@ -379,6 +383,7 @@ final class City: ObservableObject {
         state.coins += amount
         withAnimation(Gallery.snap) { bags[String(plot)] = nil }
         Juice.tap(.medium)
+        Sound.play(.bag)
         settle()
     }
 
