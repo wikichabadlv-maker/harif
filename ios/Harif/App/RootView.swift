@@ -2,7 +2,7 @@ import SwiftUI
 
 struct RootView: View {
     @StateObject private var mind = Mind()
-    @State private var tab = ["games", "duel", "sprint", "builder", "quartet", "memory", "year", "rain", "letters", "blocks", "city"].contains(Stagehand.screen) ? "game" : (["game", "brain", "settings", "road"].contains(Stagehand.screen) ? Stagehand.screen : "today")
+    @State private var tab = ["games", "duel", "sprint", "builder", "quartet", "memory", "year", "rain", "letters", "blocks", "city", "runner"].contains(Stagehand.screen) ? "game" : (["game", "brain", "settings", "road"].contains(Stagehand.screen) ? Stagehand.screen : "today")
 
     var body: some View {
         TabView(selection: $tab) {

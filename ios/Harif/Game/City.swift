@@ -180,6 +180,14 @@ final class City: ObservableObject {
     /// Called when a study sitting ends: the city doubles its income for two hours.
     static func inspire() { UserDefaults.standard.set(Date.now.timeIntervalSince1970, forKey: inspiredKey) }
 
+    /// Coins picked up in the running game land in the treasury, worth more in later ages.
+    static func deposit(coins: Int) {
+        guard coins > 0 else { return }
+        var state = UserDefaults.standard.data(forKey: key).flatMap { try? JSONDecoder().decode(CityState.self, from: $0) } ?? CityState()
+        state.coins += Double(coins) * [1.0, 6, 36, 220][min(3, state.era)]
+        if let data = try? JSONEncoder().encode(state) { UserDefaults.standard.set(data, forKey: key) }
+    }
+
     var inspired: Bool {
         Date.now.timeIntervalSince1970 - UserDefaults.standard.double(forKey: Self.inspiredKey) < 7200
     }
