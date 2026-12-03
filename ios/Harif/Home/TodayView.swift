@@ -59,6 +59,18 @@ struct TodayView: View {
             StudyView(plan: plan)
         }
         .task { mind.maintain() }
+        .onAppear {
+            // Photograph hook: open straight onto one kind of question.
+            guard Stagehand.screen == "study", studying == nil else { return }
+            let pick: [Atom]
+            switch Stagehand.stage {
+            case 1: pick = mind.atoms.filter { $0.world == .math }
+            case 2: pick = mind.atoms.filter { $0.world == .english }
+            case 3: pick = mind.due()
+            default: pick = mind.fresh(limit: 8)
+            }
+            studying = StudyPlan(atoms: Array(pick.prefix(8)))
+        }
     }
 
     private func session(due: Int, fresh: Int, start: @escaping () -> Void) -> some View {

@@ -19,6 +19,10 @@ struct ChronicleView: View {
             }
         } else {
             lobby
+                .onAppear {
+                    // Photograph hook: go straight to the table.
+                    if Stagehand.screen == "game", Stagehand.stage >= 1 { run = Chronicle.Run(cards: mind.cards()) }
+                }
         }
     }
 
@@ -138,6 +142,15 @@ struct ChronicleTable: View {
         .padding(.bottom, 70)
         .foregroundStyle(Gallery.ink)
         .background(Gallery.paper)
+        .onAppear {
+            // Photograph hook: lay a few cards, and at stage 3 play them.
+            guard Stagehand.screen == "game", Stagehand.stage >= 2 else { return }
+            chain = Array(run.hand.prefix(4)).sorted { ($0.year ?? 0) < ($1.year ?? 0) }
+            if Stagehand.stage >= 3 {
+                chain.swapAt(1, 2)
+                play()
+            }
+        }
         .task(id: hand) {
             // The clock twist plays whatever is on the timeline when time is up.
             guard run.twist == .clock, run.stage == .playing else { return }

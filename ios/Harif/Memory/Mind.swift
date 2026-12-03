@@ -35,6 +35,27 @@ final class Mind: ObservableObject {
             log = saved.log
             personal = saved.personal
         }
+        if Stagehand.demo { stageDemo() }
+    }
+
+    /// For the build machine's photographs only: pretends that the history
+    /// atoms were studied a few days ago, so the game and the harder probes
+    /// have something to show. Nothing is saved.
+    private func stageDemo() {
+        let past = Date.now.addingTimeInterval(-3 * 86_400)
+        for (index, atom) in atoms.filter({ $0.year != nil }).prefix(40).enumerated() {
+            var state = AtomState()
+            state.mastery = .consolidating
+            state.bestProbe = .recall
+            state.successDays = ["a", "b"]
+            state.trace.stage = .review
+            state.trace.step = nil
+            state.trace.stability = 4 + Double(index % 7) * 6
+            state.trace.difficulty = 5
+            state.trace.lastReview = past
+            state.trace.due = Date.now.addingTimeInterval(Double(index % 3 == 0 ? -1 : 5) * 86_400)
+            states[atom.id] = state
+        }
     }
 
     // MARK: Questions the screens ask
