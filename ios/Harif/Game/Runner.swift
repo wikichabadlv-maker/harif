@@ -185,19 +185,19 @@ private struct RunnerLook {
 
     static let all: [RunnerLook] = [
         RunnerLook(sky: [Color(hex: 0xF9DEB5), Color(hex: 0xF9DEB5)], backdrop: "run-sky-0", horizon: 0.63,
-                   ground: [Color(hex: 0xE2B866), Color(hex: 0xD9AC58)], road: [Color(hex: 0xEED9A8), Color(hex: 0xE7CF99)],
+                   ground: [Color(hex: 0xE2B866), Color(hex: 0xDDB15E)], road: [Color(hex: 0xEED9A8), Color(hex: 0xE7CF99)],
                    verge: Color(hex: 0xC9984A), haze: Color(hex: 0xF6E3B0), side: 0),
         RunnerLook(sky: [Color(hex: 0x3673E7), Color(hex: 0x3673E7)], backdrop: "run-sky-1", horizon: 0.63,
-                   ground: [Color(hex: 0x7FA860), Color(hex: 0x739C56)], road: [Color(hex: 0xC2AC88), Color(hex: 0xB8A17D)],
+                   ground: [Color(hex: 0x7FA860), Color(hex: 0x79A25B)], road: [Color(hex: 0xC2AC88), Color(hex: 0xB8A17D)],
                    verge: Color(hex: 0x8C7A5E), haze: Color(hex: 0xDCE8C8), side: 1),
         RunnerLook(sky: [Color(hex: 0xF45C2C), Color(hex: 0xF45C2C)], backdrop: "run-sky-2", horizon: 0.563,
-                   ground: [Color(hex: 0x8A6F5E), Color(hex: 0x7F6555)], road: [Color(hex: 0x9A8F86), Color(hex: 0x90857C)],
+                   ground: [Color(hex: 0x8A6F5E), Color(hex: 0x846A59)], road: [Color(hex: 0x9A8F86), Color(hex: 0x90857C)],
                    verge: Color(hex: 0x5E4C42), haze: Color(hex: 0xF2A05A), side: 2),
         RunnerLook(sky: [Color(hex: 0x0A42C4), Color(hex: 0x0A42C4)], backdrop: "run-sky-3", horizon: 0.558,
                    ground: [Color(hex: 0x262B42), Color(hex: 0x21263B)], road: [Color(hex: 0x40455C), Color(hex: 0x3A3F55)],
                    verge: Color(hex: 0x14182A), haze: Color(hex: 0x2A3A8A), side: 3),
         RunnerLook(sky: [Color(hex: 0x2F7FE0), Color(hex: 0xCFE6F8)], backdrop: nil,
-                   ground: [Color(hex: 0x6FB06A), Color(hex: 0x63A45F)], road: [Color(hex: 0x8E9199), Color(hex: 0x85888F)],
+                   ground: [Color(hex: 0x6FB06A), Color(hex: 0x69AA64)], road: [Color(hex: 0x8E9199), Color(hex: 0x85888F)],
                    verge: Color(hex: 0xD8D2C4), haze: Color(hex: 0xDDEEF8), side: 3),
     ]
 }
@@ -519,11 +519,6 @@ struct RunnerGame: View {
                         } else {
                             layer.draw(Image(name), in: rect)
                         }
-                    } else {
-                        // Until the painting arrives: a plain wall with a roof, in the place's colours.
-                        let wall = CGRect(x: side < 0 ? inner - width * 0.8 : inner, y: base - width * 0.55, width: width * 0.8, height: width * 0.55)
-                        layer.fill(Path(wall), with: .color(stopLook.verge))
-                        layer.fill(Path(CGRect(x: wall.minX, y: wall.minY - width * 0.08, width: wall.width, height: width * 0.09)), with: .color(.black.opacity(0.3)))
                     }
                 })
                 // A tree, a torch or a lamp at the kerb between the houses.
