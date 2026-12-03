@@ -368,7 +368,7 @@ struct RunnerGame: View {
 
     private func draw(_ context: inout GraphicsContext, _ size: CGSize, _ now: Date) {
         let w = size.width, h = size.height
-        let horizon = h * 0.37, feet = h * 0.84
+        let horizon = h * 0.42, feet = h * 0.85
         let time = now.timeIntervalSinceReferenceDate
         let into = model.into
         let here = RunnerLook.all[from.look], there = RunnerLook.all[to.look]
@@ -502,10 +502,12 @@ struct RunnerGame: View {
             for side in [-1.0, 1.0] {
                 let pick = abs(index &* 7 &+ (side > 0 ? 3 : 0)) % 4
                 let name = "run-side-\(stopLook.side)-\(pick)"
-                let width = laneWidth * 3.5 * s
-                let inner = across(side * 2.0, ahead)
+                // Each painting is the near corner of a house: three wide, five tall.
+                let high = laneWidth * 4.6 * s
+                let width = high * 0.6
+                let inner = across(side * 2.05, ahead)
                 let base = ground(ahead)
-                let rect = CGRect(x: side < 0 ? inner - width : inner, y: base - width * 0.985, width: width, height: width)
+                let rect = CGRect(x: side < 0 ? inner - width : inner, y: base - high * 0.99, width: width, height: high)
                 sprites.append(Sprite(z: ahead + 0.02) { context in
                     var layer = context
                     layer.opacity = fade
