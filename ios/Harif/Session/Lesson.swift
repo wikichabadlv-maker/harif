@@ -42,6 +42,9 @@ struct LessonCard: View {
                 english(atom.answer)
             } else if atom.generator != nil {
                 Text(atom.title ?? atom.cue).font(Gallery.serif(32))
+            } else if atom.kind == .story {
+                // A story is simply told; what it is asked about comes later.
+                Text(atom.title ?? atom.cue).font(Gallery.serif(30)).fixedSize(horizontal: false, vertical: true)
             } else {
                 if let year = atom.year {
                     Text(year.yearLabel).font(Gallery.display(56)).foregroundStyle(Gallery.color(of: atom.world))
@@ -56,6 +59,9 @@ struct LessonCard: View {
             if atom.hook != nil || atom.why != nil {
                 VStack(alignment: .leading, spacing: 8) {
                     if let hook = atom.hook { Text(hook) }
+                    if atom.kind == .story, let source = atom.source {
+                        Text(source.replacingOccurrences(of: "קורפוס: ", with: "")).font(.caption).foregroundStyle(Gallery.quiet)
+                    }
                     if let why = atom.why { Text(why) }
                 }
                 .lineSpacing(4)
