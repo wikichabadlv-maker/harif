@@ -429,7 +429,9 @@ final class City: ObservableObject {
 
     /// What a ruling is worth in coins: a few minutes of the town's income.
     func stake(_ choice: CityLore.Choice) -> Double {
-        (choice.coins * max(rate * 180, 60 * [1.0, 6, 36, 220][state.era])).rounded()
+        let worth = (choice.coins * max(rate * 180, 60 * [1.0, 6, 36, 220][state.era])).rounded()
+        // A ruling never empties the treasury: at most six coins in ten.
+        return worth < 0 ? max(worth, -(state.coins * 0.6).rounded()) : worth
     }
 
     func decide(_ index: Int) {
