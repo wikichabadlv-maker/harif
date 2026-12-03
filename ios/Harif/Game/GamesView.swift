@@ -62,25 +62,22 @@ struct GamesView: View {
                 }
                 .buttonStyle(.plain)
 
-                Text("חידות").font(Gallery.serif(22)).padding(.top, 6)
-                tile("רביעיות", "שישה־עשר אריחים, ארבע קבוצות נסתרות. מה שייך למה: רבי, מאה, מלחמה?",
-                     "square.grid.2x2.fill", Gallery.red, quartetBest, locked: nil) { playing = .quartet }
-                tile("נחש את השנה", "שישה ניסיונות. כל ספרה נצבעת: במקומה, בשנה אבל לא כאן, או בכלל לא.",
-                     "number.square.fill", Gallery.green, yearBest, locked: nil) { playing = .year }
-                tile("זיכרון", "שנים־עשר קלפים הפוכים, שישה זוגות: אירוע ושנה, או משפט ותרגום.",
-                     "rectangle.on.rectangle.angled", Gallery.blue, memoryBest, locked: nil) { playing = .memory }
-                tile("אות אחר אות", "מילה חסרה במשפט באנגלית. נחש אותה אות־אות לפני שייגמרו שש הטעויות.",
-                     "character.cursor.ibeam", Gallery.ochre, lettersBest, locked: nil) { playing = .letters }
-
-                Text("מהירות").font(Gallery.serif(22)).padding(.top, 6)
-                tile("מטר מספרים", "תרגילים נופלים מלמעלה. הקלד תשובה והתרגיל מתפוצץ. שלושה שנופלים והמשחק נגמר.",
-                     "cloud.rain.fill", Gallery.blue, rainBest, locked: nil) { playing = .rain }
-                tile("מי קדם?", "שני אירועים, שישים שניות. הקש על המוקדם. כמה תספיק?",
-                     "arrow.left.arrow.right", Gallery.blue, duelBest, locked: dated < 6 ? "ייפתח אחרי 6 פריטים עם תאריך" : nil) { playing = .duel }
-                tile("ספרינט חשבון", "שישים שניות של תרגילים ממה שכבר למדת. כל תשובה נכונה מאריכה את הרצף.",
-                     "bolt.fill", Gallery.ochre, sprintBest, locked: nil) { playing = .sprint }
-                tile("בנה משפט", "משפט בעברית, מילים באנגלית מעורבבות. הרכב אותן בסדר הנכון.",
-                     "text.word.spacing", Gallery.green, builderBest, locked: english < 4 ? "ייפתח אחרי 4 משפטים באנגלית" : nil) { playing = .builder }
+                Text("חידות ומהירות").font(Gallery.serif(22)).padding(.top, 6)
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    cover("רביעיות", "ארבע קבוצות נסתרות", "game-quartet", Gallery.red, quartetBest) { playing = .quartet }
+                    cover("זיכרון", "שישה זוגות הפוכים", "game-memory", Gallery.blue, memoryBest) { playing = .memory }
+                    cover("מטר מספרים", "תרגילים נופלים מהשמיים", "game-rain", Gallery.blue, rainBest) { playing = .rain }
+                    cover("נחש את השנה", "שישה ניסיונות, ספרות צבועות", "game-year", Gallery.green, yearBest) { playing = .year }
+                }
+                Text("מילים וזמן").font(Gallery.serif(22)).padding(.top, 6)
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
+                    cover("אות אחר אות", "נחש את המילה החסרה", "game-letters", Gallery.ochre, lettersBest) { playing = .letters }
+                    cover("מי קדם?", "שני אירועים, שישים שניות", "game-duel", Gallery.blue, duelBest,
+                          locked: dated < 6 ? "ייפתח אחרי 6 פריטים עם תאריך" : nil) { playing = .duel }
+                    cover("ספרינט חשבון", "שישים שניות של תרגילים", "game-sprint", Gallery.ochre, sprintBest) { playing = .sprint }
+                    cover("בנה משפט", "הרכב משפט באנגלית", "game-builder", Gallery.green, builderBest,
+                          locked: english < 4 ? "ייפתח אחרי 4 משפטים באנגלית" : nil) { playing = .builder }
+                }
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 120)
@@ -113,6 +110,38 @@ struct GamesView: View {
             default: break
             }
         }
+    }
+
+    /// A square tile with a painted cover.
+    private func cover(_ title: String, _ detail: String, _ image: String, _ color: Color, _ best: Int,
+                       locked: String? = nil, start: @escaping () -> Void) -> some View {
+        Button(action: start) {
+            VStack(alignment: .leading, spacing: 2) {
+                if locked != nil {
+                    Image(systemName: "lock.fill").font(.footnote.bold())
+                        .padding(8).background(.black.opacity(0.45), in: .circle)
+                }
+                Spacer(minLength: 0)
+                Text(title).font(Gallery.serif(20))
+                Text(locked ?? (best > 0 ? "שיא: \(best)" : detail)).font(.caption).opacity(0.9)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .aspectRatio(1, contentMode: .fit)
+            .foregroundStyle(.white)
+            .background {
+                ZStack {
+                    color
+                    if Juice.has(image) { Image(image).resizable().scaledToFill() }
+                    LinearGradient(colors: [.clear, .black.opacity(0.8)], startPoint: .center, endPoint: .bottom)
+                }
+            }
+            .clipShape(.rect(cornerRadius: 26))
+            .shadow(color: .black.opacity(0.2), radius: 10, y: 6)
+            .saturation(locked == nil ? 1 : 0.35)
+        }
+        .buttonStyle(.plain)
+        .disabled(locked != nil)
     }
 
     private func tile(_ title: String, _ detail: String, _ symbol: String, _ color: Color, _ best: Int,
@@ -163,6 +192,10 @@ struct QuickGame<Content: View>: View {
         }
     }
 
+    private var art: String { "game-" + (bestKey.split(separator: ".").first.map(String.init) ?? "") }
+    /// The number rain falls through its own night sky, so that one stays sharp.
+    private var sharp: Bool { bestKey == "rain.best" && !over }
+
     var body: some View {
         VStack(spacing: 16) {
             HStack {
@@ -211,6 +244,17 @@ struct QuickGame<Content: View>: View {
             // Every quick game is played at night, lit in its own colour.
             ZStack {
                 Color(hex: 0x100D09)
+                // The game's own painting, far out of focus, sets the mood.
+                if Juice.has(art) {
+                    GeometryReader { box in
+                        Image(art).resizable().scaledToFill()
+                            .frame(width: box.size.width, height: box.size.height)
+                            .clipped()
+                            .blur(radius: sharp ? 2 : 26)
+                            .opacity(sharp ? 0.75 : 0.45)
+                    }
+                    LinearGradient(colors: [.black.opacity(0.15), .black.opacity(0.6)], startPoint: .top, endPoint: .bottom)
+                }
                 RadialGradient(colors: [tint.opacity(0.5), tint.opacity(0.12), .clear],
                                center: .top, startRadius: 10, endRadius: 620)
             }
