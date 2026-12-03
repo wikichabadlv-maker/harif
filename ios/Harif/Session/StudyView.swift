@@ -22,6 +22,8 @@ struct StudyView: View {
     @State private var solved: Bool?
     @StateObject private var listener = Listener()
     @StateObject private var voice = Voice()
+    /// The piece that opens the sitting, until it has been read.
+    @State private var reading: Read?
 
     /// One thing on the screen: a new atom being told, an atom being asked,
     /// or a small game with a few atoms met earlier in the sitting.
@@ -91,7 +93,10 @@ struct StudyView: View {
             }
             .padding(16)
 
-            if let step, let atom = step.atoms.first {
+            if let reading {
+                // A sitting opens with something worth reading, not with a question.
+                ReadPage(read: reading, done: "ועכשיו לזכור") { withAnimation(Gallery.land) { self.reading = nil } }
+            } else if let step, let atom = step.atoms.first {
                 ScrollView {
                     switch step.kind {
                     case .teach:
@@ -143,6 +148,7 @@ struct StudyView: View {
         .background(Gallery.paper)
         .onAppear {
             guard steps.isEmpty else { return }
+            reading = plan.read
             switch plan.opening {
             case .match?: steps = [Step(kind: .match, atoms: Array(plan.atoms.filter(MatchProbe.fits).prefix(4)))]
             case .order?: steps = [Step(kind: .order, atoms: Array(plan.atoms.filter { $0.year != nil && $0.title != nil }.prefix(4)))]

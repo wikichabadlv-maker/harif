@@ -7,6 +7,7 @@ struct WorldView: View {
     @EnvironmentObject private var mind: Mind
     @State private var studying: StudyPlan?
     @State private var talking: Talk?
+    @State private var reading: Read?
 
     var body: some View {
         let units = mind.units.filter { $0.world == world || $0.atoms.contains { $0.world == world } }
@@ -44,6 +45,19 @@ struct WorldView: View {
                 .buttonStyle(.plain)
                 .disabled(known.isEmpty)
                 .padding(.horizontal, 16)
+
+                let reads = Read.all.filter { $0.world == world }
+                if !reads.isEmpty {
+                    Text("לקריאה").font(Gallery.serif(24)).padding(.horizontal, 20).padding(.top, 6)
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 12) {
+                            ForEach(reads) { read in
+                                Button { reading = read } label: { ReadCard(read: read) }.buttonStyle(.plain)
+                            }
+                        }
+                        .padding(.horizontal, 16)
+                    }
+                }
 
                 if world == .english, !Talk.all.isEmpty {
                     Text("שיחות").font(Gallery.serif(24)).padding(.horizontal, 20).padding(.top, 6)
@@ -107,6 +121,7 @@ struct WorldView: View {
         .foregroundStyle(Gallery.ink)
         .fullScreenCover(item: $studying) { StudyView(plan: $0) }
         .fullScreenCover(item: $talking) { TalkView(talk: $0) }
+        .fullScreenCover(item: $reading) { ReadView(read: $0) }
     }
 }
 
