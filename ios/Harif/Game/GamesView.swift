@@ -60,6 +60,7 @@ struct GamesView: View {
                 }
                 .buttonStyle(.plain)
 
+                if Juice.has("run-a") {
                 Button { playing = .runner } label: {
                     VStack(alignment: .leading, spacing: 6) {
                         Text("השליח").font(Gallery.serif(40)).shadow(color: .black.opacity(0.8), radius: 6, y: 2)
@@ -82,6 +83,7 @@ struct GamesView: View {
                     .shadow(color: .black.opacity(0.25), radius: 14, y: 8)
                 }
                 .buttonStyle(.plain)
+                }
 
                 Text("קלפים ופאזלים").font(Gallery.serif(22)).padding(.top, 6)
                 Button { withAnimation(Gallery.land) { chronicle = true } } label: {
