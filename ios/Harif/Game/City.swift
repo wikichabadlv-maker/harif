@@ -95,6 +95,11 @@ struct CityState: Codable {
     var quest = 0
     var seen = Date.now
     var visits = 0
+    /// How the town took the mayor's latest rulings. Fades over minutes.
+    var spirit: Double?
+    /// Events already lived through, and kinds of building ever raised.
+    var events: [String]?
+    var known: [String]?
 }
 
 /// What the town crier says. He is fond of the mayor, in his way.
@@ -172,6 +177,26 @@ final class City: ObservableObject {
     @Published var party = 0
     /// A treasure chest that turns up on an empty plot now and then.
     @Published var gift: Int?
+    /// A messenger waiting with a dilemma, and what came of the ruling.
+    @Published var pending: CityLore.Event?
+    @Published var verdict: Verdict?
+    /// The age whose opening card is showing.
+    @Published var intro: Int?
+    @Published var bursts: [Burst] = []
+    private var nextEvent = 35
+
+    struct Verdict {
+        var choice: Int
+        var coins: Double
+    }
+
+    struct Burst: Identifiable {
+        enum Sort { case dust, sparkle, pop(String) }
+        let id = UUID()
+        var plot: Int
+        var sort: Sort
+    }
+
     private var lastSpoke = Date.now
     private var staged = false
 
@@ -201,12 +226,15 @@ final class City: ObservableObject {
             state = saved
             let away = min(Date.now.timeIntervalSince(saved.seen), 4 * 3600)
             let gain = rate * away * 0.5
+            state.spirit = (state.spirit ?? 0) * pow(0.997, Date.now.timeIntervalSince(saved.seen))
+            state.known = Array(Set(state.known ?? []).union(saved.lots.values.map(\.kind))).sorted()
             if gain >= 1 {
                 state.coins += gain
                 line = String(format: Crier.pick(Crier.back), Self.short(gain))
             }
         } else {
             line = Crier.pick(Crier.welcome)
+            intro = 0
         }
         state.visits += 1
         if inspired, state.visits > 1, line == nil { line = Crier.inspired }
@@ -231,7 +259,7 @@ final class City: ObservableObject {
     /// Between 0.2 and 1: how the town feels about its mayor.
     var mood: Double {
         let need = Double(people) / 8
-        return min(1, max(0.2, 0.55 + (Double(joy) - need) * 0.05))
+        return min(1, max(0.2, 0.55 + (Double(joy) - need) * 0.05 + (state.spirit ?? 0)))
     }
 
     /// Coins a second.
@@ -327,7 +355,9 @@ final class City: ObservableObject {
             return false
         }
         state.coins -= cost
-        withAnimation(Gallery.land) { state.lots[String(plot)] = .init(kind: kind.id, level: 1) }
+        withAnimation(.spring(response: 0.42, dampingFraction: 0.58)) { state.lots[String(plot)] = .init(kind: kind.id, level: 1) }
+        if !(state.known ?? []).contains(kind.id) { state.known = (state.known ?? []) + [kind.id] }
+        burst(plot, .dust, after: 0.22)
         Juice.tap(.heavy)
         Sound.play(kind.role == .wonder ? .cheer : .build)
         switch kind.role {
@@ -354,6 +384,7 @@ final class City: ObservableObject {
         }
         state.coins -= cost
         withAnimation(Gallery.land) { state.lots[String(plot)]?.level += 1 }
+        burst(plot, .sparkle)
         Juice.tap(.heavy)
         Sound.play(.power)
         say(Crier.pick(Crier.upgrade))
@@ -378,12 +409,58 @@ final class City: ObservableObject {
         Juice.success()
         Sound.play(.cheer)
         say(Crier.pick(Crier.age) + " נפתחו בניינים חדשים ושישה מגרשים.")
+        intro = state.era
+        nextEvent = ticks + 60
         save()
     }
+
+    func burst(_ plot: Int, _ sort: Burst.Sort, after delay: Double = 0) {
+        guard !staged else { return }
+        Task {
+            if delay > 0 { try? await Task.sleep(for: .seconds(delay)) }
+            let item = Burst(plot: plot, sort: sort)
+            bursts.append(item)
+            try? await Task.sleep(for: .seconds(1.3))
+            bursts.removeAll { $0.id == item.id }
+        }
+    }
+
+    // MARK: Events
+
+    /// What a ruling is worth in coins: a few minutes of the town's income.
+    func stake(_ choice: CityLore.Choice) -> Double {
+        (choice.coins * max(rate * 180, 60 * [1.0, 6, 36, 220][state.era])).rounded()
+    }
+
+    func decide(_ index: Int) {
+        guard let event = pending, verdict == nil, event.choices.indices.contains(index) else { return }
+        let choice = event.choices[index]
+        let coins = stake(choice)
+        state.coins = max(0, state.coins + coins)
+        state.spirit = min(0.5, max(-0.5, (state.spirit ?? 0) + choice.spirit))
+        state.events = (state.events ?? []) + [event.id]
+        withAnimation(Gallery.land) { verdict = Verdict(choice: index, coins: coins) }
+        if choice.spirit >= 0 { Juice.success() } else { Juice.failure() }
+        Sound.play(choice.spirit >= 0 ? .cheer : .crash)
+        if !staged { Sound.announce(choice.outcome) }
+        nextEvent = ticks + 150
+        save()
+    }
+
+    func dismissEvent() {
+        withAnimation(Gallery.snap) {
+            pending = nil
+            verdict = nil
+        }
+        Sound.hush()
+    }
+
+    var knownCount: Int { Set(state.known ?? []).count }
 
     func collect(_ plot: Int) {
         guard let amount = bags[String(plot)] else { return }
         state.coins += amount
+        burst(plot, .pop("+" + Self.short(amount)))
         withAnimation(Gallery.snap) { bags[String(plot)] = nil }
         Juice.tap(.medium)
         Sound.play(.bag)
@@ -407,6 +484,18 @@ final class City: ObservableObject {
     func tick() {
         state.coins += rate
         ticks += 1
+        if let spirit = state.spirit { state.spirit = abs(spirit) < 0.004 ? nil : spirit * 0.997 }
+        if pending == nil, intro == nil, state.lots.count >= 3, ticks >= nextEvent {
+            let lived = Set(state.events ?? [])
+            let open = CityLore.events.filter { $0.era <= state.era && !lived.contains($0.id) }
+            if let pick = open.filter({ $0.era == state.era }).randomElement() ?? open.randomElement() {
+                withAnimation(Gallery.land) { pending = pick }
+                Sound.play(.power)
+                Juice.tap(.heavy)
+                say("שליח בשער, כבודו! \(pick.title). מחכים להחלטה שלך.")
+            }
+            nextEvent = ticks + 150
+        }
         // Every few seconds one of the earning buildings holds out a bag of gold.
         if ticks % 5 == 0, bags.count < 3 {
             let earning = state.lots.filter { CityKind.byId[$0.value.kind].map { $0.coins > 0 } ?? false }
@@ -435,7 +524,7 @@ final class City: ObservableObject {
     /// A grown city for the build machine's photographs. Never saved.
     private func stage() {
         staged = true
-        let big = Stagehand.stage >= 2
+        let big = Stagehand.stage == 2
         state.era = big ? 3 : 1
         state.coins = big ? 184_300 : 2460
         state.quest = 4
@@ -449,6 +538,18 @@ final class City: ObservableObject {
         bags = ["2": 40, "8": 95]
         gift = (big ? 28 : 16)
         line = "שמעו שמעו! " + Crier.pick(Crier.trade)
+        state.known = Array(Set(state.lots.values.map(\.kind))).sorted()
+        state.events = ["caravan", "well"]
+        switch Stagehand.stage {
+        case 3, 4:
+            pending = CityLore.events.first { $0.id == "plague" }
+            if Stagehand.stage == 4, let pending { verdict = Verdict(choice: 0, coins: stake(pending.choices[0])) }
+            line = nil
+        case 7:
+            intro = 1
+            line = nil
+        default: break
+        }
     }
 }
 
@@ -460,6 +561,9 @@ struct CityGame: View {
     @State private var building: Plot?
     @State private var inspecting: Plot?
     @State private var voiced = !Sound.crierMuted
+    @State private var opened = false
+    @State private var book = false
+    @State private var flash = false
     private let clock = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     struct Plot: Identifiable { let id: Int }
@@ -471,14 +575,44 @@ struct CityGame: View {
                 board.padding(.top, 190).padding(.bottom, 150)
             }
             .scrollIndicators(.hidden)
+            CityWeather().ignoresSafeArea().allowsHitTesting(false)
             VStack(spacing: 10) {
                 hud
                 if let line = city.line { crier(line).transition(.move(edge: .top).combined(with: .opacity)) }
                 Spacer()
-                footer
+                if let event = city.pending, !opened {
+                    messenger(event).transition(.move(edge: .bottom).combined(with: .opacity))
+                }
+                HStack(alignment: .bottom, spacing: 8) {
+                    footer
+                    bookButton
+                }
             }
             .padding(.horizontal, 14)
-            if city.party > 0 { Confetti().id(city.party) }
+            if let event = city.pending, opened {
+                CityEventCard(city: city, event: event) {
+                    opened = false
+                    city.dismissEvent()
+                }
+                .transition(.opacity.combined(with: .scale(scale: 0.92)))
+                .zIndex(5)
+            }
+            if let era = city.intro {
+                CityEraCard(era: era) { withAnimation(Gallery.snap) { city.intro = nil } }
+                    .transition(.opacity.combined(with: .scale(scale: 0.92)))
+                    .zIndex(6)
+            }
+            if city.party > 0 { Confetti().id(city.party).allowsHitTesting(false) }
+            Color.white.opacity(flash ? 0.95 : 0).ignoresSafeArea().allowsHitTesting(false)
+        }
+        .onChange(of: city.state.era) {
+            flash = true
+            withAnimation(.easeOut(duration: 1.1)) { flash = false }
+        }
+        .sheet(isPresented: $book) {
+            CityBook(city: city)
+                .presentationDetents([.large])
+                .presentationBackground(.ultraThinMaterial)
         }
         .foregroundStyle(.white)
         .preferredColorScheme(.dark)
@@ -494,10 +628,19 @@ struct CityGame: View {
         }
         .sheet(item: $inspecting) { plot in
             CityDeed(city: city, plot: plot.id) { inspecting = nil }
-                .presentationDetents([.height(330)])
+                .presentationDetents([.height(520), .large])
                 .presentationBackground(.ultraThinMaterial)
         }
-        .onAppear { if Stagehand.screen == "city", Stagehand.stage == 1 { building = Plot(id: city.plots - 1) } }
+        .onAppear {
+            guard Stagehand.screen == "city" else { return }
+            switch Stagehand.stage {
+            case 1: building = Plot(id: city.plots - 1)
+            case 3, 4: opened = true
+            case 5: book = true
+            case 6: inspecting = Plot(id: 4)
+            default: break
+            }
+        }
     }
 
     private var backdrop: some View {
@@ -567,6 +710,12 @@ struct CityGame: View {
             }
             .buttonStyle(.plain)
             .overlay(alignment: .top) {
+                if kind.role == .craft { CitySmoke(dark: kind.era == 2).frame(width: size * 0.5, height: size * 0.6).offset(x: size * 0.1, y: -size * 0.3) }
+            }
+            .overlay {
+                ForEach(city.bursts.filter { $0.plot == plot }) { CityBurst(sort: $0.sort, size: size) }
+            }
+            .overlay(alignment: .top) {
                 if let bag = city.bags[String(plot)] {
                     Button { city.collect(plot) } label: { CityBag(amount: bag) }
                         .buttonStyle(.plain)
@@ -574,7 +723,8 @@ struct CityGame: View {
                         .transition(.scale.combined(with: .opacity))
                 }
             }
-            .transition(.scale(scale: 0.2, anchor: .bottom).combined(with: .opacity))
+            .transition(.asymmetric(insertion: .offset(y: -280).combined(with: .opacity),
+                                    removal: .scale(scale: 0.2, anchor: .bottom).combined(with: .opacity)))
         } else if city.gift == plot, Juice.has("city-chest") {
             Button { city.openGift() } label: {
                 Image("city-chest").resizable().scaledToFit()
@@ -669,6 +819,40 @@ struct CityGame: View {
         .buttonStyle(.plain)
     }
 
+    private func messenger(_ event: CityLore.Event) -> some View {
+        Button { withAnimation(Gallery.land) { opened = true } } label: {
+            HStack(spacing: 12) {
+                CityPulse()
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("שליח בשער").font(.caption2.weight(.heavy)).opacity(0.7)
+                    Text(event.title).font(.headline)
+                }
+                Spacer()
+                Text("להכריע").font(.subheadline.weight(.black))
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .background(Juice.ink.opacity(0.12), in: .capsule)
+            }
+            .foregroundStyle(Juice.ink)
+            .padding(.horizontal, 16).padding(.vertical, 12)
+            .background(Gallery.ochre, in: .rect(cornerRadius: 20))
+            .shadow(color: .black.opacity(0.4), radius: 10, y: 5)
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var bookButton: some View {
+        Button { book = true } label: {
+            VStack(spacing: 2) {
+                Image(systemName: "book.closed.fill").font(.headline).foregroundStyle(Gallery.ochre)
+                Text("\(city.knownCount)/\(CityKind.all.count)").font(.caption2.weight(.heavy)).monospacedDigit()
+            }
+            .frame(width: 54, height: 50)
+            .background(.black.opacity(0.6), in: .rect(cornerRadius: 18))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("ספר העיר")
+    }
+
     @ViewBuilder private var footer: some View {
         if city.canAdvance {
             Button { city.advance() } label: {
@@ -695,6 +879,8 @@ struct CityGame: View {
                 .padding(.horizontal, 16).padding(.vertical, 12)
                 .frame(maxWidth: .infinity)
                 .background(.black.opacity(0.6), in: .rect(cornerRadius: 20))
+        } else {
+            Spacer(minLength: 0)
         }
     }
 }
@@ -817,6 +1003,7 @@ struct CityDeed: View {
     var close: () -> Void
 
     var body: some View {
+        ScrollView {
         VStack(spacing: 14) {
             if let kind = city.kind(at: plot) {
                 let level = city.level(at: plot)
@@ -837,6 +1024,18 @@ struct CityDeed: View {
                         Text(CityKind.eras[kind.era]).font(.caption).opacity(0.6)
                     }
                     Spacer()
+                }
+                if let lore = CityLore.building[kind.id] {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label("כך זה היה", systemImage: "book.closed.fill")
+                            .font(.caption.weight(.heavy)).foregroundStyle(Gallery.red)
+                        Text(lore).font(.callout).lineSpacing(3)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    .foregroundStyle(Juice.ink)
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Juice.paper, in: .rect(cornerRadius: 18))
                 }
                 if let price = city.upgradePrice(at: plot) {
                     Button { city.upgrade(plot) } label: {
@@ -862,6 +1061,8 @@ struct CityDeed: View {
             }
         }
         .padding(20)
+        }
+        .scrollIndicators(.hidden)
         .foregroundStyle(.white)
         .preferredColorScheme(.dark)
     }
