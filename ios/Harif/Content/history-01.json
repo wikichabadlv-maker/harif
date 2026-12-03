@@ -227,7 +227,8 @@
     "263 לפנה״ס",
     "433 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Alexander_the_Great"
+   "source": "https://en.wikipedia.org/wiki/Alexander_the_Great",
+   "image": "art-h1-alexander"
   },
   {
    "id": "h1-qin",
@@ -348,7 +349,8 @@
     "-16 לפנה״ס",
     "154 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar"
+   "source": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar",
+   "image": "art-h1-caesar"
   },
   {
    "id": "h1-augustus",
@@ -388,7 +390,8 @@
     "135",
     "63"
    ],
-   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(70_CE)"
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(70_CE)",
+   "image": "art-h1-churban2"
   },
   {
    "id": "h1-masada",
@@ -408,7 +411,8 @@
     "135",
     "66"
    ],
-   "source": "https://en.wikipedia.org/wiki/Siege_of_Masada"
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Masada",
+   "image": "art-h1-masada"
   },
   {
    "id": "h1-barkochba",
