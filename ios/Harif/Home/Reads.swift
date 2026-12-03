@@ -60,6 +60,8 @@ struct ReadPage: View {
                     Color.clear.frame(height: 300)
                         .overlay { Image(image).resizable().scaledToFill() }
                         .clipShape(.rect(cornerRadius: 30))
+                } else {
+                    Color.clear.frame(height: 40)
                 }
                 HStack(spacing: 8) {
                     Text(Gallery.name(of: read.world))

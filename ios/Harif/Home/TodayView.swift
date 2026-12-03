@@ -126,6 +126,7 @@ struct TodayView: View {
             case 6: pick = mind.atoms.filter { $0.image != nil }; opening = nil
             case 7: pick = mind.atoms.filter { $0.world == .english }; opening = .match
             case 8: pick = mind.atoms.filter { $0.world == .history }.shuffled(); opening = .order
+            case 9: pick = mind.atoms.filter { $0.generator.map(MathPicture.has) ?? false }.shuffled(); opening = nil
             case 1: pick = mind.atoms.filter { $0.world == .math }
             case 2: pick = mind.atoms.filter { $0.world == .english }
             case 3: pick = mind.due()
