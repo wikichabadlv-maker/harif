@@ -15,6 +15,10 @@ struct StudyView: View {
     @State private var anchors: [Atom] = []
     /// When the learner first committed to an answer.
     @State private var committed: Date?
+    /// The verdict of an exercise that checks itself.
+    @State private var solved: Bool?
+    @StateObject private var listener = Listener()
+    @StateObject private var voice = Voice()
 
     private var atom: Atom? { plan.atoms.indices.contains(index) ? plan.atoms[index] : nil }
 
@@ -53,6 +57,28 @@ struct StudyView: View {
             Text(Gallery.name(of: atom.world))
                 .font(.caption.weight(.heavy))
                 .foregroundStyle(Gallery.color(of: atom.world))
+            if atom.generator != nil {
+                Text(atom.cue).font(.headline).foregroundStyle(Gallery.quiet)
+                MathProbe(atom: atom) { right in
+                    committed = .now
+                    solved = right
+                }
+                if let solved {
+                    Button { record(atom, correct: solved, probe: .recall) } label: {
+                        Text("הבא").frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.glassProminent).tint(Gallery.ink)
+                }
+            } else {
+                facts(atom, probe)
+            }
+        }
+        .padding(22)
+    }
+
+    @ViewBuilder
+    private func facts(_ atom: Atom, _ probe: Probe) -> some View {
+        Group {
             Text(probe == .place ? "איפה זה על ציר הזמן?" : atom.cue)
                 .font(Gallery.serif(28)).fixedSize(horizontal: false, vertical: true)
             if probe == .place {
@@ -60,7 +86,20 @@ struct StudyView: View {
             }
             if revealed || picked != nil || placed != nil {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(atom.answer).font(.title3.bold())
+                    if atom.world == .english {
+                        HStack {
+                            Text(atom.answer).font(.title3.bold())
+                                .environment(\.layoutDirection, .leftToRight)
+                            Spacer()
+                            Button { voice.say(atom.answer) } label: { Image(systemName: "speaker.wave.2.fill") }
+                                .buttonStyle(.glass)
+                        }
+                        if !listener.text.isEmpty {
+                            Text("אמרת: \(listener.text)").font(.callout).foregroundStyle(Gallery.quiet)
+                        }
+                    } else {
+                        Text(atom.answer).font(.title3.bold())
+                    }
                     if let hook = atom.hook { Text(hook).foregroundStyle(Gallery.quiet) }
                     if let why = atom.why { Text(why).font(.callout) }
                 }
@@ -93,7 +132,22 @@ struct StudyView: View {
                         .buttonStyle(.glassProminent).tint(Gallery.ink).frame(maxWidth: .infinity)
                 }
             } else if !revealed {
+                if atom.world == .english {
+                    // Saying it aloud is the point: speech is what is being trained.
+                    Button { listener.toggle() } label: {
+                        Label(listener.isListening ? "מקשיב, הקש לסיום" : "אמור את זה בקול",
+                              systemImage: listener.isListening ? "waveform" : "mic.fill")
+                            .frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .buttonStyle(.glass)
+                    .tint(listener.isListening ? Gallery.red : nil)
+                    if !listener.text.isEmpty {
+                        Text(listener.text).font(.callout).foregroundStyle(Gallery.quiet)
+                            .environment(\.layoutDirection, .leftToRight)
+                    }
+                }
                 Button {
+                    if listener.isListening { listener.toggle() }
                     committed = .now
                     withAnimation(Gallery.snap) { revealed = true }
                 } label: {
@@ -113,13 +167,13 @@ struct StudyView: View {
                 }
             }
         }
-        .padding(22)
     }
 
     /// The rungs this atom can be asked at. The timeline needs a year and
     /// enough neighbours to place it between.
     private func available(for atom: Atom) -> Set<Probe> {
         var probes: Set<Probe> = [.recall]
+        if atom.generator != nil { return probes }
         if atom.lures.count >= 2 { probes.insert(.recognize) }
         if atom.year != nil, mind.anchors(for: atom).count >= 3 { probes.insert(.place) }
         return probes
@@ -135,7 +189,10 @@ struct StudyView: View {
             revealed = false
             picked = nil
             placed = nil
+            solved = nil
             committed = nil
+            listener.settled = ""
+            listener.pending = ""
             shown = .now
         }
     }

@@ -1,0 +1,679 @@
+{
+ "unit": 1,
+ "title": "יסודות החשבון",
+ "years": "ארבע הפעולות, שברים ואחוזים",
+ "atoms": [
+  {
+   "id": "m1-add1",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חיבור עד 20",
+   "title": "חיבור עד 20",
+   "hook": "משלימים לעשר ואז מוסיפים את השאר: 8 + 6 = 8 + 2 + 4.",
+   "generator": "add1",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-sub1",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חיסור עד 20",
+   "title": "חיסור עד 20",
+   "hook": "חיסור הוא חיבור הפוך: 15 − 7 שואל כמה חסר מ־7 עד 15.",
+   "generator": "sub1",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-add2",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חיבור דו־ספרתי",
+   "title": "חיבור דו־ספרתי",
+   "hook": "מחברים עשרות לחוד ויחידות לחוד.",
+   "generator": "add2",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-double",
+   "world": "math",
+   "kind": "skill",
+   "cue": "כפל וחילוק בשתיים",
+   "title": "כפל וחילוק בשתיים",
+   "hook": "מכפילים עשרות ויחידות לחוד: 37 × 2 = 60 + 14.",
+   "generator": "double",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-t22",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "2 × 2",
+   "hook": "2 × 2 = 4",
+   "generator": "times:2x2",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t23",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "2 × 3",
+   "hook": "2 × 3 = 6",
+   "generator": "times:2x3",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t24",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "2 × 4",
+   "hook": "2 × 4 = 8",
+   "generator": "times:2x4",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t25",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "2 × 5",
+   "hook": "2 × 5 = 10",
+   "generator": "times:2x5",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t26",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "2 × 6",
+   "hook": "2 × 6 = 12",
+   "generator": "times:2x6",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t27",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "2 × 7",
+   "hook": "2 × 7 = 14",
+   "generator": "times:2x7",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t28",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "2 × 8",
+   "hook": "2 × 8 = 16",
+   "generator": "times:2x8",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t29",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "2 × 9",
+   "hook": "2 × 9 = 18",
+   "generator": "times:2x9",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-add2c",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חיבור דו־ספרתי עם נשיאה",
+   "title": "חיבור דו־ספרתי עם נשיאה",
+   "hook": "מעגלים אחד מהם לעשרת קרובה ומתקנים: 48 + 37 = 50 + 37 − 2.",
+   "generator": "add2c",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-sub2",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חיסור דו־ספרתי",
+   "title": "חיסור דו־ספרתי",
+   "hook": "סופרים למעלה מהקטן לגדול: מ־38 ל־40 זה 2, ומ־40 ל־63 זה 23.",
+   "generator": "sub2",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-mul10",
+   "world": "math",
+   "kind": "skill",
+   "cue": "כפל בעשר ובמאה",
+   "title": "כפל בעשר ובמאה",
+   "hook": "כל הספרות זזות מקום אחד שמאלה לכל אפס.",
+   "generator": "mul10",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-t53",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "5 × 3",
+   "hook": "5 × 3 = 15",
+   "generator": "times:5x3",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t54",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "5 × 4",
+   "hook": "5 × 4 = 20",
+   "generator": "times:5x4",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t55",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "5 × 5",
+   "hook": "5 × 5 = 25",
+   "generator": "times:5x5",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t56",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "5 × 6",
+   "hook": "5 × 6 = 30",
+   "generator": "times:5x6",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t57",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "5 × 7",
+   "hook": "5 × 7 = 35",
+   "generator": "times:5x7",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t58",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "5 × 8",
+   "hook": "5 × 8 = 40",
+   "generator": "times:5x8",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t59",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "5 × 9",
+   "hook": "5 × 9 = 45",
+   "generator": "times:5x9",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t33",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "3 × 3",
+   "hook": "3 × 3 = 9",
+   "generator": "times:3x3",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t34",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "3 × 4",
+   "hook": "3 × 4 = 12",
+   "generator": "times:3x4",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t44",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "4 × 4",
+   "hook": "4 × 4 = 16",
+   "generator": "times:4x4",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t36",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "3 × 6",
+   "hook": "3 × 6 = 18",
+   "generator": "times:3x6",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t99",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "9 × 9",
+   "hook": "בכפולות של תשע סכום הספרות הוא תמיד תשע: 8 + 1.",
+   "generator": "times:9x9",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-mul2x1",
+   "world": "math",
+   "kind": "skill",
+   "cue": "כפל דו־ספרתי בחד־ספרתי",
+   "title": "כפל דו־ספרתי בחד־ספרתי",
+   "hook": "מפרקים: 23 × 4 = 20 × 4 + 3 × 4.",
+   "generator": "mul2x1",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-div2x1",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חילוק דו־ספרתי בחד־ספרתי",
+   "title": "חילוק דו־ספרתי בחד־ספרתי",
+   "hook": "מפרקים למה שקל לחלק: 84 ÷ 4 = 80 ÷ 4 + 4 ÷ 4.",
+   "generator": "div2x1",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-add3",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חיבור תלת־ספרתי",
+   "title": "חיבור תלת־ספרתי",
+   "hook": "מאות, אחר כך עשרות, אחר כך יחידות, ומחברים את שלושת הסכומים.",
+   "generator": "add3",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-sub3",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חיסור תלת־ספרתי",
+   "title": "חיסור תלת־ספרתי",
+   "hook": "סופרים למעלה בקפיצות: עד המאה הקרובה, ואז עד המספר.",
+   "generator": "sub3",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-t37",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "3 × 7",
+   "hook": "3 × 7 = 21",
+   "generator": "times:3x7",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t38",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "3 × 8",
+   "hook": "3 × 8 = 24",
+   "generator": "times:3x8",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t39",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "3 × 9",
+   "hook": "3 × 9 = 27",
+   "generator": "times:3x9",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t46",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "4 × 6",
+   "hook": "4 × 6 = 24",
+   "generator": "times:4x6",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t66",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "6 × 6",
+   "hook": "6 × 6 = 36",
+   "generator": "times:6x6",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t47",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "4 × 7",
+   "hook": "4 × 7 = 28",
+   "generator": "times:4x7",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t48",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "4 × 8",
+   "hook": "4 × 8 = 32",
+   "generator": "times:4x8",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t49",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "4 × 9",
+   "hook": "4 × 9 = 36",
+   "generator": "times:4x9",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t77",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "7 × 7",
+   "hook": "שבע כפול שבע: 49, אחד פחות מחמישים.",
+   "generator": "times:7x7",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t88",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "8 × 8",
+   "hook": "שמונה כפול שמונה: 64, ריבועי לוח השחמט.",
+   "generator": "times:8x8",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t69",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "6 × 9",
+   "hook": "6 × 9 = 54",
+   "generator": "times:6x9",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t79",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "7 × 9",
+   "hook": "7 × 9 = 63",
+   "generator": "times:7x9",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t89",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "8 × 9",
+   "hook": "8 × 9 = 72",
+   "generator": "times:8x9",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t67",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "6 × 7",
+   "hook": "שש כפול שבע: ארבעים ושתיים.",
+   "generator": "times:6x7",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t68",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "6 × 8",
+   "hook": "שש כפול שמונה: 48, כמו 6 × 4 כפול שתיים.",
+   "generator": "times:6x8",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-t78",
+   "world": "math",
+   "kind": "skill",
+   "cue": "לוח הכפל",
+   "title": "7 × 8",
+   "hook": "חמש, שש, שבע, שמונה: 56 = 7 × 8.",
+   "generator": "times:7x8",
+   "tags": [
+    "לוח הכפל"
+   ]
+  },
+  {
+   "id": "m1-fracOf",
+   "world": "math",
+   "kind": "skill",
+   "cue": "שבר של כמות",
+   "title": "שבר של כמות",
+   "hook": "מחלקים במכנה ומכפילים במונה: 3/4 של 20 זה 20 ÷ 4 × 3.",
+   "generator": "fracOf",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-fracEqual",
+   "world": "math",
+   "kind": "skill",
+   "cue": "שברים שווים",
+   "title": "שברים שווים",
+   "hook": "מחלקים מונה ומכנה באותו מספר, והשבר לא משתנה.",
+   "generator": "fracEqual",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-fracAddSame",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חיבור שברים עם אותו מכנה",
+   "title": "חיבור שברים עם אותו מכנה",
+   "hook": "המכנה נשאר, מחברים רק מונים. כותבים את התשובה עם קו נטוי, למשל 3/5.",
+   "generator": "fracAddSame",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-fracAddDiff",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חיבור שברים עם מכנים שונים",
+   "title": "חיבור שברים עם מכנים שונים",
+   "hook": "קודם מביאים למכנה משותף: 1/2 זה 2/4, ואז מחברים מונים.",
+   "generator": "fracAddDiff",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-pct10",
+   "world": "math",
+   "kind": "skill",
+   "cue": "עשרה אחוזים",
+   "title": "עשרה אחוזים",
+   "hook": "10% זה עשירית: מורידים אפס או מזיזים את הנקודה מקום אחד.",
+   "generator": "pct10",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-pctHalf",
+   "world": "math",
+   "kind": "skill",
+   "cue": "חצי, רבע ושלושה רבעים",
+   "title": "חצי, רבע ושלושה רבעים",
+   "hook": "50% זה חצי, 25% זה חצי של חצי, ו־75% זה חצי ועוד רבע.",
+   "generator": "pctHalf",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-pctAny",
+   "world": "math",
+   "kind": "skill",
+   "cue": "אחוז כלשהו",
+   "title": "אחוז כלשהו",
+   "hook": "בונים מ־10%: 30% זה שלוש פעמים 10%, ו־5% זה חצי מ־10%.",
+   "generator": "pctAny",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-pctOff",
+   "world": "math",
+   "kind": "skill",
+   "cue": "מחיר אחרי הנחה",
+   "title": "מחיר אחרי הנחה",
+   "hook": "מחשבים את ההנחה ומורידים. או ישר: הנחה של 20% משאירה 80%.",
+   "generator": "pctOff",
+   "tags": [
+    "מיומנות"
+   ]
+  },
+  {
+   "id": "m1-pctWhat",
+   "world": "math",
+   "kind": "skill",
+   "cue": "כמה אחוזים זה",
+   "title": "כמה אחוזים זה",
+   "hook": "שואלים איזה חלק זה מהשלם: 30 מתוך 120 זה רבע, כלומר 25%.",
+   "generator": "pctWhat",
+   "tags": [
+    "מיומנות"
+   ]
+  }
+ ]
+}

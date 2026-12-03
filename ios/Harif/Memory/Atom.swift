@@ -33,13 +33,39 @@ struct Atom: Codable, Identifiable, Equatable {
     var weaklySourced = false
     /// Atoms this one is easily confused with. They are tested side by side.
     var confusables: [String] = []
+    /// For a skill rather than a fact: the key of the exercise maker
+    /// (see `MathDrill`). The answer is then made fresh at every asking.
+    var generator: String?
 
     enum World: String, Codable, CaseIterable {
         case history, chabad, english, math
     }
 
     enum Kind: String, Codable, CaseIterable {
-        case date, person, place, event, cause, phrase, number, story
+        case date, person, place, event, cause, phrase, number, story, skill
+    }
+}
+
+extension Atom {
+    /// Content files leave out whatever an atom does not have.
+    init(from decoder: Decoder) throws {
+        let box = try decoder.container(keyedBy: CodingKeys.self)
+        id = try box.decode(String.self, forKey: .id)
+        world = try box.decode(World.self, forKey: .world)
+        kind = try box.decode(Kind.self, forKey: .kind)
+        cue = try box.decode(String.self, forKey: .cue)
+        answer = try box.decodeIfPresent(String.self, forKey: .answer) ?? ""
+        title = try box.decodeIfPresent(String.self, forKey: .title)
+        lures = try box.decodeIfPresent([String].self, forKey: .lures) ?? []
+        year = try box.decodeIfPresent(Int.self, forKey: .year)
+        tags = try box.decodeIfPresent([String].self, forKey: .tags) ?? []
+        why = try box.decodeIfPresent(String.self, forKey: .why)
+        hook = try box.decodeIfPresent(String.self, forKey: .hook)
+        image = try box.decodeIfPresent(String.self, forKey: .image)
+        source = try box.decodeIfPresent(String.self, forKey: .source)
+        weaklySourced = try box.decodeIfPresent(Bool.self, forKey: .weaklySourced) ?? false
+        confusables = try box.decodeIfPresent([String].self, forKey: .confusables) ?? []
+        generator = try box.decodeIfPresent(String.self, forKey: .generator)
     }
 }
 

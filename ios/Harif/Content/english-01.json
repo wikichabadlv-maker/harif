@@ -1,0 +1,807 @@
+{
+ "unit": 1,
+ "title": "לדבר בלי לתרגם",
+ "years": "50 המלכודות של דובר עברית",
+ "atoms": [
+  {
+   "id": "e1-for-me",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nקשה לי להסביר את זה.",
+   "answer": "It's difficult for me to explain.",
+   "lures": [
+    "It's difficult to me to explain.",
+    "It's difficult me to explain.",
+    "It's difficult on me to explain."
+   ],
+   "tags": [
+    "מילות יחס"
+   ],
+   "why": "אחרי difficult, easy, important, hard בא for + אדם: easy for me, important for us."
+  },
+  {
+   "id": "e1-depends-on",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה תלוי במצב.",
+   "answer": "It depends on the situation.",
+   "lures": [
+    "It depends in the situation.",
+    "It depends of the situation.",
+    "It's depend on the situation."
+   ],
+   "tags": [
+    "מילות יחס"
+   ],
+   "why": "depend הולך תמיד עם on. ובלי be: it depends, לא it's depend."
+  },
+  {
+   "id": "e1-listen-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהקשבתי לשיעור אתמול.",
+   "answer": "I listened to the class yesterday.",
+   "lures": [
+    "I listened the class yesterday.",
+    "I heard to the class yesterday.",
+    "I listened for the class yesterday."
+   ],
+   "tags": [
+    "מילות יחס"
+   ],
+   "why": "listen תמיד עם to. לעומתו hear בלי מילת יחס: I heard the class."
+  },
+  {
+   "id": "e1-married-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא נשוי לבת של הרב.",
+   "answer": "He is married to the rabbi's daughter.",
+   "lures": [
+    "He is married with the rabbi's daughter.",
+    "He married with the rabbi's daughter.",
+    "He is married for the rabbi's daughter."
+   ],
+   "tags": [
+    "מילות יחס"
+   ],
+   "why": "בעברית 'נשוי ל' ולפעמים 'התחתן עם', אבל באנגלית married to. והפועל בלי כלום: he married her."
+  },
+  {
+   "id": "e1-good-at",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני לא טוב בחשבון.",
+   "answer": "I'm not good at math.",
+   "lures": [
+    "I'm not good in math.",
+    "I'm not good with math.",
+    "I'm not good on math."
+   ],
+   "tags": [
+    "מילות יחס"
+   ],
+   "why": "good at, bad at, great at: כישור בא עם at."
+  },
+  {
+   "id": "e1-interested-in",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מתעניין בהיסטוריה.",
+   "answer": "I'm interested in history.",
+   "lures": [
+    "I'm interesting in history.",
+    "I'm interested about history.",
+    "I interest in history."
+   ],
+   "tags": [
+    "מילות יחס"
+   ],
+   "why": "interested in. שים לב: interesting זה 'מעניין', interested זה 'מתעניין'."
+  },
+  {
+   "id": "e1-arrive-at",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהגענו לשדה התעופה בזמן.",
+   "answer": "We arrived at the airport on time.",
+   "lures": [
+    "We arrived to the airport on time.",
+    "We arrived the airport in time.",
+    "We arrived in the airport at time."
+   ],
+   "tags": [
+    "מילות יחס"
+   ],
+   "why": "arrive at למקום נקודתי (airport, station), arrive in לעיר או מדינה. אף פעם לא arrive to."
+  },
+  {
+   "id": "e1-on-time",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבסוף הכול הסתדר.",
+   "answer": "In the end, everything worked out.",
+   "lures": [
+    "At the end, everything arranged.",
+    "In the end, everything arranged itself.",
+    "At the end, all was arranged."
+   ],
+   "tags": [
+    "מילות יחס"
+   ],
+   "why": "in the end = בסופו של דבר. at the end of = בסוף של משהו מסוים. ו'הסתדר' = worked out."
+  },
+  {
+   "id": "e1-explain-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא הסביר לי את הרעיון.",
+   "answer": "He explained the idea to me.",
+   "lures": [
+    "He explained me the idea.",
+    "He explained to me about the idea.",
+    "He explained for me the idea."
+   ],
+   "tags": [
+    "מילות יחס"
+   ],
+   "why": "explain something to someone. אי אפשר explain me."
+  },
+  {
+   "id": "e1-think-about",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני חושב על זה כבר שבוע.",
+   "answer": "I've been thinking about it for a week.",
+   "lures": [
+    "I think on it already a week.",
+    "I'm thinking about it already a week.",
+    "I think about it since a week."
+   ],
+   "tags": [
+    "מילות יחס"
+   ],
+   "why": "פעולה שהתחילה בעבר ונמשכת עד עכשיו: have been + ing, עם for לציון משך הזמן."
+  },
+  {
+   "id": "e1-didnt-die",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא לא מת, הוא רק נפצע.",
+   "answer": "He didn't die; he was only injured.",
+   "lures": [
+    "He didn't dead; he only injured.",
+    "He didn't died; he was only injured.",
+    "He wasn't die; he only injured."
+   ],
+   "tags": [
+    "זמנים"
+   ],
+   "why": "אחרי didn't בא הפועל בצורת הבסיס: die. dead הוא תואר: he is dead."
+  },
+  {
+   "id": "e1-he-makes",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא מקבל החלטות טובות.",
+   "answer": "He makes good decisions.",
+   "lures": [
+    "He make a good decisions.",
+    "He does good decisions.",
+    "He is making a good decisions."
+   ],
+   "tags": [
+    "התאמה"
+   ],
+   "why": "גוף שלישי יחיד מקבל s: he makes. והחלטה 'מקבלים' עם make. a לא בא לפני רבים."
+  },
+  {
+   "id": "e1-ago",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nפגשתי אותו לפני שנתיים.",
+   "answer": "I met him two years ago.",
+   "lures": [
+    "I met him before two years.",
+    "I have met him two years ago.",
+    "I meet him two years ago."
+   ],
+   "tags": [
+    "זמנים"
+   ],
+   "why": "'לפני X זמן' = X ago, בסוף המשפט, ועם עבר פשוט בלבד."
+  },
+  {
+   "id": "e1-since-for",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני גר כאן מאז 2015.",
+   "answer": "I've lived here since 2015.",
+   "lures": [
+    "I live here since 2015.",
+    "I'm living here from 2015.",
+    "I lived here since 2015."
+   ],
+   "tags": [
+    "זמנים"
+   ],
+   "why": "מצב שהתחיל בעבר ונמשך: present perfect. since לנקודת התחלה, for למשך."
+  },
+  {
+   "id": "e1-used-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nפעם הייתי קורא הרבה יותר.",
+   "answer": "I used to read a lot more.",
+   "lures": [
+    "I was reading a lot more once.",
+    "I use to read much more.",
+    "Once I read a lot more."
+   ],
+   "tags": [
+    "זמנים"
+   ],
+   "why": "הרגל שהיה בעבר ונפסק: used to + פועל."
+  },
+  {
+   "id": "e1-if-would",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאם היה לי זמן, הייתי לומד יותר.",
+   "answer": "If I had time, I would study more.",
+   "lures": [
+    "If I would have time, I would study more.",
+    "If I had time, I will study more.",
+    "If I have time, I would study more."
+   ],
+   "tags": [
+    "זמנים"
+   ],
+   "why": "תנאי דמיוני: if + עבר, ואז would. אין would בחלק של ה-if."
+  },
+  {
+   "id": "e1-when-future",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nכשאגיע הביתה, אתקשר אליך.",
+   "answer": "When I get home, I'll call you.",
+   "lures": [
+    "When I will get home, I'll call you.",
+    "When I'll arrive to home, I call you.",
+    "When I get to home, I'll call to you."
+   ],
+   "tags": [
+    "זמנים"
+   ],
+   "why": "אחרי when, if, before, after על העתיד בא הווה, לא will. וגם: get home, call you, בלי מילות יחס."
+  },
+  {
+   "id": "e1-did-you",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלמה הוא עזב את העיר?",
+   "answer": "Why did he leave the city?",
+   "lures": [
+    "Why he left the city?",
+    "Why did he left the city?",
+    "Why he did leave the city?"
+   ],
+   "tags": [
+    "מבנה משפט"
+   ],
+   "why": "שאלה בעבר: מילת שאלה + did + נושא + פועל בסיס."
+  },
+  {
+   "id": "e1-people-are",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאנשים חושבים שזה קל.",
+   "answer": "People think it's easy.",
+   "lures": [
+    "People thinks it's easy.",
+    "The people is thinking it's easy.",
+    "Peoples think it's easy."
+   ],
+   "tags": [
+    "התאמה"
+   ],
+   "why": "people הוא רבים: people think, people are."
+  },
+  {
+   "id": "e1-everyone-is",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nכולם יודעים את הסיפור הזה.",
+   "answer": "Everyone knows this story.",
+   "lures": [
+    "Everyone know this story.",
+    "Everybody are knowing this story.",
+    "All know this story."
+   ],
+   "tags": [
+    "התאמה"
+   ],
+   "why": "everyone, everybody, nobody הם יחיד בדקדוק: everyone knows."
+  },
+  {
+   "id": "e1-there-are",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nיש הרבה סיבות לכך.",
+   "answer": "There are many reasons for that.",
+   "lures": [
+    "There is many reasons for that.",
+    "It has many reasons for that.",
+    "Have many reasons to that."
+   ],
+   "tags": [
+    "התאמה"
+   ],
+   "why": "'יש' = there is ליחיד, there are לרבים. לא have ולא it has."
+  },
+  {
+   "id": "e1-information",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nקיבלתי הרבה מידע ועצות.",
+   "answer": "I got a lot of information and advice.",
+   "lures": [
+    "I got many informations and advices.",
+    "I got a lot of informations and advices.",
+    "I got much information and advices."
+   ],
+   "tags": [
+    "התאמה"
+   ],
+   "why": "information ו-advice אינם נספרים: בלי s ובלי many."
+  },
+  {
+   "id": "e1-relate-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מזדהה איתו.",
+   "answer": "I can relate to him.",
+   "lures": [
+    "I can be recognized with him.",
+    "I identify myself with him.",
+    "I am identifying to him."
+   ],
+   "tags": [
+    "צירופים"
+   ],
+   "why": "'להזדהות עם' במובן הרגשי = relate to. identify with אפשרי, אבל relate to טבעי יותר בדיבור."
+  },
+  {
+   "id": "e1-near-future",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה יקרה בעתיד הקרוב.",
+   "answer": "It will happen in the near future.",
+   "lures": [
+    "It will happen in the close future.",
+    "It will happen at the near future.",
+    "It will be happen in the close future."
+   ],
+   "tags": [
+    "צירופים"
+   ],
+   "why": "הצירוף הקבוע הוא the near future. close משמש לקרבה פיזית או רגשית."
+  },
+  {
+   "id": "e1-make-mistake",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nעשיתי טעות גדולה.",
+   "answer": "I made a big mistake.",
+   "lures": [
+    "I did a big mistake.",
+    "I made a big fault.",
+    "I did big mistake."
+   ],
+   "tags": [
+    "צירופים"
+   ],
+   "why": "טעויות, החלטות, מאמץ והתקדמות 'עושים' עם make: make a mistake, a decision, an effort, progress."
+  },
+  {
+   "id": "e1-do-homework",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nעשיתי את העבודה שלי.",
+   "answer": "I did my work.",
+   "lures": [
+    "I made my work.",
+    "I maked my work.",
+    "I did my works."
+   ],
+   "tags": [
+    "צירופים"
+   ],
+   "why": "עבודה, שיעורי בית, טובה ומחקר 'עושים' עם do: do work, do homework, do a favor, do research."
+  },
+  {
+   "id": "e1-take-care",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני אטפל בזה מחר.",
+   "answer": "I'll take care of it tomorrow.",
+   "lures": [
+    "I'll treat it tomorrow.",
+    "I'll take care about it tomorrow.",
+    "I'll handle on it tomorrow."
+   ],
+   "tags": [
+    "צירופים"
+   ],
+   "why": "'לטפל במשהו' = take care of it, או deal with it. treat זה לטפל רפואית או להתייחס."
+  },
+  {
+   "id": "e1-pay-attention",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nשים לב לפרטים.",
+   "answer": "Pay attention to the details.",
+   "lures": [
+    "Put attention to the details.",
+    "Give attention on the details.",
+    "Put your heart to the details."
+   ],
+   "tags": [
+    "צירופים"
+   ],
+   "why": "תשומת לב 'משלמים' באנגלית: pay attention to."
+  },
+  {
+   "id": "e1-take-time",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה לקח לי שלוש שעות.",
+   "answer": "It took me three hours.",
+   "lures": [
+    "It took to me three hours.",
+    "It was taking me three hours.",
+    "I took three hours for it."
+   ],
+   "tags": [
+    "צירופים"
+   ],
+   "why": "It takes + אדם + זמן. בלי to."
+  },
+  {
+   "id": "e1-spend-time",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nביליתי את הערב בקריאה.",
+   "answer": "I spent the evening reading.",
+   "lures": [
+    "I spent the evening to read.",
+    "I passed the evening in reading.",
+    "I spend the evening with reading."
+   ],
+   "tags": [
+    "צירופים"
+   ],
+   "why": "spend time + ing. לא 'pass the time'."
+  },
+  {
+   "id": "e1-have-lunch",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאכלנו ארוחת צהריים יחד.",
+   "answer": "We had lunch together.",
+   "lures": [
+    "We ate a lunch together.",
+    "We made lunch together.",
+    "We had a lunch together."
+   ],
+   "tags": [
+    "צירופים"
+   ],
+   "why": "ארוחות באות עם have ובלי a: have breakfast, lunch, dinner."
+  },
+  {
+   "id": "e1-tell-say",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא אמר לי שהוא עסוק.",
+   "answer": "He told me he was busy.",
+   "lures": [
+    "He said me he is busy.",
+    "He told to me he was busy.",
+    "He said to me that he busy."
+   ],
+   "tags": [
+    "צירופים"
+   ],
+   "why": "tell + אדם; say בלי אדם: he told me, he said that. ובדיבור עקיף הזמן זז לעבר."
+  },
+  {
+   "id": "e1-i-agree",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מסכים איתך.",
+   "answer": "I agree with you.",
+   "lures": [
+    "I'm agree with you.",
+    "I am agreeing with you.",
+    "I agree you."
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "agree הוא פועל, לא תואר: I agree. אף פעם לא I'm agree."
+  },
+  {
+   "id": "e1-how-long",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nכמה זמן אתה לומד אנגלית?",
+   "answer": "How long have you been learning English?",
+   "lures": [
+    "How much time you learn English?",
+    "How long you are learning English?",
+    "How much time do you learn English?"
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "'כמה זמן' = how long, ועל פעולה שנמשכת עד עכשיו: have you been + ing."
+  },
+  {
+   "id": "e1-how-to-say",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאיך אומרים את זה באנגלית?",
+   "answer": "How do you say that in English?",
+   "lures": [
+    "How to say that in English?",
+    "How you say it on English?",
+    "How it is called in English?"
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "שאלה שלמה צריכה do you. ו'באנגלית' = in English."
+  },
+  {
+   "id": "e1-what-mean",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nמה פירוש המילה הזאת?",
+   "answer": "What does this word mean?",
+   "lures": [
+    "What means this word?",
+    "What is mean this word?",
+    "What this word means?"
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "mean הוא פועל רגיל, ושאלה צריכה does: What does it mean?"
+  },
+  {
+   "id": "e1-i-think-not",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני חושב שזה לא נכון.",
+   "answer": "I don't think that's right.",
+   "lures": [
+    "I think that's not right.",
+    "I think it isn't correct thing.",
+    "I'm thinking it's not true."
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "באנגלית שוללים את החשיבה ולא את התוכן: I don't think it's right. הגרסה השנייה מובנת אבל נשמעת מתורגמת."
+  },
+  {
+   "id": "e1-makes-sense",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה הגיוני.",
+   "answer": "That makes sense.",
+   "lures": [
+    "That's logical thing.",
+    "It does sense.",
+    "It has a logic."
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "הביטוי הטבעי ל'הגיוני' בשיחה הוא makes sense. ושלילה: it doesn't make sense."
+  },
+  {
+   "id": "e1-it-depends",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאין לי מושג.",
+   "answer": "I have no idea.",
+   "lures": [
+    "I don't have a concept.",
+    "I have not idea.",
+    "I haven't an idea."
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "I have no idea הוא הביטוי הקבוע."
+  },
+  {
+   "id": "e1-look-forward",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מצפה לפגוש אותך.",
+   "answer": "I'm looking forward to meeting you.",
+   "lures": [
+    "I'm looking forward to meet you.",
+    "I wait to meet you.",
+    "I'm expecting to meet you."
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "אחרי look forward to בא ing, כי to כאן הוא מילת יחס: to meeting, to seeing."
+  },
+  {
+   "id": "e1-on-the-other",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nמצד אחד זה יקר, מצד שני זה שווה את זה.",
+   "answer": "On the one hand it's expensive; on the other hand, it's worth it.",
+   "lures": [
+    "From one side it's expensive, from the second side it worth it.",
+    "In one hand it's expensive, in other hand it's worth.",
+    "On one side it's expensive, on second side it's worth it."
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "on the one hand / on the other hand. ו'שווה את זה' = it's worth it."
+  },
+  {
+   "id": "e1-actually",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהאמת היא שלא קראתי את הספר.",
+   "answer": "Actually, I haven't read the book.",
+   "lures": [
+    "The truth is that I didn't read the book yet already.",
+    "Actually, I didn't read yet the book.",
+    "In fact, I not read the book."
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "actually = 'האמת ש', 'בעצם'. הוא לא 'אקטואלי' (current). ופעולה שעוד לא קרתה: haven't + V3."
+  },
+  {
+   "id": "e1-eventually",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבסופו של דבר הוא הסכים.",
+   "answer": "Eventually, he agreed.",
+   "lures": [
+    "Finally of all, he agreed.",
+    "In the final, he agreed.",
+    "At last of thing, he agreed."
+   ],
+   "tags": [
+    "ביטויים טבעיים"
+   ],
+   "why": "eventually = בסופו של דבר, אחרי זמן. הוא לא 'אולי' (possibly), למרות הדמיון ל'אוונטואלי'."
+  },
+  {
+   "id": "e1-like-a",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה היה כמו נס.",
+   "answer": "It was like a miracle.",
+   "lures": [
+    "It was like miracle.",
+    "It was as miracle.",
+    "It was like the miracle."
+   ],
+   "tags": [
+    "מבנה משפט"
+   ],
+   "why": "שם עצם יחיד נספר צריך a או the. בעברית אין 'a', ולכן קל לשכוח אותו."
+  },
+  {
+   "id": "e1-the-ai",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבינה מלאכותית משנה את העולם.",
+   "answer": "AI is changing the world.",
+   "lures": [
+    "The AI is changing the world.",
+    "The AI changes the world.",
+    "AI changing the world."
+   ],
+   "tags": [
+    "מבנה משפט"
+   ],
+   "why": "מושג כללי בא בלי the: AI, history, life, music. the רק כשמדברים על משהו מסוים."
+  },
+  {
+   "id": "e1-learn-from-it",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלמדתי מזה הרבה.",
+   "answer": "I learned a lot from it.",
+   "lures": [
+    "I learned from him a lot.",
+    "I learned from it much.",
+    "I learned a lot from this thing."
+   ],
+   "tags": [
+    "מבנה משפט"
+   ],
+   "why": "דבר או רעיון הוא it, לא him. וסדר המילים: a lot לפני from it."
+  },
+  {
+   "id": "e1-want-you-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני רוצה שתבין את זה.",
+   "answer": "I want you to understand this.",
+   "lures": [
+    "I want that you will understand this.",
+    "I want that you understand this.",
+    "I want you will understand this."
+   ],
+   "tags": [
+    "מבנה משפט"
+   ],
+   "why": "want + אדם + to + פועל. אין want that."
+  },
+  {
+   "id": "e1-let-me",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nתן לי לחשוב רגע.",
+   "answer": "Let me think for a second.",
+   "lures": [
+    "Give me to think a moment.",
+    "Let me to think a second.",
+    "Let me thinking a moment."
+   ],
+   "tags": [
+    "מבנה משפט"
+   ],
+   "why": "let + אדם + פועל בסיס, בלי to."
+  },
+  {
+   "id": "e1-so-such",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה היה סיפור כל כך מעניין.",
+   "answer": "It was such an interesting story.",
+   "lures": [
+    "It was so interesting story.",
+    "It was a so interesting story.",
+    "It was such interesting story."
+   ],
+   "tags": [
+    "מבנה משפט"
+   ],
+   "why": "so + תואר לבד (so interesting); such + a + תואר + שם עצם (such an interesting story)."
+  },
+  {
+   "id": "e1-enough",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאין לי מספיק זמן.",
+   "answer": "I don't have enough time.",
+   "lures": [
+    "I don't have time enough.",
+    "I haven't enough of time.",
+    "I have not enough time."
+   ],
+   "tags": [
+    "מבנה משפט"
+   ],
+   "why": "enough בא לפני שם עצם (enough time) ואחרי תואר (good enough)."
+  }
+ ]
+}

@@ -49,9 +49,19 @@ final class Mind: ObservableObject {
             .sorted { state($0.id).trace.due < state($1.id).trace.due }
     }
 
-    /// Atoms never studied, in the order of their units.
+    /// Atoms never studied. Each world keeps the order of its units, and the
+    /// worlds take turns, so a sitting never gets stuck on one subject.
     func fresh(limit: Int) -> [Atom] {
-        Array(atoms.filter { state($0.id).mastery == .new }.prefix(limit))
+        var queues = Atom.World.allCases.map { world in
+            atoms.filter { $0.world == world && state($0.id).mastery == .new }
+        }
+        var picked: [Atom] = []
+        while picked.count < limit, queues.contains(where: { !$0.isEmpty }) {
+            for index in queues.indices where !queues[index].isEmpty && picked.count < limit {
+                picked.append(queues[index].removeFirst())
+            }
+        }
+        return picked
     }
 
     var lockedCount: Int { states.values.filter { $0.mastery == .locked }.count }

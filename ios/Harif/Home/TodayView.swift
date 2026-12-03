@@ -9,7 +9,7 @@ struct TodayView: View {
 
     var body: some View {
         let due = mind.due()
-        let fresh = mind.fresh(limit: 6)
+        let fresh = mind.fresh(limit: 8)
         ScrollView {
             ZStack(alignment: .top) {
                 ArtHeader(image: scheme == .dark ? "art-c4-arrest" : "art-h4-retreat")
