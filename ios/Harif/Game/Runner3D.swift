@@ -297,6 +297,8 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
     private var clips: [String: SCNAnimationPlayer] = [:]
     private var pose = ""
     private var sprint = false
+    private var swaying = false
+    private let wind = SCNParticleSystem()
     private var protos: [String: SCNNode] = [:]
     private var crowd: [SCNNode] = []
     private var arms: [SCNNode] = []
@@ -368,6 +370,7 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
         lens.bloomBlurRadius = 10
         lens.screenSpaceAmbientOcclusionIntensity = 0
         lens.screenSpaceAmbientOcclusionRadius = 1.6
+        lens.motionBlurIntensity = 0.35
         lens.vignettingIntensity = 0.45
         lens.vignettingPower = 1.2
         lens.saturation = 1.12
@@ -481,6 +484,25 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
 
         buildHero()
         gather()
+
+        // The air rushing past: thin streaks that give the speed away.
+        wind.particleImage = spark
+        wind.birthRate = 4
+        wind.particleLifeSpan = 2.2
+        wind.particleSize = 0.035
+        wind.particleSizeVariation = 0.02
+        wind.particleColor = UIColor(white: 1, alpha: 0.5)
+        wind.emitterShape = SCNBox(width: 13, height: 5, length: 2, chamferRadius: 0)
+        wind.emittingDirection = v3(0, 0, 1)
+        wind.spreadingAngle = 1
+        wind.particleVelocity = 0.6
+        wind.stretchFactor = 0.035
+        wind.blendMode = .additive
+        wind.isLightingEnabled = false
+        let breeze = SCNNode()
+        breeze.position = v3(0, 3.2, -34)
+        breeze.addParticleSystem(wind)
+        scene.rootNode.addChildNode(breeze)
         scene.rootNode.addChildNode(hero)
         scene.fogDensityExponent = 1.4
     }
@@ -616,7 +638,7 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
                 if name == "LightGreen" { material.diffuse.contents = Self.mix(shirts[index], 0xFFFFFF, 0.3) }
             }
             node.childNode(withName: "Backpack", recursively: true)?.isHidden = true
-            if let player = loaded.clips[index % 2 == 0 ? "Wave" : "Idle"] {
+            if let player = loaded.clips[index % 2 == 0 ? "Wave" : "Walk"] {
                 player.animation.usesSceneTimeBase = false
                 node.addAnimationPlayer(player, forKey: "stand")
                 player.play()
@@ -660,7 +682,16 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
     private func homes(_ look: Int) -> [SCNNode] {
         let kits = RunnerKit.houses[look]
         let built = kits.enumerated().compactMap { Models.piece($0.element, anchored: true, paint: colours(look, $0.offset)) }
-        if built.count == kits.count { return built }
+        if built.count == kits.count {
+            // Walls gather grime near the ground and stay cleaner higher up.
+            let grime = "float3 worldly = (scn_frame.inverseViewTransform * float4(_surface.position, 1.0)).xyz;\n_surface.diffuse.rgb *= mix(0.62, 1.0, smoothstep(0.0, 3.2, worldly.y));"
+            for house in built {
+                house.enumerateHierarchy { child, _ in
+                    for material in child.geometry?.materials ?? [] { material.shaderModifiers = [.surface: grime] }
+                }
+            }
+            return built
+        }
         return (0..<4).map { variant in
             let wrap = SCNNode()
             let old = house(look, variant)
@@ -908,21 +939,40 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
         guard look != climate else { return }
         climate = look
         let place = RunnerClimate.all[look]
-        scene.background.contents = Paint.sky(top: place.skyTop, low: place.skyLow)
-        scene.fogColor = ui(place.haze)
-        scene.fogStartDistance = place.night ? 40 : 55
-        scene.fogEndDistance = place.night ? 210 : 260
+        // A photographed sky lights the land it hangs over (Poly Haven panoramas, public domain).
+        let heaven = ["clear", "dusk", "dusk", "night", "day"][look]
+        let horizon = [0xB9C3CE, 0xA9AEA8, 0xB7A690, 0x23252F, 0x9CA1AE][look]
+        if let far = Self.picture("sky-" + heaven), let near = Self.picture("env-" + heaven) {
+            scene.background.contents = far
+            scene.lightingEnvironment.contents = near
+            scene.fogColor = ui(horizon)
+            hills.isHidden = true
+            clouds.isHidden = true
+        } else {
+            scene.background.contents = Paint.sky(top: place.skyTop, low: place.skyLow)
+            scene.fogColor = ui(place.haze)
+            clouds.isHidden = place.night
+        }
+        scene.fogStartDistance = place.night ? 40 : 60
+        scene.fogEndDistance = place.night ? 210 : 280
         sun.light?.color = ui(place.sun)
         sun.light?.intensity = CGFloat(place.sunPower * 0.8)
         fill.light?.color = ui(place.fill)
-        fill.light?.intensity = CGFloat(place.fillPower * 0.35)
-        scene.lightingEnvironment.intensity = place.night ? 0.45 : 1.0
+        fill.light?.intensity = CGFloat(place.fillPower * 0.3)
+        scene.lightingEnvironment.intensity = place.night ? 0.7 : 1.15
 
-        let asphalt = matte(Paint.road(place.road, night: place.night))
-        asphalt.diffuse.wrapT = .repeat
-        asphalt.diffuse.contentsTransform = SCNMatrix4MakeScale(1, Float(320 / Self.tile), 1)
-        asphalt.diffuse.mipFilter = .linear
-        asphalt.diffuse.maxAnisotropy = 8
+        let surface = ["road-sand", "road-cobble", "road-asphalt", "road-asphalt", "road-asphalt"][look]
+        let asphalt = matte(Self.picture(surface) ?? Paint.road(place.road, night: place.night))
+        asphalt.normal.contents = Self.picture(surface + "-n")
+        asphalt.roughness.contents = NSNumber(value: place.night ? 0.38 : (look == 0 ? 0.95 : 0.72))
+        if place.night { asphalt.multiply.contents = ui(0x8088A8) }
+        for property in [asphalt.diffuse, asphalt.normal] {
+            property.wrapS = .repeat
+            property.wrapT = .repeat
+            property.contentsTransform = SCNMatrix4MakeScale(1, Float(320 / Self.tile), 1)
+            property.mipFilter = .linear
+            property.maxAnisotropy = 8
+        }
         road.geometry?.materials = [asphalt]
 
         let earth = matte(Paint.ground(place.ground))
@@ -931,16 +981,29 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
         earth.diffuse.contentsTransform = SCNMatrix4MakeScale(75, 77.5, 1)
         earth.diffuse.mipFilter = .linear
         ground.geometry?.materials = [earth]
-        for kerb in kerbs { kerb.geometry?.materials = [matte(ui(place.kerb))] }
 
-        hills.enumerateChildNodes { hill, _ in
-            let far = hill.position.z < -360
-            hill.geometry?.materials = [matte(far ? ui(place.haze) : ui(place.ground).withAlphaComponent(1))]
-            hill.geometry?.firstMaterial?.lightingModel = .constant
-            if !far { hill.geometry?.firstMaterial?.diffuse.contents = Self.mix(place.ground, place.haze, 0.55) }
+        let slabs = matte((Self.picture("road-pave") as Any?) ?? ui(place.kerb))
+        slabs.normal.contents = Self.picture("road-pave-n")
+        slabs.multiply.contents = Self.mix(place.kerb, 0xFFFFFF, 0.45)
+        for property in [slabs.diffuse, slabs.normal] {
+            property.wrapS = .repeat
+            property.wrapT = .repeat
+            property.contentsTransform = SCNMatrix4MakeScale(1, Float(320 / Self.tile), 1)
+            property.mipFilter = .linear
+            property.maxAnisotropy = 8
         }
-        clouds.isHidden = place.night
+        let edge = matte(Self.mix(place.kerb, 0xFFFFFF, 0.3))
+        for kerb in kerbs { kerb.geometry?.materials = [edge, edge, edge, edge, slabs, edge] }
+        swaying = look == 0 || look == 1 || look == 4
         dust.particleColor = Self.mix(place.road, 0xFFFFFF, 0.5).withAlphaComponent(0.55)
+    }
+
+    private static var pictures: [String: UIImage] = [:]
+    private static func picture(_ name: String) -> UIImage? {
+        if let known = pictures[name] { return known }
+        guard let url = Bundle.main.url(forResource: name, withExtension: "jpg"), let image = UIImage(contentsOfFile: url.path) else { return nil }
+        pictures[name] = image
+        return image
     }
 
     private static func mix(_ a: Int, _ b: Int, _ t: Double) -> UIColor {
@@ -961,6 +1024,9 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
         // The strips slide a tile and snap back; nobody can tell.
         let slip = model.distance.truncatingRemainder(dividingBy: Self.tile)
         road.position.z = Float(-140 + slip)
+        for kerb in kerbs { kerb.position.z = Float(-140 + slip) }
+        wind.particleVelocity = CGFloat(model.running ? model.speed * 1.6 : 0.6)
+        wind.birthRate = model.running ? CGFloat(10 + model.speed * 1.2) : 4
         ground.position.z = Float(-250 + slip)
 
         // The city ahead: its landmark grows out of the haze.
@@ -981,12 +1047,15 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
 
         street(model, origin: origin)
         for (index, person) in crowd.enumerated() {
+            // Two stand and wave; two walk the same way as the courier and are overtaken.
+            let walks = index % 2 == 1
             let period = 64.0, offset = Double(index) * 16 + 9
-            let turn = ((model.distance - 6 - offset) / period).rounded(.up)
+            let along = model.distance - (walks ? time.truncatingRemainder(dividingBy: 100_000) * 1.3 : 0)
+            let turn = ((along - 6 - offset) / period).rounded(.up)
             let place = turn * period + offset
             let side = scatter(Int(turn), index + 40) % 2 == 0 ? -1.0 : 1.0
-            person.position = v3(side * 5.4, 0.22, model.distance - place)
-            person.eulerAngles = v3(0, side < 0 ? .pi / 2 : -.pi / 2, 0)
+            person.position = v3(side * (walks ? 4.0 : 5.4), 0.22, along - place)
+            person.eulerAngles = v3(0, walks ? .pi : (side < 0 ? .pi / 2 : -.pi / 2), 0)
         }
         signposts(model, from: from, to: to)
         items(model, time: time)
@@ -1016,6 +1085,7 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
     }
 
     private func street(_ model: RunnerModel, origin: Int) {
+        let sway = lastTime.truncatingRemainder(dividingBy: 10_000)
         let first = Int((model.distance / Self.pitch).rounded(.down)) - 1
         for side in 0..<2 {
             let sign = side == 0 ? -1.0 : 1.0
@@ -1050,6 +1120,7 @@ final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
                 }
                 lots[side][slot].holder.position = v3(sign * 6.4, 0, -ahead)
                 props[side][slot].holder.position = v3(sign * 4.7, 0.22, -ahead - Self.pitch / 2)
+                props[side][slot].holder.eulerAngles = swaying ? v3(sin(sway * 1.1 + Double(index)) * 0.022, 0, sin(sway * 0.8 + Double(index) * 1.7) * 0.03) : v3(0, 0, 0)
             }
         }
     }
