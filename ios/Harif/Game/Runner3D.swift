@@ -74,7 +74,7 @@ private enum Models {
         finish(inner, paint)
         let wrap = SCNNode()
         wrap.addChildNode(inner)
-        return wrap.flattenedClone()
+        return wrap
     }
 }
 
@@ -467,7 +467,12 @@ final class RunnerWorld {
         if let loaded = Models.load("courier") {
             let node = loaded.node
             node.eulerAngles = v3(0, .pi, 0)
-            Models.finish(node) { _, material in material.roughness.contents = NSNumber(value: 0.7) }
+            Models.finish(node) { name, material in
+                material.roughness.contents = NSNumber(value: 0.7)
+                if name == "Green" { material.diffuse.contents = ui(0x2F6FDE) }
+                if name == "LightGreen" { material.diffuse.contents = ui(0x5C93F0) }
+            }
+            node.scale = v3(1.12, 1.12, 1.12)
             hero.addChildNode(node)
             rig = node
             for key in ["Run", "Roll", "Death", "Idle"] {
@@ -832,10 +837,10 @@ final class RunnerWorld {
         scene.fogStartDistance = place.night ? 40 : 55
         scene.fogEndDistance = place.night ? 210 : 260
         sun.light?.color = ui(place.sun)
-        sun.light?.intensity = CGFloat(place.sunPower)
+        sun.light?.intensity = CGFloat(place.sunPower * 0.8)
         fill.light?.color = ui(place.fill)
         fill.light?.intensity = CGFloat(place.fillPower * 0.35)
-        scene.lightingEnvironment.intensity = place.night ? 0.55 : 1.5
+        scene.lightingEnvironment.intensity = place.night ? 0.45 : 1.0
 
         let asphalt = matte(Paint.road(place.road, night: place.night))
         asphalt.diffuse.wrapT = .repeat
@@ -906,7 +911,7 @@ final class RunnerWorld {
         let lens = camera.camera
         lens?.fieldOfView = CGFloat(58 + min(10, max(0, model.speed - 10) * 0.7))
         let shake = model.crashed ? sin(time * 60) * max(0, 0.25 - (time - model.crashedAt.timeIntervalSinceReferenceDate)) : 0
-        camera.position = v3(model.x * Self.lane * 0.62 + shake, 3.5 + model.height * 0.25, 7.4)
+        camera.position = v3(model.x * Self.lane * 0.62 + shake, 3.3 + model.height * 0.25, 6.6)
         camera.eulerAngles = v3(-0.17, -model.x * 0.035, 0)
     }
 
