@@ -31,12 +31,21 @@ struct Scheduler {
     var maximumInterval = 36_500
     var fuzz = true
 
-    private let w: [Double] = [
+    /// The 21 FSRS-6 weights. They start at the published defaults and are
+    /// replaced by weights fitted to the learner's own history (see Optimizer).
+    var w: [Double] = Scheduler.defaultWeights
+
+    static let defaultWeights: [Double] = [
         0.212, 1.2931, 2.3065, 8.2956, 6.4133, 0.8334, 3.0194, 0.001, 1.8722, 0.1666, 0.796,
         1.4835, 0.0614, 0.2629, 1.6483, 0.6014, 1.8729, 0.5425, 0.0912, 0.0658, 0.1542,
     ]
-    private var decay: Double { -w[20] }
-    private var factor: Double { pow(0.9, 1 / decay) - 1 }
+    var decay: Double { -w[20] }
+    var factor: Double { pow(0.9, 1 / decay) - 1 }
+
+    /// Recall chance after `days` for a memory of the given stability.
+    func forgettingCurve(days: Double, stability: Double) -> Double {
+        pow(1 + factor * days / stability, decay)
+    }
 
     private static let day: TimeInterval = 86_400
 
@@ -125,9 +134,9 @@ struct Scheduler {
         return Double(days(for: trace.stability ?? w[2])) * Self.day
     }
 
-    private func clamp(_ difficulty: Double) -> Double { min(max(difficulty, 1), 10) }
+    func clamp(_ difficulty: Double) -> Double { min(max(difficulty, 1), 10) }
 
-    private func initialDifficulty(_ recall: Recall) -> Double {
+    func initialDifficulty(_ recall: Recall) -> Double {
         w[4] - exp(w[5] * Double(recall.rawValue - 1)) + 1
     }
 
@@ -136,19 +145,19 @@ struct Scheduler {
         return min(max(Int(raw.rounded(.toNearestOrEven)), 1), maximumInterval)
     }
 
-    private func shortTerm(_ stability: Double, _ recall: Recall) -> Double {
+    func shortTerm(_ stability: Double, _ recall: Recall) -> Double {
         var gain = exp(w[17] * (Double(recall.rawValue - 3) + w[18])) * pow(stability, -w[19])
         if recall != .again { gain = max(gain, 1) }
         return max(stability * gain, 0.001)
     }
 
-    private func nextDifficulty(_ difficulty: Double, _ recall: Recall) -> Double {
+    func nextDifficulty(_ difficulty: Double, _ recall: Recall) -> Double {
         let delta = -(w[6] * Double(recall.rawValue - 3))
         let damped = difficulty + (10 - difficulty) * delta / 9
         return clamp(w[7] * initialDifficulty(.easy) + (1 - w[7]) * damped)
     }
 
-    private func nextStability(difficulty: Double, stability: Double, retrievability: Double, recall: Recall) -> Double {
+    func nextStability(difficulty: Double, stability: Double, retrievability: Double, recall: Recall) -> Double {
         let next: Double
         if recall == .again {
             let longTerm = w[11] * pow(difficulty, -w[12]) * (pow(stability + 1, w[13]) - 1)

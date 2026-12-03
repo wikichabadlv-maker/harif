@@ -1,0 +1,682 @@
+{
+ "unit": 4,
+ "title": "עידן המהפכות",
+ "years": "1760 עד 1821",
+ "atoms": [
+  {
+   "id": "h4-tea",
+   "world": "history",
+   "kind": "event",
+   "cue": "באיזו שנה התרחשה מסיבת התה של בוסטון?",
+   "answer": "1773",
+   "year": 1773,
+   "tags": [
+    "אמריקה",
+    "cause:h4-independence"
+   ],
+   "why": "מחאה נגד מס על תה שהטיל הפרלמנט הבריטי בלי נציגות למושבות; בריטניה הגיבה בחוקים קשים שקירבו את המלחמה.",
+   "source": "https://en.wikipedia.org/wiki/Boston_Tea_Party",
+   "lures": [
+    "1770",
+    "1776",
+    "1765"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-independence",
+   "world": "history",
+   "kind": "date",
+   "cue": "מתי הוכרזה עצמאות ארצות הברית?",
+   "answer": "4 ביולי 1776",
+   "year": 1776,
+   "tags": [
+    "אמריקה"
+   ],
+   "why": "13 המושבות הכריזו שהן אינן כפופות עוד לכתר הבריטי; המלחמה נמשכה עוד שבע שנים.",
+   "source": "https://en.wikipedia.org/wiki/United_States_Declaration_of_Independence",
+   "lures": [
+    "4 ביולי 1789",
+    "4 ביולי 1783",
+    "14 ביולי 1776"
+   ],
+   "confusables": [
+    "h4-bastille"
+   ],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-paris1783",
+   "world": "history",
+   "kind": "event",
+   "cue": "איזה הסכם סיים את מלחמת העצמאות האמריקאית, ובאיזו שנה?",
+   "answer": "הסכם פריז, 1783",
+   "year": 1783,
+   "tags": [
+    "אמריקה"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Treaty_of_Paris_(1783)",
+   "lures": [
+    "הסכם ורסאי, 1783",
+    "הסכם פריז, 1776",
+    "קונגרס וינה, 1815"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-washington",
+   "world": "history",
+   "kind": "person",
+   "cue": "מי היה הנשיא הראשון של ארצות הברית, ובאיזו שנה נכנס לתפקידו?",
+   "answer": "ג'ורג' וושינגטון, 1789",
+   "year": 1789,
+   "tags": [
+    "אמריקה"
+   ],
+   "hook": "אותה שנה בדיוק שבה נפלה הבסטיליה: 1789 היא שנת שתי מהפכות.",
+   "source": "https://en.wikipedia.org/wiki/George_Washington",
+   "lures": [
+    "תומאס ג'פרסון, 1776",
+    "ג'ון אדמס, 1789",
+    "ג'ורג' וושינגטון, 1776"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-bastille",
+   "world": "history",
+   "kind": "date",
+   "cue": "מתי נכבשה הבסטיליה?",
+   "answer": "14 ביולי 1789",
+   "year": 1789,
+   "tags": [
+    "צרפת",
+    "מהפכה צרפתית",
+    "cause:h4-louis"
+   ],
+   "why": "ההמון בפריז הסתער על מבצר-כלא שסימל את שלטון המלך; התאריך נחשב לתחילת המהפכה הצרפתית.",
+   "source": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
+   "lures": [
+    "4 ביולי 1789",
+    "14 ביולי 1793",
+    "14 ביולי 1776"
+   ],
+   "confusables": [
+    "h4-independence"
+   ],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-rights",
+   "world": "history",
+   "kind": "event",
+   "cue": "איזו הצהרה פרסמה האספה הלאומית הצרפתית באוגוסט 1789?",
+   "answer": "הצהרת זכויות האדם והאזרח",
+   "year": 1789,
+   "tags": [
+    "צרפת",
+    "מהפכה צרפתית"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Declaration_of_the_Rights_of_Man_and_of_the_Citizen",
+   "lures": [
+    "חוקת ארצות הברית",
+    "הצהרת העצמאות",
+    "הקוד של נפוליאון"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-louis",
+   "world": "history",
+   "kind": "event",
+   "cue": "באיזו שנה הוצא להורג לואי ה-16?",
+   "answer": "1793",
+   "year": 1793,
+   "tags": [
+    "צרפת",
+    "מהפכה צרפתית"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Execution_of_Louis_XVI",
+   "lures": [
+    "1789",
+    "1791",
+    "1799"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-terror",
+   "world": "history",
+   "kind": "event",
+   "cue": "מי עמד בראש שלטון הטרור במהפכה הצרפתית, ואיך נגמר?",
+   "answer": "רובספייר; הוצא להורג בגיליוטינה ביולי 1794",
+   "year": 1794,
+   "tags": [
+    "צרפת",
+    "מהפכה צרפתית"
+   ],
+   "why": "ועדת הביטחון הציבורי הוציאה להורג אלפים בחשד לבגידה, עד שהפכה נגד רובספייר עצמו.",
+   "source": "https://en.wikipedia.org/wiki/Maximilien_Robespierre",
+   "lures": [
+    "דנטון; נמלט לאנגליה",
+    "מרא; נרצח באמבטיה",
+    "נפוליאון; הוגלה"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-brumaire",
+   "world": "history",
+   "kind": "event",
+   "cue": "באיזו שנה תפס נפוליאון את השלטון בצרפת בהפיכה?",
+   "answer": "1799",
+   "year": 1799,
+   "tags": [
+    "נפוליאון",
+    "צרפת"
+   ],
+   "hook": "18 בברימר: נפוליאון 'קוצר' את הרפובליקה בחודש הקציר של לוח המהפכה.",
+   "source": "https://en.wikipedia.org/wiki/Coup_of_18_Brumaire",
+   "lures": [
+    "1795",
+    "1804",
+    "1802"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-crowned",
+   "world": "history",
+   "kind": "date",
+   "cue": "באיזו שנה הכתיר נפוליאון את עצמו לקיסר?",
+   "answer": "1804",
+   "year": 1804,
+   "tags": [
+    "נפוליאון",
+    "צרפת"
+   ],
+   "hook": "הוא לקח את הכתר מידי האפיפיור ושם אותו בעצמו על ראשו.",
+   "source": "https://en.wikipedia.org/wiki/Coronation_of_Napoleon",
+   "lures": [
+    "1799",
+    "1806",
+    "1812"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-egypt",
+   "world": "history",
+   "kind": "event",
+   "cue": "באיזו שנה יצא נפוליאון למסע מצרים?",
+   "answer": "1798",
+   "year": 1798,
+   "tags": [
+    "נפוליאון"
+   ],
+   "hook": "אותה שנה שבה נאסר אדמו\"ר הזקן ושוחרר ביום י\"ט כסלו.",
+   "source": "https://en.wikipedia.org/wiki/French_campaign_in_Egypt_and_Syria",
+   "lures": [
+    "1796",
+    "1801",
+    "1805"
+   ],
+   "confusables": [
+    "c4-arrest1"
+   ],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-trafalgar",
+   "world": "history",
+   "kind": "event",
+   "cue": "מי ניצח בקרב טרפלגר (1805), ומה היה הפסדו האישי?",
+   "answer": "הצי הבריטי בפיקוד נלסון; נלסון נהרג בקרב",
+   "year": 1805,
+   "tags": [
+    "נפוליאון",
+    "בריטניה"
+   ],
+   "why": "הניצחון הבטיח לבריטניה שליטה בים ומנע מנפוליאון לפלוש לאנגליה.",
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Trafalgar",
+   "lures": [
+    "הצי הצרפתי; נלסון נשבה",
+    "הצי הבריטי; וולינגטון נפצע",
+    "הצי הספרדי; נלסון הודח"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-austerlitz",
+   "world": "history",
+   "kind": "event",
+   "cue": "איזה קרב, בדצמבר 1805, נחשב לניצחונו הגדול של נפוליאון?",
+   "answer": "קרב אוסטרליץ",
+   "year": 1805,
+   "tags": [
+    "נפוליאון"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Austerlitz",
+   "lures": [
+    "קרב בורודינו",
+    "קרב ווטרלו",
+    "קרב לייפציג"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-sanhedrin",
+   "world": "history",
+   "kind": "event",
+   "cue": "איזה גוף יהודי כינס נפוליאון בפריז ב-1807?",
+   "answer": "הסנהדרין הגדולה",
+   "year": 1807,
+   "tags": [
+    "נפוליאון",
+    "יהודים"
+   ],
+   "why": "נפוליאון רצה שנציגי היהודים יאשרו שנאמנותם לצרפת קודמת, בתמורה לשוויון זכויות.",
+   "source": "https://en.wikipedia.org/wiki/Grand_Sanhedrin",
+   "lures": [
+    "ועד ארבע ארצות",
+    "אספת הרבנים בווילנה",
+    "הקונגרס הציוני"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-russia",
+   "world": "history",
+   "kind": "date",
+   "cue": "מתי פלש נפוליאון לרוסיה?",
+   "answer": "יוני 1812",
+   "year": 1812,
+   "tags": [
+    "נפוליאון",
+    "רוסיה",
+    "cause:c4-passing"
+   ],
+   "why": "רוסיה הפרה את המצור היבשתי נגד בריטניה; נפוליאון יצא עם יותר מחצי מיליון חיילים וחזר עם שבריר מהם.",
+   "source": "https://en.wikipedia.org/wiki/French_invasion_of_Russia",
+   "lures": [
+    "יוני 1805",
+    "דצמבר 1812",
+    "יוני 1815"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-moscow",
+   "world": "history",
+   "kind": "event",
+   "cue": "מה מצא נפוליאון כשנכנס למוסקבה בספטמבר 1812?",
+   "answer": "עיר נטושה שעלתה באש",
+   "year": 1812,
+   "tags": [
+    "נפוליאון",
+    "רוסיה"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Fire_of_Moscow_(1812)",
+   "lures": [
+    "משלחת כניעה של הצאר",
+    "צבא רוסי שחיכה בחומות",
+    "עיר שמחה שקיבלה אותו"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-waterloo",
+   "world": "history",
+   "kind": "date",
+   "cue": "מתי הובס נפוליאון סופית, ובאיזה קרב?",
+   "answer": "ווטרלו, יוני 1815",
+   "year": 1815,
+   "tags": [
+    "נפוליאון"
+   ],
+   "hook": "מאז 'ווטרלו' היא מילה לתבוסה סופית.",
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Waterloo",
+   "lures": [
+    "לייפציג, 1813",
+    "בורודינו, 1812",
+    "ווטרלו, 1814"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-vienna",
+   "world": "history",
+   "kind": "event",
+   "cue": "איזה כנס סידר מחדש את מפת אירופה אחרי נפוליאון?",
+   "answer": "קונגרס וינה, 1814 עד 1815",
+   "year": 1815,
+   "tags": [
+    "אירופה"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Congress_of_Vienna",
+   "lures": [
+    "הסכם ורסאי",
+    "קונגרס ברלין",
+    "הסכם פריז 1783"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-helena",
+   "world": "history",
+   "kind": "place",
+   "cue": "לאן הוגלה נפוליאון אחרי ווטרלו, ובאיזו שנה מת?",
+   "answer": "האי סנט הלנה; מת ב-1821",
+   "year": 1821,
+   "tags": [
+    "נפוליאון"
+   ],
+   "why": "אחרי הגלות הראשונה הוא ברח מאלבה; את השנייה בחרו הבריטים רחוקה באוקיינוס האטלנטי.",
+   "source": "https://en.wikipedia.org/wiki/Napoleon",
+   "lures": [
+    "האי אלבה; מת ב-1815",
+    "האי קורסיקה; מת ב-1821",
+    "האי סנט הלנה; מת ב-1830"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-poland",
+   "world": "history",
+   "kind": "event",
+   "cue": "באילו שנים חולקה פולין בין רוסיה, פרוסיה ואוסטריה?",
+   "answer": "1772, 1793, 1795",
+   "year": 1772,
+   "tags": [
+    "רוסיה",
+    "יהודים",
+    "cause:h4-pale"
+   ],
+   "why": "רוב יהודי פולין-ליטא עברו בבת אחת לשלטון הצאר, ובהם החסידים בבלארוס.",
+   "source": "https://en.wikipedia.org/wiki/Partitions_of_Poland",
+   "lures": [
+    "1648, 1667, 1700",
+    "1772, 1812, 1815",
+    "1795, 1807, 1815"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-pale",
+   "world": "history",
+   "kind": "event",
+   "cue": "באיזו שנה התחיל 'תחום המושב' שבו הותר ליהודים לגור ברוסיה?",
+   "answer": "1791",
+   "year": 1791,
+   "tags": [
+    "רוסיה",
+    "יהודים"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Pale_of_Settlement",
+   "lures": [
+    "1772",
+    "1804",
+    "1825"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-catherine",
+   "world": "history",
+   "kind": "person",
+   "cue": "מי שלטה ברוסיה מ-1762 עד 1796?",
+   "answer": "יקתרינה הגדולה",
+   "year": 1762,
+   "tags": [
+    "רוסיה"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Catherine_the_Great",
+   "lures": [
+    "אליזבטה",
+    "פאבל הראשון",
+    "אלכסנדר הראשון"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-paul",
+   "world": "history",
+   "kind": "event",
+   "cue": "מה קרה לצאר פאבל הראשון במרץ 1801?",
+   "answer": "נרצח בקשר של אצילים, ובנו אלכסנדר הראשון עלה לשלטון",
+   "year": 1801,
+   "tags": [
+    "רוסיה"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Paul_I_of_Russia",
+   "lures": [
+    "מת ממחלה",
+    "הודח והוגלה",
+    "נהרג בקרב"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-watt",
+   "world": "history",
+   "kind": "person",
+   "cue": "מי שיפר את מנוע הקיטור ורשם עליו פטנט ב-1769?",
+   "answer": "ג'יימס וואט",
+   "year": 1769,
+   "tags": [
+    "מהפכה תעשייתית"
+   ],
+   "source": "https://en.wikipedia.org/wiki/James_Watt",
+   "lures": [
+    "תומאס ניוקומן",
+    "ג'ורג' סטיבנסון",
+    "בנג'מין פרנקלין"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "h4-louisiana",
+   "world": "history",
+   "kind": "event",
+   "cue": "מה קנתה ארצות הברית מצרפת ב-1803?",
+   "answer": "את לואיזיאנה, ששטחה הכפיל את המדינה",
+   "year": 1803,
+   "tags": [
+    "אמריקה",
+    "נפוליאון"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Louisiana_Purchase",
+   "lures": [
+    "את פלורידה",
+    "את אלסקה",
+    "את קנדה"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "c4-bst",
+   "world": "chabad",
+   "kind": "date",
+   "cue": "באיזו שנה הסתלק הבעל שם טוב?",
+   "answer": "1760 (תק\"ך)",
+   "year": 1760,
+   "tags": [
+    "חסידות"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Baal_Shem_Tov",
+   "lures": [
+    "1772",
+    "1740",
+    "1755"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "c4-maggid",
+   "world": "chabad",
+   "kind": "date",
+   "cue": "באיזו שנה הסתלק המגיד ממזריטש?",
+   "answer": "1772 (תקל\"ב)",
+   "year": 1772,
+   "tags": [
+    "חסידות"
+   ],
+   "hook": "באותה שנה של החלוקה הראשונה של פולין.",
+   "source": "https://en.wikipedia.org/wiki/Dov_Ber_of_Mezeritch",
+   "lures": [
+    "1760",
+    "1786",
+    "1798"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "c4-tanya",
+   "world": "chabad",
+   "kind": "event",
+   "cue": "באיזו שנה נדפס ספר התניא לראשונה, והיכן?",
+   "answer": "1796 (תקנ\"ז), בסלאוויטא",
+   "year": 1796,
+   "tags": [
+    "אדמו\"ר הזקן"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Tanya",
+   "lures": [
+    "1798, בווילנה",
+    "1814, בשקלוב",
+    "1796, בזיטומיר"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "c4-gaon",
+   "world": "chabad",
+   "kind": "date",
+   "cue": "באיזו שנה נפטר הגאון מווילנה?",
+   "answer": "1797 (תקנ\"ח)",
+   "year": 1797,
+   "tags": [
+    "ליטא",
+    "cause:c4-arrest1"
+   ],
+   "why": "אחרי פטירתו החריפה המחלוקת, ומלשינות נגד החסידים הובילה למאסר אדמו\"ר הזקן בשנה שאחריה.",
+   "source": "https://en.wikipedia.org/wiki/Vilna_Gaon",
+   "lures": [
+    "1812",
+    "1772",
+    "1790"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "c4-arrest1",
+   "world": "chabad",
+   "kind": "date",
+   "cue": "באיזו שנה נאסר אדמו\"ר הזקן בפעם הראשונה, ומתי שוחרר?",
+   "answer": "1798; שוחרר בי\"ט כסלו",
+   "year": 1798,
+   "tags": [
+    "אדמו\"ר הזקן"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shneur_Zalman_of_Liadi",
+   "lures": [
+    "1800; שוחרר בי\"ט כסלו",
+    "1798; שוחרר בי\"ב תמוז",
+    "1796; שוחרר בכ\"ד טבת"
+   ],
+   "confusables": [
+    "c4-arrest2",
+    "h4-egypt"
+   ],
+   "weaklySourced": false
+  },
+  {
+   "id": "c4-arrest2",
+   "world": "chabad",
+   "kind": "date",
+   "cue": "באיזו שנה נאסר אדמו\"ר הזקן בפעם השנייה, ומי שחרר אותו?",
+   "answer": "1800; שוחרר עם עליית הצאר אלכסנדר הראשון ב-1801",
+   "year": 1800,
+   "tags": [
+    "אדמו\"ר הזקן",
+    "רוסיה"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shneur_Zalman_of_Liadi",
+   "lures": [
+    "1798; הצאר פאבל",
+    "1812; נפוליאון",
+    "1801; יקתרינה"
+   ],
+   "confusables": [
+    "c4-arrest1"
+   ],
+   "weaklySourced": false
+  },
+  {
+   "id": "c4-side",
+   "world": "chabad",
+   "kind": "story",
+   "cue": "לצד מי עמד אדמו\"ר הזקן במלחמת 1812, ומה נימק?",
+   "answer": "לצד רוסיה: תחת נפוליאון ירווחו ליהודים בגשמיות אך ירחקו מיהדות",
+   "year": 1812,
+   "tags": [
+    "אדמו\"ר הזקן",
+    "נפוליאון",
+    "רוסיה"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shneur_Zalman_of_Liadi",
+   "lures": [
+    "לצד נפוליאון, למען שוויון הזכויות",
+    "נשאר ניטרלי",
+    "לצד פרוסיה"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  },
+  {
+   "id": "c4-passing",
+   "world": "chabad",
+   "kind": "date",
+   "cue": "מתי ואיפה הסתלק אדמו\"ר הזקן?",
+   "answer": "כ\"ד טבת תקע\"ג (דצמבר 1812), בכפר פיענא, בזמן הבריחה מפני נפוליאון",
+   "year": 1812,
+   "tags": [
+    "אדמו\"ר הזקן"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Shneur_Zalman_of_Liadi",
+   "lures": [
+    "י\"ט כסלו תקנ\"ט, בפטרבורג",
+    "כ\"ד טבת תקע\"ג, בליאדי",
+    "ט' כסלו תקפ\"ח, בניעז'ין"
+   ],
+   "confusables": [],
+   "weaklySourced": false
+  }
+ ]
+}
