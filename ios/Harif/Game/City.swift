@@ -170,6 +170,8 @@ final class City: ObservableObject {
     @Published var line: String?
     @Published var bags: [String: Double] = [:]
     @Published var party = 0
+    /// A treasure chest that turns up on an empty plot now and then.
+    @Published var gift: Int?
     private var lastSpoke = Date.now
     private var staged = false
 
@@ -388,6 +390,18 @@ final class City: ObservableObject {
         settle()
     }
 
+    func openGift() {
+        guard gift != nil else { return }
+        let prize = (rate * 150 + 60 * [1.0, 6, 36, 220][state.era]).rounded()
+        state.coins += prize
+        withAnimation(Gallery.snap) { gift = nil }
+        party += 1
+        Juice.success()
+        Sound.play(.cheer)
+        say("אוצר! \(Self.short(prize)) מטבעות. מישהו שכח אותו כאן, ואנחנו לא שואלים שאלות.")
+        settle()
+    }
+
     private var ticks = 0
 
     func tick() {
@@ -400,6 +414,10 @@ final class City: ObservableObject {
             if let pick = earning.randomElement(), let kind = CityKind.byId[pick.value.kind] {
                 withAnimation(Gallery.land) { bags[pick.key] = (kind.coins * Double(pick.value.level) * 25).rounded() + 5 }
             }
+        }
+        if ticks % 45 == 20, gift == nil {
+            let empty = (0..<plots).filter { state.lots[String($0)] == nil }
+            if let spot = empty.randomElement() { withAnimation(Gallery.land) { gift = spot } }
         }
         if Date.now.timeIntervalSince(lastSpoke) > 11, line != nil { withAnimation(Gallery.snap) { line = nil } }
         if Date.now.timeIntervalSince(lastSpoke) > 80 {
@@ -429,6 +447,7 @@ final class City: ObservableObject {
             state.lots[String(index)] = .init(kind: id, level: 1 + (index * 7) % 3)
         }
         bags = ["2": 40, "8": 95]
+        gift = (big ? 28 : 16)
         line = "שמעו שמעו! " + Crier.pick(Crier.trade)
     }
 }
@@ -526,6 +545,7 @@ struct CityGame: View {
                 ZStack(alignment: .top) {
                     if Juice.has(kind.art) {
                         Image(kind.art).resizable().scaledToFit()
+                            .scaleEffect(kind.role == .wonder ? 1.22 : 1, anchor: .bottom)
                     } else {
                         Ellipse().fill(Gallery.ochre).frame(width: size * 0.8, height: size * 0.4)
                             .overlay { Text(kind.name).font(.caption2.bold()).foregroundStyle(.black) }
@@ -554,6 +574,15 @@ struct CityGame: View {
                         .transition(.scale.combined(with: .opacity))
                 }
             }
+            .transition(.scale(scale: 0.2, anchor: .bottom).combined(with: .opacity))
+        } else if city.gift == plot, Juice.has("city-chest") {
+            Button { city.openGift() } label: {
+                Image("city-chest").resizable().scaledToFit()
+                    .frame(width: size * 0.7, height: size * 0.7)
+                    .frame(width: size, height: size, alignment: .bottom)
+                    .overlay(alignment: .top) { CityBag(amount: 0).opacity(0) }
+            }
+            .buttonStyle(.plain)
             .transition(.scale(scale: 0.2, anchor: .bottom).combined(with: .opacity))
         } else {
             Button { building = Plot(id: plot) } label: {
