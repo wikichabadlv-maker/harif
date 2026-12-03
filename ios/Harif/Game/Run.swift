@@ -89,9 +89,19 @@ extension Chronicle {
         /// chain was laid latest first, so it is turned before scoring.
         /// The result is also kept in `stage` until `proceed()` is called.
         @discardableResult
-        mutating func play(_ laid: [Card]) -> (result: Result, chain: [Card]) {
+        mutating func play(_ laid: [Card], sure: Bool = false) -> (result: Result, chain: [Card]) {
             let chain = twist == .mirror ? Array(laid.reversed()) : laid
-            let result = rules.score(chain)
+            var result = rules.score(chain)
+            // "Sure": a bet on your own memory. Double if every card is in
+            // its place, nothing at all if one is not.
+            if sure {
+                let won = result.misplaced.isEmpty
+                result.combos.append(Combo(name: won ? "בטוח, וצדקת" : "בטוח, וטעית", bonus: 0, multiplier: won ? 2 : 0))
+                result.score = won ? result.score * 2 : 0
+            }
+            for (index, card) in chain.enumerated() where result.correct[index] {
+                if let at = deck.firstIndex(where: { $0.id == card.id }) { deck[at].polish += 1 }
+            }
             for id in result.misplaced {
                 if let index = deck.firstIndex(where: { $0.id == id }) { deck[index].cracked = true }
                 if !missed.contains(id) { missed.append(id) }

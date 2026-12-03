@@ -260,6 +260,20 @@ struct StudyView: View {
                     Button("הבא") { record(atom, correct: picked == atom.answer, probe: probe) }
                         .prominent(Gallery.ink, text: Gallery.onInk).frame(maxWidth: .infinity)
                 }
+            } else if builds(atom), !revealed || solved != nil {
+                if solved == nil {
+                    BuildProbe(atom: atom) { right in
+                        committed = .now
+                        solved = right
+                        revealed = true
+                    }
+                    .padding(-22)
+                } else {
+                    Button { record(atom, correct: solved ?? false, probe: probe) } label: {
+                        Text("הבא").frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .prominent(Gallery.ink, text: Gallery.onInk)
+                }
             } else if !revealed {
                 if atom.world == .english && atom.audio == nil {
                     // Saying it aloud is the point: speech is what is being trained.
@@ -296,6 +310,13 @@ struct StudyView: View {
                 }
             }
         }
+    }
+
+    /// Every other recall of an English sentence is built from word tiles
+    /// instead of being said aloud.
+    private func builds(_ atom: Atom) -> Bool {
+        atom.world == .english && atom.audio == nil && mind.state(atom.id).reviews % 2 == 1
+            && atom.answer.split(separator: " ").count >= 4
     }
 
     /// The rungs this atom can be asked at. The timeline needs a year and

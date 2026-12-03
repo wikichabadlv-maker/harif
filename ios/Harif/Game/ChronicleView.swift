@@ -6,6 +6,10 @@ struct ChronicleView: View {
     @AppStorage("chronicle.bestEra") private var bestEra = 0
     @AppStorage("chronicle.bestScore") private var bestScore = 0
     @State private var run: Chronicle.Run?
+    @State private var guide = false
+    @AppStorage("chronicle.runs") private var runs = 0
+    /// Leaves the game for the list of games.
+    var back: (() -> Void)?
 
     /// A run needs enough studied cards to deal a few different hands.
     private static let minimumCards = 10
@@ -15,6 +19,7 @@ struct ChronicleView: View {
             ChronicleTable(run: table) { finished in
                 bestEra = max(bestEra, finished.stage == .won ? Chronicle.Run.eras : finished.era - 1)
                 bestScore = max(bestScore, finished.total)
+                runs += 1
                 withAnimation(Gallery.land) { run = nil }
             }
         } else {
@@ -30,10 +35,17 @@ struct ChronicleView: View {
         let cards = mind.cards()
         let ready = cards.count >= Self.minimumCards
         return VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                if let back {
+                    Button(action: back) { Image(systemName: "chevron.forward").padding(6) }.buttonStyle(.glass)
+                }
+                Spacer()
+                Button("איך משחקים") { guide = true }.buttonStyle(.glass)
+            }
+            .padding(.top, 8)
             Text("כרוניקה")
                 .font(Gallery.display(76, light: true))
                 .foregroundStyle(Gallery.accent)
-                .padding(.top, 40)
             Text("הנח עד חמישה קלפים על ציר הזמן, בסדר שבו הדברים קרו. ככל שהזיכרון חזק יותר, הקלף שווה יותר. קלף שהונח לא במקומו נסדק וחוזר ללימוד.")
                 .foregroundStyle(Gallery.quiet)
             Spacer()
@@ -49,7 +61,7 @@ struct ChronicleView: View {
             .frame(maxWidth: .infinity)
             Spacer()
             HStack {
-                Text(bestEra > 0 ? "השיא שלך: עידן \(bestEra)" : "עוד לא שיחקת")
+                Text(bestEra > 0 ? "שיא: עידן \(bestEra) · \(bestScore) נק׳ · \(runs) ריצות" : "עוד לא שיחקת")
                 Spacer()
                 Text("\(cards.count) קלפים")
             }
@@ -70,6 +82,58 @@ struct ChronicleView: View {
         .padding(.bottom, 70)
         .foregroundStyle(Gallery.ink)
         .background(Gallery.paper)
+        .sheet(isPresented: $guide) { ChronicleGuide() }
+    }
+}
+
+/// The rules on one sheet: the turn, the combinations, the bet, the twists.
+struct ChronicleGuide: View {
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text("איך משחקים").font(Gallery.display(44)).padding(.top, 24)
+                part("המהלך", [
+                    ("ריצה", "שמונה עידנים. בכל עידן יעד נקודות, שלוש ידיים ושתי החלפות."),
+                    ("יד", "בוחרים עד חמישה קלפים ומניחים אותם לפי סדר הזמן. השנים מוסתרות עד שמניחים."),
+                    ("כוח", "המספר על הקלף הוא חוזק הזיכרון שלך כרגע. מה שחזרת עליו שווה יותר."),
+                    ("ליטוש", "קלף שהונח במקומו מתחזק ב־4 עד סוף הריצה. קלף שהונח לא במקומו נסדק, שווה חצי, וחוזר ללימוד."),
+                ])
+                part("צירופים", [
+                    ("אותה מאה", "שלושה קלפים ויותר מאותה מאה: פי 2."),
+                    ("דור אחד", "כל השרשרת בתוך 25 שנה: פי 1.5."),
+                    ("חוט משותף", "שני קלפים עם אותו אדם, מקום או נושא: 30 נקודות לכל קלף נוסף."),
+                    ("סיבה ותוצאה", "אירוע שהוביל לאירוע אחר, בסדר הנכון: 80 נקודות."),
+                    ("שרשרת מושלמת", "חמישה קלפים, כולם במקומם: 50 נקודות."),
+                ])
+                part("ההימור", [
+                    ("בטוח", "לפני ההנחה אפשר להכריז שאתה בטוח. כל הקלפים במקומם: פי 2. טעות אחת: אפס על כל היד."),
+                ])
+                part("בין העידנים", [
+                    ("שרידים", "קונים במטבעות. כל שריד מטה את הניקוד לכיוון אחר, ולכן כל ריצה נראית אחרת."),
+                    ("איחוי", "שני מטבעות מאחים את כל הקלפים הסדוקים."),
+                    ("עידן שלישי, שישי", "עידן קשה עם טוויסט: ערפל (בלי החלפות), שעון (40 שניות ליד) או מראה (מהמאוחר למוקדם)."),
+                ])
+            }
+            .padding(.horizontal, 22)
+            .padding(.bottom, 40)
+        }
+        .background(Gallery.paper)
+        .foregroundStyle(Gallery.ink)
+    }
+
+    private func part(_ title: String, _ rows: [(String, String)]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(title).font(Gallery.serif(22))
+            ForEach(rows.indices, id: \.self) { index in
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(rows[index].0).font(.subheadline.bold())
+                    Text(rows[index].1).font(.subheadline).foregroundStyle(Gallery.quiet)
+                }
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Gallery.raised, in: .rect(cornerRadius: 24))
     }
 }
 
@@ -122,6 +186,15 @@ struct ChronicleTable: View {
     @State private var chain: [Chronicle.Card] = []
     @State private var dealt = Date.now
     @State private var hand = 0
+    /// The bet: double if all in place, nothing if not.
+    @State private var sure = false
+
+    /// What can be told about the laid chain without giving any year away.
+    private var hints: [String] {
+        var count: [String: Int] = [:]
+        for card in chain { for tag in Set(card.tags) where !tag.hasPrefix("cause:") { count[tag, default: 0] += 1 } }
+        return count.filter { $0.value >= 2 }.keys.sorted().map { "חוט משותף: \($0)" }
+    }
 
     var body: some View {
         VStack(spacing: 14) {
@@ -238,8 +311,24 @@ struct ChronicleTable: View {
             .frame(height: 132)
 
             Spacer(minLength: 0)
-            Text(chain.isEmpty ? "הקש על קלף כדי להניח אותו על הציר" : "הקש על קלף בציר כדי להחזיר אותו")
-                .font(.footnote).foregroundStyle(Gallery.quiet)
+            if chain.isEmpty {
+                Text("הקש על קלף כדי להניח אותו על הציר")
+                    .font(.footnote).foregroundStyle(Gallery.quiet)
+            } else {
+                VStack(spacing: 6) {
+                    Text("\(chain.reduce(0) { $0 + $1.power } * (sure ? 2 : 1))")
+                        .font(Gallery.display(46))
+                        .foregroundStyle(sure ? Gallery.ochre : Gallery.ink)
+                        .contentTransition(.numericText())
+                    Text(sure ? "כוח על הציר, מוכפל אם הכול במקום" : "כוח על הציר, לפני צירופים")
+                        .font(.caption).foregroundStyle(Gallery.quiet)
+                    ForEach(hints, id: \.self) { hint in
+                        Text(hint).font(.caption.bold())
+                            .padding(.horizontal, 10).padding(.vertical, 4)
+                            .background(Gallery.accent.opacity(0.18), in: .capsule)
+                    }
+                }
+            }
             Spacer(minLength: 0)
 
             Text("היד שלך").font(.caption.bold()).foregroundStyle(Gallery.quiet)
@@ -270,6 +359,15 @@ struct ChronicleTable: View {
                 .buttonStyle(.glass)
                 .disabled(chain.isEmpty || run.swapsLeft == 0)
 
+                Button {
+                    withAnimation(Gallery.snap) { sure.toggle() }
+                } label: {
+                    Label("בטוח", systemImage: sure ? "flame.fill" : "flame").padding(.vertical, 6)
+                }
+                .buttonStyle(.glass)
+                .tint(sure ? Gallery.ochre : nil)
+                .disabled(chain.count < 2)
+
                 Button(action: play) {
                     Text("הנח על הציר").frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
@@ -284,8 +382,10 @@ struct ChronicleTable: View {
     private func play() {
         let laid = chain
         let seconds = Date.now.timeIntervalSince(dealt) / Double(max(laid.count, 1))
-        let played = withAnimation(Gallery.land) { run.play(laid) }
+        let bet = sure
+        let played = withAnimation(Gallery.land) { run.play(laid, sure: bet) }
         chain = []
+        sure = false
         // A chain of two or more is real evidence about order; one card is not.
         guard played.chain.count >= 2 else { return }
         for (index, card) in played.chain.enumerated() {

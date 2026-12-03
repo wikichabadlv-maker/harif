@@ -18,9 +18,12 @@ struct Chronicle {
         var strength: Double
         /// Set when the card was misplaced this run; it plays at half power.
         var cracked = false
+        /// How many times the card was placed right in this run. Every time
+        /// polishes it a little, so knowing a card makes it grow.
+        var polish = 0
 
         var power: Int {
-            let base = 10 + Int((strength * 40).rounded())
+            let base = 10 + Int((strength * 40).rounded()) + polish * 4
             return cracked ? base / 2 : base
         }
     }
