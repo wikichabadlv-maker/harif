@@ -186,8 +186,9 @@ struct MemoryGame: View {
                                 RoundedRectangle(cornerRadius: 18)
                                     .fill(matched.contains(face.atom) ? Gallery.green : (up ? Juice.paper : Gallery.blue))
                                 if !up, Juice.has("game-back") {
-                                    Image("game-back").resizable().scaledToFill()
-                                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                                    // The overlay keeps the painting from stretching the card.
+                                    Color.clear
+                                        .overlay { Image("game-back").resizable().scaledToFill() }
                                         .clipShape(.rect(cornerRadius: 18))
                                 }
                                 RoundedRectangle(cornerRadius: 18).strokeBorder(Juice.paper, lineWidth: 3)
