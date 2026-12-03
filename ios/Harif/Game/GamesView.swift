@@ -4,7 +4,7 @@ import SwiftUI
 /// is played with what was already studied, so playing is also remembering.
 struct GamesView: View {
     enum Game: String, Identifiable {
-        case chronicle, duel, sprint, builder, quartet, memory, year, rain, letters
+        case chronicle, duel, sprint, builder, quartet, memory, year, rain, letters, blocks
         var id: String { rawValue }
     }
 
@@ -20,6 +20,7 @@ struct GamesView: View {
     @AppStorage("year.best") private var yearBest = 0
     @AppStorage("rain.best") private var rainBest = 0
     @AppStorage("letters.best") private var lettersBest = 0
+    @AppStorage("blocks.best") private var blocksBest = 0
 
     var body: some View {
         if chronicle {
@@ -62,6 +63,29 @@ struct GamesView: View {
                 }
                 .buttonStyle(.plain)
 
+                Button { playing = .blocks } label: {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Text("אבני דרך").font(Gallery.serif(36)).shadow(color: .black.opacity(0.8), radius: 6, y: 2)
+                        Text("פאזל בלוקים, פשוט משחק. מלא שורות וטורים, שבור חותמות בזכות הזיכרון, ושבור את השיא.")
+                            .font(.subheadline).opacity(0.9)
+                            .multilineTextAlignment(.leading)
+                        if blocksBest > 0 { Text("השיא שלך: \(blocksBest)").font(.caption.bold()).padding(.top, 2) }
+                    }
+                    .padding(20)
+                    .frame(maxWidth: .infinity, minHeight: 230, alignment: .bottomLeading)
+                    .foregroundStyle(.white)
+                    .background {
+                        ZStack {
+                            LinearGradient(colors: [Gallery.blue, Color(hex: 0x1B2A5E)], startPoint: .top, endPoint: .bottom)
+                            if Juice.has("game-blocks") { Image("game-blocks").resizable().scaledToFill() }
+                            LinearGradient(colors: [.clear, .black.opacity(0.92)], startPoint: UnitPoint(x: 0.5, y: 0.35), endPoint: .bottom)
+                        }
+                    }
+                    .clipShape(.rect(cornerRadius: 30))
+                    .shadow(color: .black.opacity(0.25), radius: 14, y: 8)
+                }
+                .buttonStyle(.plain)
+
                 Text("חידות ומהירות").font(Gallery.serif(22)).padding(.top, 6)
                 LazyVGrid(columns: [GridItem(.flexible(), spacing: 12), GridItem(.flexible(), spacing: 12)], spacing: 12) {
                     cover("רביעיות", "ארבע קבוצות נסתרות", "game-quartet", Gallery.red, quartetBest) { playing = .quartet }
@@ -94,6 +118,7 @@ struct GamesView: View {
             case .year: YearGame()
             case .rain: RainGame()
             case .letters: LettersGame()
+            case .blocks: BlocksGame()
             case .chronicle: EmptyView()
             }
         }
@@ -107,6 +132,7 @@ struct GamesView: View {
             case "year": playing = .year
             case "rain": playing = .rain
             case "letters": playing = .letters
+            case "blocks": playing = .blocks
             default: break
             }
         }
