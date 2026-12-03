@@ -34,6 +34,7 @@ final class RunnerModel {
     private var spawned = 30.0
     private var last: Date?
     private var made = 0
+    private let lock = NSLock()
 
     private func add(_ kind: Kind, lane: Int, z: Double, lift: Double = 0) {
         made += 1
@@ -47,6 +48,7 @@ final class RunnerModel {
     var score: Int { Int(distance) + coins * 5 + scrolls * 50 }
 
     func reset(shield: Bool) {
+        lock.lock(); defer { lock.unlock() }
         items = []
         lane = 1; x = 0; height = 0; rise = 0; slide = 0
         distance = 0; speed = 10; coins = 0; scrolls = 0
@@ -55,18 +57,33 @@ final class RunnerModel {
         running = true
     }
 
+    /// A right answer after a fall: back on the road where he fell, with a clear stretch ahead.
+    func revive() {
+        lock.lock(); defer { lock.unlock() }
+        items.removeAll { $0.z > distance - 2 && $0.z < distance + 28 && $0.kind != .coin }
+        crashed = false
+        running = true
+        last = nil
+        rise = 0; height = 0; slide = 0
+        boots = 2.5
+        flash = 0.8
+    }
+
     func move(_ by: Int) {
+        lock.lock(); defer { lock.unlock() }
         guard running else { return }
         lane = min(2, max(0, lane + by))
     }
 
     func jump() {
+        lock.lock(); defer { lock.unlock() }
         guard running, height < 0.05 else { return }
         rise = 7.6
         slide = 0
     }
 
     func duck() {
+        lock.lock(); defer { lock.unlock() }
         guard running else { return }
         if height > 0.05 { rise = -14 } else { slide = 0.65 }
     }
@@ -75,6 +92,7 @@ final class RunnerModel {
     enum Event { case none, coin, power, crash }
 
     func step(to now: Date) -> Event {
+        lock.lock(); defer { lock.unlock() }
         defer { last = now }
         guard running, let last else { return .none }
         let dt = min(0.05, now.timeIntervalSince(last))
@@ -94,7 +112,7 @@ final class RunnerModel {
         flash = max(0, flash - dt * 3)
 
         while spawned < distance + 95 { spawn() }
-        items.removeAll { $0.z < distance - 1.6 || ($0.taken && $0.kind != .barrel && $0.kind != .cart) }
+        items.removeAll { $0.z < distance - 10 || ($0.taken && $0.kind != .barrel && $0.kind != .cart) }
 
         for index in items.indices where !items[index].taken {
             let item = items[index]
@@ -178,8 +196,24 @@ final class RunnerModel {
     }
 }
 
+/// A question that can put a fallen courier back on his feet.
+struct RunnerAsk: Identifiable {
+    let id = UUID()
+    var field: String
+    var cue: String
+    var answer: String
+    var choices: [String]
+    var atom: String?
+    var asked = Date.now
+}
+
 struct RunnerGame: View {
     @Environment(\.dismiss) private var dismiss
+    @EnvironmentObject private var mind: Mind
+    @State private var asks: [RunnerAsk] = []
+    @State private var solved = 0
+    @State private var picked: String?
+    @State private var falls = 0
     @AppStorage("runner.best") private var best = 0
     @AppStorage("runner.journey") private var journey = "world"
     /// The city the courier last reached on this road; the next run sets out from it.
@@ -204,11 +238,8 @@ struct RunnerGame: View {
 
     var body: some View {
         ZStack {
-            TimelineView(.animation) { timeline in
-                let event = model.step(to: timeline.date)
-                let _ = world.update(model, origin: origin, time: timeline.date.timeIntervalSinceReferenceDate)
+            TimelineView(.periodic(from: .now, by: 0.1)) { _ in
                 Color.white.opacity(model.flash * 0.45)
-                    .onChange(of: timeline.date) { _, _ in react(event) }
             }
             .background { RunnerStage(world: world) }
             .ignoresSafeArea()
@@ -225,6 +256,7 @@ struct RunnerGame: View {
                 }
             }
             .padding(.horizontal, 16)
+            if solved < asks.count { rescueCard(asks[solved]) }
             if over { endCard }
             if over && record { Confetti().allowsHitTesting(false) }
         }
@@ -234,7 +266,11 @@ struct RunnerGame: View {
         .onAppear {
             load()
             stage()
+            world.model = model
+            world.origin = origin
+            world.onEvent = { react($0) }
         }
+        .onChange(of: origin) { _, now in world.origin = now }
         .onDisappear { Sound.hush() }
         .sheet(isPresented: $atlas) {
             RouteAtlas(at: at, visited: visited)
@@ -312,6 +348,8 @@ struct RunnerGame: View {
         origin = at
         seenLeg = 0
         arrival = nil
+        falls = 0
+        asks = []
         let inspired = Date.now.timeIntervalSince1970 - UserDefaults.standard.double(forKey: City.inspiredKey) < 7200
         model.reset(shield: inspired)
     }
@@ -328,17 +366,135 @@ struct RunnerGame: View {
         case .crash:
             Juice.failure()
             Sound.play(.crash)
-            record = model.score > best
-            if record { best = model.score }
-            banked = model.coins
-            City.deposit(coins: model.coins)
-            withAnimation(Gallery.land.delay(0.5)) { over = true }
+            falls += 1
+            // The first fall costs one right answer, the second two, the third three. Then the run is over.
+            let made = falls <= 3 ? questions(falls) : []
+            if made.count == falls {
+                solved = 0
+                picked = nil
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(900))
+                    withAnimation(Gallery.snap) { asks = made }
+                }
+            } else {
+                finish()
+            }
         case .none: break
         }
         if model.running, model.leg != seenLeg {
             seenLeg = model.leg
             arrive()
         }
+    }
+
+    private func finish() {
+        record = model.score > best
+        if record { best = model.score }
+        banked = model.coins
+        City.deposit(coins: model.coins)
+        withAnimation(Gallery.land.delay(0.3)) { over = true }
+    }
+
+    // MARK: Rescue
+
+    /// Questions from different fields: the road itself, and whatever is being learned.
+    private func questions(_ count: Int) -> [RunnerAsk] {
+        var made: [RunnerAsk] = []
+        let stops = RunnerRoute.stops
+        if let stop = stops.randomElement() {
+            let land = RunnerRoute.current.id == "world" || RunnerRoute.current.id == "capitals"
+            let right = land ? stop.country : stop.landmark
+            let others = Set(stops.map { land ? $0.country : $0.landmark }).subtracting([right]).shuffled().prefix(3)
+            if others.count == 3 {
+                made.append(RunnerAsk(field: "גאוגרפיה", cue: land ? "באיזו מדינה נמצאת \(stop.name)?" : "מה מחכה לשליח ב\(stop.name)?",
+                                      answer: right, choices: ([right] + others).shuffled()))
+            }
+        }
+        let names: [Atom.World: String] = [.history: "היסטוריה", .chabad: "חב״ד", .english: "אנגלית", .math: "חשבון"]
+        let pool = mind.gamePool(minimum: 8) { atom in
+            atom.lures.count >= 2 && atom.generator == nil && atom.audio == nil && atom.answer.count < 48 && atom.cue.count < 110
+        }
+        for field in Atom.World.allCases.shuffled() {
+            guard let atom = pool.filter({ $0.world == field }).randomElement() else { continue }
+            made.append(RunnerAsk(field: names[field] ?? "", cue: atom.cue, answer: atom.answer,
+                                  choices: ([atom.answer] + atom.lures.shuffled().prefix(3)).shuffled(), atom: atom.id))
+        }
+        return Array(made.shuffled().prefix(count))
+    }
+
+    private func answer(_ ask: RunnerAsk, _ choice: String) {
+        guard picked == nil else { return }
+        let right = choice == ask.answer
+        withAnimation(Gallery.snap) { picked = choice }
+        if let atom = ask.atom {
+            _ = mind.answer(atom, correct: right, latency: Date.now.timeIntervalSince(ask.asked), probe: .recognize, inGame: true)
+        }
+        if right { Juice.success() } else { Juice.failure() }
+        Task { @MainActor in
+            // A wrong answer stays on screen longer: the right one is lit.
+            try? await Task.sleep(for: .milliseconds(right ? 550 : 1900))
+            picked = nil
+            guard right else {
+                withAnimation(Gallery.snap) { asks = [] }
+                finish()
+                return
+            }
+            if solved + 1 >= asks.count {
+                withAnimation(Gallery.snap) { asks = [] }
+                solved = 0
+                model.revive()
+                Sound.play(.cheer)
+            } else {
+                asks[solved + 1].asked = .now
+                withAnimation(Gallery.snap) { solved += 1 }
+            }
+        }
+    }
+
+    private func rescueCard(_ ask: RunnerAsk) -> some View {
+        ZStack {
+            Color.black.opacity(0.5).ignoresSafeArea()
+            VStack(alignment: .leading, spacing: 14) {
+                HStack {
+                    Image(systemName: "figure.fall").foregroundStyle(Gallery.red)
+                    Text(asks.count == 1 ? "מעדת. תשובה נכונה אחת, ואתה שוב על הדרך" : "מעדת. \(asks.count) תשובות נכונות, ואתה שוב על הדרך")
+                        .font(.caption.bold()).foregroundStyle(Gallery.red)
+                }
+                HStack {
+                    Text(ask.field).font(.caption.weight(.heavy))
+                        .padding(.horizontal, 10).padding(.vertical, 4)
+                        .background(Gallery.ochre.opacity(0.3), in: .capsule)
+                    Spacer()
+                    if asks.count > 1 { Text("\(solved + 1) מתוך \(asks.count)").font(.caption.weight(.semibold)).opacity(0.6) }
+                }
+                .foregroundStyle(Juice.ink)
+                Text(ask.cue).font(Gallery.serif(23)).foregroundStyle(Juice.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                ForEach(ask.choices, id: \.self) { choice in
+                    let right = choice == ask.answer
+                    Button { answer(ask, choice) } label: {
+                        Text(choice)
+                            .font(.body.weight(.semibold))
+                            .multilineTextAlignment(.leading)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.horizontal, 14).padding(.vertical, 12)
+                            .foregroundStyle(picked == nil ? Juice.ink : (right ? .white : Juice.ink.opacity(0.5)))
+                            .background(picked == nil ? Color.white : (right ? Gallery.green : (picked == choice ? Gallery.red.opacity(0.35) : Color.white.opacity(0.5))),
+                                        in: .rect(cornerRadius: 16))
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(picked != nil)
+                }
+            }
+            .environment(\.layoutDirection, .rightToLeft)
+            .padding(20)
+            .frame(maxWidth: 360)
+            .background(Juice.paper, in: .rect(cornerRadius: 28))
+            .shadow(color: .black.opacity(0.6), radius: 24, y: 12)
+            .padding(.horizontal, 18)
+            .id(ask.id)
+        }
+        .transition(.opacity)
     }
 
     /// The courier has run into the next city on the road.
@@ -361,13 +517,13 @@ struct RunnerGame: View {
     /// Photographs for the build machine. Nothing here is saved.
     private func stage() {
         guard Stagehand.screen == "runner" else { return }
-        enum Shot { case run, start, atlas, end, arrive }
+        enum Shot { case run, start, atlas, end, arrive, rescue }
         let table: [(road: String, origin: Int, shot: Shot, distance: Double)] = [
             ("world", 0, .run, 130), ("world", 0, .run, 250), ("world", 3, .run, 300), ("world", 6, .arrive, 180),
             ("world", 0, .start, 0), ("world", 4, .atlas, 0), ("world", 7, .end, 330), ("world", 12, .run, 300),
             ("israel", 4, .start, 0), ("usa", 5, .end, 300), ("capitals", 30, .start, 0), ("israel", 6, .atlas, 0),
             ("usa", 1, .start, 0), ("israel", 5, .end, 200), ("capitals", 3, .end, 260), ("israel", 0, .run, 300),
-            ("world", 7, .run, 300), ("world", 10, .run, 320), ("world", 13, .run, 300),
+            ("world", 7, .run, 300), ("world", 10, .run, 320), ("world", 13, .run, 300), ("world", 2, .rescue, 200),
         ]
         let photo = table[min(table.count - 1, max(0, Stagehand.stage))]
         RunnerRoute.current = RunnerRoute.journeys.first { $0.id == photo.road } ?? RunnerRoute.journeys[0]
@@ -394,6 +550,10 @@ struct RunnerGame: View {
         }
         model.running = false
         if photo.shot == .arrive { arrival = from }
+        if photo.shot == .rescue {
+            model.crashed = true
+            asks = questions(2)
+        }
         if photo.shot == .end {
             banked = 23
             over = true

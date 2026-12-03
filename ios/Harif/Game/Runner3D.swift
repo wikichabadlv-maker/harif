@@ -287,7 +287,7 @@ private enum Paint {
     }
 }
 
-final class RunnerWorld {
+final class RunnerWorld: NSObject, SCNSceneRendererDelegate {
     let scene = SCNScene()
     let camera = SCNNode()
 
@@ -331,7 +331,28 @@ final class RunnerWorld {
     private static let pitch = 9.0
     private static let tile = 8.0
 
-    init() {
+    /// The game is stepped once for every picture drawn, on the drawing thread: nothing can stutter between them.
+    weak var model: RunnerModel?
+    var origin = 0
+    var onEvent: ((RunnerModel.Event) -> Void)?
+    private var lastLeg = 0
+    private var eye = (x: 0.0, y: 3.3, z: 6.6, pitch: -0.17, kick: 0.0)
+    private var lastTime = 0.0
+    private var wasHigh = false
+
+    func renderer(_ renderer: SCNSceneRenderer, updateAtTime time: TimeInterval) {
+        guard let model else { return }
+        let now = Date()
+        let event = model.step(to: now)
+        update(model, origin: origin, time: now.timeIntervalSinceReferenceDate)
+        if event != .none || model.leg != lastLeg {
+            lastLeg = model.leg
+            DispatchQueue.main.async { self.onEvent?(event) }
+        }
+    }
+
+    override init() {
+        super.init()
         scene.background.contents = Paint.sky(top: 0x4FA3E8, low: 0xFBE3B4)
 
         // The eye: behind and above the courier, looking down the road.
@@ -344,7 +365,7 @@ final class RunnerWorld {
         lens.bloomIntensity = 0.35
         lens.bloomThreshold = 1.0
         lens.bloomBlurRadius = 10
-        lens.screenSpaceAmbientOcclusionIntensity = 0.9
+        lens.screenSpaceAmbientOcclusionIntensity = 0
         lens.screenSpaceAmbientOcclusionRadius = 1.6
         lens.vignettingIntensity = 0.45
         lens.vignettingPower = 1.2
@@ -361,7 +382,7 @@ final class RunnerWorld {
         daylight.shadowMode = .forward
         daylight.shadowColor = UIColor(white: 0, alpha: 0.42)
         daylight.shadowRadius = 4
-        daylight.shadowSampleCount = 12
+        daylight.shadowSampleCount = 6
         daylight.shadowMapSize = CGSize(width: 2048, height: 2048)
         daylight.automaticallyAdjustsShadowProjection = true
         daylight.maximumShadowDistance = 70
@@ -593,6 +614,9 @@ final class RunnerWorld {
                 material.metalness.contents = NSNumber(value: 0.75)
                 material.diffuse.contents = place.night ? ui(0x141A30) : ui(0x6FA3CF)
                 if place.night, variant % 3 != 2 { material.emission.contents = ui(variant % 2 == 0 ? 0xFFD98A : 0xBFE0FF) }
+            case "Windows" where place.night:
+                material.diffuse.contents = ui(0x2A2412)
+                material.emission.contents = ui(variant % 2 == 0 ? 0xE9B960 : 0x9FC4E8)
             case "Windows" where look == 1:
                 material.roughness.contents = NSNumber(value: 0.15)
                 material.metalness.contents = NSNumber(value: 0.6)
@@ -943,9 +967,25 @@ final class RunnerWorld {
 
         let lens = camera.camera
         lens?.fieldOfView = CGFloat(58 + min(10, max(0, model.speed - 10) * 0.7))
-        let shake = model.crashed ? sin(time * 60) * max(0, 0.25 - (time - model.crashedAt.timeIntervalSinceReferenceDate)) : 0
-        camera.position = v3(model.x * Self.lane * 0.62 + shake, 3.3 + model.height * 0.25, 6.6)
-        camera.eulerAngles = v3(-0.17, -model.x * 0.035, 0)
+        // The eye is a second runner: it rises with a jump, drops under a beam, leans into a turn and feels the landing.
+        let dt = min(0.05, max(0, time - lastTime))
+        lastTime = time
+        let low = model.slide > 0 && model.height <= 0.05
+        let since = time - model.crashedAt.timeIntervalSinceReferenceDate
+        let shake = model.crashed ? sin(time * 55) * max(0, 0.3 - since) : 0
+        if wasHigh, model.height <= 0.02 { eye.kick = -0.22 }
+        wasHigh = model.height > 0.3
+        eye.kick += (0 - eye.kick) * min(1, dt * 9)
+        let ease = min(1, dt * 11)
+        let wantX = model.x * Self.lane * 0.72
+        let lean = wantX - eye.x
+        eye.x += lean * min(1, dt * 7)
+        eye.y += ((low ? 1.75 : 3.3) + model.height * 1.15 + (model.crashed ? -0.6 * min(1, since) : 0) - eye.y) * ease
+        eye.z += ((low ? 5.6 : (model.crashed ? 5.2 : 6.6)) - eye.z) * ease
+        eye.pitch += ((low ? -0.05 : -0.17) - model.height * 0.05 - eye.pitch) * ease
+        let stride = model.running && model.height <= 0.05 && !low ? sin(time * (9 + model.speed * 0.35) * 2) * 0.035 : 0
+        camera.position = v3(eye.x + shake, eye.y + eye.kick + stride, eye.z)
+        camera.eulerAngles = v3(eye.pitch + eye.kick * 0.08, -model.x * 0.03, -lean * 0.05)
     }
 
     private func street(_ model: RunnerModel, origin: Int) {
@@ -1061,12 +1101,12 @@ final class RunnerWorld {
         burst.particleImage = spark
         burst.loops = false
         burst.emissionDuration = 0.05
-        burst.birthRate = 500
-        burst.particleLifeSpan = 0.45
-        burst.particleSize = 0.22
-        burst.particleSizeVariation = 0.12
+        burst.birthRate = 160
+        burst.particleLifeSpan = 0.28
+        burst.particleSize = 0.06
+        burst.particleSizeVariation = 0.03
         burst.particleColor = ui(0xFFE08A)
-        burst.particleVelocity = 4.5
+        burst.particleVelocity = 2.6
         burst.particleVelocityVariation = 2
         burst.spreadingAngle = 180
         burst.acceleration = v3(0, -4, 10)
@@ -1138,7 +1178,8 @@ struct RunnerStage: UIViewRepresentable {
         let view = SCNView(frame: .zero)
         view.scene = world.scene
         view.pointOfView = world.camera
-        view.antialiasingMode = .multisampling4X
+        view.delegate = world
+        view.antialiasingMode = .multisampling2X
         view.preferredFramesPerSecond = 60
         view.rendersContinuously = true
         view.isPlaying = true
