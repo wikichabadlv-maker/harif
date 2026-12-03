@@ -23,7 +23,28 @@ struct RunnerStop: Identifiable, Equatable {
 }
 
 enum RunnerRoute {
-    static let stops: [RunnerStop] = [
+    enum MapKind { case world, israel, usa }
+
+    struct Journey: Identifiable {
+        let id: String
+        let title: String
+        let blurb: String
+        let map: MapKind
+        let stops: [RunnerStop]
+    }
+
+    static let journeys: [Journey] = [
+        Journey(id: "world", title: "סביב העולם", blurb: "16 ערים, מירושלים ועד סידני", map: .world, stops: world),
+        Journey(id: "israel", title: "ארץ ישראל", blurb: "מאילת ועד קריית שמונה", map: .israel, stops: israel),
+        Journey(id: "usa", title: "ארצות הברית", blurb: "13 ערים ב־12 מדינות", map: .usa, stops: america),
+        Journey(id: "capitals", title: "הבירות", blurb: "39 ערי בירה בשרשרת אחת", map: .world, stops: capitals),
+    ]
+
+    /// The road being run now.
+    static var current = journeys[0]
+    static var stops: [RunnerStop] { current.stops }
+
+    static let world: [RunnerStop] = [
         RunnerStop(id: "jerusalem", name: "ירושלים", country: "ישראל", code: "ISR", continent: "אסיה", lat: 31.78, lon: 35.22,
                    landmark: "חומות העיר העתיקה ומגדל דוד", look: 0, crossing: "חצית את האוקיינוס ההודי וחזרת הביתה", past: "ottoman",
                    facts: ["בירת ישראל, בהרי יהודה, כ־800 מטר מעל פני הים.",
@@ -150,6 +171,12 @@ struct PastState: Identifiable {
         PastState(id: "hre", name: "האימפריה הרומית הקדושה", year: "שנת 1530", text: "מאות נסיכויות וערים תחת קיסר אחד. וולטר אמר עליה שאיננה קדושה, איננה רומית ואיננה אימפריה."),
         PastState(id: "prussia", name: "פרוסיה", year: "שנת 1815", text: "הממלכה שאיחדה את גרמניה ב־1871. ב־1947 בוטלה רשמית, ושמה נמחק מהמפה."),
         PastState(id: "yugoslavia", name: "יוגוסלביה", year: "שנת 1960", text: "מדינה אחת בבלקן, שהתפרקה בשנות התשעים. היום יש במקומה שבע מדינות."),
+        PastState(id: "il-united", name: "הממלכה המאוחדת", year: "ימי דוד ושלמה", text: "ממלכת דוד ושלמה, מדן ועד באר שבע ועד עציון גבר שעל ים סוף. הגבולות כאן מקורבים מאוד."),
+        PastState(id: "il-north", name: "ממלכת ישראל", year: "אחרי פילוג הממלכה", text: "אחרי מות שלמה נחלקה הממלכה. עשרת השבטים הקימו ממלכה בצפון, שבירתה לבסוף שומרון, עד שאשור החריבה אותה והגלתה אותם."),
+        PastState(id: "il-judah", name: "ממלכת יהודה", year: "אחרי פילוג הממלכה", text: "הממלכה הדרומית, ובירתה ירושלים. החזיקה מעמד עד חורבן הבית הראשון בידי בבל."),
+        PastState(id: "il-hasmonean", name: "ממלכת החשמונאים", year: "ימי אלכסנדר ינאי", text: "בשיאה השתרעה הממלכה מהגולן ועד הנגב, ומחוף הים עד עבר הירדן. זו הייתה המדינה היהודית העצמאית האחרונה עד 1948."),
+        PastState(id: "il-mandate", name: "המנדט הבריטי", year: "1922 עד 1948", text: "אחרי מלחמת העולם הראשונה שלטה בריטניה בארץ מטעם חבר הלאומים. גבולות המנדט ממערב לירדן הם, בקירוב, השטח שבין הים לירדן."),
+        PastState(id: "il-1949", name: "קווי שביתת הנשק", year: "1949 עד 1967", text: "במרץ 1949 הגיעו חיילי צה״ל לאום רשרש, היא אילת, והניפו את דגל הדיו. בכך הסתיימה מלחמת העצמאות, והקווים שנקבעו בהסכמי שביתת הנשק החזיקו עד 1967."),
         PastState(id: "czechoslovakia", name: "צ׳כוסלובקיה", year: "שנת 1960", text: "ב־1993 נפרדה בהסכמה, בלי ירייה אחת, לצ׳כיה ולסלובקיה."),
     ]
 
@@ -189,6 +216,17 @@ final class WorldMap {
 
     static let shared = WorldMap()
     let countries: [Country]
+    /// A close map of the Land of Israel and its neighbours, with its two lakes.
+    static let israel: [Country] = load("israel")
+    /// The states of the United States.
+    static let states: [Country] = load("usa")
+
+    private static func load(_ file: String) -> [Country] {
+        guard let url = Bundle.main.url(forResource: file, withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let raw = try? JSONDecoder().decode([Raw].self, from: data) else { return [] }
+        return raw.map { Country(code: $0.c, name: $0.n, path: path($0.r)) }
+    }
 
     private struct Raw: Decodable {
         let c: String
@@ -197,13 +235,7 @@ final class WorldMap {
     }
 
     private init() {
-        guard let url = Bundle.main.url(forResource: "world", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let raw = try? JSONDecoder().decode([Raw].self, from: data) else {
-            countries = []
-            return
-        }
-        countries = raw.map { Country(code: $0.c, name: $0.n, path: WorldMap.path($0.r)) }
+        countries = WorldMap.load("world")
     }
 
     /// Rings of tenths of a degree, as the bundled files store them.
@@ -237,23 +269,36 @@ struct RouteMap: View {
     var body: some View {
         Canvas { context, size in
             let from = RunnerRoute.stop(at), to = RunnerRoute.stop(at + 1)
+            let kind = RunnerRoute.current.map
+            // A leg over the date line is drawn the short way round.
+            let wrap = to.lon - from.lon > 180 ? -360.0 : (from.lon - to.lon > 180 ? 360.0 : 0)
+            let toLon = to.lon + wrap
             // The window of the world to show, in degrees.
             var west = -170.0, east = 180.0, south = -58.0, north = 78.0
             let old = past.flatMap { PastState.shapes[$0] }
             if let old {
-                let pad = max(4, max(old.east - old.west, old.north - old.south) * 0.14)
+                let pad = max(kind == .israel ? 0.4 : 4, max(old.east - old.west, old.north - old.south) * 0.14)
                 west = old.west - pad
                 east = old.east + pad
                 south = max(-80, old.south - pad)
                 north = min(84, old.north + pad)
             } else if !wholeWorld {
-                let pad = max(9, max(abs(from.lon - to.lon), abs(from.lat - to.lat)) * 0.3)
-                west = min(from.lon, to.lon) - pad
-                east = max(from.lon, to.lon) + pad
+                let least = kind == .israel ? 0.35 : (kind == .usa ? 4.0 : 9.0)
+                let pad = max(least, max(abs(from.lon - toLon), abs(from.lat - to.lat)) * 0.3)
+                west = min(from.lon, toLon) - pad
+                east = max(from.lon, toLon) + pad
                 south = min(from.lat, to.lat) - pad
                 north = max(from.lat, to.lat) + pad
+            } else if kind != .world || RunnerRoute.current.id == "israel" {
+                let lons = RunnerRoute.stops.map(\.lon), lats = RunnerRoute.stops.map(\.lat)
+                let pad = kind == .israel ? 0.5 : 5.0
+                west = (lons.min() ?? 0) - pad
+                east = (lons.max() ?? 0) + pad
+                south = (lats.min() ?? 0) - pad
+                north = (lats.max() ?? 0) + pad
             }
-            let squeeze = wholeWorld && old == nil ? 1 : cos((south + north) / 2 * .pi / 180)
+            let flat = wholeWorld && old == nil && kind == .world
+            let squeeze = flat ? 1 : cos((south + north) / 2 * .pi / 180)
             let fit = max(size.width / ((east - west) * squeeze), size.height / (north - south))
             let midLon = (west + east) / 2, midLat = (south + north) / 2
             func place(_ lon: Double, _ lat: Double) -> CGPoint {
@@ -262,16 +307,41 @@ struct RouteMap: View {
             let transform = CGAffineTransform(translationX: size.width / 2, y: size.height / 2)
                 .scaledBy(x: squeeze * fit, y: -fit)
                 .translatedBy(x: -midLon, y: -midLat)
+            let ink = Color(hex: 0x17130E)
+            let sea = Gradient(colors: [Color(hex: 0x2A62C9), Color(hex: 0x1C3F8F)])
 
             context.fill(Path(CGRect(origin: .zero, size: size)),
-                         with: .linearGradient(Gradient(colors: [Color(hex: 0x2A62C9), Color(hex: 0x1C3F8F)]),
-                                               startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height)))
-            for country in WorldMap.shared.countries {
+                         with: .linearGradient(sea, startPoint: .zero, endPoint: CGPoint(x: 0, y: size.height)))
+            let close = kind == .israel ? WorldMap.israel : []
+            let closeCodes = Set(close.map(\.code))
+            let turns = wrap == 0 || wholeWorld || old != nil ? [0.0] : [0.0, -wrap]
+            for turn in turns {
+                let moved = turn == 0 ? transform : transform.translatedBy(x: turn, y: 0)
+                for country in WorldMap.shared.countries where !closeCodes.contains(country.code) {
+                    let path = country.path.applying(moved)
+                    let goal = old == nil && kind == .world && country.code == to.code
+                    let home = old == nil && kind == .world && country.code == from.code
+                    context.fill(path, with: .color(goal ? Gallery.ochre : (home ? Color(hex: 0xE9DCC0) : Color(hex: 0xF3EEE4))))
+                    context.stroke(path, with: .color(ink.opacity(flat ? 0.22 : 0.4)), lineWidth: flat ? 0.4 : 0.8)
+                }
+            }
+            for country in close where country.code != "~water" {
                 let path = country.path.applying(transform)
-                let goal = old == nil && country.code == to.code
-                let home = old == nil && country.code == from.code
-                context.fill(path, with: .color(goal ? Gallery.ochre : (home ? Color(hex: 0xE9DCC0) : Color(hex: 0xF3EEE4))))
-                context.stroke(path, with: .color(Color(hex: 0x17130E).opacity(wholeWorld ? 0.22 : 0.4)), lineWidth: wholeWorld ? 0.4 : 0.8)
+                let ours = country.code == "ISR" || country.code == "PSX"
+                context.fill(path, with: .color(ours ? Color(hex: 0xF3EEE4) : Color(hex: 0xDDD3BD)))
+                if !ours { context.stroke(path, with: .color(ink.opacity(0.4)), lineWidth: 0.8) }
+            }
+            for water in close where water.code == "~water" {
+                context.fill(water.path.applying(transform), with: .color(Color(hex: 0x2A62C9)))
+            }
+            if kind == .usa {
+                for state in WorldMap.states {
+                    let path = state.path.applying(transform)
+                    let goal = old == nil && state.code == to.code
+                    let home = old == nil && state.code == from.code
+                    context.fill(path, with: .color(goal ? Gallery.ochre : (home ? Color(hex: 0xE9DCC0) : Color(hex: 0xF3EEE4))))
+                    context.stroke(path, with: .color(ink.opacity(0.35)), lineWidth: 0.6)
+                }
             }
 
             if let old {
@@ -297,6 +367,8 @@ struct RouteMap: View {
             let count = RunnerRoute.stops.count
             for index in 0..<count {
                 let a = RunnerRoute.stop(index), b = RunnerRoute.stop(index + 1)
+                // A leg over the date line would cross the whole sheet the wrong way; it stays unmarked.
+                guard !wholeWorld || abs(a.lon - b.lon) < 180 else { continue }
                 guard wholeWorld || index == ((at % count) + count) % count else { continue }
                 var line = Path()
                 line.move(to: place(a.lon, a.lat))
@@ -305,7 +377,7 @@ struct RouteMap: View {
                 context.stroke(line, with: .color(walked ? Gallery.red : Color(hex: 0x17130E).opacity(0.75)),
                                style: StrokeStyle(lineWidth: wholeWorld ? 1.6 : 2.6, lineCap: .round, dash: walked ? [] : [2, 6]))
             }
-            let a = place(from.lon, from.lat), b = place(to.lon, to.lat)
+            let a = place(from.lon, from.lat), b = place(toLon, to.lat)
             if progress > 0 {
                 var done = Path()
                 done.move(to: a)
@@ -314,7 +386,7 @@ struct RouteMap: View {
             }
 
             for stop in RunnerRoute.stops {
-                let point = place(stop.lon, stop.lat)
+                let point = place(stop.id == to.id && !wholeWorld ? toLon : stop.lon, stop.lat)
                 let key = stop.id == from.id || stop.id == to.id
                 guard wholeWorld || key else { continue }
                 let radius = wholeWorld ? (key ? 4.5 : 3.0) : 6.5
@@ -349,7 +421,7 @@ struct RouteAtlas: View {
             LazyVStack(alignment: .leading, spacing: 16) {
                 HStack(alignment: .firstTextBaseline) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("האטלס של השליח").font(Gallery.serif(30))
+                        Text("האטלס: " + RunnerRoute.current.title).font(Gallery.serif(30))
                         Text("\(visited.count) מתוך \(RunnerRoute.stops.count) ערים").font(.footnote.weight(.semibold)).opacity(0.7)
                     }
                     Spacer()
@@ -372,7 +444,7 @@ struct RouteAtlas: View {
                             Text("\(index + 1). \(stop.name)").font(.headline)
                             Text("\(stop.country) · \(stop.continent)").font(.caption.weight(.heavy)).foregroundStyle(Gallery.ochre)
                             if seen {
-                                Text(stop.landmark).font(.footnote.weight(.semibold)).opacity(0.8)
+                                if !stop.landmark.isEmpty { Text(stop.landmark).font(.footnote.weight(.semibold)).opacity(0.8) }
                                 ForEach(stop.facts, id: \.self) { fact in
                                     Text(fact).font(.callout).lineSpacing(2).opacity(0.9)
                                         .fixedSize(horizontal: false, vertical: true)
@@ -391,7 +463,7 @@ struct RouteAtlas: View {
                     }
                 }
                 Text("עוד מדינות שנעלמו מהמפה").font(Gallery.serif(24)).padding(.top, 8)
-                ForEach(PastState.all.filter { old in !RunnerRoute.stops.contains { $0.past == old.id } }) { old in
+                ForEach(PastState.all.filter { old in !RunnerRoute.journeys.contains { $0.stops.contains { $0.past == old.id } } }) { old in
                     PastCard(state: old, at: nil)
                 }
                 Text("הגבולות הישנים מקורבים, לפי מאגר המפות הפתוח historical-basemaps.")

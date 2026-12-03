@@ -205,9 +205,10 @@ private struct RunnerLook {
 struct RunnerGame: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("runner.best") private var best = 0
-    /// The city the courier last reached; the next run sets out from it.
-    @AppStorage("runner.at") private var at = 0
-    @AppStorage("runner.stamps") private var stamps = "jerusalem"
+    @AppStorage("runner.journey") private var journey = "world"
+    /// The city the courier last reached on this road; the next run sets out from it.
+    @State private var at = 0
+    @State private var stamps = ""
     @State private var model = RunnerModel()
     @State private var over = false
     @State private var started = false
@@ -241,7 +242,10 @@ struct RunnerGame: View {
                 hud
                 if let arrival { arrivalCard(arrival).transition(.move(edge: .top).combined(with: .opacity)) }
                 Spacer()
-                if !started { startCard }
+                if !started {
+                    roads
+                    startCard
+                }
             }
             .padding(.horizontal, 16)
             if over { endCard }
@@ -250,13 +254,59 @@ struct RunnerGame: View {
         .environment(\.layoutDirection, .leftToRight)
         .preferredColorScheme(.dark)
         .foregroundStyle(.white)
-        .onAppear(perform: stage)
+        .onAppear {
+            load()
+            stage()
+        }
         .onDisappear { Sound.hush() }
         .sheet(isPresented: $atlas) {
             RouteAtlas(at: at, visited: visited)
                 .presentationDetents([.large])
                 .presentationBackground(.ultraThinMaterial)
         }
+    }
+
+    // MARK: The road
+
+    /// Each road keeps its own place and its own stamps.
+    private func load() {
+        RunnerRoute.current = RunnerRoute.journeys.first { $0.id == journey } ?? RunnerRoute.journeys[0]
+        let saved = UserDefaults.standard
+        at = saved.integer(forKey: "runner.at." + RunnerRoute.current.id)
+        stamps = saved.string(forKey: "runner.stamps." + RunnerRoute.current.id) ?? RunnerRoute.stop(0).id
+    }
+
+    private func store() {
+        guard Stagehand.screen != "runner" else { return }
+        let saved = UserDefaults.standard
+        saved.set(at, forKey: "runner.at." + RunnerRoute.current.id)
+        saved.set(stamps, forKey: "runner.stamps." + RunnerRoute.current.id)
+    }
+
+    private var roads: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                ForEach(RunnerRoute.journeys) { road in
+                    let chosen = road.id == RunnerRoute.current.id
+                    Button {
+                        Juice.tap(.light)
+                        journey = road.id
+                        load()
+                    } label: {
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(road.title).font(.subheadline.weight(.black))
+                            Text(road.blurb).font(.caption2).opacity(0.8)
+                        }
+                        .foregroundStyle(chosen ? Juice.ink : .white)
+                        .padding(.horizontal, 14).padding(.vertical, 9)
+                        .background(chosen ? Gallery.ochre : .black.opacity(0.6), in: .rect(cornerRadius: 16))
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+        .scrollIndicators(.hidden)
+        .environment(\.layoutDirection, .rightToLeft)
     }
 
     // MARK: Input
@@ -318,6 +368,7 @@ struct RunnerGame: View {
         let stop = from
         at = ((origin + model.leg) % RunnerRoute.stops.count + RunnerRoute.stops.count) % RunnerRoute.stops.count
         if !visited.contains(stop.id) { stamps += "," + stop.id }
+        store()
         model.flash = 0.7
         Juice.success()
         Sound.play(.cheer)
@@ -329,22 +380,31 @@ struct RunnerGame: View {
         }
     }
 
+    /// Photographs for the build machine. Nothing here is saved.
     private func stage() {
         guard Stagehand.screen == "runner" else { return }
-        let photo = Stagehand.stage
-        origin = [0, 0, 3, 6, 0, 0, 7, 12][min(7, photo)]
+        enum Shot { case run, start, atlas, end, arrive }
+        let table: [(road: String, origin: Int, shot: Shot, distance: Double)] = [
+            ("world", 0, .run, 130), ("world", 0, .run, 250), ("world", 3, .run, 300), ("world", 6, .arrive, 180),
+            ("world", 0, .start, 0), ("world", 4, .atlas, 0), ("world", 7, .end, 330), ("world", 12, .run, 300),
+            ("israel", 4, .start, 0), ("usa", 5, .end, 300), ("capitals", 30, .start, 0), ("israel", 6, .atlas, 0),
+            ("usa", 1, .start, 0), ("israel", 5, .end, 200), ("capitals", 3, .end, 260), ("israel", 0, .run, 300),
+        ]
+        let photo = table[min(table.count - 1, max(0, Stagehand.stage))]
+        RunnerRoute.current = RunnerRoute.journeys.first { $0.id == photo.road } ?? RunnerRoute.journeys[0]
+        origin = photo.origin
         at = origin
-        stamps = RunnerRoute.stops.prefix(max(1, origin + 1)).map(\.id).joined(separator: ",")
-        guard photo != 4 else { return }
-        if photo == 5 {
-            stamps = RunnerRoute.stops.prefix(5).map(\.id).joined(separator: ",")
-            at = 4
+        stamps = RunnerRoute.stops.prefix(origin + 1).map(\.id).joined(separator: ",")
+        switch photo.shot {
+        case .start: return
+        case .atlas:
             atlas = true
             return
+        default: break
         }
         started = true
-        model.reset(shield: photo == 1)
-        model.distance = [130, 250, 300, 180, 0, 0, 330, 300][min(7, photo)]
+        model.reset(shield: Stagehand.stage == 1)
+        model.distance = photo.distance
         // A few frames of world so the photograph has things in it.
         var clock = Date.now
         _ = model.step(to: clock)
@@ -354,11 +414,8 @@ struct RunnerGame: View {
             if model.crashed { model.crashed = false; model.running = true }
         }
         model.running = false
-        if photo == 3 {
-            arrival = from
-        }
-        if photo == 6 {
-            seenLeg = 0
+        if photo.shot == .arrive { arrival = from }
+        if photo.shot == .end {
             banked = 23
             over = true
         }
@@ -736,8 +793,10 @@ struct RunnerGame: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text("הגעת ל" + stop.name + "!").font(Gallery.serif(24))
                 Text("\(stop.country) · \(stop.continent)").font(.caption.weight(.heavy)).foregroundStyle(Gallery.red)
-                Text(stop.crossing + ".").font(.footnote.weight(.semibold))
-                    .fixedSize(horizontal: false, vertical: true)
+                if !stop.crossing.isEmpty {
+                    Text(stop.crossing + ".").font(.footnote.weight(.semibold))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 if let fact = stop.facts.first {
                     Text(fact).font(.footnote).opacity(0.8).fixedSize(horizontal: false, vertical: true)
                 }
@@ -764,7 +823,7 @@ struct RunnerGame: View {
                 .clipShape(.rect(cornerRadius: 20))
                 .environment(\.layoutDirection, .leftToRight)
             VStack(spacing: 4) {
-                Text("השליח").font(Gallery.display(44))
+                Text("השליח · " + RunnerRoute.current.title).font(Gallery.serif(30))
                 Text("מכתב מ" + a.name + " אל " + b.name).font(.headline)
                 Text(legLine(a, b)).font(.subheadline.weight(.semibold)).foregroundStyle(Gallery.ochre)
                 Text("החלק לצדדים כדי לעבור נתיב, למעלה כדי לקפוץ, למטה כדי להחליק.")
@@ -783,7 +842,7 @@ struct RunnerGame: View {
         .padding(14)
         .frame(maxWidth: .infinity)
         .background(.black.opacity(0.66), in: .rect(cornerRadius: 28))
-        .padding(.bottom, 30)
+        .padding(.bottom, 24)
         .environment(\.layoutDirection, .rightToLeft)
         .allowsHitTesting(false)
     }
