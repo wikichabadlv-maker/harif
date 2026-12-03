@@ -147,7 +147,13 @@ struct StudyView: View {
             case .match?: steps = [Step(kind: .match, atoms: Array(plan.atoms.filter(MatchProbe.fits).prefix(4)))]
             case .order?: steps = [Step(kind: .order, atoms: Array(plan.atoms.filter { $0.year != nil && $0.title != nil }.prefix(4)))]
             case .ask?: steps = plan.atoms.map { Step(kind: .ask, atoms: [$0]) }
-            default: steps = build(plan.atoms)
+            default:
+                steps = build(plan.atoms)
+                // Free practice has its games too, even when nothing in it is new.
+                if plan.practice, !steps.contains(where: { $0.kind == .match || $0.kind == .order }) {
+                    let pairs = plan.atoms.filter(MatchProbe.fits)
+                    if pairs.count >= 4 { steps.insert(Step(kind: .match, atoms: Array(pairs.prefix(4))), at: min(4, steps.count)) }
+                }
             }
         }
     }
@@ -306,7 +312,7 @@ struct StudyView: View {
     /// asking to see the answer) is what the personal model reads as recall speed.
     private func record(_ atom: Atom, correct: Bool, probe: Probe) {
         let latency = (committed ?? .now).timeIntervalSince(shown)
-        mind.answer(atom.id, correct: correct, latency: latency, probe: probe)
+        mind.answer(atom.id, correct: correct, latency: latency, probe: probe, inGame: plan.practice)
         // What was missed comes round once more before the sitting ends.
         if !correct, asked.filter({ $0.id == atom.id }).count < 2 { steps.append(Step(kind: .ask, atoms: [atom])) }
         withAnimation(Gallery.land) {

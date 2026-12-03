@@ -21,6 +21,29 @@ struct WorldView: View {
                     .padding(.horizontal, 20)
                     .padding(.top, -70)
 
+                let known = mind.practice(world)
+                Button {
+                    studying = StudyPlan(atoms: known, practice: true)
+                } label: {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("תרגול חופשי").font(Gallery.serif(21))
+                            Text(known.isEmpty ? "ייפתח אחרי הלימוד הראשון בתחום"
+                                               : "\(known.count) פריטים מהחלשים ביותר, בלי לשנות את לוח החזרות")
+                                .font(.caption).opacity(0.85)
+                        }
+                        Spacer()
+                        Image(systemName: "bolt.fill").font(.title2)
+                    }
+                    .padding(16)
+                    .frame(maxWidth: .infinity)
+                    .foregroundStyle(.white)
+                    .background(Gallery.color(of: world).opacity(known.isEmpty ? 0.45 : 1), in: .rect(cornerRadius: 24))
+                }
+                .buttonStyle(.plain)
+                .disabled(known.isEmpty)
+                .padding(.horizontal, 16)
+
                 ForEach(units) { unit in
                     let atoms = unit.atoms.filter { $0.world == world }
                     let progress = mind.progress(atoms)

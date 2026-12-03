@@ -1,0 +1,327 @@
+{
+ "unit": 5,
+ "title": "להבין דיבור מהיר",
+ "years": "20 משפטים עם קיצורים וביטויים של שיחה",
+ "atoms": [
+  {
+   "id": "e5-wanna",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "רוצה לקפוץ אליי אחר כך?",
+   "lures": [
+    "אתה רוצה לבוא מאוחר?",
+    "רצית לעבור על זה אחר כך?"
+   ],
+   "audio": "Do you wanna come over later?",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "wanna = want to. come over = לבוא לבית של מישהו."
+  },
+  {
+   "id": "e5-kinda",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אני די עייף, האמת.",
+   "lures": [
+    "אני סוג של עייפות, בכנות.",
+    "אני לא עייף, אם להיות כן."
+   ],
+   "audio": "I'm kinda tired, to be honest.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "kinda = kind of = די, קצת."
+  },
+  {
+   "id": "e5-gotta",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אני חייב ללכת, נדבר אחר כך.",
+   "lures": [
+    "קיבלתי ללכת, דיברתי איתך מאוחר.",
+    "הלכתי, נדבר אחר כך."
+   ],
+   "audio": "I've gotta go, talk to you later.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "gotta = got to = חייב."
+  },
+  {
+   "id": "e5-dunno",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אני לא יודע למה הוא התכוון בזה.",
+   "lures": [
+    "אני לא יודע מה הוא אמר ליד זה.",
+    "אני יודע למה הוא התכוון."
+   ],
+   "audio": "I dunno what he meant by that.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "dunno = don't know. mean by = להתכוון."
+  },
+  {
+   "id": "e5-shoulda",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "הייתי צריך לספר לך קודם.",
+   "lures": [
+    "אני צריך לספר לך מוקדם.",
+    "סיפרתי לך קודם."
+   ],
+   "audio": "I should've told you earlier.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "should've נשמע כמו 'shoulda'. חרטה על העבר."
+  },
+  {
+   "id": "e5-couldve",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "יכולנו לנסוע ברכבת.",
+   "lures": [
+    "אנחנו יכולים לקחת את הרכבת.",
+    "לקחנו את הרכבת."
+   ],
+   "audio": "We could've taken the train.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "could've = אפשרות בעבר שלא מומשה."
+  },
+  {
+   "id": "e5-whatcha",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "מה התוכניות שלך לסוף השבוע?",
+   "lures": [
+    "עד מתי אתה ער בסוף השבוע?",
+    "מה עלה לך בסוף השבוע?"
+   ],
+   "audio": "What are you up to this weekend?",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "be up to = לעשות, לתכנן."
+  },
+  {
+   "id": "e5-hang-on",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "חכה שנייה, אני תכף חוזר.",
+   "lures": [
+    "תתלה את זה שנייה, אני מיד מאחור.",
+    "חכה שנייה, אני צודק."
+   ],
+   "audio": "Hang on a second, I'll be right back.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "hang on = חכה. be right back = תכף חוזר."
+  },
+  {
+   "id": "e5-no-way",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אין מצב! אתה רציני?",
+   "lures": [
+    "אין דרך! אתה בסדרה?",
+    "לא בדרך הזאת. אתה בטוח?"
+   ],
+   "audio": "No way! Are you serious?",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "No way = אין מצב, הפתעה גדולה."
+  },
+  {
+   "id": "e5-make-it",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "לצערי לא אוכל להגיע הערב.",
+   "lures": [
+    "אני מפחד שלא אכין את זה הערב.",
+    "אני חושש לעשות את זה הלילה."
+   ],
+   "audio": "I'm afraid I can't make it tonight.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "make it = להצליח להגיע. I'm afraid = לצערי."
+  },
+  {
+   "id": "e5-so-far",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "עד כאן הכול טוב.",
+   "lures": [
+    "כל כך רחוק, כל כך טוב.",
+    "זה רחוק מלהיות טוב."
+   ],
+   "audio": "So far so good.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "so far = עד עכשיו."
+  },
+  {
+   "id": "e5-at-all",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "בכלל לא אכפת לי.",
+   "lures": [
+    "לא אכפת לי מהכול.",
+    "אני לא זוכר בכלל."
+   ],
+   "audio": "I don't mind at all.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "not at all = בכלל לא. האותיות נדבקות: 'atall'."
+  },
+  {
+   "id": "e5-give-a-hand",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "תוכל לעזור לי עם זה?",
+   "lures": [
+    "תוכל לתת לי את היד עם זה?",
+    "תוכל למסור לי את זה?"
+   ],
+   "audio": "Could you give me a hand with this?",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "give a hand = לעזור."
+  },
+  {
+   "id": "e5-up-to-you",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "זה תלוי בך. תחליט אתה.",
+   "lures": [
+    "זה מעליך.",
+    "זה מגיע עד אליך."
+   ],
+   "audio": "It's up to you.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "up to you = ההחלטה שלך."
+  },
+  {
+   "id": "e5-sounds",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "נשמע לי טוב.",
+   "lures": [
+    "זה קול טוב בשבילי.",
+    "תשמיע לי משהו טוב."
+   ],
+   "audio": "Sounds good to me.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "בדיבור מהיר משמיטים את It: Sounds good."
+  },
+  {
+   "id": "e5-never-mind",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "לא משנה, זה לא חשוב.",
+   "lures": [
+    "אף פעם לא אכפת, זה לא חשוב.",
+    "אל תזכור, זה לא חשוב."
+   ],
+   "audio": "Never mind, it's not important.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "never mind = עזוב, לא משנה."
+  },
+  {
+   "id": "e5-long-time",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "מזמן לא התראינו! מה שלומך?",
+   "lures": [
+    "הרבה זמן לא ראיתי! איפה היית?",
+    "זמן רב אין ים! איך היה?"
+   ],
+   "audio": "Long time no see! How have you been?",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "How have you been = מה שלומך בתקופה האחרונה."
+  },
+  {
+   "id": "e5-on-my-way",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "אני בדרך, אגיע בעוד עשר דקות.",
+   "lures": [
+    "אני בדרך שלי, הייתי שם בעשר.",
+    "אני בדרך, אהיה שם בשעה עשר."
+   ],
+   "audio": "I'm on my way, I'll be there in ten.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "in ten = בעוד עשר דקות. at ten = בשעה עשר."
+  },
+  {
+   "id": "e5-take-time",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "קח את הזמן, אין לחץ.",
+   "lures": [
+    "קח את השעון, אין עומס.",
+    "תבזבז זמן, אין מה למהר."
+   ],
+   "audio": "Take your time, there's no rush.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "no rush = אין מה למהר."
+  },
+  {
+   "id": "e5-i-bet",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "הקשב. מה נאמר?",
+   "answer": "בטוח שהוא שוב שכח.",
+   "lures": [
+    "התערבתי שהוא ישכח שוב.",
+    "אני מקווה שהוא לא שכח."
+   ],
+   "audio": "I bet he forgot again.",
+   "tags": [
+    "האזנה"
+   ],
+   "why": "I bet = אני בטוח ש, בלי הימור אמיתי."
+  }
+ ]
+}

@@ -147,6 +147,8 @@ struct StudyPlan: Identifiable {
     var atoms: [Atom]
     /// For photographs: open straight onto one kind of step.
     var opening: StudyView.Step.Kind?
+    /// Free practice: answers are logged but never move the schedule early.
+    var practice = false
 }
 
 /// One deep dive in a list: its picture, its name and whether it was read.

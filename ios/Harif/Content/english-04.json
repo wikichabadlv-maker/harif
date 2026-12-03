@@ -1,0 +1,487 @@
+{
+ "unit": 4,
+ "title": "פעלים וביטויים של יום־יום",
+ "years": "30 צירופים שדוברי אנגלית משתמשים בהם כל הזמן",
+ "atoms": [
+  {
+   "id": "e4-figure-out",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני צריך להבין איך זה עובד.",
+   "answer": "I need to figure out how it works.",
+   "lures": [
+    "I need to understand out how it works.",
+    "I need to figure how does it work.",
+    "I need figure out how it's working."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "figure out = להבין או לפתור אחרי מחשבה. אחרי how בא סדר רגיל: how it works."
+  },
+  {
+   "id": "e4-look-into",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני אבדוק את זה ואחזור אליך.",
+   "answer": "I'll look into it and get back to you.",
+   "lures": [
+    "I'll check on it and return to you.",
+    "I'll look on it and get back you.",
+    "I'll look into it and come back you."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "look into = לבדוק לעומק. get back to someone = לחזור אליו עם תשובה."
+  },
+  {
+   "id": "e4-come-up-with",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא העלה רעיון מצוין.",
+   "answer": "He came up with a great idea.",
+   "lures": [
+    "He came with a great idea.",
+    "He brought up with a great idea.",
+    "He rose a great idea."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "come up with = להמציא, להעלות רעיון."
+  },
+  {
+   "id": "e4-put-off",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאל תדחה את זה למחר.",
+   "answer": "Don't put it off until tomorrow.",
+   "lures": [
+    "Don't push it to tomorrow.",
+    "Don't put off it until tomorrow.",
+    "Don't delay it for tomorrow."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "put off = לדחות. כינוי גוף בא באמצע: put it off."
+  },
+  {
+   "id": "e4-run-out",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nנגמר לנו החלב.",
+   "answer": "We've run out of milk.",
+   "lures": [
+    "The milk finished to us.",
+    "We ran off of milk.",
+    "We are out from milk."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "run out of = נגמר לנו. לא 'finished to us'."
+  },
+  {
+   "id": "e4-turn-out",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבסוף התברר שהוא צדק.",
+   "answer": "It turned out that he was right.",
+   "lures": [
+    "In the end it cleared that he was right.",
+    "It turned up that he was right.",
+    "It came out he is right."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "turn out = להתברר."
+  },
+  {
+   "id": "e4-give-up",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאל תוותר, אתה כמעט שם.",
+   "answer": "Don't give up, you're almost there.",
+   "lures": [
+    "Don't give in up, you're almost there.",
+    "Don't surrender it, you almost there.",
+    "Don't give away, you're almost there."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "give up = לוותר, להתייאש."
+  },
+  {
+   "id": "e4-pick-up",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאאסוף אותך בשמונה.",
+   "answer": "I'll pick you up at eight.",
+   "lures": [
+    "I'll collect you in eight.",
+    "I'll pick up you at eight.",
+    "I'll take you up on eight."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "pick up = לאסוף. שעה מדויקת: at eight."
+  },
+  {
+   "id": "e4-deal-with",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני אטפל בזה מחר.",
+   "answer": "I'll deal with it tomorrow.",
+   "lures": [
+    "I'll treat it tomorrow.",
+    "I'll take care in it tomorrow.",
+    "I'll deal it tomorrow."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "deal with = לטפל בבעיה. treat שמור לרופאים ולכיבוד."
+  },
+  {
+   "id": "e4-get-along",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאנחנו מסתדרים טוב.",
+   "answer": "We get along well.",
+   "lures": [
+    "We arrange well.",
+    "We get on along good.",
+    "We are getting good."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "get along (with) = להסתדר עם מישהו."
+  },
+  {
+   "id": "e4-look-forward",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מצפה לפגוש אותך.",
+   "answer": "I'm looking forward to meeting you.",
+   "lures": [
+    "I'm looking forward to meet you.",
+    "I'm waiting to meeting you.",
+    "I look forward meet you."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "אחרי look forward to בא פועל עם ing."
+  },
+  {
+   "id": "e4-end-up",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבסוף נשארנו בבית.",
+   "answer": "We ended up staying at home.",
+   "lures": [
+    "In the end we stayed in home.",
+    "We ended to stay at home.",
+    "We ended up to stay at home."
+   ],
+   "tags": [
+    "פעלים"
+   ],
+   "why": "end up + ing = בסופו של דבר."
+  },
+  {
+   "id": "e4-make-sense",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה לא הגיוני.",
+   "answer": "It doesn't make sense.",
+   "lures": [
+    "It's not logical thing.",
+    "It doesn't do sense.",
+    "It has no logic."
+   ],
+   "tags": [
+    "ביטויים"
+   ],
+   "why": "make sense = להיות הגיוני. make ולא do."
+  },
+  {
+   "id": "e4-depends",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה תלוי במזג האוויר.",
+   "answer": "It depends on the weather.",
+   "lures": [
+    "It depends in the weather.",
+    "It's depend on the weather.",
+    "It depends of the weather."
+   ],
+   "tags": [
+    "ביטויים"
+   ],
+   "why": "depend on. בלי is לפני depends."
+  },
+  {
+   "id": "e4-agree",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מסכים איתך.",
+   "answer": "I agree with you.",
+   "lures": [
+    "I'm agree with you.",
+    "I agree to you.",
+    "I am agreeing you."
+   ],
+   "tags": [
+    "ביטויים"
+   ],
+   "why": "agree הוא פועל: I agree, בלי am."
+  },
+  {
+   "id": "e4-explain",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nתוכל להסביר לי את זה?",
+   "answer": "Could you explain it to me?",
+   "lures": [
+    "Could you explain me it?",
+    "Could you explain me this?",
+    "Can you to explain it for me?"
+   ],
+   "tags": [
+    "ביטויים"
+   ],
+   "why": "explain something to someone. לא explain me."
+  },
+  {
+   "id": "e4-suggest",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מציע שנתחיל עכשיו.",
+   "answer": "I suggest we start now.",
+   "lures": [
+    "I suggest to start now.",
+    "I suggest us to start now.",
+    "I'm suggest we start now."
+   ],
+   "tags": [
+    "ביטויים"
+   ],
+   "why": "אחרי suggest לא בא to: suggest (that) we start, או suggest starting."
+  },
+  {
+   "id": "e4-used-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nפעם גרתי בירושלים.",
+   "answer": "I used to live in Jerusalem.",
+   "lures": [
+    "Once I was living in Jerusalem.",
+    "I use to lived in Jerusalem.",
+    "I was used to live in Jerusalem."
+   ],
+   "tags": [
+    "ביטויים"
+   ],
+   "why": "used to + פועל = הרגל או מצב בעבר שכבר לא נכון."
+  },
+  {
+   "id": "e4-supposed",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהייתי אמור להיות שם בחמש.",
+   "answer": "I was supposed to be there at five.",
+   "lures": [
+    "I was should be there at five.",
+    "I had to be supposed there at five.",
+    "I supposed to be there in five."
+   ],
+   "tags": [
+    "ביטויים"
+   ],
+   "why": "be supposed to = אמור ל."
+  },
+  {
+   "id": "e4-worth",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nשווה לנסות.",
+   "answer": "It's worth trying.",
+   "lures": [
+    "It's worth to try.",
+    "It worth a try.",
+    "It's equal to try."
+   ],
+   "tags": [
+    "ביטויים"
+   ],
+   "why": "אחרי worth בא ing."
+  },
+  {
+   "id": "e4-mind",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאכפת לך אם אפתח חלון?",
+   "answer": "Do you mind if I open a window?",
+   "lures": [
+    "Do you care if I will open a window?",
+    "Is it mind you if I open a window?",
+    "Do you mind that I open window?"
+   ],
+   "tags": [
+    "ביטויים"
+   ],
+   "why": "Do you mind if...? תשובה חיובית היא Not at all."
+  },
+  {
+   "id": "e4-rather",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מעדיף להישאר בבית.",
+   "answer": "I'd rather stay at home.",
+   "lures": [
+    "I'd rather to stay at home.",
+    "I prefer stay at home.",
+    "I rather staying at home."
+   ],
+   "tags": [
+    "ביטויים"
+   ],
+   "why": "I'd rather + פועל בלי to."
+  },
+  {
+   "id": "e4-afford",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני לא יכול להרשות לעצמי את זה.",
+   "answer": "I can't afford it.",
+   "lures": [
+    "I can't allow it to myself.",
+    "I can't permit myself it.",
+    "I don't afford for it."
+   ],
+   "tags": [
+    "מילים"
+   ],
+   "why": "afford = להרשות לעצמך מבחינת כסף או זמן."
+  },
+  {
+   "id": "e4-borrow",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאפשר לשאול ממך עט?",
+   "answer": "Can I borrow a pen from you?",
+   "lures": [
+    "Can I lend a pen from you?",
+    "Can I ask a pen from you?",
+    "Can I loan from you a pen?"
+   ],
+   "tags": [
+    "מילים"
+   ],
+   "why": "borrow = לקחת בהשאלה. lend = לתת בהשאלה."
+  },
+  {
+   "id": "e4-remind",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nתזכיר לי להתקשר אליו.",
+   "answer": "Remind me to call him.",
+   "lures": [
+    "Remember me to call him.",
+    "Remind to me to call him.",
+    "Remind me calling to him."
+   ],
+   "tags": [
+    "מילים"
+   ],
+   "why": "remind = להזכיר למישהו. remember = לזכור בעצמך."
+  },
+  {
+   "id": "e4-actually",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלמעשה, אני לא בטוח.",
+   "answer": "Actually, I'm not sure.",
+   "lures": [
+    "Actual, I'm not sure.",
+    "Currently, I'm not sure.",
+    "In actually, I don't sure."
+   ],
+   "tags": [
+    "מילים"
+   ],
+   "why": "actually = למעשה, בעצם. 'אקטואלי' הוא current."
+  },
+  {
+   "id": "e4-eventually",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבסופו של דבר מצאנו את המקום.",
+   "answer": "We eventually found the place.",
+   "lures": [
+    "We possibly found the place.",
+    "We in the end have found the place.",
+    "Eventually we maybe found the place."
+   ],
+   "tags": [
+    "מילים"
+   ],
+   "why": "eventually = בסופו של דבר. לא 'אולי' (זה possibly)."
+  },
+  {
+   "id": "e4-sympathetic",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא אדם נחמד מאוד.",
+   "answer": "He's a very nice person.",
+   "lures": [
+    "He's a very sympathetic person.",
+    "He's very sympathy person.",
+    "He's a very nicely person."
+   ],
+   "tags": [
+    "מילים"
+   ],
+   "why": "sympathetic = מגלה הבנה והשתתפות בצער. 'סימפטי' בעברית הוא nice או likeable."
+  },
+  {
+   "id": "e4-sensitive",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא אדם הגיוני, הוא יבין.",
+   "answer": "He's a sensible person, he'll understand.",
+   "lures": [
+    "He's a sensitive person, he'll understand.",
+    "He's a logic person, he'll understand.",
+    "He's sensible person, he understand."
+   ],
+   "tags": [
+    "מילים"
+   ],
+   "why": "sensible = הגיוני ושקול. sensitive = רגיש."
+  },
+  {
+   "id": "e4-appointment",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nיש לי תור לרופא ביום שלישי.",
+   "answer": "I have a doctor's appointment on Tuesday.",
+   "lures": [
+    "I have a queue to the doctor on Tuesday.",
+    "I have a turn at the doctor in Tuesday.",
+    "I have a meeting to doctor on Tuesday."
+   ],
+   "tags": [
+    "מילים"
+   ],
+   "why": "appointment = תור שנקבע מראש. queue או line = תור שעומדים בו."
+  }
+ ]
+}

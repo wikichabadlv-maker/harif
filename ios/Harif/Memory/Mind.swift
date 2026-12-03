@@ -110,6 +110,13 @@ final class Mind: ObservableObject {
         return Array((due + new).prefix(limit))
     }
 
+    /// Free practice in one world: things already studied, weakest first,
+    /// and for arithmetic every skill met so far. Nothing new is taught.
+    func practice(_ world: Atom.World, limit: Int = 12) -> [Atom] {
+        let known = atoms.filter { $0.world == world && state($0.id).mastery > .new }
+        return Array(known.sorted { strength($0.id) < strength($1.id) }.prefix(limit * 2).shuffled().prefix(limit))
+    }
+
     func markRead(_ unit: StudyUnit) {
         read.insert(unit.id)
         save()

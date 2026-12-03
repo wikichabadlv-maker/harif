@@ -176,6 +176,49 @@ enum MathDrill {
         case "pctUp":
             let percent = [10, 20, 25, 50][pick(0...3)], a = pick(2...20) * 20
             return MathProblem(text: "\(a) עלה ב־\(percent)%. כמה עכשיו?", answer: "\(a + a * percent / 100)")
+        case "neg":
+            let a = pick(1...12), b = pick(2...15)
+            return flip() ? MathProblem(text: "\(a) − \(a + b)", answer: "-\(b)")
+                          : MathProblem(text: "−\(a) + \(a + b)", answer: "\(b)")
+        case "pow10":
+            let a = pick(12...987), power = [10, 100, 1000][pick(0...2)]
+            if flip() { return MathProblem(text: "\(tenths(a)) × \(power)", answer: "\(a * power / 10)") }
+            let whole = a * power
+            return MathProblem(text: "\(whole) ÷ \(power)", answer: "\(a)")
+        case "area":
+            let a = pick(3...12), b = pick(3...12)
+            return MathProblem(text: "שטח מלבן \(a) על \(b)", answer: "\(a * b)")
+        case "perimeter":
+            let a = pick(3...20), b = pick(3...20)
+            return MathProblem(text: "היקף מלבן \(a) על \(b)", answer: "\(2 * (a + b))")
+        case "speed":
+            let speed = pick(4...12) * 10, halves = pick(2...7)
+            if flip() {
+                return MathProblem(text: "\(speed) קמ״ש במשך \(tenths(halves * 5)) שעות. כמה ק״מ?", answer: "\(speed * halves / 2)")
+            }
+            return MathProblem(text: "\(speed * halves / 2) ק״מ ב־\(speed) קמ״ש. כמה שעות?", answer: tenths(halves * 5))
+        case "ratio":
+            let a = pick(1...4), b = pick(a + 1...6), unit = pick(2...12) * 5
+            return MathProblem(text: "מחלקים \((a + b) * unit) ₪ ביחס \(a):\(b). כמה מקבל החלק הגדול?", answer: "\(b * unit)")
+        case "fracMul":
+            let a = pick(1...3), b = pick(a + 1...5), c = pick(1...3), d = pick(c + 1...5)
+            return MathProblem(text: "\(a)/\(b) × \(c)/\(d)", answer: "\(a * c)/\(b * d)")
+        case "fracPct":
+            let pairs = [(1, 2), (1, 4), (3, 4), (1, 5), (2, 5), (3, 5), (4, 5), (1, 10), (3, 10), (1, 8), (1, 20)]
+            let pair = pairs[pick(0...pairs.count - 1)]
+            return MathProblem(text: "\(pair.0)/\(pair.1) באחוזים", answer: tenths(pair.0 * 1000 / pair.1))
+        case "root":
+            let a = pick(2...15)
+            return MathProblem(text: "√\(a * a)", answer: "\(a)")
+        case "solve":
+            let a = pick(2...9), x = pick(2...12), b = pick(1...20)
+            return MathProblem(text: "\(a)x + \(b) = \(a * x + b)   x = ?", answer: "\(x)")
+        case "pctBack":
+            let percent = [10, 20, 25, 50][pick(0...3)], full = pick(2...20) * 20
+            return MathProblem(text: "אחרי הנחה של \(percent)% המחיר \(full - full * percent / 100) ₪. כמה היה לפני?", answer: "\(full)")
+        case "mul2x2":
+            let a = pick(11...29), b = pick(11...19)
+            return MathProblem(text: "\(a) × \(b)", answer: "\(a * b)")
         default:
             let a = pick(2...9), b = pick(2...9)
             return MathProblem(text: "\(a) + \(b)", answer: "\(a + b)")

@@ -47,6 +47,10 @@ struct MathProbe: View {
                     }
                 }
                 HStack(spacing: 10) {
+                    Button { press("±") } label: {
+                        Text("−").font(.title2.bold()).padding(.vertical, 4).padding(.horizontal, 12)
+                    }
+                    .buttonStyle(.glass)
                     Button { press("⌫") } label: {
                         Image(systemName: "delete.backward").font(.title3).padding(.vertical, 8).padding(.horizontal, 10)
                     }
@@ -55,7 +59,7 @@ struct MathProbe: View {
                         Text("בדוק").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                     }
                     .prominent(Gallery.ink, text: Gallery.onInk)
-                    .disabled(typed.isEmpty)
+                    .disabled(typed.isEmpty || typed == "-")
                 }
             }
         }
@@ -69,8 +73,9 @@ struct MathProbe: View {
     private func press(_ key: String) {
         switch key {
         case "⌫": if !typed.isEmpty { typed.removeLast() }
-        case "/": if !typed.isEmpty && !typed.contains("/") && !typed.contains(".") { typed.append(key) }
-        case ".": if !typed.isEmpty && !typed.contains(".") && !typed.contains("/") { typed.append(key) }
+        case "±": if typed.hasPrefix("-") { typed.removeFirst() } else { typed = "-" + typed }
+        case "/": if typed != "-" && !typed.isEmpty && !typed.contains("/") && !typed.contains(".") { typed.append(key) }
+        case ".": if typed != "-" && !typed.isEmpty && !typed.contains(".") && !typed.contains("/") { typed.append(key) }
         default: if typed.count < 9 { typed.append(key) }
         }
     }
