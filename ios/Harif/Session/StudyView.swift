@@ -28,6 +28,8 @@ struct StudyView: View {
     @State private var missed: [Atom] = []
     /// A memory aid being typed for an atom that keeps slipping.
     @State private var aid = ""
+    /// Counts right answers; each one sets off a burst.
+    @State private var cheers = 0
 
     /// One thing on the screen: a new atom being told, an atom being asked,
     /// or a small game with a few atoms met earlier in the sitting.
@@ -178,6 +180,8 @@ struct StudyView: View {
         }
         .foregroundStyle(Gallery.ink)
         .background(Gallery.paper)
+        .overlay { Burst(trigger: cheers).allowsHitTesting(false) }
+        .sensoryFeedback(.success, trigger: cheers)
         .onAppear {
             guard steps.isEmpty else { return }
             reading = plan.read
@@ -402,6 +406,10 @@ struct StudyView: View {
         let latency = (committed ?? .now).timeIntervalSince(shown)
         mind.answer(atom.id, correct: correct, latency: latency, probe: probe, inGame: plan.practice)
         if !aid.isEmpty { mind.note(atom.id, aid) }
+        if correct {
+            cheers += 1
+            Sound.play(.coin)
+        }
         if !correct, !missed.contains(where: { $0.id == atom.id }) { missed.append(atom) }
         // What was missed comes round once more before the sitting ends.
         if !correct, asked.filter({ $0.id == atom.id }).count < 2 { steps.append(Step(kind: .ask, atoms: [atom])) }
@@ -457,5 +465,37 @@ enum Spoken {
             marked += piece
         }
         return (marked, zip(heard, want).filter { !$0.0 && !$0.1.isEmpty }.count)
+    }
+}
+
+/// A short spray of coloured sparks from the middle of the screen, set off
+/// whenever its trigger changes.
+struct Burst: View {
+    var trigger: Int
+    @State private var started: Date?
+
+    var body: some View {
+        TimelineView(.animation(paused: started == nil)) { clock in
+            Canvas { context, size in
+                guard let started else { return }
+                let age = clock.date.timeIntervalSince(started)
+                guard age < 0.9 else { return }
+                let colours = [Gallery.red, Gallery.ochre, Gallery.green, Gallery.accent]
+                for spark in 0..<26 {
+                    let angle = Double(spark) / 26 * 2 * .pi + Double(trigger)
+                    let reach = (120 + Double((spark * 37) % 90)) * (1 - pow(1 - age / 0.9, 3))
+                    let x = size.width / 2 + cos(angle) * reach
+                    let y = size.height * 0.42 + sin(angle) * reach + 160 * age * age
+                    let side = 9 * (1 - age / 0.9) + 2
+                    context.opacity = 1 - age / 0.9
+                    context.fill(Path(ellipseIn: CGRect(x: x, y: y, width: side, height: side)),
+                                 with: .color(colours[spark % colours.count]))
+                }
+            }
+        }
+        .onChange(of: trigger) {
+            started = .now
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { if let began = started, Date.now.timeIntervalSince(began) >= 0.9 { started = nil } }
+        }
     }
 }

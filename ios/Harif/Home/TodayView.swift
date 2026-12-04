@@ -8,6 +8,7 @@ struct TodayView: View {
     @State private var studying: StudyPlan?
     @State private var path = NavigationPath()
     @State private var talking: Talk?
+    @State private var picturing: Picture?
     @State private var reading: Read?
 
     var body: some View {
@@ -71,6 +72,13 @@ struct TodayView: View {
                         }
                     }
 
+                    if let picture = Picture.next {
+                        Text("תמונה של היום").font(Gallery.serif(24)).padding(.horizontal, 22).padding(.top, 6)
+                        Button { picturing = picture } label: { PictureCard(picture: picture) }
+                            .buttonStyle(.plain)
+                            .padding(.horizontal, 16)
+                    }
+
                     if let talk = Talk.next {
                         Text("שיחה של היום").font(Gallery.serif(24)).padding(.horizontal, 22).padding(.top, 6)
                         Button { talking = talk } label: { TalkCard(talk: talk, wide: true) }
@@ -105,6 +113,7 @@ struct TodayView: View {
             StudyView(plan: plan)
         }
         .fullScreenCover(item: $talking) { TalkView(talk: $0) }
+        .fullScreenCover(item: $picturing) { PictureTalk(picture: $0) }
         .fullScreenCover(item: $reading) { ReadView(read: $0) }
         .task { mind.maintain() }
         .onAppear {
@@ -114,6 +123,7 @@ struct TodayView: View {
                 case "world": path.append(Atom.World.allCases[min(Stagehand.stage, 3)])
                 case "story": path.append("history-deep-1-revolution")
                 case "talk": talking = Talk.all.first
+                case "picture": picturing = Picture.all.first
                 case "read": reading = Read.all.dropFirst(Stagehand.stage).first
                 case "reader": path.append(Stagehand.stage == 1 ? "english-01" : "history-04")
                 default: break

@@ -81,6 +81,9 @@ final class Coach: ObservableObject {
 @MainActor
 final class Voice: ObservableObject {
     @Published var name = ""
+    /// The line being read now and the word the voice has reached in it.
+    @Published var saying = ""
+    @Published var word: NSRange?
     private let synthesizer = AVSpeechSynthesizer()
     private var voice: AVSpeechSynthesisVoice?
     private let waiter = SpeechWaiter()
@@ -124,6 +127,13 @@ final class Voice: ObservableObject {
 
     func say(_ text: String) {
         guard !text.isEmpty else { return }
+        synthesizer.delegate = waiter
+        waiter.onWord = { [weak self] range, line in
+            Task { @MainActor in
+                self?.saying = line
+                self?.word = range
+            }
+        }
         synthesizer.stopSpeaking(at: .immediate)
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
         try? AVAudioSession.sharedInstance().setActive(true)
@@ -138,6 +148,14 @@ final class Voice: ObservableObject {
 final class SpeechWaiter: NSObject, AVSpeechSynthesizerDelegate {
     private var waiting: AVSpeechUtterance?
     private var done: (() -> Void)?
+    /// Told of every word as the voice reaches it, and of nil when the line ends.
+    var onWord: ((NSRange?, String) -> Void)?
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString range: NSRange,
+                           utterance: AVSpeechUtterance) {
+        let line = utterance.speechString
+        DispatchQueue.main.async { self.onWord?(range, line) }
+    }
 
     func wait(for utterance: AVSpeechUtterance, done: @escaping () -> Void) {
         // Whoever waited for an earlier line is let go first.
@@ -156,6 +174,8 @@ final class SpeechWaiter: NSObject, AVSpeechSynthesizerDelegate {
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        let line = utterance.speechString
+        DispatchQueue.main.async { self.onWord?(nil, line) }
         DispatchQueue.main.async { self.finish(utterance) }
     }
 

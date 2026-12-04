@@ -7,6 +7,7 @@ struct LessonCard: View {
     var atom: Atom
     @ObservedObject var voice: Voice
     @EnvironmentObject private var mind: Mind
+    @State private var drift = false
     var next: () -> Void
 
     /// The Hebrew side of an English atom, without the standing question.
@@ -17,12 +18,13 @@ struct LessonCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             if let image = atom.image {
-                Image(image)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(height: 260)
-                    .frame(maxWidth: .infinity)
+                Color.clear.frame(height: 260)
+                    .overlay {
+                        Image(image).resizable().scaledToFill()
+                            .scaleEffect(drift ? 1.14 : 1.02, anchor: drift ? .bottomLeading : .topTrailing)
+                    }
                     .clipShape(.rect(cornerRadius: 26))
+                    .onAppear { withAnimation(.easeInOut(duration: 14).repeatForever(autoreverses: true)) { drift = true } }
             }
             HStack(spacing: 8) {
                 Text("חדש")
@@ -102,9 +104,7 @@ struct LessonCard: View {
 
     private func english(_ text: String) -> some View {
         HStack(alignment: .top) {
-            Text(text).font(Gallery.serif(28))
-                .environment(\.layoutDirection, .leftToRight)
-                .fixedSize(horizontal: false, vertical: true)
+            SpokenLine(text: text, voice: voice, font: Gallery.serif(28))
             Spacer()
             Button { voice.say(text) } label: { Image(systemName: "speaker.wave.2.fill").padding(6) }
                 .buttonStyle(.glass)

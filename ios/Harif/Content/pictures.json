@@ -1,0 +1,354 @@
+[
+ {
+  "id": "airport",
+  "image": "art-english-airport",
+  "title": "לילה בשדה התעופה",
+  "ask": "What is the man doing, and where do you think he is going?",
+  "askHe": "מה האיש עושה, ולאן לדעתך הוא נוסע?",
+  "words": [
+   {
+    "en": "suitcase",
+    "he": "מזוודה"
+   },
+   {
+    "en": "window",
+    "he": "חלון"
+   },
+   {
+    "en": "waiting",
+    "he": "מחכה"
+   },
+   {
+    "en": "scarf",
+    "he": "צעיף"
+   },
+   {
+    "en": "is about to",
+    "he": "עומד ל..."
+   }
+  ],
+  "model": "A man in a long coat is standing by a large window. He is holding a suitcase and looking at a plane outside. It's late at night, and he is probably about to leave on a long trip.",
+  "follow": "Tell me about the last trip you took.",
+  "followHe": "ספר לי על הנסיעה האחרונה שלך."
+ },
+ {
+  "id": "market",
+  "image": "art-math-market",
+  "title": "דוכן בשוק",
+  "ask": "What can you see on the stall, and what is happening behind it?",
+  "askHe": "מה רואים על הדוכן, ומה קורה מאחוריו?",
+  "words": [
+   {
+    "en": "scales",
+    "he": "מאזניים"
+   },
+   {
+    "en": "weigh",
+    "he": "לשקול"
+   },
+   {
+    "en": "apples",
+    "he": "תפוחים"
+   },
+   {
+    "en": "crowd",
+    "he": "קהל"
+   },
+   {
+    "en": "in the background",
+    "he": "ברקע"
+   }
+  ],
+  "model": "There is a pair of brass scales on a wooden stall. Someone is weighing red apples against metal weights. In the background, a crowd of people is walking through the market in the evening.",
+  "follow": "Where do you usually buy fruit and vegetables, and why there?",
+  "followHe": "איפה אתה קונה בדרך כלל פירות וירקות, ולמה שם?"
+ },
+ {
+  "id": "ships",
+  "image": "art-h3-columbus",
+  "title": "שלוש ספינות בים",
+  "ask": "Describe the ships and the sea. What time of day is it?",
+  "askHe": "תאר את הספינות ואת הים. איזו שעה ביום זו?",
+  "words": [
+   {
+    "en": "sailing",
+    "he": "מפליגות"
+   },
+   {
+    "en": "sails",
+    "he": "מפרשים"
+   },
+   {
+    "en": "waves",
+    "he": "גלים"
+   },
+   {
+    "en": "sunset",
+    "he": "שקיעה"
+   },
+   {
+    "en": "towards",
+    "he": "לכיוון"
+   }
+  ],
+  "model": "Three wooden ships are sailing across a rough blue sea. Their white sails are full of wind. The sun is low on the horizon, so it is either sunrise or sunset, and they are sailing towards it.",
+  "follow": "Would you like to cross an ocean on a ship like this? Why or why not?",
+  "followHe": "היית רוצה לחצות אוקיינוס בספינה כזאת? למה כן או לא?"
+ },
+ {
+  "id": "tea",
+  "image": "art-h4-tea",
+  "title": "ארגזים למים",
+  "ask": "What are the two men doing, and why might they be doing it at night?",
+  "askHe": "מה שני האנשים עושים, ולמה אולי דווקא בלילה?",
+  "words": [
+   {
+    "en": "throwing",
+    "he": "זורקים"
+   },
+   {
+    "en": "crates",
+    "he": "ארגזים"
+   },
+   {
+    "en": "harbor",
+    "he": "נמל"
+   },
+   {
+    "en": "splash",
+    "he": "נתז"
+   },
+   {
+    "en": "secretly",
+    "he": "בסתר"
+   }
+  ],
+  "model": "Two men are standing on the deck of a ship and throwing wooden crates into the harbor. One crate has just hit the water with a big splash. It is night, so they may be doing it secretly.",
+  "follow": "Tell me about a time when you were angry about a decision someone else made.",
+  "followHe": "ספר על פעם שכעסת על החלטה של מישהו אחר."
+ },
+ {
+  "id": "train",
+  "image": "art-h5-railway",
+  "title": "הרכבת על הגשר",
+  "ask": "What is happening on the bridge, and how do the people below feel?",
+  "askHe": "מה קורה על הגשר, ואיך מרגישים האנשים למטה?",
+  "words": [
+   {
+    "en": "steam",
+    "he": "קיטור"
+   },
+   {
+    "en": "bridge",
+    "he": "גשר"
+   },
+   {
+    "en": "passengers",
+    "he": "נוסעים"
+   },
+   {
+    "en": "waving",
+    "he": "מנופפים"
+   },
+   {
+    "en": "for the first time",
+    "he": "בפעם הראשונה"
+   }
+  ],
+  "model": "A small steam train is crossing a stone bridge, and black smoke is rising from its engine. The passengers are sitting in open carriages. Below, a family is waving at the train, perhaps because they are seeing one for the first time.",
+  "follow": "What new invention has changed your own life the most?",
+  "followHe": "איזו המצאה חדשה שינתה את החיים שלך יותר מכול?"
+ },
+ {
+  "id": "iceberg",
+  "image": "art-h6-titanic",
+  "title": "אונייה וקרחון",
+  "ask": "Describe what you see. What do you think is going to happen?",
+  "askHe": "תאר מה אתה רואה. מה לדעתך עומד לקרות?",
+  "words": [
+   {
+    "en": "huge",
+    "he": "ענקית"
+   },
+   {
+    "en": "iceberg",
+    "he": "קרחון"
+   },
+   {
+    "en": "calm",
+    "he": "שקט"
+   },
+   {
+    "en": "is heading",
+    "he": "מתקדמת"
+   },
+   {
+    "en": "unless",
+    "he": "אלא אם"
+   }
+  ],
+  "model": "A huge ship with four funnels is heading straight for an iceberg. The night is clear, the stars are out, and the sea looks calm. Unless the ship turns in time, it is going to hit the ice.",
+  "follow": "Tell me about a mistake that could have been avoided.",
+  "followHe": "ספר על טעות שאפשר היה למנוע."
+ },
+ {
+  "id": "flight",
+  "image": "art-h6-wright",
+  "title": "הטיסה הראשונה",
+  "ask": "What is each man doing? How do you think they feel?",
+  "askHe": "מה עושה כל אחד מהאנשים? איך לדעתך הם מרגישים?",
+  "words": [
+   {
+    "en": "wings",
+    "he": "כנפיים"
+   },
+   {
+    "en": "running",
+    "he": "רץ"
+   },
+   {
+    "en": "beach",
+    "he": "חוף"
+   },
+   {
+    "en": "is flying",
+    "he": "טס"
+   },
+   {
+    "en": "must be",
+    "he": "בטח"
+   }
+  ],
+  "model": "A simple plane with two wide wings is flying low over a sandy beach. One man is lying on it and controlling it, while another man is running after it. They must be very excited, because it actually works.",
+  "follow": "Tell me about something you built or made yourself.",
+  "followHe": "ספר על משהו שבנית או יצרת בעצמך."
+ },
+ {
+  "id": "bulb",
+  "image": "art-h6-bulb",
+  "title": "אור על שולחן העבודה",
+  "ask": "What is on the table, and what has just happened here?",
+  "askHe": "מה מונח על השולחן, ומה קרה כאן הרגע?",
+  "words": [
+   {
+    "en": "bulb",
+    "he": "נורה"
+   },
+   {
+    "en": "wire",
+    "he": "חוט"
+   },
+   {
+    "en": "tools",
+    "he": "כלים"
+   },
+   {
+    "en": "glowing",
+    "he": "זוהרת"
+   },
+   {
+    "en": "finally",
+    "he": "סוף סוף"
+   }
+  ],
+  "model": "A glass bulb is glowing on a wooden work table. Next to it there are tools, a roll of wire and a pair of pliers. It looks as if someone has been working here for a long time, and the light has finally come on.",
+  "follow": "What do you do when something you are working on keeps failing?",
+  "followHe": "מה אתה עושה כשמשהו שאתה עובד עליו נכשל שוב ושוב?"
+ },
+ {
+  "id": "press",
+  "image": "art-h2-gutenberg",
+  "title": "בית הדפוס",
+  "ask": "What kind of place is this, and what is it used for?",
+  "askHe": "איזה מין מקום זה, ולמה הוא משמש?",
+  "words": [
+   {
+    "en": "wooden",
+    "he": "מעץ"
+   },
+   {
+    "en": "press",
+    "he": "מכבש"
+   },
+   {
+    "en": "pages",
+    "he": "דפים"
+   },
+   {
+    "en": "drying",
+    "he": "מתייבשים"
+   },
+   {
+    "en": "by hand",
+    "he": "ביד"
+   }
+  ],
+  "model": "This is an old print shop. In the middle there is a heavy wooden press, and a pile of paper is waiting next to it. Printed pages are drying on a line above. Before this machine, every book was copied by hand.",
+  "follow": "Which book has influenced you the most, and how?",
+  "followHe": "איזה ספר השפיע עליך יותר מכול, ואיך?"
+ },
+ {
+  "id": "gold",
+  "image": "art-h5-goldrush",
+  "title": "זהב בנחל",
+  "ask": "Where is this, and what has someone found?",
+  "askHe": "איפה זה, ומה מישהו מצא?",
+  "words": [
+   {
+    "en": "river",
+    "he": "נהר"
+   },
+   {
+    "en": "tents",
+    "he": "אוהלים"
+   },
+   {
+    "en": "pan",
+    "he": "מחבת"
+   },
+   {
+    "en": "gold",
+    "he": "זהב"
+   },
+   {
+    "en": "get rich",
+    "he": "להתעשר"
+   }
+  ],
+  "model": "A fast river is running down from snowy mountains. On the bank there is a metal pan with a few pieces of gold in it. A few tents are standing farther away. People came here from far away, hoping to get rich quickly.",
+  "follow": "If you suddenly had a lot of money, what would you do first?",
+  "followHe": "אם פתאום היה לך הרבה כסף, מה היית עושה קודם?"
+ },
+ {
+  "id": "fair",
+  "image": "city-evt-fair",
+  "title": "יריד בעיר",
+  "ask": "What are the people doing at the fair?",
+  "askHe": "מה האנשים עושים ביריד?",
+  "words": [
+   {
+    "en": "juggling",
+    "he": "מלהטט"
+   },
+   {
+    "en": "stalls",
+    "he": "דוכנים"
+   },
+   {
+    "en": "cloth",
+    "he": "בדים"
+   },
+   {
+    "en": "castle",
+    "he": "טירה"
+   },
+   {
+    "en": "crowded",
+    "he": "צפוף"
+   }
+  ],
+  "model": "The street is crowded with people. A man in bright clothes is juggling balls in the middle, and children are watching him. On the right, a stall is selling rolls of cloth. There is a castle on the hill above the town.",
+  "follow": "Describe a crowded place you have been to recently.",
+  "followHe": "תאר מקום צפוף שהיית בו לאחרונה."
+ }
+]
