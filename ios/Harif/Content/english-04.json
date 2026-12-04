@@ -17,7 +17,17 @@
    "tags": [
     "פעלים"
    ],
-   "why": "figure out = להבין או לפתור אחרי מחשבה. אחרי how בא סדר רגיל: how it works."
+   "why": "figure out = להבין או לפתור אחרי מחשבה. אחרי how בא סדר רגיל: how it works.",
+   "variants": [
+    {
+     "he": "לא הצלחתי להבין מה הוא רוצה.",
+     "en": "I couldn't figure out what he wanted."
+    },
+    {
+     "he": "ננסה להבין מה קרה.",
+     "en": "We'll try to figure out what happened."
+    }
+   ]
   },
   {
    "id": "e4-look-into",
@@ -33,7 +43,17 @@
    "tags": [
     "פעלים"
    ],
-   "why": "look into = לבדוק לעומק. get back to someone = לחזור אליו עם תשובה."
+   "why": "look into = לבדוק לעומק. get back to someone = לחזור אליו עם תשובה.",
+   "variants": [
+    {
+     "he": "המשטרה בודקת את העניין.",
+     "en": "The police are looking into the matter."
+    },
+    {
+     "he": "אחזור אליך מחר.",
+     "en": "I'll get back to you tomorrow."
+    }
+   ]
   },
   {
    "id": "e4-come-up-with",
@@ -49,7 +69,17 @@
    "tags": [
     "פעלים"
    ],
-   "why": "come up with = להמציא, להעלות רעיון."
+   "why": "come up with = להמציא, להעלות רעיון.",
+   "variants": [
+    {
+     "he": "צריך למצוא פתרון טוב יותר.",
+     "en": "We need to come up with a better solution."
+    },
+    {
+     "he": "מי הגה את השם הזה?",
+     "en": "Who came up with this name?"
+    }
+   ]
   },
   {
    "id": "e4-put-off",
@@ -65,7 +95,17 @@
    "tags": [
     "פעלים"
    ],
-   "why": "put off = לדחות. כינוי גוף בא באמצע: put it off."
+   "why": "put off = לדחות. כינוי גוף בא באמצע: put it off.",
+   "variants": [
+    {
+     "he": "הפגישה נדחתה לשבוע הבא.",
+     "en": "The meeting was put off until next week."
+    },
+    {
+     "he": "אני כל הזמן דוחה את זה.",
+     "en": "I keep putting it off."
+    }
+   ]
   },
   {
    "id": "e4-run-out",
@@ -81,7 +121,17 @@
    "tags": [
     "פעלים"
    ],
-   "why": "run out of = נגמר לנו. לא 'finished to us'."
+   "why": "run out of = נגמר לנו. לא 'finished to us'.",
+   "variants": [
+    {
+     "he": "נגמר לי הזמן.",
+     "en": "I've run out of time."
+    },
+    {
+     "he": "נגמרת לנו הסבלנות.",
+     "en": "We're running out of patience."
+    }
+   ]
   },
   {
    "id": "e4-turn-out",
@@ -97,7 +147,17 @@
    "tags": [
     "פעלים"
    ],
-   "why": "turn out = להתברר."
+   "why": "turn out = להתברר.",
+   "variants": [
+    {
+     "he": "התברר שזו הייתה אי הבנה.",
+     "en": "It turned out to be a misunderstanding."
+    },
+    {
+     "he": "איך יצא הערב?",
+     "en": "How did the evening turn out?"
+    }
+   ]
   },
   {
    "id": "e4-give-up",
@@ -113,7 +173,17 @@
    "tags": [
     "פעלים"
    ],
-   "why": "give up = לוותר, להתייאש."
+   "why": "give up = לוותר, להתייאש.",
+   "variants": [
+    {
+     "he": "הוא ויתר אחרי שבוע.",
+     "en": "He gave up after a week."
+    },
+    {
+     "he": "אני לא מוותר על זה.",
+     "en": "I'm not giving up on it."
+    }
+   ]
   },
   {
    "id": "e4-pick-up",
@@ -129,7 +199,17 @@
    "tags": [
     "פעלים"
    ],
-   "why": "pick up = לאסוף. שעה מדויקת: at eight."
+   "why": "pick up = לאסוף. שעה מדויקת: at eight.",
+   "variants": [
+    {
+     "he": "תוכל לאסוף את הילדים מבית הספר?",
+     "en": "Could you pick up the kids from school?"
+    },
+    {
+     "he": "הרמתי את הספר מהרצפה.",
+     "en": "I picked the book up off the floor."
+    }
+   ]
   },
   {
    "id": "e4-deal-with",
@@ -145,7 +225,17 @@
    "tags": [
     "פעלים"
    ],
-   "why": "deal with = לטפל בבעיה. treat שמור לרופאים ולכיבוד."
+   "why": "deal with = לטפל בבעיה. treat שמור לרופאים ולכיבוד.",
+   "variants": [
+    {
+     "he": "אני לא יודע איך להתמודד עם זה.",
+     "en": "I don't know how to deal with it."
+    },
+    {
+     "he": "היא טיפלה בבעיה במהירות.",
+     "en": "She dealt with the problem quickly."
+    }
+   ]
   },
   {
    "id": "e4-get-along",
@@ -161,23 +251,43 @@
    "tags": [
     "פעלים"
    ],
-   "why": "get along (with) = להסתדר עם מישהו."
+   "why": "get along (with) = להסתדר עם מישהו.",
+   "variants": [
+    {
+     "he": "הוא מסתדר עם כולם.",
+     "en": "He gets along with everyone."
+    },
+    {
+     "he": "הם לא מסתדרים אחד עם השני.",
+     "en": "They don't get along with each other."
+    }
+   ]
   },
   {
-   "id": "e4-look-forward",
+   "id": "e4-never-been",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nאני מצפה לפגוש אותך.",
-   "answer": "I'm looking forward to meeting you.",
+   "cue": "איך אומרים באנגלית?\nמעולם לא הייתי בלונדון.",
+   "answer": "I've never been to London.",
    "lures": [
-    "I'm looking forward to meet you.",
-    "I'm waiting to meeting you.",
-    "I look forward meet you."
+    "I never was in London.",
+    "I've never been in London.",
+    "I didn't never be to London."
    ],
    "tags": [
-    "פעלים"
+    "דקדוק בדיבור"
    ],
-   "why": "אחרי look forward to בא פועל עם ing."
+   "why": "ניסיון חיים עד היום: have + been, ואחריו to + מקום. I've been to Paris, I've never been to London.",
+   "variants": [
+    {
+     "he": "היית פעם בניו יורק?",
+     "en": "Have you ever been to New York?"
+    },
+    {
+     "he": "הוא היה שם פעמיים.",
+     "en": "He has been there twice."
+    }
+   ]
   },
   {
    "id": "e4-end-up",
@@ -193,71 +303,121 @@
    "tags": [
     "פעלים"
    ],
-   "why": "end up + ing = בסופו של דבר."
+   "why": "end up + ing = בסופו של דבר.",
+   "variants": [
+    {
+     "he": "בסוף שילמנו כפול.",
+     "en": "We ended up paying double."
+    },
+    {
+     "he": "איך הגעת בסוף לעבוד שם?",
+     "en": "How did you end up working there?"
+    }
+   ]
   },
   {
-   "id": "e4-make-sense",
+   "id": "e4-third-s",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nזה לא הגיוני.",
-   "answer": "It doesn't make sense.",
+   "cue": "איך אומרים באנגלית?\nהוא לא יודע את התשובה.",
+   "answer": "He doesn't know the answer.",
    "lures": [
-    "It's not logical thing.",
-    "It doesn't do sense.",
-    "It has no logic."
+    "He don't know the answer.",
+    "He doesn't knows the answer.",
+    "He not know the answer."
    ],
    "tags": [
-    "ביטויים"
+    "דקדוק בדיבור"
    ],
-   "why": "make sense = להיות הגיוני. make ולא do."
+   "why": "עם he, she, it: doesn't ואחריו פועל בלי s. ה-s כבר נמצאת ב-does.",
+   "variants": [
+    {
+     "he": "זה לא עובד.",
+     "en": "It doesn't work."
+    },
+    {
+     "he": "היא לא גרה כאן יותר.",
+     "en": "She doesn't live here anymore."
+    }
+   ]
   },
   {
-   "id": "e4-depends",
+   "id": "e4-does-q",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nזה תלוי במזג האוויר.",
-   "answer": "It depends on the weather.",
+   "cue": "איך אומרים באנגלית?\nהוא מדבר אנגלית?",
+   "answer": "Does he speak English?",
    "lures": [
-    "It depends in the weather.",
-    "It's depend on the weather.",
-    "It depends of the weather."
+    "Does he speaks English?",
+    "Do he speak English?",
+    "He speak English?"
    ],
    "tags": [
-    "ביטויים"
+    "דקדוק בדיבור"
    ],
-   "why": "depend on. בלי is לפני depends."
+   "why": "שאלה בהווה על he, she, it נפתחת ב-does, והפועל נשאר בלי s.",
+   "variants": [
+    {
+     "he": "זה משנה?",
+     "en": "Does it matter?"
+    },
+    {
+     "he": "היא יודעת על זה?",
+     "en": "Does she know about it?"
+    }
+   ]
   },
   {
-   "id": "e4-agree",
+   "id": "e4-was-born",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nאני מסכים איתך.",
-   "answer": "I agree with you.",
+   "cue": "איך אומרים באנגלית?\nנולדתי בירושלים.",
+   "answer": "I was born in Jerusalem.",
    "lures": [
-    "I'm agree with you.",
-    "I agree to you.",
-    "I am agreeing you."
+    "I born in Jerusalem.",
+    "I am born in Jerusalem.",
+    "I was borned in Jerusalem."
    ],
    "tags": [
-    "ביטויים"
+    "דקדוק בדיבור"
    ],
-   "why": "agree הוא פועל: I agree, בלי am."
+   "why": "באנגלית 'נולד' הוא תמיד was born או were born.",
+   "variants": [
+    {
+     "he": "איפה נולדת?",
+     "en": "Where were you born?"
+    },
+    {
+     "he": "הוא נולד בזמן המלחמה.",
+     "en": "He was born during the war."
+    }
+   ]
   },
   {
-   "id": "e4-explain",
+   "id": "e4-be-afraid",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nתוכל להסביר לי את זה?",
-   "answer": "Could you explain it to me?",
+   "cue": "איך אומרים באנגלית?\nאני מפחד לטעות.",
+   "answer": "I'm afraid of making a mistake.",
    "lures": [
-    "Could you explain me it?",
-    "Could you explain me this?",
-    "Can you to explain it for me?"
+    "I afraid to mistake.",
+    "I'm afraid from making a mistake.",
+    "I have afraid of a mistake."
    ],
    "tags": [
-    "ביטויים"
+    "דקדוק בדיבור"
    ],
-   "why": "explain something to someone. לא explain me."
+   "why": "afraid הוא תואר: I'm afraid of ואחריו שם או פועל ב-ing. לא from.",
+   "variants": [
+    {
+     "he": "ממה אתה מפחד?",
+     "en": "What are you afraid of?"
+    },
+    {
+     "he": "הוא לא מפחד מאף אחד.",
+     "en": "He isn't afraid of anyone."
+    }
+   ]
   },
   {
    "id": "e4-suggest",
@@ -273,103 +433,173 @@
    "tags": [
     "ביטויים"
    ],
-   "why": "אחרי suggest לא בא to: suggest (that) we start, או suggest starting."
+   "why": "אחרי suggest לא בא to: suggest (that) we start, או suggest starting.",
+   "variants": [
+    {
+     "he": "אני מציע שתדבר איתו.",
+     "en": "I suggest you talk to him."
+    },
+    {
+     "he": "הוא הציע שנחכה.",
+     "en": "He suggested we wait."
+    }
+   ]
   },
   {
-   "id": "e4-used-to",
+   "id": "e4-be-right",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nפעם גרתי בירושלים.",
-   "answer": "I used to live in Jerusalem.",
+   "cue": "איך אומרים באנגלית?\nאתה צודק, טעיתי.",
+   "answer": "You're right, I was wrong.",
    "lures": [
-    "Once I was living in Jerusalem.",
-    "I use to lived in Jerusalem.",
-    "I was used to live in Jerusalem."
+    "You right, I mistaked.",
+    "You have right, I was wrong.",
+    "You're right, I wronged."
    ],
    "tags": [
-    "ביטויים"
+    "דקדוק בדיבור"
    ],
-   "why": "used to + פועל = הרגל או מצב בעבר שכבר לא נכון."
+   "why": "צודק = be right. טועה = be wrong. שניהם עם am, is, are, was.",
+   "variants": [
+    {
+     "he": "אולי אני טועה.",
+     "en": "Maybe I'm wrong."
+    },
+    {
+     "he": "היא צדקה מההתחלה.",
+     "en": "She was right from the start."
+    }
+   ]
   },
   {
-   "id": "e4-supposed",
+   "id": "e4-agree-do",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nהייתי אמור להיות שם בחמש.",
-   "answer": "I was supposed to be there at five.",
+   "cue": "איך אומרים באנגלית?\nאני מסכים עם מה שאמרת.",
+   "answer": "I agree with what you said.",
    "lures": [
-    "I was should be there at five.",
-    "I had to be supposed there at five.",
-    "I supposed to be there in five."
+    "I'm agree with what you said.",
+    "I agree to what did you say.",
+    "I am agreeing what you said."
    ],
    "tags": [
-    "ביטויים"
+    "דקדוק בדיבור"
    ],
-   "why": "be supposed to = אמור ל."
+   "why": "agree הוא פועל, בלי am: I agree, I don't agree, do you agree?",
+   "variants": [
+    {
+     "he": "הוא לא מסכים איתנו.",
+     "en": "He doesn't agree with us."
+    },
+    {
+     "he": "כולם הסכימו.",
+     "en": "Everyone agreed."
+    }
+   ]
   },
   {
-   "id": "e4-worth",
+   "id": "e4-other-another",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nשווה לנסות.",
-   "answer": "It's worth trying.",
+   "cue": "איך אומרים באנגלית?\nתן לי דוגמה אחרת.",
+   "answer": "Give me another example.",
    "lures": [
-    "It's worth to try.",
-    "It worth a try.",
-    "It's equal to try."
+    "Give me other example.",
+    "Give me an other example.",
+    "Give me another examples."
    ],
    "tags": [
-    "ביטויים"
+    "דקדוק בדיבור"
    ],
-   "why": "אחרי worth בא ing."
+   "why": "another לפני יחיד: another example. other לפני רבים: other examples. the other = השני מתוך שניים.",
+   "variants": [
+    {
+     "he": "יש לי שאלות אחרות.",
+     "en": "I have other questions."
+    },
+    {
+     "he": "איפה הנעל השנייה?",
+     "en": "Where is the other shoe?"
+    }
+   ]
   },
   {
-   "id": "e4-mind",
+   "id": "e4-much-many",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nאכפת לך אם אפתח חלון?",
-   "answer": "Do you mind if I open a window?",
+   "cue": "איך אומרים באנגלית?\nאין לי הרבה זמן, אבל יש לי הרבה שאלות.",
+   "answer": "I don't have much time, but I have many questions.",
    "lures": [
-    "Do you care if I will open a window?",
-    "Is it mind you if I open a window?",
-    "Do you mind that I open window?"
+    "I don't have many time, but I have much questions.",
+    "I haven't much times, but I have many question.",
+    "I don't have a lot time, but I have a lot questions."
    ],
    "tags": [
-    "ביטויים"
+    "דקדוק בדיבור"
    ],
-   "why": "Do you mind if...? תשובה חיובית היא Not at all."
+   "why": "much עם מה שלא סופרים (time, money), many עם מה שסופרים (questions). a lot of מתאים לשניהם.",
+   "variants": [
+    {
+     "he": "כמה אנשים באו?",
+     "en": "How many people came?"
+    },
+    {
+     "he": "כמה כסף צריך?",
+     "en": "How much money do we need?"
+    }
+   ]
   },
   {
-   "id": "e4-rather",
+   "id": "e4-few-little",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nאני מעדיף להישאר בבית.",
-   "answer": "I'd rather stay at home.",
+   "cue": "איך אומרים באנגלית?\nיש לי כמה חברים שם וקצת כסף.",
+   "answer": "I have a few friends there and a little money.",
    "lures": [
-    "I'd rather to stay at home.",
-    "I prefer stay at home.",
-    "I rather staying at home."
+    "I have a little friends there and a few money.",
+    "I have few friend there and little moneys.",
+    "I have some of friends there and a bit money."
    ],
    "tags": [
-    "ביטויים"
+    "דקדוק בדיבור"
    ],
-   "why": "I'd rather + פועל בלי to."
+   "why": "a few עם מה שסופרים, a little עם מה שלא סופרים.",
+   "variants": [
+    {
+     "he": "תן לי כמה דקות.",
+     "en": "Give me a few minutes."
+    },
+    {
+     "he": "אני מדבר קצת צרפתית.",
+     "en": "I speak a little French."
+    }
+   ]
   },
   {
-   "id": "e4-afford",
+   "id": "e4-stop-ing",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nאני לא יכול להרשות לעצמי את זה.",
-   "answer": "I can't afford it.",
+   "cue": "איך אומרים באנגלית?\nהוא הפסיק לעשן לפני שנה.",
+   "answer": "He stopped smoking a year ago.",
    "lures": [
-    "I can't allow it to myself.",
-    "I can't permit myself it.",
-    "I don't afford for it."
+    "He stopped to smoke before a year.",
+    "He stopped smoke a year ago.",
+    "He stop smoking ago a year."
    ],
    "tags": [
-    "מילים"
+    "דקדוק בדיבור"
    ],
-   "why": "afford = להרשות לעצמך מבחינת כסף או זמן."
+   "why": "להפסיק לעשות משהו = stop + ing. גם enjoy, finish, keep ו-avoid באים עם ing.",
+   "variants": [
+    {
+     "he": "סיימתי לקרוא את הספר.",
+     "en": "I finished reading the book."
+    },
+    {
+     "he": "אני נהנה ללמוד היסטוריה.",
+     "en": "I enjoy learning history."
+    }
+   ]
   },
   {
    "id": "e4-borrow",
@@ -385,7 +615,17 @@
    "tags": [
     "מילים"
    ],
-   "why": "borrow = לקחת בהשאלה. lend = לתת בהשאלה."
+   "why": "borrow = לקחת בהשאלה. lend = לתת בהשאלה.",
+   "variants": [
+    {
+     "he": "אתה יכול להלוות לי את הספר?",
+     "en": "Could you lend me the book?"
+    },
+    {
+     "he": "שאלתי את הספר מהספרייה.",
+     "en": "I borrowed the book from the library."
+    }
+   ]
   },
   {
    "id": "e4-remind",
@@ -401,39 +641,69 @@
    "tags": [
     "מילים"
    ],
-   "why": "remind = להזכיר למישהו. remember = לזכור בעצמך."
+   "why": "remind = להזכיר למישהו. remember = לזכור בעצמך.",
+   "variants": [
+    {
+     "he": "הוא מזכיר לי את סבא שלי.",
+     "en": "He reminds me of my grandfather."
+    },
+    {
+     "he": "תזכיר לי לקנות חלב.",
+     "en": "Remind me to buy milk."
+    }
+   ]
   },
   {
-   "id": "e4-actually",
+   "id": "e4-decide-to",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nלמעשה, אני לא בטוח.",
-   "answer": "Actually, I'm not sure.",
+   "cue": "איך אומרים באנגלית?\nהחלטנו להישאר עוד יום.",
+   "answer": "We decided to stay another day.",
    "lures": [
-    "Actual, I'm not sure.",
-    "Currently, I'm not sure.",
-    "In actually, I don't sure."
+    "We decided staying another day.",
+    "We decided stay other day.",
+    "We decided that to stay another day."
    ],
    "tags": [
-    "מילים"
+    "דקדוק בדיבור"
    ],
-   "why": "actually = למעשה, בעצם. 'אקטואלי' הוא current."
+   "why": "decide, want, hope, plan, manage ו-refuse באים עם to + פועל.",
+   "variants": [
+    {
+     "he": "הוא הצליח לסיים בזמן.",
+     "en": "He managed to finish on time."
+    },
+    {
+     "he": "אני מקווה לראות אותך בקרוב.",
+     "en": "I hope to see you soon."
+    }
+   ]
   },
   {
-   "id": "e4-eventually",
+   "id": "e4-ed-ing",
    "world": "english",
    "kind": "phrase",
-   "cue": "איך אומרים באנגלית?\nבסופו של דבר מצאנו את המקום.",
-   "answer": "We eventually found the place.",
+   "cue": "איך אומרים באנגלית?\nההרצאה הייתה משעממת, והייתי משועמם.",
+   "answer": "The lecture was boring, and I was bored.",
    "lures": [
-    "We possibly found the place.",
-    "We in the end have found the place.",
-    "Eventually we maybe found the place."
+    "The lecture was bored, and I was boring.",
+    "The lecture was boring, and I was boring.",
+    "The lecture bored, and I bored."
    ],
    "tags": [
-    "מילים"
+    "דקדוק בדיבור"
    ],
-   "why": "eventually = בסופו של דבר. לא 'אולי' (זה possibly)."
+   "why": "ing מתאר את מה שגורם להרגשה (boring, interesting), ed מתאר את מי שמרגיש (bored, interested).",
+   "variants": [
+    {
+     "he": "הסיפור מעניין, ואני מתעניין בו.",
+     "en": "The story is interesting, and I'm interested in it."
+    },
+    {
+     "he": "זה היה מבלבל. הייתי מבולבל.",
+     "en": "It was confusing. I was confused."
+    }
+   ]
   },
   {
    "id": "e4-sympathetic",
@@ -449,7 +719,17 @@
    "tags": [
     "מילים"
    ],
-   "why": "sympathetic = מגלה הבנה והשתתפות בצער. 'סימפטי' בעברית הוא nice או likeable."
+   "why": "sympathetic = מגלה הבנה והשתתפות בצער. 'סימפטי' בעברית הוא nice או likeable.",
+   "variants": [
+    {
+     "he": "היא הייתה מאוד נחמדה אליי.",
+     "en": "She was very nice to me."
+    },
+    {
+     "he": "הוא גילה הבנה לקושי שלי.",
+     "en": "He was sympathetic to my difficulty."
+    }
+   ]
   },
   {
    "id": "e4-sensitive",
@@ -465,7 +745,17 @@
    "tags": [
     "מילים"
    ],
-   "why": "sensible = הגיוני ושקול. sensitive = רגיש."
+   "why": "sensible = הגיוני ושקול. sensitive = רגיש.",
+   "variants": [
+    {
+     "he": "זו החלטה הגיונית.",
+     "en": "That's a sensible decision."
+    },
+    {
+     "he": "הוא רגיש מאוד לביקורת.",
+     "en": "He's very sensitive to criticism."
+    }
+   ]
   },
   {
    "id": "e4-appointment",
@@ -481,7 +771,17 @@
    "tags": [
     "מילים"
    ],
-   "why": "appointment = תור שנקבע מראש. queue או line = תור שעומדים בו."
+   "why": "appointment = תור שנקבע מראש. queue או line = תור שעומדים בו.",
+   "variants": [
+    {
+     "he": "קבעתי תור לרופא שיניים.",
+     "en": "I made an appointment with the dentist."
+    },
+    {
+     "he": "יש לי פגישה עם העורך בעשר.",
+     "en": "I have a meeting with the editor at ten."
+    }
+   ]
   }
  ]
 }

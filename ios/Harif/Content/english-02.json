@@ -17,7 +17,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "in my opinion, או פשוט I think. 'בעיניי' לא מתורגם מילולית."
+   "why": "in my opinion, או פשוט I think. 'בעיניי' לא מתורגם מילולית.",
+   "variants": [
+    {
+     "he": "לדעתי הוא צודק.",
+     "en": "In my opinion, he's right."
+    },
+    {
+     "he": "לדעתי כדאי לחכות.",
+     "en": "In my opinion, we should wait."
+    }
+   ]
   },
   {
    "id": "e2-point",
@@ -33,7 +43,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "פתיחה שימושית כשנתקעים: What I'm trying to say is..."
+   "why": "פתיחה שימושית כשנתקעים: What I'm trying to say is...",
+   "variants": [
+    {
+     "he": "מה שאני מנסה לומר הוא שצריך סבלנות.",
+     "en": "What I'm trying to say is that we need patience."
+    },
+    {
+     "he": "מה שאני מתכוון הוא שזה לא דחוף.",
+     "en": "What I mean is that it's not urgent."
+    }
+   ]
   },
   {
    "id": "e2-mean",
@@ -49,7 +69,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "what I mean, בלי to ובלי ing."
+   "why": "what I mean, בלי to ובלי ing.",
+   "variants": [
+    {
+     "he": "אתה מבין מה הבעיה?",
+     "en": "Do you see what the problem is?"
+    },
+    {
+     "he": "אני מבין למה אתה מתכוון.",
+     "en": "I see what you mean."
+    }
+   ]
   },
   {
    "id": "e2-word",
@@ -65,7 +95,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "What's it called? ולא How it's called. מרוויח זמן בלי לעצור את השיחה."
+   "why": "What's it called? ולא How it's called. מרוויח זמן בלי לעצור את השיחה.",
+   "variants": [
+    {
+     "he": "איך קוראים לו... השם בורח לי.",
+     "en": "What's his name... it escapes me."
+    },
+    {
+     "he": "זה על קצה הלשון שלי.",
+     "en": "It's on the tip of my tongue."
+    }
+   ]
   },
   {
    "id": "e2-again",
@@ -81,7 +121,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "say that again. repeat מספיק לבד: Could you repeat that?"
+   "why": "say that again. repeat מספיק לבד: Could you repeat that?",
+   "variants": [
+    {
+     "he": "אפשר להסביר את זה שוב?",
+     "en": "Could you explain that again?"
+    },
+    {
+     "he": "סליחה, לא תפסתי את זה.",
+     "en": "Sorry, I didn't catch that."
+    }
+   ]
   },
   {
    "id": "e2-slower",
@@ -97,7 +147,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "more slowly; אי אפשר more slower."
+   "why": "more slowly; אי אפשר more slower.",
+   "variants": [
+    {
+     "he": "אתה יכול לדבר קצת יותר חזק?",
+     "en": "Could you speak a bit louder?"
+    },
+    {
+     "he": "אתה מדבר מהר מדי בשבילי.",
+     "en": "You're speaking too fast for me."
+    }
+   ]
   },
   {
    "id": "e2-agree-part",
@@ -113,7 +173,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "up to a point: הסכמה חלקית מנומסת."
+   "why": "up to a point: הסכמה חלקית מנומסת.",
+   "variants": [
+    {
+     "he": "זה נכון עד נקודה מסוימת.",
+     "en": "That's true up to a point."
+    },
+    {
+     "he": "אני מסכים עם רוב מה שאמרת.",
+     "en": "I agree with most of what you said."
+    }
+   ]
   },
   {
    "id": "e2-disagree",
@@ -129,7 +199,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "דרך רכה לחלוק בלי לומר you're wrong."
+   "why": "דרך רכה לחלוק בלי לומר you're wrong.",
+   "variants": [
+    {
+     "he": "אני לא בטוח שאני מסכים.",
+     "en": "I'm not sure I agree."
+    },
+    {
+     "he": "אני מבין אותך, אבל אני רואה את זה אחרת.",
+     "en": "I understand you, but I see it differently."
+    }
+   ]
   },
   {
    "id": "e2-depends-who",
@@ -145,7 +225,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "depends on + who you ask, בסדר מילים של משפט רגיל, לא של שאלה."
+   "why": "depends on + who you ask, בסדר מילים של משפט רגיל, לא של שאלה.",
+   "variants": [
+    {
+     "he": "זה תלוי איך מסתכלים על זה.",
+     "en": "It depends on how you look at it."
+    },
+    {
+     "he": "זה תלוי מה אתה רוצה להשיג.",
+     "en": "It depends on what you want to achieve."
+    }
+   ]
   },
   {
    "id": "e2-example",
@@ -161,7 +251,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "let me + פועל. give you an example, בלי to."
+   "why": "let me + פועל. give you an example, בלי to.",
+   "variants": [
+    {
+     "he": "תן לי לשאול אותך משהו.",
+     "en": "Let me ask you something."
+    },
+    {
+     "he": "תן לי להסביר למה.",
+     "en": "Let me explain why."
+    }
+   ]
   },
   {
    "id": "e2-other-words",
@@ -177,7 +277,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "in other words. ו־going to לעתיד שכבר ברור."
+   "why": "in other words. ו־going to לעתיד שכבר ברור.",
+   "variants": [
+    {
+     "he": "במילים אחרות, אנחנו צריכים להתחיל מחדש.",
+     "en": "In other words, we need to start over."
+    },
+    {
+     "he": "במילים אחרות, הוא סירב.",
+     "en": "In other words, he refused."
+    }
+   ]
   },
   {
    "id": "e2-true-but",
@@ -193,7 +303,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "there's another side to it: ביטוי שלם ששווה לזכור כיחידה."
+   "why": "there's another side to it: ביטוי שלם ששווה לזכור כיחידה.",
+   "variants": [
+    {
+     "he": "זה נכון, אבל זה לא כל הסיפור.",
+     "en": "That's true, but it's not the whole story."
+    },
+    {
+     "he": "יש לזה שני צדדים.",
+     "en": "There are two sides to it."
+    }
+   ]
   },
   {
    "id": "e2-not-sure",
@@ -209,7 +329,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "I'm not sure + משפט. that אפשר להשמיט."
+   "why": "I'm not sure + משפט. that אפשר להשמיט.",
+   "variants": [
+    {
+     "he": "אני לא בטוח שאני עוקב אחריך.",
+     "en": "I'm not sure I follow you."
+    },
+    {
+     "he": "אני לא בטוח שזה מה שהוא התכוון.",
+     "en": "I'm not sure that's what he meant."
+    }
+   ]
   },
   {
    "id": "e2-back-to",
@@ -225,7 +355,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "going back to...: דרך טבעית לחזור לנקודה קודמת."
+   "why": "going back to...: דרך טבעית לחזור לנקודה קודמת.",
+   "variants": [
+    {
+     "he": "אם נחזור לנושא המקורי...",
+     "en": "Going back to the original topic..."
+    },
+    {
+     "he": "נחזור לזה אחר כך.",
+     "en": "Let's come back to that later."
+    }
+   ]
   },
   {
    "id": "e2-by-the-way",
@@ -241,7 +381,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "by the way. on the way זה 'בדרך' ממש."
+   "why": "by the way. on the way זה 'בדרך' ממש.",
+   "variants": [
+    {
+     "he": "דרך אגב, איך היה הטיול?",
+     "en": "By the way, how was the trip?"
+    },
+    {
+     "he": "דרך אגב, דיברת איתו?",
+     "en": "By the way, did you talk to him?"
+    }
+   ]
   },
   {
    "id": "e2-as-far",
@@ -257,7 +407,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "as far as I know: נוסחה קבועה."
+   "why": "as far as I know: נוסחה קבועה.",
+   "variants": [
+    {
+     "he": "למיטב ידיעתי, זה עדיין לא הוחלט.",
+     "en": "As far as I know, it hasn't been decided yet."
+    },
+    {
+     "he": "עד כמה שאני זוכר, זה היה בחורף.",
+     "en": "As far as I remember, it was in the winter."
+    }
+   ]
   },
   {
    "id": "e2-no-wonder",
@@ -273,7 +433,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "'התעצבן' = got upset או got angry. nervous פירושו לחוץ, לא עצבני."
+   "why": "'התעצבן' = got upset או got angry. nervous פירושו לחוץ, לא עצבני.",
+   "variants": [
+    {
+     "he": "לא פלא שאתה עייף.",
+     "en": "No wonder you're tired."
+    },
+    {
+     "he": "לא פלא שאף אחד לא בא.",
+     "en": "No wonder nobody came."
+    }
+   ]
   },
   {
    "id": "e2-used-get",
@@ -289,7 +459,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "be used to + ing = להיות רגיל ל. שונה מ־used to + פועל (הרגל בעבר)."
+   "why": "be used to + ing = להיות רגיל ל. שונה מ־used to + פועל (הרגל בעבר).",
+   "variants": [
+    {
+     "he": "אני רגיל לקום מוקדם.",
+     "en": "I'm used to getting up early."
+    },
+    {
+     "he": "היא התרגלה לגור לבד.",
+     "en": "She got used to living alone."
+    }
+   ]
   },
   {
    "id": "e2-get-better",
@@ -305,7 +485,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "get + תואר = להיעשות: getting better, getting late, getting tired."
+   "why": "get + תואר = להיעשות: getting better, getting late, getting tired.",
+   "variants": [
+    {
+     "he": "המצב נהיה גרוע יותר.",
+     "en": "The situation is getting worse."
+    },
+    {
+     "he": "נהיה מאוחר.",
+     "en": "It's getting late."
+    }
+   ]
   },
   {
    "id": "e2-turns-out",
@@ -321,7 +511,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "it turned out (that)...: 'התברר ש'."
+   "why": "it turned out (that)...: 'התברר ש'.",
+   "variants": [
+    {
+     "he": "התברר שהפגישה בוטלה.",
+     "en": "It turned out the meeting was canceled."
+    },
+    {
+     "he": "מתברר שזה לא כל כך פשוט.",
+     "en": "It turns out it's not that simple."
+    }
+   ]
   },
   {
    "id": "e2-supposed",
@@ -337,7 +537,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "be supposed to = אמור ל. בעבר: was supposed to."
+   "why": "be supposed to = אמור ל. בעבר: was supposed to.",
+   "variants": [
+    {
+     "he": "הוא היה אמור להיות כאן לפני שעה.",
+     "en": "He was supposed to be here an hour ago."
+    },
+    {
+     "he": "מה אני אמור לעשות עכשיו?",
+     "en": "What am I supposed to do now?"
+    }
+   ]
   },
   {
    "id": "e2-should-have",
@@ -353,7 +563,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "חרטה על העבר: should have + V3."
+   "why": "חרטה על העבר: should have + V3.",
+   "variants": [
+    {
+     "he": "הייתי צריך להקשיב לך.",
+     "en": "I should have listened to you."
+    },
+    {
+     "he": "לא היית צריך להגיד את זה.",
+     "en": "You shouldn't have said that."
+    }
+   ]
   },
   {
    "id": "e2-wish",
@@ -369,7 +589,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "wish על ההווה בא עם עבר: I wish I had, I wish I knew."
+   "why": "wish על ההווה בא עם עבר: I wish I had, I wish I knew.",
+   "variants": [
+    {
+     "he": "הלוואי שידעתי את זה קודם.",
+     "en": "I wish I had known that earlier."
+    },
+    {
+     "he": "הלוואי שיכולתי לעזור.",
+     "en": "I wish I could help."
+    }
+   ]
   },
   {
    "id": "e2-would-rather",
@@ -385,7 +615,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "would rather + פועל בסיס, בלי to."
+   "why": "would rather + פועל בסיס, בלי to.",
+   "variants": [
+    {
+     "he": "אני מעדיף לא לדבר על זה.",
+     "en": "I'd rather not talk about it."
+    },
+    {
+     "he": "אני מעדיף ללכת ברגל.",
+     "en": "I'd rather walk."
+    }
+   ]
   },
   {
    "id": "e2-no-matter",
@@ -401,7 +641,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "no matter what + הווה, גם כשמדברים על העתיד."
+   "why": "no matter what + הווה, גם כשמדברים על העתיד.",
+   "variants": [
+    {
+     "he": "לא משנה כמה אני מנסה, זה לא עובד.",
+     "en": "No matter how hard I try, it doesn't work."
+    },
+    {
+     "he": "לא משנה מה יקרה, אני איתך.",
+     "en": "No matter what happens, I'm with you."
+    }
+   ]
   },
   {
    "id": "e2-the-more",
@@ -417,7 +667,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "the more..., the less...: שני החלקים מתחילים ב־the."
+   "why": "the more..., the less...: שני החלקים מתחילים ב־the.",
+   "variants": [
+    {
+     "he": "ככל שמתרגלים יותר, זה נהיה קל יותר.",
+     "en": "The more you practice, the easier it gets."
+    },
+    {
+     "he": "כמה שיותר מוקדם, יותר טוב.",
+     "en": "The sooner, the better."
+    }
+   ]
   },
   {
    "id": "e2-worth",
@@ -433,7 +693,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "worth + ing."
+   "why": "worth + ing.",
+   "variants": [
+    {
+     "he": "שווה לבקר במקום הזה.",
+     "en": "This place is worth visiting."
+    },
+    {
+     "he": "לא שווה להתווכח על זה.",
+     "en": "It's not worth arguing about."
+    }
+   ]
   },
   {
    "id": "e2-mind",
@@ -449,7 +719,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "Do you mind if + הווה. והתשובה 'בסדר' היא No, not at all."
+   "why": "Do you mind if + הווה. והתשובה 'בסדר' היא No, not at all.",
+   "variants": [
+    {
+     "he": "אכפת לך אם אשב כאן?",
+     "en": "Do you mind if I sit here?"
+    },
+    {
+     "he": "אכפת לך לחכות רגע?",
+     "en": "Do you mind waiting a moment?"
+    }
+   ]
   },
   {
    "id": "e2-afford",
@@ -465,7 +745,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "afford to + פועל; ו־make a mistake."
+   "why": "afford to + פועל; ו־make a mistake.",
+   "variants": [
+    {
+     "he": "אנחנו לא יכולים להרשות לעצמנו לאחר.",
+     "en": "We can't afford to be late."
+    },
+    {
+     "he": "הוא לא יכול להרשות לעצמו מכונית חדשה.",
+     "en": "He can't afford a new car."
+    }
+   ]
   },
   {
    "id": "e2-happen-to",
@@ -481,7 +771,17 @@
    "tags": [
     "שיחה"
    ],
-   "why": "happen to + פועל = במקרה."
+   "why": "happen to + פועל = במקרה.",
+   "variants": [
+    {
+     "he": "אתה יודע במקרה מה השעה?",
+     "en": "Do you happen to know what time it is?"
+    },
+    {
+     "he": "במקרה הייתי שם באותו יום.",
+     "en": "I happened to be there that day."
+    }
+   ]
   }
  ]
 }

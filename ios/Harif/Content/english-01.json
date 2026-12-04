@@ -17,7 +17,17 @@
    "tags": [
     "מילות יחס"
    ],
-   "why": "אחרי difficult, easy, important, hard בא for + אדם: easy for me, important for us."
+   "why": "אחרי difficult, easy, important, hard בא for + אדם: easy for me, important for us.",
+   "variants": [
+    {
+     "he": "קל לו לדבר מול קהל.",
+     "en": "It's easy for him to speak in front of an audience."
+    },
+    {
+     "he": "חשוב לנו לדעת את האמת.",
+     "en": "It's important for us to know the truth."
+    }
+   ]
   },
   {
    "id": "e1-depends-on",
@@ -33,7 +43,17 @@
    "tags": [
     "מילות יחס"
    ],
-   "why": "depend הולך תמיד עם on. ובלי be: it depends, לא it's depend."
+   "why": "depend הולך תמיד עם on. ובלי be: it depends, לא it's depend.",
+   "variants": [
+    {
+     "he": "המחיר תלוי בגודל.",
+     "en": "The price depends on the size."
+    },
+    {
+     "he": "הכול תלוי בך.",
+     "en": "Everything depends on you."
+    }
+   ]
   },
   {
    "id": "e1-listen-to",
@@ -49,7 +69,17 @@
    "tags": [
     "מילות יחס"
    ],
-   "why": "listen תמיד עם to. לעומתו hear בלי מילת יחס: I heard the class."
+   "why": "listen תמיד עם to. לעומתו hear בלי מילת יחס: I heard the class.",
+   "variants": [
+    {
+     "he": "אני מקשיב לפודקאסט בדרך לעבודה.",
+     "en": "I listen to a podcast on my way to work."
+    },
+    {
+     "he": "אף אחד לא הקשיב לו.",
+     "en": "Nobody listened to him."
+    }
+   ]
   },
   {
    "id": "e1-married-to",
@@ -65,7 +95,17 @@
    "tags": [
     "מילות יחס"
    ],
-   "why": "בעברית 'נשוי ל' ולפעמים 'התחתן עם', אבל באנגלית married to. והפועל בלי כלום: he married her."
+   "why": "בעברית 'נשוי ל' ולפעמים 'התחתן עם', אבל באנגלית married to. והפועל בלי כלום: he married her.",
+   "variants": [
+    {
+     "he": "אחותי נשואה לרופא.",
+     "en": "My sister is married to a doctor."
+    },
+    {
+     "he": "למי היא נשואה?",
+     "en": "Who is she married to?"
+    }
+   ]
   },
   {
    "id": "e1-good-at",
@@ -81,7 +121,17 @@
    "tags": [
     "מילות יחס"
    ],
-   "why": "good at, bad at, great at: כישור בא עם at."
+   "why": "good at, bad at, great at: כישור בא עם at.",
+   "variants": [
+    {
+     "he": "היא טובה מאוד בשפות.",
+     "en": "She's very good at languages."
+    },
+    {
+     "he": "במה אתה טוב?",
+     "en": "What are you good at?"
+    }
+   ]
   },
   {
    "id": "e1-interested-in",
@@ -97,7 +147,17 @@
    "tags": [
     "מילות יחס"
    ],
-   "why": "interested in. שים לב: interesting זה 'מעניין', interested זה 'מתעניין'."
+   "why": "interested in. שים לב: interesting זה 'מעניין', interested זה 'מתעניין'.",
+   "variants": [
+    {
+     "he": "הוא לא מתעניין בפוליטיקה.",
+     "en": "He isn't interested in politics."
+    },
+    {
+     "he": "במה אתה מתעניין?",
+     "en": "What are you interested in?"
+    }
+   ]
   },
   {
    "id": "e1-arrive-at",
@@ -113,7 +173,17 @@
    "tags": [
     "מילות יחס"
    ],
-   "why": "arrive at למקום נקודתי (airport, station), arrive in לעיר או מדינה. אף פעם לא arrive to."
+   "why": "arrive at למקום נקודתי (airport, station), arrive in לעיר או מדינה. אף פעם לא arrive to.",
+   "variants": [
+    {
+     "he": "הגענו לישראל בלילה.",
+     "en": "We arrived in Israel at night."
+    },
+    {
+     "he": "מתי הגעת למשרד?",
+     "en": "When did you arrive at the office?"
+    }
+   ]
   },
   {
    "id": "e1-on-time",
@@ -129,7 +199,17 @@
    "tags": [
     "מילות יחס"
    ],
-   "why": "in the end = בסופו של דבר. at the end of = בסוף של משהו מסוים. ו'הסתדר' = worked out."
+   "why": "in the end = בסופו של דבר. at the end of = בסוף של משהו מסוים. ו'הסתדר' = worked out.",
+   "variants": [
+    {
+     "he": "בסוף החלטנו לא לנסוע.",
+     "en": "In the end, we decided not to go."
+    },
+    {
+     "he": "בסוף הוא מצא עבודה.",
+     "en": "In the end, he found a job."
+    }
+   ]
   },
   {
    "id": "e1-explain-to",
@@ -145,7 +225,17 @@
    "tags": [
     "מילות יחס"
    ],
-   "why": "explain something to someone. אי אפשר explain me."
+   "why": "explain something to someone. אי אפשר explain me.",
+   "variants": [
+    {
+     "he": "תוכל להסביר לנו את הכללים?",
+     "en": "Could you explain the rules to us?"
+    },
+    {
+     "he": "היא הסבירה לי את הבעיה.",
+     "en": "She explained the problem to me."
+    }
+   ]
   },
   {
    "id": "e1-think-about",
@@ -161,7 +251,17 @@
    "tags": [
     "מילות יחס"
    ],
-   "why": "פעולה שהתחילה בעבר ונמשכת עד עכשיו: have been + ing, עם for לציון משך הזמן."
+   "why": "פעולה שהתחילה בעבר ונמשכת עד עכשיו: have been + ing, עם for לציון משך הזמן.",
+   "variants": [
+    {
+     "he": "אני מחכה כבר שעה.",
+     "en": "I've been waiting for an hour."
+    },
+    {
+     "he": "הוא עובד על הספר כבר שנתיים.",
+     "en": "He's been working on the book for two years."
+    }
+   ]
   },
   {
    "id": "e1-didnt-die",
@@ -177,7 +277,17 @@
    "tags": [
     "זמנים"
    ],
-   "why": "אחרי didn't בא הפועל בצורת הבסיס: die. dead הוא תואר: he is dead."
+   "why": "אחרי didn't בא הפועל בצורת הבסיס: die. dead הוא תואר: he is dead.",
+   "variants": [
+    {
+     "he": "היא לא באה לפגישה.",
+     "en": "She didn't come to the meeting."
+    },
+    {
+     "he": "לא ידעתי שאתה כאן.",
+     "en": "I didn't know you were here."
+    }
+   ]
   },
   {
    "id": "e1-he-makes",
@@ -193,7 +303,17 @@
    "tags": [
     "התאמה"
    ],
-   "why": "גוף שלישי יחיד מקבל s: he makes. והחלטה 'מקבלים' עם make. a לא בא לפני רבים."
+   "why": "גוף שלישי יחיד מקבל s: he makes. והחלטה 'מקבלים' עם make. a לא בא לפני רבים.",
+   "variants": [
+    {
+     "he": "היא כותבת מאמרים מצוינים.",
+     "en": "She writes excellent articles."
+    },
+    {
+     "he": "אבא שלי עובד קשה מאוד.",
+     "en": "My father works very hard."
+    }
+   ]
   },
   {
    "id": "e1-ago",
@@ -209,7 +329,17 @@
    "tags": [
     "זמנים"
    ],
-   "why": "'לפני X זמן' = X ago, בסוף המשפט, ועם עבר פשוט בלבד."
+   "why": "'לפני X זמן' = X ago, בסוף המשפט, ועם עבר פשוט בלבד.",
+   "variants": [
+    {
+     "he": "הספר יצא לפני עשר שנים.",
+     "en": "The book came out ten years ago."
+    },
+    {
+     "he": "דיברנו על זה לפני שבוע.",
+     "en": "We talked about it a week ago."
+    }
+   ]
   },
   {
    "id": "e1-since-for",
@@ -225,7 +355,17 @@
    "tags": [
     "זמנים"
    ],
-   "why": "מצב שהתחיל בעבר ונמשך: present perfect. since לנקודת התחלה, for למשך."
+   "why": "מצב שהתחיל בעבר ונמשך: present perfect. since לנקודת התחלה, for למשך.",
+   "variants": [
+    {
+     "he": "אני מכיר אותו עשרים שנה.",
+     "en": "I've known him for twenty years."
+    },
+    {
+     "he": "הוא עובד שם מאז ינואר.",
+     "en": "He has worked there since January."
+    }
+   ]
   },
   {
    "id": "e1-used-to",
@@ -241,7 +381,17 @@
    "tags": [
     "זמנים"
    ],
-   "why": "הרגל שהיה בעבר ונפסק: used to + פועל."
+   "why": "הרגל שהיה בעבר ונפסק: used to + פועל.",
+   "variants": [
+    {
+     "he": "פעם היינו נפגשים כל שבוע.",
+     "en": "We used to meet every week."
+    },
+    {
+     "he": "פעם הוא עישן.",
+     "en": "He used to smoke."
+    }
+   ]
   },
   {
    "id": "e1-if-would",
@@ -257,7 +407,17 @@
    "tags": [
     "זמנים"
    ],
-   "why": "תנאי דמיוני: if + עבר, ואז would. אין would בחלק של ה-if."
+   "why": "תנאי דמיוני: if + עבר, ואז would. אין would בחלק של ה-if.",
+   "variants": [
+    {
+     "he": "אם הייתי יודע, הייתי אומר לך.",
+     "en": "If I knew, I would tell you."
+    },
+    {
+     "he": "אם היה לו כסף, הוא היה קונה בית.",
+     "en": "If he had money, he would buy a house."
+    }
+   ]
   },
   {
    "id": "e1-when-future",
@@ -273,7 +433,17 @@
    "tags": [
     "זמנים"
    ],
-   "why": "אחרי when, if, before, after על העתיד בא הווה, לא will. וגם: get home, call you, בלי מילות יחס."
+   "why": "אחרי when, if, before, after על העתיד בא הווה, לא will. וגם: get home, call you, בלי מילות יחס.",
+   "variants": [
+    {
+     "he": "כשאסיים, אשלח לך את זה.",
+     "en": "When I finish, I'll send it to you."
+    },
+    {
+     "he": "אחרי שהוא יחזור, נדבר.",
+     "en": "After he comes back, we'll talk."
+    }
+   ]
   },
   {
    "id": "e1-did-you",
@@ -289,7 +459,17 @@
    "tags": [
     "מבנה משפט"
    ],
-   "why": "שאלה בעבר: מילת שאלה + did + נושא + פועל בסיס."
+   "why": "שאלה בעבר: מילת שאלה + did + נושא + פועל בסיס.",
+   "variants": [
+    {
+     "he": "איפה היא למדה אנגלית?",
+     "en": "Where did she learn English?"
+    },
+    {
+     "he": "מתי הם הגיעו?",
+     "en": "When did they arrive?"
+    }
+   ]
   },
   {
    "id": "e1-people-are",
@@ -305,7 +485,17 @@
    "tags": [
     "התאמה"
    ],
-   "why": "people הוא רבים: people think, people are."
+   "why": "people הוא רבים: people think, people are.",
+   "variants": [
+    {
+     "he": "אנשים לא אוהבים שינויים.",
+     "en": "People don't like changes."
+    },
+    {
+     "he": "הילדים ישנים עכשיו.",
+     "en": "The children are sleeping now."
+    }
+   ]
   },
   {
    "id": "e1-everyone-is",
@@ -321,7 +511,17 @@
    "tags": [
     "התאמה"
    ],
-   "why": "everyone, everybody, nobody הם יחיד בדקדוק: everyone knows."
+   "why": "everyone, everybody, nobody הם יחיד בדקדוק: everyone knows.",
+   "variants": [
+    {
+     "he": "כל אחד רוצה להצליח.",
+     "en": "Everyone wants to succeed."
+    },
+    {
+     "he": "אף אחד לא יודע את התשובה.",
+     "en": "Nobody knows the answer."
+    }
+   ]
   },
   {
    "id": "e1-there-are",
@@ -337,7 +537,17 @@
    "tags": [
     "התאמה"
    ],
-   "why": "'יש' = there is ליחיד, there are לרבים. לא have ולא it has."
+   "why": "'יש' = there is ליחיד, there are לרבים. לא have ולא it has.",
+   "variants": [
+    {
+     "he": "יש בעיה אחת קטנה.",
+     "en": "There is one small problem."
+    },
+    {
+     "he": "היו שם הרבה אנשים.",
+     "en": "There were a lot of people there."
+    }
+   ]
   },
   {
    "id": "e1-information",
@@ -353,7 +563,17 @@
    "tags": [
     "התאמה"
    ],
-   "why": "information ו-advice אינם נספרים: בלי s ובלי many."
+   "why": "information ו-advice אינם נספרים: בלי s ובלי many.",
+   "variants": [
+    {
+     "he": "המידע הזה חשוב מאוד.",
+     "en": "This information is very important."
+    },
+    {
+     "he": "הוא נתן לי עצה טובה.",
+     "en": "He gave me a good piece of advice."
+    }
+   ]
   },
   {
    "id": "e1-relate-to",
@@ -369,7 +589,17 @@
    "tags": [
     "צירופים"
    ],
-   "why": "'להזדהות עם' במובן הרגשי = relate to. identify with אפשרי, אבל relate to טבעי יותר בדיבור."
+   "why": "'להזדהות עם' במובן הרגשי = relate to. identify with אפשרי, אבל relate to טבעי יותר בדיבור.",
+   "variants": [
+    {
+     "he": "קשה לי להזדהות עם הדמות הזאת.",
+     "en": "It's hard for me to relate to this character."
+    },
+    {
+     "he": "הרבה אנשים מזדהים עם הסיפור שלו.",
+     "en": "A lot of people relate to his story."
+    }
+   ]
   },
   {
    "id": "e1-near-future",
@@ -385,7 +615,17 @@
    "tags": [
     "צירופים"
    ],
-   "why": "הצירוף הקבוע הוא the near future. close משמש לקרבה פיזית או רגשית."
+   "why": "הצירוף הקבוע הוא the near future. close משמש לקרבה פיזית או רגשית.",
+   "variants": [
+    {
+     "he": "אני לא רואה את זה קורה בעתיד הקרוב.",
+     "en": "I don't see it happening in the near future."
+    },
+    {
+     "he": "נדע יותר בימים הקרובים.",
+     "en": "We'll know more in the next few days."
+    }
+   ]
   },
   {
    "id": "e1-make-mistake",
@@ -401,7 +641,17 @@
    "tags": [
     "צירופים"
    ],
-   "why": "טעויות, החלטות, מאמץ והתקדמות 'עושים' עם make: make a mistake, a decision, an effort, progress."
+   "why": "טעויות, החלטות, מאמץ והתקדמות 'עושים' עם make: make a mistake, a decision, an effort, progress.",
+   "variants": [
+    {
+     "he": "כולם עושים טעויות.",
+     "en": "Everyone makes mistakes."
+    },
+    {
+     "he": "קיבלתי החלטה.",
+     "en": "I made a decision."
+    }
+   ]
   },
   {
    "id": "e1-do-homework",
@@ -417,7 +667,17 @@
    "tags": [
     "צירופים"
    ],
-   "why": "עבודה, שיעורי בית, טובה ומחקר 'עושים' עם do: do work, do homework, do a favor, do research."
+   "why": "עבודה, שיעורי בית, טובה ומחקר 'עושים' עם do: do work, do homework, do a favor, do research.",
+   "variants": [
+    {
+     "he": "הוא עשה עבודה מצוינת.",
+     "en": "He did an excellent job."
+    },
+    {
+     "he": "עשיתי כמיטב יכולתי.",
+     "en": "I did my best."
+    }
+   ]
   },
   {
    "id": "e1-take-care",
@@ -433,7 +693,17 @@
    "tags": [
     "צירופים"
    ],
-   "why": "'לטפל במשהו' = take care of it, או deal with it. treat זה לטפל רפואית או להתייחס."
+   "why": "'לטפל במשהו' = take care of it, או deal with it. treat זה לטפל רפואית או להתייחס.",
+   "variants": [
+    {
+     "he": "מי מטפל בילדים?",
+     "en": "Who is taking care of the kids?"
+    },
+    {
+     "he": "אל תדאג, טיפלתי בזה.",
+     "en": "Don't worry, I took care of it."
+    }
+   ]
   },
   {
    "id": "e1-pay-attention",
@@ -449,7 +719,17 @@
    "tags": [
     "צירופים"
    ],
-   "why": "תשומת לב 'משלמים' באנגלית: pay attention to."
+   "why": "תשומת לב 'משלמים' באנגלית: pay attention to.",
+   "variants": [
+    {
+     "he": "לא שמתי לב למה שהוא אמר.",
+     "en": "I didn't pay attention to what he said."
+    },
+    {
+     "he": "אף אחד לא שם לב אליו.",
+     "en": "Nobody paid attention to him."
+    }
+   ]
   },
   {
    "id": "e1-take-time",
@@ -465,7 +745,17 @@
    "tags": [
     "צירופים"
    ],
-   "why": "It takes + אדם + זמן. בלי to."
+   "why": "It takes + אדם + זמן. בלי to.",
+   "variants": [
+    {
+     "he": "כמה זמן זה לוקח?",
+     "en": "How long does it take?"
+    },
+    {
+     "he": "לקח לו שנה לכתוב את הספר.",
+     "en": "It took him a year to write the book."
+    }
+   ]
   },
   {
    "id": "e1-spend-time",
@@ -481,7 +771,17 @@
    "tags": [
     "צירופים"
    ],
-   "why": "spend time + ing. לא 'pass the time'."
+   "why": "spend time + ing. לא 'pass the time'.",
+   "variants": [
+    {
+     "he": "הוא מבלה הרבה זמן בלימוד.",
+     "en": "He spends a lot of time studying."
+    },
+    {
+     "he": "בזבזתי שעה בחיפוש המפתחות.",
+     "en": "I spent an hour looking for the keys."
+    }
+   ]
   },
   {
    "id": "e1-have-lunch",
@@ -497,7 +797,17 @@
    "tags": [
     "צירופים"
    ],
-   "why": "ארוחות באות עם have ובלי a: have breakfast, lunch, dinner."
+   "why": "ארוחות באות עם have ובלי a: have breakfast, lunch, dinner.",
+   "variants": [
+    {
+     "he": "בוא נשתה קפה.",
+     "en": "Let's have a coffee."
+    },
+    {
+     "he": "אכלתי ארוחת בוקר מאוחר.",
+     "en": "I had breakfast late."
+    }
+   ]
   },
   {
    "id": "e1-tell-say",
@@ -513,7 +823,17 @@
    "tags": [
     "צירופים"
    ],
-   "why": "tell + אדם; say בלי אדם: he told me, he said that. ובדיבור עקיף הזמן זז לעבר."
+   "why": "tell + אדם; say בלי אדם: he told me, he said that. ובדיבור עקיף הזמן זז לעבר.",
+   "variants": [
+    {
+     "he": "הוא אמר שהוא יבוא.",
+     "en": "He said he would come."
+    },
+    {
+     "he": "אמרתי לה את האמת.",
+     "en": "I told her the truth."
+    }
+   ]
   },
   {
    "id": "e1-i-agree",
@@ -529,7 +849,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "agree הוא פועל, לא תואר: I agree. אף פעם לא I'm agree."
+   "why": "agree הוא פועל, לא תואר: I agree. אף פעם לא I'm agree.",
+   "variants": [
+    {
+     "he": "אני לא מסכים עם ההחלטה הזאת.",
+     "en": "I don't agree with this decision."
+    },
+    {
+     "he": "אתה מסכים איתי?",
+     "en": "Do you agree with me?"
+    }
+   ]
   },
   {
    "id": "e1-how-long",
@@ -545,7 +875,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "'כמה זמן' = how long, ועל פעולה שנמשכת עד עכשיו: have you been + ing."
+   "why": "'כמה זמן' = how long, ועל פעולה שנמשכת עד עכשיו: have you been + ing.",
+   "variants": [
+    {
+     "he": "כמה זמן אתה גר כאן?",
+     "en": "How long have you lived here?"
+    },
+    {
+     "he": "כמה זמן אתם מחכים?",
+     "en": "How long have you been waiting?"
+    }
+   ]
   },
   {
    "id": "e1-how-to-say",
@@ -561,7 +901,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "שאלה שלמה צריכה do you. ו'באנגלית' = in English."
+   "why": "שאלה שלמה צריכה do you. ו'באנגלית' = in English.",
+   "variants": [
+    {
+     "he": "איך כותבים את זה?",
+     "en": "How do you spell that?"
+    },
+    {
+     "he": "איך מבטאים את המילה הזאת?",
+     "en": "How do you pronounce this word?"
+    }
+   ]
   },
   {
    "id": "e1-what-mean",
@@ -577,7 +927,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "mean הוא פועל רגיל, ושאלה צריכה does: What does it mean?"
+   "why": "mean הוא פועל רגיל, ושאלה צריכה does: What does it mean?",
+   "variants": [
+    {
+     "he": "מה זה אומר בעצם?",
+     "en": "What does it actually mean?"
+    },
+    {
+     "he": "למה אתה מתכוון?",
+     "en": "What do you mean?"
+    }
+   ]
   },
   {
    "id": "e1-i-think-not",
@@ -593,7 +953,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "באנגלית שוללים את החשיבה ולא את התוכן: I don't think it's right. הגרסה השנייה מובנת אבל נשמעת מתורגמת."
+   "why": "באנגלית שוללים את החשיבה ולא את התוכן: I don't think it's right. הגרסה השנייה מובנת אבל נשמעת מתורגמת.",
+   "variants": [
+    {
+     "he": "אני חושב שהוא לא יבוא.",
+     "en": "I don't think he'll come."
+    },
+    {
+     "he": "אני חושב שזה לא רעיון טוב.",
+     "en": "I don't think it's a good idea."
+    }
+   ]
   },
   {
    "id": "e1-makes-sense",
@@ -609,7 +979,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "הביטוי הטבעי ל'הגיוני' בשיחה הוא makes sense. ושלילה: it doesn't make sense."
+   "why": "הביטוי הטבעי ל'הגיוני' בשיחה הוא makes sense. ושלילה: it doesn't make sense.",
+   "variants": [
+    {
+     "he": "עכשיו זה הגיוני.",
+     "en": "Now it makes sense."
+    },
+    {
+     "he": "מה שהוא אומר הגיוני.",
+     "en": "What he says makes sense."
+    }
+   ]
   },
   {
    "id": "e1-it-depends",
@@ -625,7 +1005,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "I have no idea הוא הביטוי הקבוע."
+   "why": "I have no idea הוא הביטוי הקבוע.",
+   "variants": [
+    {
+     "he": "אין לי מושג איפה הוא.",
+     "en": "I have no idea where he is."
+    },
+    {
+     "he": "לא היה לנו מושג מה לעשות.",
+     "en": "We had no idea what to do."
+    }
+   ]
   },
   {
    "id": "e1-look-forward",
@@ -641,7 +1031,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "אחרי look forward to בא ing, כי to כאן הוא מילת יחס: to meeting, to seeing."
+   "why": "אחרי look forward to בא ing, כי to כאן הוא מילת יחס: to meeting, to seeing.",
+   "variants": [
+    {
+     "he": "אני מצפה לשמוע ממך.",
+     "en": "I'm looking forward to hearing from you."
+    },
+    {
+     "he": "אנחנו מחכים בקוצר רוח לחופשה.",
+     "en": "We're looking forward to the vacation."
+    }
+   ]
   },
   {
    "id": "e1-on-the-other",
@@ -657,7 +1057,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "on the one hand / on the other hand. ו'שווה את זה' = it's worth it."
+   "why": "on the one hand / on the other hand. ו'שווה את זה' = it's worth it.",
+   "variants": [
+    {
+     "he": "מצד אחד אני עייף, מצד שני אני רוצה לסיים.",
+     "en": "On the one hand I'm tired; on the other hand, I want to finish."
+    },
+    {
+     "he": "מצד שני, אולי הוא צודק.",
+     "en": "On the other hand, maybe he's right."
+    }
+   ]
   },
   {
    "id": "e1-actually",
@@ -673,7 +1083,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "actually = 'האמת ש', 'בעצם'. הוא לא 'אקטואלי' (current). ופעולה שעוד לא קרתה: haven't + V3."
+   "why": "actually = 'האמת ש', 'בעצם'. הוא לא 'אקטואלי' (current). ופעולה שעוד לא קרתה: haven't + V3.",
+   "variants": [
+    {
+     "he": "האמת היא שאני לא בטוח.",
+     "en": "Actually, I'm not sure."
+    },
+    {
+     "he": "למעשה, זה היה הרעיון שלה.",
+     "en": "Actually, it was her idea."
+    }
+   ]
   },
   {
    "id": "e1-eventually",
@@ -689,7 +1109,17 @@
    "tags": [
     "ביטויים טבעיים"
    ],
-   "why": "eventually = בסופו של דבר, אחרי זמן. הוא לא 'אולי' (possibly), למרות הדמיון ל'אוונטואלי'."
+   "why": "eventually = בסופו של דבר, אחרי זמן. הוא לא 'אולי' (possibly), למרות הדמיון ל'אוונטואלי'.",
+   "variants": [
+    {
+     "he": "בסופו של דבר מצאנו פתרון.",
+     "en": "Eventually, we found a solution."
+    },
+    {
+     "he": "בסופו של דבר האמת תצא לאור.",
+     "en": "Eventually, the truth will come out."
+    }
+   ]
   },
   {
    "id": "e1-like-a",
@@ -705,7 +1135,17 @@
    "tags": [
     "מבנה משפט"
    ],
-   "why": "שם עצם יחיד נספר צריך a או the. בעברית אין 'a', ולכן קל לשכוח אותו."
+   "why": "שם עצם יחיד נספר צריך a או the. בעברית אין 'a', ולכן קל לשכוח אותו.",
+   "variants": [
+    {
+     "he": "הוא מדבר כמו מומחה.",
+     "en": "He talks like an expert."
+    },
+    {
+     "he": "זה נראה כמו טעות.",
+     "en": "It looks like a mistake."
+    }
+   ]
   },
   {
    "id": "e1-the-ai",
@@ -721,7 +1161,17 @@
    "tags": [
     "מבנה משפט"
    ],
-   "why": "מושג כללי בא בלי the: AI, history, life, music. the רק כשמדברים על משהו מסוים."
+   "why": "מושג כללי בא בלי the: AI, history, life, music. the רק כשמדברים על משהו מסוים.",
+   "variants": [
+    {
+     "he": "היסטוריה מלמדת אותנו הרבה.",
+     "en": "History teaches us a lot."
+    },
+    {
+     "he": "החיים קצרים.",
+     "en": "Life is short."
+    }
+   ]
   },
   {
    "id": "e1-learn-from-it",
@@ -737,7 +1187,17 @@
    "tags": [
     "מבנה משפט"
    ],
-   "why": "דבר או רעיון הוא it, לא him. וסדר המילים: a lot לפני from it."
+   "why": "דבר או רעיון הוא it, לא him. וסדר המילים: a lot לפני from it.",
+   "variants": [
+    {
+     "he": "אני נהנה מזה מאוד.",
+     "en": "I enjoy it a lot."
+    },
+    {
+     "he": "דיברנו על זה הרבה.",
+     "en": "We talked about it a lot."
+    }
+   ]
   },
   {
    "id": "e1-want-you-to",
@@ -753,7 +1213,17 @@
    "tags": [
     "מבנה משפט"
    ],
-   "why": "want + אדם + to + פועל. אין want that."
+   "why": "want + אדם + to + פועל. אין want that.",
+   "variants": [
+    {
+     "he": "אני רוצה שהוא יבוא איתנו.",
+     "en": "I want him to come with us."
+    },
+    {
+     "he": "היא ביקשה שאחכה.",
+     "en": "She asked me to wait."
+    }
+   ]
   },
   {
    "id": "e1-let-me",
@@ -769,7 +1239,17 @@
    "tags": [
     "מבנה משפט"
    ],
-   "why": "let + אדם + פועל בסיס, בלי to."
+   "why": "let + אדם + פועל בסיס, בלי to.",
+   "variants": [
+    {
+     "he": "תן לי לבדוק.",
+     "en": "Let me check."
+    },
+    {
+     "he": "תן לו לסיים את המשפט.",
+     "en": "Let him finish the sentence."
+    }
+   ]
   },
   {
    "id": "e1-so-such",
@@ -785,7 +1265,17 @@
    "tags": [
     "מבנה משפט"
    ],
-   "why": "so + תואר לבד (so interesting); such + a + תואר + שם עצם (such an interesting story)."
+   "why": "so + תואר לבד (so interesting); such + a + תואר + שם עצם (such an interesting story).",
+   "variants": [
+    {
+     "he": "זה היה יום כל כך ארוך.",
+     "en": "It was such a long day."
+    },
+    {
+     "he": "הספר כל כך מעניין.",
+     "en": "The book is so interesting."
+    }
+   ]
   },
   {
    "id": "e1-enough",
@@ -801,7 +1291,17 @@
    "tags": [
     "מבנה משפט"
    ],
-   "why": "enough בא לפני שם עצם (enough time) ואחרי תואר (good enough)."
+   "why": "enough בא לפני שם עצם (enough time) ואחרי תואר (good enough).",
+   "variants": [
+    {
+     "he": "הוא לא מספיק מבוגר.",
+     "en": "He isn't old enough."
+    },
+    {
+     "he": "יש לנו מספיק אוכל לכולם.",
+     "en": "We have enough food for everyone."
+    }
+   ]
   }
  ]
 }

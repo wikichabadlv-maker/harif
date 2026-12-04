@@ -24,6 +24,10 @@ struct StudyView: View {
     @StateObject private var voice = Voice()
     /// The piece that opens the sitting, until it has been read.
     @State private var reading: Read?
+    /// What was missed in this sitting, shown once more at its end.
+    @State private var missed: [Atom] = []
+    /// A memory aid being typed for an atom that keeps slipping.
+    @State private var aid = ""
 
     /// One thing on the screen: a new atom being told, an atom being asked,
     /// or a small game with a few atoms met earlier in the sitting.
@@ -46,7 +50,7 @@ struct StudyView: View {
         var met: [Atom] = []
         var games = 0
         func ask() {
-            steps += told.map { Step(kind: .ask, atoms: [$0]) }
+            steps += told.map { Step(kind: .ask, atoms: [facing($0)]) }
             met += told
             told = []
         }
@@ -73,7 +77,7 @@ struct StudyView: View {
                 told.append(atom)
                 if told.count == 3 { ask() }
             } else {
-                steps.append(Step(kind: .ask, atoms: [atom]))
+                steps.append(Step(kind: .ask, atoms: [facing(atom)]))
                 met.append(atom)
             }
             if told.isEmpty { play() }
@@ -81,6 +85,14 @@ struct StudyView: View {
         ask()
         play()
         return steps
+    }
+
+    /// An English pattern is recalled each time through another sentence, so
+    /// it is tested in a new context and not recited. Picking from options
+    /// keeps the sentence the wrong options were written for.
+    private func facing(_ atom: Atom) -> Atom {
+        let state = mind.state(atom.id)
+        return state.nextProbe(available: available(for: atom)) == .recognize ? atom : atom.face(after: state.reviews)
     }
 
     var body: some View {
@@ -125,6 +137,23 @@ struct StudyView: View {
                 Text("סיימת").font(Gallery.display(64))
                 Text("\(asked.count) שאלות. מה שהתקשית בו יחזור מוקדם יותר.")
                     .foregroundStyle(Gallery.quiet).padding(.top, 4)
+                if !missed.isEmpty {
+                    // A last look at what slipped: the final thing seen is the right answer.
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("מה שנפל היום").font(Gallery.serif(20))
+                        ForEach(missed.prefix(6)) { atom in
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(atom.audio ?? atom.cue.split(separator: "\n").last.map(String.init) ?? atom.cue)
+                                    .font(.footnote).foregroundStyle(Gallery.quiet)
+                                Text(atom.answer).font(.subheadline.bold())
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                    }
+                    .padding(18)
+                    .background(Gallery.raised, in: .rect(cornerRadius: 24))
+                    .padding(.horizontal, 24).padding(.top, 18)
+                }
                 Spacer()
                 let more = mind.plan(minutes: 10).filter { next in !asked.contains { $0.id == next.id } }
                 if !more.isEmpty {
@@ -208,8 +237,13 @@ struct StudyView: View {
     @ViewBuilder
     private func facts(_ atom: Atom, _ probe: Probe) -> some View {
         Group {
-            Text(probe == .place ? "איפה זה על ציר הזמן?" : atom.cue)
+            Text(probe == .place ? "איפה זה על ציר הזמן?" : (probe == .explain ? (atom.title ?? atom.cue) : atom.cue))
                 .font(Gallery.serif(28)).fixedSize(horizontal: false, vertical: true)
+            if probe == .explain {
+                // Explaining why is harder than naming, and it is what ties a fact to the others.
+                Text("הסבר בקול, במילים שלך: למה זה קרה, ולמה זה חשוב? ורק אז הצץ.")
+                    .font(.callout).foregroundStyle(Gallery.quiet)
+            }
             if let audio = atom.audio {
                 Button { voice.say(audio) } label: {
                     Label("להשמיע שוב", systemImage: "speaker.wave.2.fill")
@@ -234,13 +268,30 @@ struct StudyView: View {
                                 .buttonStyle(.glass)
                         }
                         if !listener.text.isEmpty {
-                            Text("אמרת: \(listener.text)").font(.callout).foregroundStyle(Gallery.quiet)
+                            let check = Spoken.compare(target: atom.answer, said: listener.text)
+                            Text(check.marked).font(.headline).environment(\.layoutDirection, .leftToRight)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            Text(check.missing == 0 ? "אמרת את כל המשפט." : "באדום: מה שלא נשמע בדיבור שלך. אמרת: \(listener.text)")
+                                .font(.footnote).foregroundStyle(check.missing == 0 ? Gallery.green : Gallery.quiet)
                         }
                     } else {
+                        if probe == .explain, let year = atom.year { Text(year.yearLabel).font(.headline).foregroundStyle(Gallery.accent) }
                         Text(atom.answer).font(.title3.bold())
                     }
                     if let hook = atom.hook { Text(hook).foregroundStyle(Gallery.quiet) }
                     if let why = atom.why { Text(why).font(.callout) }
+                    if let link = mind.link(for: atom) {
+                        Label(link, systemImage: "link").font(.footnote.weight(.semibold)).foregroundStyle(Gallery.quiet)
+                    }
+                    if let note = mind.notes[atom.id] {
+                        Label("הסימן שלך: \(note)", systemImage: "lightbulb.fill").font(.callout).foregroundStyle(Gallery.accent)
+                    } else if mind.state(atom.id).lapses >= 2, atom.generator == nil {
+                        // What keeps slipping needs a hook, and the hooks that hold best are one's own.
+                        Text("זה כבר נפל כמה פעמים. המצא לו סימן משלך: חרוז, תמונה מוזרה, קשר למשהו מוכר.")
+                            .font(.footnote).foregroundStyle(Gallery.quiet)
+                        TextField("הסימן שלי", text: $aid, axis: .vertical)
+                            .textFieldStyle(.roundedBorder)
+                    }
                 }
                 .padding(18)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -334,6 +385,9 @@ struct StudyView: View {
         var probes: Set<Probe> = [.recall]
         if atom.generator != nil { return probes }
         if atom.lures.count >= 2 { probes.insert(.recognize) }
+        if atom.why != nil, atom.title != nil, atom.world == .history || atom.world == .chabad, atom.kind != .story {
+            probes.insert(.explain)
+        }
         if atom.year != nil, mind.anchors(for: atom).count >= 3 { probes.insert(.place) }
         return probes
     }
@@ -343,6 +397,8 @@ struct StudyView: View {
     private func record(_ atom: Atom, correct: Bool, probe: Probe) {
         let latency = (committed ?? .now).timeIntervalSince(shown)
         mind.answer(atom.id, correct: correct, latency: latency, probe: probe, inGame: plan.practice)
+        if !aid.isEmpty { mind.note(atom.id, aid) }
+        if !correct, !missed.contains(where: { $0.id == atom.id }) { missed.append(atom) }
         // What was missed comes round once more before the sitting ends.
         if !correct, asked.filter({ $0.id == atom.id }).count < 2 { steps.append(Step(kind: .ask, atoms: [atom])) }
         withAnimation(Gallery.land) {
@@ -352,9 +408,50 @@ struct StudyView: View {
             placed = nil
             solved = nil
             committed = nil
+            aid = ""
             listener.settled = ""
             listener.pending = ""
             shown = .now
         }
+    }
+}
+
+/// Sets what was said beside what should have been said, word by word.
+enum Spoken {
+    static func words(_ text: String) -> [String] {
+        let kept = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: "'"))
+        return text.lowercased().replacingOccurrences(of: "\u{2019}", with: "'")
+            .components(separatedBy: kept.inverted).filter { !$0.isEmpty }
+    }
+
+    /// The target sentence with the words that were not heard, in their
+    /// place, marked in red; and how many they are.
+    static func compare(target: String, said: String) -> (marked: AttributedString, missing: Int) {
+        let shown = target.split(separator: " ").map(String.init)
+        let want = shown.map { words($0).joined() }
+        let got = words(said)
+        // The longest run of words common to both, in order.
+        var table = Array(repeating: Array(repeating: 0, count: got.count + 1), count: want.count + 1)
+        for a in stride(from: want.count - 1, through: 0, by: -1) {
+            for b in stride(from: got.count - 1, through: 0, by: -1) {
+                table[a][b] = want[a] == got[b] ? table[a + 1][b + 1] + 1 : max(table[a + 1][b], table[a][b + 1])
+            }
+        }
+        var heard = Array(repeating: false, count: want.count)
+        var a = 0, b = 0
+        while a < want.count, b < got.count {
+            if want[a] == got[b] { heard[a] = true; a += 1; b += 1 }
+            else if table[a + 1][b] >= table[a][b + 1] { a += 1 } else { b += 1 }
+        }
+        var marked = AttributedString()
+        for (index, word) in shown.enumerated() {
+            var piece = AttributedString(word + " ")
+            if !heard[index], !want[index].isEmpty {
+                piece.swiftUI.foregroundColor = Gallery.red
+                piece.swiftUI.underlineStyle = .single
+            }
+            marked += piece
+        }
+        return (marked, zip(heard, want).filter { !$0.0 && !$0.1.isEmpty }.count)
     }
 }

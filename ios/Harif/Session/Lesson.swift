@@ -6,6 +6,7 @@ import SwiftUI
 struct LessonCard: View {
     var atom: Atom
     @ObservedObject var voice: Voice
+    @EnvironmentObject private var mind: Mind
     var next: () -> Void
 
     /// The Hebrew side of an English atom, without the standing question.
@@ -40,6 +41,16 @@ struct LessonCard: View {
             } else if atom.world == .english {
                 Text(meaning).font(.title3).foregroundStyle(Gallery.quiet)
                 english(atom.answer)
+                // The same pattern in other sentences, so the rule is seen and not one sentence.
+                ForEach(atom.variants, id: \.en) { other in
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(other.en).font(.headline).environment(\.layoutDirection, .leftToRight)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                        Text(other.he).font(.footnote).foregroundStyle(Gallery.quiet)
+                    }
+                    .contentShape(.rect)
+                    .onTapGesture { voice.say(other.en) }
+                }
             } else if atom.generator != nil {
                 Text(atom.title ?? atom.cue).font(Gallery.serif(32))
                 if let key = atom.generator, MathPicture.has(key) { MathPicture(key: key) }
@@ -49,6 +60,9 @@ struct LessonCard: View {
             } else {
                 if let year = atom.year {
                     Text(year.yearLabel).font(Gallery.display(56)).foregroundStyle(Gallery.color(of: atom.world))
+                    if let link = mind.link(for: atom) {
+                        Label(link, systemImage: "link").font(.footnote.weight(.semibold)).foregroundStyle(Gallery.quiet)
+                    }
                 }
                 Text(atom.title ?? atom.cue).font(Gallery.serif(30)).fixedSize(horizontal: false, vertical: true)
                 if atom.answer != atom.title, atom.answer != atom.year.map(String.init) {

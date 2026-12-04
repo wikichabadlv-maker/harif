@@ -39,6 +39,14 @@ struct Atom: Codable, Identifiable, Equatable {
     /// An English sentence to be heard rather than read. The cue then asks
     /// what was said, and the answer is its meaning.
     var audio: String?
+    /// The same pattern in other sentences. A later recall asks one of these,
+    /// so what is remembered is the pattern and not one sentence by heart.
+    var variants: [Variant] = []
+
+    struct Variant: Codable, Equatable {
+        var he: String
+        var en: String
+    }
 
     enum World: String, Codable, CaseIterable {
         case history, chabad, english, math
@@ -70,6 +78,21 @@ extension Atom {
         confusables = try box.decodeIfPresent([String].self, forKey: .confusables) ?? []
         generator = try box.decodeIfPresent(String.self, forKey: .generator)
         audio = try box.decodeIfPresent(String.self, forKey: .audio)
+        variants = try box.decodeIfPresent([Variant].self, forKey: .variants) ?? []
+    }
+}
+
+extension Atom {
+    /// The atom as it is asked at its next recall: the sentence it was taught
+    /// with the first time, and after that its other sentences in turn.
+    func face(after reviews: Int) -> Atom {
+        guard !variants.isEmpty, reviews > 0 else { return self }
+        let turn = reviews % (variants.count + 1)
+        guard turn > 0 else { return self }
+        var other = self
+        other.cue = "איך אומרים באנגלית?\n" + variants[turn - 1].he
+        other.answer = variants[turn - 1].en
+        return other
     }
 }
 
@@ -176,8 +199,14 @@ struct AtomState: Codable, Equatable {
         case nil: wanted = .recognize
         case let best?: wanted = Probe(rawValue: min(best.rawValue + 1, ceiling.rawValue)) ?? best
         }
-        // Prefer the wanted rung, else the nearest easier one, else anything.
         let sorted = available.sorted()
-        return sorted.last(where: { $0 <= wanted }) ?? sorted.first ?? .recall
+        // Once the hardest rung has been climbed, the hard ones take turns,
+        // so the same memory is reached from different sides.
+        let hard = sorted.filter { $0 >= .recall && $0 <= ceiling }
+        if let best = bestProbe, let top = hard.last, best >= top { return hard[reviews % hard.count] }
+        // The wanted rung, or the nearest harder one this atom has (a rung
+        // it lacks must not hold it on the easy one for ever), else an easier one.
+        return sorted.first(where: { $0 >= wanted && $0 <= ceiling })
+            ?? sorted.last(where: { $0 <= wanted }) ?? sorted.first ?? .recall
     }
 }

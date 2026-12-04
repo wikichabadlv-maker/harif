@@ -12,12 +12,15 @@ final class Mind: ObservableObject {
     @Published private(set) var states: [String: AtomState] = [:]
     @Published private(set) var log: [ReviewEvent] = []
     @Published private(set) var personal = Personal()
+    /// Memory aids the learner made up himself, by atom.
+    @Published private(set) var notes: [String: String] = [:]
 
     private struct Saved: Codable {
         var states: [String: AtomState]
         var log: [ReviewEvent]
         var personal: Personal
         var read: Set<String>?
+        var notes: [String: String]?
     }
 
     private let file: URL = {
@@ -41,6 +44,7 @@ final class Mind: ObservableObject {
             log = saved.log
             personal = saved.personal
             read = saved.read ?? []
+            notes = saved.notes ?? [:]
         }
         if Stagehand.demo { stageDemo() }
     }
@@ -53,7 +57,8 @@ final class Mind: ObservableObject {
         for (index, atom) in atoms.filter({ $0.year != nil }).prefix(40).enumerated() {
             var state = AtomState()
             state.mastery = .consolidating
-            state.bestProbe = .recall
+            state.bestProbe = index % 2 == 0 ? .recall : .place
+            state.lapses = index % 4 == 1 ? 2 : 0
             state.successDays = ["a", "b"]
             state.trace.stage = .review
             state.trace.step = nil
@@ -172,6 +177,29 @@ final class Mind: ObservableObject {
         return distinct.prefix(count).sorted { ($0.year ?? 0) < ($1.year ?? 0) }
     }
 
+    /// Ties a dated atom to the nearest date already studied: a new fact
+    /// holds better when it hangs on one that is already there.
+    func link(for atom: Atom) -> String? {
+        guard let year = atom.year else { return nil }
+        let known = atoms.filter {
+            $0.id != atom.id && $0.world == atom.world && $0.title != nil && $0.year != nil && $0.year != year
+                && state($0.id).mastery > .new
+        }
+        guard let near = known.min(by: { abs(($0.year ?? 0) - year) < abs(($1.year ?? 0) - year) }),
+              let other = near.year, let title = near.title, abs(other - year) <= 150 else { return nil }
+        let gap = abs(other - year)
+        let side = year > other ? "אחרי" : "לפני"
+        return (gap == 1 ? "שנה אחת" : "\(gap) שנים") + " \(side): \(title) (\(other.yearLabel))"
+    }
+
+    /// Keeps a memory aid of the learner's own; an empty one removes it.
+    func note(_ id: String, _ text: String) {
+        let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard clean != (notes[id] ?? "") else { return }
+        notes[id] = clean.isEmpty ? nil : clean
+        save()
+    }
+
     // MARK: Recording
 
     /// Records one answer: grades it from speed, moves the schedule and the
@@ -217,7 +245,7 @@ final class Mind: ObservableObject {
     }
 
     private func save() {
-        let saved = Saved(states: states, log: log, personal: personal, read: read)
+        let saved = Saved(states: states, log: log, personal: personal, read: read, notes: notes)
         guard let data = try? JSONEncoder().encode(saved) else { return }
         try? data.write(to: file, options: .atomic)
     }
