@@ -241,7 +241,9 @@ struct StudyView: View {
                 .font(Gallery.serif(28)).fixedSize(horizontal: false, vertical: true)
             if probe == .explain {
                 // Explaining why is harder than naming, and it is what ties a fact to the others.
-                Text("הסבר בקול, במילים שלך: למה זה קרה, ולמה זה חשוב? ורק אז הצץ.")
+                Text(atom.kind == .person || atom.kind == .place
+                     ? "ספר בקול, במילים שלך: מה אתה יודע על זה, ולמה זה חשוב? ורק אז הצץ."
+                     : "הסבר בקול, במילים שלך: למה זה קרה, ולמה זה חשוב? ורק אז הצץ.")
                     .font(.callout).foregroundStyle(Gallery.quiet)
             }
             if let audio = atom.audio {
@@ -269,8 +271,9 @@ struct StudyView: View {
                         }
                         if !listener.text.isEmpty {
                             let check = Spoken.compare(target: atom.answer, said: listener.text)
-                            Text(check.marked).font(.headline).environment(\.layoutDirection, .leftToRight)
+                            Text(check.marked).font(.headline)
                                 .frame(maxWidth: .infinity, alignment: .leading)
+                                .environment(\.layoutDirection, .leftToRight)
                             Text(check.missing == 0 ? "אמרת את כל המשפט." : "באדום: מה שלא נשמע בדיבור שלך. אמרת: \(listener.text)")
                                 .font(.footnote).foregroundStyle(check.missing == 0 ? Gallery.green : Gallery.quiet)
                         }

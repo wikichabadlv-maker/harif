@@ -42,10 +42,14 @@ struct LessonCard: View {
                 Text(meaning).font(.title3).foregroundStyle(Gallery.quiet)
                 english(atom.answer)
                 // The same pattern in other sentences, so the rule is seen and not one sentence.
+                if !atom.variants.isEmpty {
+                    Text("אותו דפוס במשפטים אחרים").font(.caption.weight(.heavy)).foregroundStyle(Gallery.quiet)
+                }
                 ForEach(atom.variants, id: \.en) { other in
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(other.en).font(.headline).environment(\.layoutDirection, .leftToRight)
+                        Text(other.en).font(.headline)
                             .frame(maxWidth: .infinity, alignment: .leading)
+                            .environment(\.layoutDirection, .leftToRight)
                         Text(other.he).font(.footnote).foregroundStyle(Gallery.quiet)
                     }
                     .contentShape(.rect)
