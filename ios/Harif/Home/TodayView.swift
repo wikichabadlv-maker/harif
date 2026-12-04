@@ -10,6 +10,7 @@ struct TodayView: View {
     @State private var talking: Talk?
     @State private var picturing: Picture?
     @State private var living: Mission?
+    @State private var filming: StudyUnit?
     @State private var reading: Read?
 
     var body: some View {
@@ -105,9 +106,16 @@ struct TodayView: View {
                     if !dives.isEmpty {
                         Text("העמקות").font(Gallery.serif(24)).padding(.horizontal, 22).padding(.top, 6)
                         ForEach(dives) { unit in
-                            NavigationLink(value: unit.id) { DiveRow(unit: unit) }
-                                .buttonStyle(.plain)
-                                .padding(.horizontal, 16)
+                            HStack(spacing: 10) {
+                                NavigationLink(value: unit.id) { DiveRow(unit: unit) }
+                                    .buttonStyle(.plain)
+                                // The same story as a film: moving pictures, a voice and captions.
+                                Button { filming = unit } label: {
+                                    Image(systemName: "play.fill").font(.title3).padding(10)
+                                }
+                                .buttonStyle(.glass)
+                            }
+                            .padding(.horizontal, 16)
                         }
                     }
                 }
@@ -130,6 +138,7 @@ struct TodayView: View {
         .fullScreenCover(item: $talking) { TalkView(talk: $0) }
         .fullScreenCover(item: $picturing) { PictureTalk(picture: $0) }
         .fullScreenCover(item: $living) { LiveTalk(mission: $0) }
+        .fullScreenCover(item: $filming) { FilmView(unit: $0) }
         .fullScreenCover(item: $reading) { ReadView(read: $0) }
         .task { mind.maintain() }
         .onAppear {
@@ -141,6 +150,7 @@ struct TodayView: View {
                 case "talk": talking = Talk.all.first
                 case "picture": picturing = Picture.all.first
                 case "live": living = Mission.all.first
+                case "film": filming = mind.units.first(where: \.isDeep)
                 case "read": reading = Read.all.dropFirst(Stagehand.stage).first
                 case "reader": path.append(Stagehand.stage == 1 ? "english-01" : "history-04")
                 default: break
