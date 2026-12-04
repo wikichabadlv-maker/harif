@@ -258,7 +258,7 @@ struct StudyView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     if let audio = atom.audio {
                         Text(audio).font(.title3.bold()).environment(\.layoutDirection, .leftToRight)
-                        Text(atom.answer)
+                        if atom.answer != audio { Text(atom.answer) }
                     } else if atom.world == .english {
                         HStack {
                             Text(atom.answer).font(.title3.bold())
@@ -375,7 +375,8 @@ struct StudyView: View {
     /// Every other recall of an English sentence is built from word tiles
     /// instead of being said aloud.
     private func builds(_ atom: Atom) -> Bool {
-        atom.world == .english && atom.audio == nil && mind.state(atom.id).reviews % 2 == 1
+        if atom.audio != nil { return atom.audio == atom.answer }
+        return atom.world == .english && mind.state(atom.id).reviews % 2 == 1
             && atom.answer.split(separator: " ").count >= 4
     }
 

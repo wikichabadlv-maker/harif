@@ -86,6 +86,15 @@ extension Atom {
     /// The atom as it is asked at its next recall: the sentence it was taught
     /// with the first time, and after that its other sentences in turn.
     func face(after reviews: Int) -> Atom {
+        // A heard sentence is, every other time, written down from the ear:
+        // catching each word is harder than catching the gist.
+        if let audio, reviews % 2 == 1, audio.split(separator: " ").count >= 4 {
+            var heard = self
+            heard.cue = "הקשב, ובנה את המשפט ששמעת"
+            heard.hook = answer
+            heard.answer = audio
+            return heard
+        }
         guard !variants.isEmpty, reviews > 0 else { return self }
         let turn = reviews % (variants.count + 1)
         guard turn > 0 else { return self }
