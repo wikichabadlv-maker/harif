@@ -14,6 +14,8 @@ final class Mind: ObservableObject {
     @Published private(set) var personal = Personal()
     /// Memory aids the learner made up himself, by atom.
     @Published private(set) var notes: [String: String] = [:]
+    /// Atoms made from the learner's own mistakes in live conversation.
+    @Published private(set) var own: [Atom] = []
 
     private struct Saved: Codable {
         var states: [String: AtomState]
@@ -21,6 +23,7 @@ final class Mind: ObservableObject {
         var personal: Personal
         var read: Set<String>?
         var notes: [String: String]?
+        var own: [Atom]?
     }
 
     private let file: URL = {
@@ -45,6 +48,9 @@ final class Mind: ObservableObject {
             personal = saved.personal
             read = saved.read ?? []
             notes = saved.notes ?? [:]
+            own = saved.own ?? []
+            // His own mistakes come before the book's sentences.
+            atoms = own + atoms
         }
         if Stagehand.demo { stageDemo() }
     }
@@ -200,6 +206,23 @@ final class Mind: ObservableObject {
         save()
     }
 
+    /// Turns a sentence the learner said wrongly into something to remember:
+    /// what he said, how it should be said, and why.
+    func keep(said: String, better: String, why: String?) {
+        let said = said.trimmingCharacters(in: .whitespacesAndNewlines)
+        let better = better.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !said.isEmpty, !better.isEmpty, !own.contains(where: { $0.answer == better }) else { return }
+        var code: UInt64 = 5381
+        for unit in better.utf8 { code = code &* 33 &+ UInt64(unit) }
+        var atom = Atom(id: "own-\(code)", world: .english, kind: .phrase,
+                        cue: "כך אמרת בשיחה. איך נכון?\n" + said, answer: better)
+        atom.why = why
+        atom.tags = ["הטעויות שלי"]
+        own.insert(atom, at: 0)
+        atoms.insert(atom, at: 0)
+        save()
+    }
+
     // MARK: Recording
 
     /// Records one answer: grades it from speed, moves the schedule and the
@@ -245,7 +268,7 @@ final class Mind: ObservableObject {
     }
 
     private func save() {
-        let saved = Saved(states: states, log: log, personal: personal, read: read, notes: notes)
+        let saved = Saved(states: states, log: log, personal: personal, read: read, notes: notes, own: own)
         guard let data = try? JSONEncoder().encode(saved) else { return }
         try? data.write(to: file, options: .atomic)
     }
