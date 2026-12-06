@@ -30,6 +30,7 @@ struct StudyView: View {
     @State private var aid = ""
     /// Counts right answers; each one sets off a burst.
     @State private var cheers = 0
+    @State private var answered = 0
 
     /// One thing on the screen: a new atom being told, an atom being asked,
     /// or a small game with a few atoms met earlier in the sitting.
@@ -102,8 +103,16 @@ struct StudyView: View {
             HStack(spacing: 12) {
                 Button { dismiss() } label: { Image(systemName: "xmark").padding(8) }
                     .buttonStyle(.glass)
-                ProgressView(value: Double(min(index, steps.count)), total: Double(max(steps.count, 1)))
-                    .tint(Gallery.ink)
+                if plan.endless {
+                    Label("שינון נטו", systemImage: "repeat").font(.subheadline.weight(.heavy))
+                    Spacer()
+                    Text("\(answered) תשובות · \(cheers) נכונות")
+                        .font(.footnote.weight(.semibold)).foregroundStyle(Gallery.quiet)
+                        .contentTransition(.numericText())
+                } else {
+                    ProgressView(value: Double(min(index, steps.count)), total: Double(max(steps.count, 1)))
+                        .tint(Gallery.ink)
+                }
             }
             .padding(16)
 
@@ -203,6 +212,17 @@ struct StudyView: View {
     /// Moves on from a lesson or a game; nothing is recorded for those.
     private func advance() {
         withAnimation(Gallery.land) { index += 1 }
+        refill()
+    }
+
+    /// Pure repetition never runs dry: near the end of what was laid out,
+    /// more of what is known is added, leaving out what was just asked.
+    private func refill() {
+        guard plan.endless, index >= steps.count - 2 else { return }
+        let recent = Set(asked.suffix(30).map(\.id))
+        var more = mind.drill(skipping: recent)
+        if more.isEmpty { more = mind.drill() }
+        steps += build(more)
     }
 
     @ViewBuilder
@@ -406,6 +426,7 @@ struct StudyView: View {
         let latency = (committed ?? .now).timeIntervalSince(shown)
         mind.answer(atom.id, correct: correct, latency: latency, probe: probe, inGame: plan.practice)
         if !aid.isEmpty { mind.note(atom.id, aid) }
+        answered += 1
         if correct {
             cheers += 1
             Sound.play(.coin)
@@ -425,6 +446,7 @@ struct StudyView: View {
             listener.pending = ""
             shown = .now
         }
+        refill()
     }
 }
 

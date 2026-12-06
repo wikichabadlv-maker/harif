@@ -36,6 +36,7 @@ struct StudyUnit: Codable, Identifiable {
             guard let data = try? Data(contentsOf: url),
                   var unit = try? JSONDecoder().decode(StudyUnit.self, from: data) else { return nil }
             unit.key = url.deletingPathExtension().lastPathComponent
+            unit.story = unit.story?.map { Scene(title: $0.title.clear, text: $0.text.clear, image: $0.image) }
             return unit
         }
     }

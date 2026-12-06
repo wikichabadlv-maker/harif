@@ -21,7 +21,14 @@ struct Read: Codable, Identifiable, Equatable {
         guard let url = Bundle.main.url(forResource: "reads", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let reads = try? JSONDecoder().decode([Read].self, from: data) else { return [] }
-        return reads
+        return reads.map { read in
+            var read = read
+            read.teaser = read.teaser.clear
+            read.body = read.body.map(\.clear)
+            read.fact = read.fact.clear
+            read.keep = read.keep.clear
+            return read
+        }
     }()
 
     static var done: Set<String> {

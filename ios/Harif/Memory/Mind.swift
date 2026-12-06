@@ -94,7 +94,7 @@ final class Mind: ObservableObject {
     func fresh(limit: Int) -> [Atom] {
         let waiting = Set(units.filter { $0.isDeep && !read.contains($0.id) }.flatMap { $0.atoms.map(\.id) })
         var queues = Atom.World.allCases.map { world in
-            atoms.filter { $0.world == world && state($0.id).mastery == .new && !waiting.contains($0.id) }
+            atoms.filter { $0.world == world && state($0.id).mastery == .new && !waiting.contains($0.id) && heard($0) }
         }
         var picked: [Atom] = []
         while picked.count < limit, queues.contains(where: { !$0.isEmpty }) {
@@ -109,7 +109,7 @@ final class Mind: ObservableObject {
     /// first, then new material. Ten minutes hold about thirty questions.
     func plan(minutes: Int) -> [Atom] {
         let room = minutes * 3
-        let due = Array(self.due().prefix(room * 3 / 4))
+        let due = Array(self.due().filter(heard).prefix(room * 3 / 4))
         return due + fresh(limit: max(room - due.count, 0) / 3 + 4)
     }
 
@@ -127,6 +127,16 @@ final class Mind: ObservableObject {
         let known = atoms.filter { $0.world == world && state($0.id).mastery > .new }
         return Array(known.sorted { strength($0.id) < strength($1.id) }.prefix(limit * 2).shuffled().prefix(limit))
     }
+
+    /// Pure repetition: only what was already met, the weakest first, and
+    /// nothing new. It can go on for as long as the learner likes.
+    func drill(limit: Int = 12, skipping recent: Set<String> = []) -> [Atom] {
+        let known = atoms.filter { state($0.id).mastery > .new && !recent.contains($0.id) && heard($0) }
+        return Array(known.sorted { strength($0.id) < strength($1.id) }.prefix(limit * 2).shuffled().prefix(limit))
+    }
+
+    /// In quiet mode, what has to be listened to waits.
+    private func heard(_ atom: Atom) -> Bool { atom.audio == nil || !Sound.quiet }
 
     func markRead(_ unit: StudyUnit) {
         read.insert(unit.id)

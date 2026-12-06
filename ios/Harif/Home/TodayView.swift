@@ -166,6 +166,9 @@ struct TodayView: View {
             case 9: pick = mind.atoms.filter { $0.generator.map(MathPicture.has) ?? false }.shuffled(); opening = nil
             case 10: pick = mind.atoms.filter { $0.world == .english }; opening = nil
             case 11: pick = mind.due().filter { mind.state($0.id).bestProbe == .place && $0.why != nil }
+            case 12:
+                studying = StudyPlan(atoms: mind.drill(), practice: true, endless: true)
+                return
             case 1: pick = mind.atoms.filter { $0.world == .math }
             case 2: pick = mind.atoms.filter { $0.world == .english }
             case 3: pick = mind.due()
@@ -197,6 +200,16 @@ struct TodayView: View {
             .font(.headline)
             .disabled(!waiting)
             .padding(.top, 6)
+            if mind.studiedCount > 0 {
+                Button {
+                    studying = StudyPlan(atoms: mind.drill(), practice: true, endless: true)
+                } label: {
+                    Label("שינון נטו: רק מה שכבר למדת, בלי הגבלת זמן", systemImage: "repeat")
+                        .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.glass)
+                .padding(.top, 4)
+            }
         }
         .foregroundStyle(Gallery.ink)
         .padding(20)
@@ -222,6 +235,8 @@ struct StudyPlan: Identifiable {
     var practice = false
     /// A piece to read before the first question of the sitting.
     var read: Read?
+    /// Pure repetition with no end: more of what is already known keeps coming.
+    var endless = false
 }
 
 /// One deep dive in a list: its picture, its name and whether it was read.

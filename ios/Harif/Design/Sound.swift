@@ -20,6 +20,27 @@ final class Sound {
         set { UserDefaults.standard.set(newValue, forKey: "sound.off") }
     }
 
+    /// Quiet mode: the app makes no sound at all and never takes the phone's
+    /// audio, so music from another app plays on undisturbed.
+    static var quiet: Bool {
+        get { UserDefaults.standard.bool(forKey: "quiet") }
+        set {
+            UserDefaults.standard.set(newValue, forKey: "quiet")
+            if newValue { shared.crier.stopSpeaking(at: .immediate) }
+        }
+    }
+
+    /// Called once at launch: until something has to be heard, the app only
+    /// ever mixes with whatever is already playing.
+    static func settle() {
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
+    }
+
+    /// Hands the phone's audio back, so music that was lowered for a spoken line comes up again.
+    static func release() {
+        try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
+    }
+
     static func play(_ effect: Effect) { shared.play(effect) }
 
     // MARK: The crier's voice
@@ -38,7 +59,7 @@ final class Sound {
     static func announce(_ text: String) { shared.announce(text) }
 
     private func announce(_ text: String) {
-        guard !Self.muted, !Self.crierMuted else { return }
+        guard !Self.quiet, !Self.muted, !Self.crierMuted else { return }
         let hebrew = AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "he-IL" }
         guard let voice = hebrew.max(by: { $0.quality.rawValue < $1.quality.rawValue }) else { return }
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
@@ -114,7 +135,7 @@ final class Sound {
     }
 
     private func play(_ effect: Effect) {
-        guard !Self.muted else { return }
+        guard !Self.quiet, !Self.muted else { return }
         prepare()
         guard let buffer = buffers[effect], !players.isEmpty else { return }
         if !engine.isRunning {

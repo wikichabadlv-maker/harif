@@ -4,6 +4,8 @@ struct SettingsView: View {
     @AppStorage("reminderOn") private var reminderOn = false
     @AppStorage("reminderMinutes") private var reminderMinutes = 20 * 60
     @State private var refused = false
+    @AppStorage("quiet") private var quiet = false
+    @AppStorage("sound.off") private var effectsOff = false
 
     private var time: Binding<Date> {
         Binding {
@@ -26,6 +28,19 @@ struct SettingsView: View {
                     Text(refused
                          ? "ההתראות חסומות. אפשר לאשר אותן בהגדרות האייפון."
                          : "תזכורת אחת ביום ולא יותר. אין רצפים ואין עונשים על יום שהוחמץ.")
+                }
+
+                Section {
+                    Toggle("מצב שקט", isOn: $quiet)
+                    if !quiet {
+                        Toggle("צלילי משחק", isOn: Binding { !effectsOff } set: { effectsOff = !$0 })
+                    }
+                } header: {
+                    Text("קול")
+                } footer: {
+                    Text(quiet
+                         ? "האפליקציה לא משמיעה דבר ולא נוגעת במוזיקה שמתנגנת ברקע. תרגילי ההאזנה מחכים, סרטים רצים עם כתוביות בלבד, ואפשר עדיין לדבר למיקרופון."
+                         : "כשהאפליקציה מקריאה משפט, מוזיקה מהרקע מונמכת לרגע וחוזרת. במצב שקט היא לא משמיעה דבר.")
                 }
 
                 Section("בדיקות") {

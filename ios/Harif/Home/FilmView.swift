@@ -12,11 +12,11 @@ final class Narrator: NSObject, AVSpeechSynthesizerDelegate {
 
     /// False when the phone has no Hebrew voice, so the caller keeps time itself.
     func say(_ text: String, done: @escaping () -> Void) -> Bool {
-        guard let voice else { return false }
+        guard !Sound.quiet, let voice else { return false }
         synthesizer.delegate = self
         self.done = nil
         synthesizer.stopSpeaking(at: .immediate)
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = voice

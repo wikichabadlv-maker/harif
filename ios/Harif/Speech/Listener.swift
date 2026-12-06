@@ -71,7 +71,7 @@ final class Listener: ObservableObject {
 
         do {
             let session = AVAudioSession.sharedInstance()
-            try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker])
+            try session.setCategory(.playAndRecord, mode: .default, options: Sound.quiet ? [.defaultToSpeaker, .mixWithOthers] : [.defaultToSpeaker])
             try session.setActive(true)
 
             switch engine {

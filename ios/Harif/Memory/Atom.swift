@@ -79,6 +79,13 @@ extension Atom {
         generator = try box.decodeIfPresent(String.self, forKey: .generator)
         audio = try box.decodeIfPresent(String.self, forKey: .audio)
         variants = try box.decodeIfPresent([Variant].self, forKey: .variants) ?? []
+        // Every text that mixes Hebrew with a formula or with English is put in order once, here.
+        cue = cue.clear
+        answer = answer.clear
+        title = title?.clear
+        lures = lures.map(\.clear)
+        why = why?.clear
+        hook = hook?.clear
     }
 }
 

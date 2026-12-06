@@ -106,9 +106,14 @@ final class Voice: ObservableObject {
     /// played line after line. Two speakers are told apart by pitch.
     func speak(_ text: String, pitch: Float = 1, slow: Bool = false) async {
         guard !text.isEmpty else { return }
+        if Sound.quiet {
+            // Nothing is said, but the line is given the time it takes to read.
+            try? await Task.sleep(for: .seconds(0.8 + Double(text.count) * 0.045))
+            return
+        }
         synthesizer.delegate = waiter
         synthesizer.stopSpeaking(at: .immediate)
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = voice
@@ -126,7 +131,7 @@ final class Voice: ObservableObject {
     func hush() { synthesizer.stopSpeaking(at: .immediate) }
 
     func say(_ text: String) {
-        guard !text.isEmpty else { return }
+        guard !text.isEmpty, !Sound.quiet else { return }
         synthesizer.delegate = waiter
         waiter.onWord = { [weak self] range, line in
             Task { @MainActor in
@@ -135,7 +140,7 @@ final class Voice: ObservableObject {
             }
         }
         synthesizer.stopSpeaking(at: .immediate)
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
+        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
         try? AVAudioSession.sharedInstance().setActive(true)
         let utterance = AVSpeechUtterance(string: text)
         utterance.voice = voice
@@ -176,7 +181,10 @@ final class SpeechWaiter: NSObject, AVSpeechSynthesizerDelegate {
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
         let line = utterance.speechString
         DispatchQueue.main.async { self.onWord?(nil, line) }
-        DispatchQueue.main.async { self.finish(utterance) }
+        DispatchQueue.main.async {
+            self.finish(utterance)
+            if !synthesizer.isSpeaking { Sound.release() }
+        }
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
