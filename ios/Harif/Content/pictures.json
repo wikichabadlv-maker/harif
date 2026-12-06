@@ -350,5 +350,229 @@
   "model": "The street is crowded with people. A man in bright clothes is juggling balls in the middle, and children are watching him. On the right, a stall is selling rolls of cloth. There is a castle on the hill above the town.",
   "follow": "Describe a crowded place you have been to recently.",
   "followHe": "תאר מקום צפוף שהיית בו לאחרונה."
+ },
+ {
+  "id": "station",
+  "image": "pic-station",
+  "title": "רציף הרכבת",
+  "ask": "What is happening on the platform? Describe at least three people.",
+  "askHe": "מה קורה על הרציף? תאר לפחות שלושה אנשים.",
+  "words": [
+   {
+    "en": "platform",
+    "he": "רציף"
+   },
+   {
+    "en": "is pointing at",
+    "he": "מצביע על"
+   },
+   {
+    "en": "is checking his watch",
+    "he": "מסתכל בשעון"
+   },
+   {
+    "en": "luggage",
+    "he": "מטען"
+   },
+   {
+    "en": "is pulling into",
+    "he": "נכנסת ל..."
+   }
+  ],
+  "model": "A train is pulling into the station. A boy in a red jacket is pointing at it, and his mother is standing next to him with their luggage. In front, a man with a backpack is checking his watch, so he is probably worried about being late.",
+  "follow": "Do you prefer travelling by train or by car? Why?",
+  "followHe": "אתה מעדיף לנסוע ברכבת או במכונית? למה?"
+ },
+ {
+  "id": "kitchen",
+  "image": "pic-kitchen",
+  "title": "במטבח",
+  "ask": "What is the man doing, and what is the cat waiting for?",
+  "askHe": "מה האיש עושה, ולמה החתול מחכה?",
+  "words": [
+   {
+    "en": "is stirring",
+    "he": "מערבב"
+   },
+   {
+    "en": "pot",
+    "he": "סיר"
+   },
+   {
+    "en": "steam",
+    "he": "אדים"
+   },
+   {
+    "en": "cutting board",
+    "he": "קרש חיתוך"
+   },
+   {
+    "en": "apron",
+    "he": "סינר"
+   }
+  ],
+  "model": "A man in an apron is stirring a pot on the stove, and steam is rising from it. There are fresh vegetables on a cutting board next to him. A cat is sitting on a chair and watching him, hoping to get something to eat.",
+  "follow": "What can you cook, and who taught you?",
+  "followHe": "מה אתה יודע לבשל, ומי לימד אותך?"
+ },
+ {
+  "id": "meeting",
+  "image": "pic-meeting",
+  "title": "ישיבת צוות",
+  "ask": "What is the woman explaining, and how are the others reacting?",
+  "askHe": "מה האישה מסבירה, ואיך האחרים מגיבים?",
+  "words": [
+   {
+    "en": "is presenting",
+    "he": "מציגה"
+   },
+   {
+    "en": "chart",
+    "he": "תרשים"
+   },
+   {
+    "en": "are paying attention",
+    "he": "מקשיבים"
+   },
+   {
+    "en": "laptop",
+    "he": "מחשב נייד"
+   },
+   {
+    "en": "seems",
+    "he": "נראה ש..."
+   }
+  ],
+  "model": "A woman is presenting a chart to her team. The numbers on the chart are going up, so the news seems good. Four people are sitting around the table with their laptops, and they are all paying attention to her.",
+  "follow": "Tell me about a time you had to explain something to a group.",
+  "followHe": "ספר על פעם שהיית צריך להסביר משהו לקבוצה."
+ },
+ {
+  "id": "cafe",
+  "image": "pic-cafe",
+  "title": "קפה ברחוב",
+  "ask": "Describe the scene. What do you think the two people are talking about?",
+  "askHe": "תאר את התמונה. על מה לדעתך השניים מדברים?",
+  "words": [
+   {
+    "en": "umbrella",
+    "he": "שמשייה"
+   },
+   {
+    "en": "waiter",
+    "he": "מלצר"
+   },
+   {
+    "en": "tray",
+    "he": "מגש"
+   },
+   {
+    "en": "is lying",
+    "he": "שוכב"
+   },
+   {
+    "en": "in the background",
+    "he": "ברקע"
+   }
+  ],
+  "model": "A man and a woman are sitting at a small table under an umbrella and having coffee. He is telling her something, and she is listening and smiling. A dog is lying next to them, a waiter is bringing a tray, and in the background two people are riding bicycles.",
+  "follow": "Where do you like to sit and talk with a friend?",
+  "followHe": "איפה אתה אוהב לשבת ולדבר עם חבר?"
+ },
+ {
+  "id": "library",
+  "image": "pic-library",
+  "title": "בספרייה",
+  "ask": "What has happened to the boy at the front, and what is everyone else doing?",
+  "askHe": "מה קרה לנער שמקדימה, ומה עושים כל השאר?",
+  "words": [
+   {
+    "en": "has fallen asleep",
+    "he": "נרדם"
+   },
+   {
+    "en": "shelves",
+    "he": "מדפים"
+   },
+   {
+    "en": "librarian",
+    "he": "ספרנית"
+   },
+   {
+    "en": "is pushing a cart",
+    "he": "דוחפת עגלה"
+   },
+   {
+    "en": "quietly",
+    "he": "בשקט"
+   }
+  ],
+  "model": "A boy has fallen asleep over an open book, so he was probably studying for a long time. Behind him, other people are reading quietly at their desks. A librarian is pushing a cart full of books between the shelves.",
+  "follow": "Where do you concentrate best, and what distracts you?",
+  "followHe": "איפה אתה מתרכז הכי טוב, ומה מסיח את דעתך?"
+ },
+ {
+  "id": "traffic",
+  "image": "pic-traffic",
+  "title": "פקק בגשם",
+  "ask": "What is the weather like, and who is moving faster than the cars?",
+  "askHe": "איך מזג האוויר, ומי מתקדם מהר יותר מהמכוניות?",
+  "words": [
+   {
+    "en": "traffic jam",
+    "he": "פקק תנועה"
+   },
+   {
+    "en": "it's pouring",
+    "he": "יורד גשם שוטף"
+   },
+   {
+    "en": "are stuck",
+    "he": "תקועים"
+   },
+   {
+    "en": "cyclist",
+    "he": "רוכב אופניים"
+   },
+   {
+    "en": "between the lanes",
+    "he": "בין הנתיבים"
+   }
+  ],
+  "model": "It's evening and it's pouring. The cars and a bus are stuck in a traffic jam, and all their red lights are on. Only a cyclist in a yellow raincoat is moving, riding between the lanes.",
+  "follow": "Tell me about the worst traffic jam you remember.",
+  "followHe": "ספר על הפקק הכי גרוע שאתה זוכר."
+ },
+ {
+  "id": "picnic",
+  "image": "pic-picnic",
+  "title": "פיקניק בפארק",
+  "ask": "What is the family doing, and what is happening behind them?",
+  "askHe": "מה המשפחה עושה, ומה קורה מאחוריה?",
+  "words": [
+   {
+    "en": "blanket",
+    "he": "שמיכה"
+   },
+   {
+    "en": "are flying a kite",
+    "he": "מעיפים עפיפון"
+   },
+   {
+    "en": "bench",
+    "he": "ספסל"
+   },
+   {
+    "en": "basket",
+    "he": "סל"
+   },
+   {
+    "en": "in the shade",
+    "he": "בצל"
+   }
+  ],
+  "model": "A family is having a picnic on a blanket in the park. They are eating sandwiches and fruit and laughing together. Behind them, two children are flying a kite, and an old man is reading a newspaper on a bench in the shade.",
+  "follow": "What do you like to do outside on a free day?",
+  "followHe": "מה אתה אוהב לעשות בחוץ ביום חופשי?"
  }
 ]
