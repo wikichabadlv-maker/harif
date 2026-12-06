@@ -1,0 +1,323 @@
+{
+ "unit": 8,
+ "title": "ניבים בתמונות",
+ "years": "12 ביטויים שדוברי אנגלית אומרים בלי לחשוב, כל אחד עם ציור שנחרת",
+ "atoms": [
+  {
+   "id": "e8-bell",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהשם הזה מוכר לי מאיפשהו.",
+   "answer": "That name rings a bell.",
+   "lures": [
+    "That name is known to me from somewhere.",
+    "That name rings me a bell.",
+    "That name makes a bell."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "rings a bell: פעמון מצלצל בזיכרון: משהו מוכר, אבל עוד לא ברור מאיפה.",
+   "variants": [
+    {
+     "he": "זה מזכיר לך משהו?",
+     "en": "Does that ring a bell?"
+    },
+    {
+     "he": "לא, זה לא מוכר לי.",
+     "en": "No, it doesn't ring a bell."
+    }
+   ],
+   "image": "idiom-bell"
+  },
+  {
+   "id": "e8-fence",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני עדיין מתלבט בעניין הזה.",
+   "answer": "I'm still on the fence about it.",
+   "lures": [
+    "I'm still on the fence on it.",
+    "I'm still sitting at the fence about it.",
+    "I'm still hesitating on it."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "on the fence: מי שיושב על הגדר עוד לא ירד לאף אחד מהצדדים.",
+   "variants": [
+    {
+     "he": "הוא מתלבט אם לקבל את ההצעה.",
+     "en": "He's on the fence about accepting the offer."
+    },
+    {
+     "he": "אי אפשר לשבת על הגדר לנצח.",
+     "en": "You can't stay on the fence forever."
+    }
+   ],
+   "image": "idiom-fence"
+  },
+  {
+   "id": "e8-ice",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא סיפר בדיחה כדי לשבור את הקרח.",
+   "answer": "He told a joke to break the ice.",
+   "lures": [
+    "He said a joke for break the ice.",
+    "He told a joke to broke the ice.",
+    "He told a joke for breaking the ice."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "break the ice: בדיוק כמו בעברית: מילה ראשונה שמפשירה את המבוכה.",
+   "variants": [
+    {
+     "he": "שאלה טובה שוברת את הקרח.",
+     "en": "A good question breaks the ice."
+    },
+    {
+     "he": "מי ישבור את הקרח?",
+     "en": "Who will break the ice?"
+    }
+   ],
+   "image": "idiom-ice"
+  },
+  {
+   "id": "e8-cake",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהמבחן היה קלי קלות.",
+   "answer": "The test was a piece of cake.",
+   "lures": [
+    "The test was a piece of a cake.",
+    "The test was easy easily.",
+    "The test was piece of cake."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "a piece of cake: לאכול פרוסת עוגה לא דורש מאמץ, ולכן: משהו קל מאוד.",
+   "variants": [
+    {
+     "he": "אל תדאג, זה קלי קלות.",
+     "en": "Don't worry, it's a piece of cake."
+    },
+    {
+     "he": "בשבילה זה היה קלי קלות.",
+     "en": "For her it was a piece of cake."
+    }
+   ],
+   "image": "idiom-cake"
+  },
+  {
+   "id": "e8-day",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני עייף. בוא נסיים להיום.",
+   "answer": "I'm tired. Let's call it a day.",
+   "lures": [
+    "I'm tired. Let's finish for today the day.",
+    "I'm tired. Let's call it day.",
+    "I'm tired. Let's call to it a day."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "call it a day: מכריזים שהיום נגמר: מפסיקים לעבוד, גם אם לא הכול הושלם.",
+   "variants": [
+    {
+     "he": "עשינו מספיק. נסיים להיום.",
+     "en": "We've done enough. Let's call it a day."
+    },
+    {
+     "he": "בחמש הם סיימו להיום.",
+     "en": "At five they called it a day."
+    }
+   ]
+  },
+  {
+   "id": "e8-weather",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מרגיש לא משהו היום.",
+   "answer": "I'm feeling a bit under the weather today.",
+   "lures": [
+    "I'm feeling a bit below the weather today.",
+    "I'm feeling not something today.",
+    "I feel myself a bit under the weather today."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "under the weather: מי שמזג האוויר מכביד עליו: קצת חולה, לא במיטבו.",
+   "variants": [
+    {
+     "he": "היא לא באה כי היא לא מרגישה טוב.",
+     "en": "She didn't come because she's under the weather."
+    },
+    {
+     "he": "נשמע שאתה קצת חולה.",
+     "en": "You sound a bit under the weather."
+    }
+   ]
+  },
+  {
+   "id": "e8-nail",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nקלעת בול.",
+   "answer": "You hit the nail on the head.",
+   "lures": [
+    "You hit the nail on its head.",
+    "You hit on the nail in the head.",
+    "You shot exactly."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "hit the nail on the head: מכה אחת בדיוק על ראש המסמר: אמרת בדיוק את הדבר הנכון.",
+   "variants": [
+    {
+     "he": "המאמר שלו קולע בול.",
+     "en": "His article hits the nail on the head."
+    },
+    {
+     "he": "אני חושב שקלעת בול.",
+     "en": "I think you hit the nail on the head."
+    }
+   ]
+  },
+  {
+   "id": "e8-court",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nעכשיו ההחלטה בידיים שלך.",
+   "answer": "The ball is in your court now.",
+   "lures": [
+    "The ball is in your field now.",
+    "The ball is at your court now.",
+    "The ball is by your hands now."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "the ball is in your court: מהטניס: הכדור נחת בצד שלך של המגרש, ועכשיו תורך לפעול.",
+   "variants": [
+    {
+     "he": "הגשתי הצעה. עכשיו התור שלהם.",
+     "en": "I made an offer. The ball is in their court."
+    },
+    {
+     "he": "התור שלך להחליט.",
+     "en": "The ball is in your court."
+    }
+   ]
+  },
+  {
+   "id": "e8-moon",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאנחנו נפגשים לעיתים רחוקות מאוד.",
+   "answer": "We meet once in a blue moon.",
+   "lures": [
+    "We meet once in blue moon.",
+    "We meet one time in a blue moon.",
+    "We are meeting once at a blue moon."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "once in a blue moon: ירח כחול הוא ירח מלא שני באותו חודש, דבר נדיר. לכן: כמעט אף פעם.",
+   "variants": [
+    {
+     "he": "הוא מתקשר לעיתים רחוקות מאוד.",
+     "en": "He calls once in a blue moon."
+    },
+    {
+     "he": "אני אוכל מתוקים רק לעיתים רחוקות.",
+     "en": "I eat sweets once in a blue moon."
+    }
+   ]
+  },
+  {
+   "id": "e8-boat",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאם לא נפעל עכשיו, נפספס את ההזדמנות.",
+   "answer": "If we don't act now, we'll miss the boat.",
+   "lures": [
+    "If we won't act now, we'll miss the boat.",
+    "If we don't act now, we'll lose the boat.",
+    "If we don't act now, we'll miss to the boat."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "miss the boat: הסירה הפליגה בלעדיך: ההזדמנות עברה.",
+   "variants": [
+    {
+     "he": "חיכיתי יותר מדי ופספסתי.",
+     "en": "I waited too long and missed the boat."
+    },
+    {
+     "he": "אל תפספס את ההזדמנות.",
+     "en": "Don't miss the boat."
+    }
+   ]
+  },
+  {
+   "id": "e8-oil",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא למד עד השעות הקטנות של הלילה.",
+   "answer": "He was burning the midnight oil.",
+   "lures": [
+    "He was burning the oil of midnight.",
+    "He was burning the midnight's oil.",
+    "He learned until the small hours of night."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "burn the midnight oil: מהימים של מנורות שמן: מי שעובד או לומד עמוק לתוך הלילה שורף שמן בחצות.",
+   "variants": [
+    {
+     "he": "לפני המבחן כולם לומדים עד מאוחר.",
+     "en": "Before the exam everyone burns the midnight oil."
+    },
+    {
+     "he": "שוב עבדת עד מאוחר בלילה?",
+     "en": "Were you burning the midnight oil again?"
+    }
+   ]
+  },
+  {
+   "id": "e8-iceberg",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nמה שאנחנו רואים הוא רק קצה הקרחון.",
+   "answer": "What we see is just the tip of the iceberg.",
+   "lures": [
+    "What we see is just the edge of the iceberg.",
+    "What we are seeing is just the tip of iceberg.",
+    "What we see it's just the tip of the iceberg."
+   ],
+   "tags": [
+    "ניבים"
+   ],
+   "why": "the tip of the iceberg: רוב הקרחון נמצא מתחת למים. מה שנראה הוא חלק קטן מבעיה גדולה בהרבה.",
+   "variants": [
+    {
+     "he": "הבעיות האלה הן רק קצה הקרחון.",
+     "en": "These problems are just the tip of the iceberg."
+    },
+    {
+     "he": "זה רק קצה הקרחון.",
+     "en": "That's only the tip of the iceberg."
+    }
+   ]
+  }
+ ]
+}

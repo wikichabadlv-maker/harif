@@ -1,0 +1,371 @@
+{
+ "unit": 6,
+ "title": "לחבר מחשבה מורכבת",
+ "years": "מילות קישור ומבנים שמחזיקים משפט ארוך",
+ "atoms": [
+  {
+   "id": "e6-although",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלמרות שהתוכנית הייתה מסוכנת, הוא התעקש עליה.",
+   "answer": "Although the plan was risky, he insisted on it.",
+   "lures": [
+    "Although the plan was risky, but he insisted on it.",
+    "Despite the plan was risky, he insisted on it.",
+    "Although the plan was risky, he insisted about it."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "although בא עם משפט שלם, ואחריו לא מוסיפים but. despite בא עם שם עצם בלבד: despite the risk.",
+   "variants": [
+    {
+     "he": "למרות שהיה מאוחר, המשכנו לדבר.",
+     "en": "Although it was late, we kept talking."
+    },
+    {
+     "he": "למרות הסיכון, הוא הסכים.",
+     "en": "Despite the risk, he agreed."
+    }
+   ]
+  },
+  {
+   "id": "e6-whereas",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא רואה בזה הזדמנות, ואילו אני רואה בזה סכנה.",
+   "answer": "He sees it as an opportunity, whereas I see it as a danger.",
+   "lures": [
+    "He sees it as an opportunity, and while I see it as a danger.",
+    "He sees it like an opportunity, whereas I see it like a danger.",
+    "He sees in it an opportunity, whereas I see in it a danger."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "whereas מעמיד שני דברים זה מול זה. see it as, לא see in it ולא see it like.",
+   "variants": [
+    {
+     "he": "אחי אוהב ערים גדולות, ואילו אני מעדיף שקט.",
+     "en": "My brother loves big cities, whereas I prefer quiet."
+    },
+    {
+     "he": "ההיסטוריון מתאר מה קרה, ואילו הפילוסוף שואל למה.",
+     "en": "The historian describes what happened, whereas the philosopher asks why."
+    }
+   ]
+  },
+  {
+   "id": "e6-point",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהעניין הוא שלאף אחד אין את התמונה המלאה.",
+   "answer": "The point is that nobody has the full picture.",
+   "lures": [
+    "The point is that nobody doesn't have the full picture.",
+    "The point is that nobody have the full picture.",
+    "The thing is that to nobody there is the full picture."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "nobody כבר שלילי, אז הפועל חיובי וביחיד: nobody has. The point is that פותח טענה מרכזית.",
+   "variants": [
+    {
+     "he": "העניין הוא שאין לנו מספיק זמן.",
+     "en": "The point is that we don't have enough time."
+    },
+    {
+     "he": "אף אחד לא יודע מה יקרה.",
+     "en": "Nobody knows what will happen."
+    }
+   ]
+  },
+  {
+   "id": "e6-as-far",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nעד כמה שאני יודע, ההחלטה עוד לא התקבלה.",
+   "answer": "As far as I know, the decision hasn't been made yet.",
+   "lures": [
+    "As much as I know, the decision didn't accepted yet.",
+    "As far as I know, the decision hasn't made yet.",
+    "How much I know, the decision wasn't made yet."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "As far as I know, לא as much as. החלטה: make a decision, ובסביל has been made.",
+   "variants": [
+    {
+     "he": "עד כמה שאני זוכר, הוא לא היה שם.",
+     "en": "As far as I remember, he wasn't there."
+    },
+    {
+     "he": "ההחלטה כבר התקבלה.",
+     "en": "The decision has already been made."
+    }
+   ]
+  },
+  {
+   "id": "e6-rather",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבמקום להתווכח, עדיף שנבדוק את העובדות.",
+   "answer": "Rather than arguing, we should check the facts.",
+   "lures": [
+    "Instead to argue, we should check the facts.",
+    "Rather than to arguing, we should to check the facts.",
+    "In place of arguing, better that we check the facts."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "rather than / instead of ואחריהם פועל עם ing. אחרי should בא פועל בלי to.",
+   "variants": [
+    {
+     "he": "במקום להתלונן, הוא התחיל לעבוד.",
+     "en": "Instead of complaining, he started working."
+    },
+    {
+     "he": "אני מעדיף ללכת ברגל מאשר לחכות.",
+     "en": "I'd rather walk than wait."
+    }
+   ]
+  },
+  {
+   "id": "e6-unless",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלא נצליח אלא אם כן נשנה את הגישה.",
+   "answer": "We won't succeed unless we change our approach.",
+   "lures": [
+    "We won't succeed unless we won't change our approach.",
+    "We won't succeed unless we will change our approach.",
+    "We won't success unless we change the approach of us."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "unless = if not, ולכן אחריו פועל חיובי ובהווה, גם כשמדברים על העתיד.",
+   "variants": [
+    {
+     "he": "אל תתקשר אלא אם כן זה דחוף.",
+     "en": "Don't call unless it's urgent."
+    },
+    {
+     "he": "אני אבוא, אלא אם כן ירד גשם.",
+     "en": "I'll come unless it rains."
+    }
+   ]
+  },
+  {
+   "id": "e6-turns-out",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nמתברר שהוא צדק לאורך כל הדרך.",
+   "answer": "It turns out that he was right all along.",
+   "lures": [
+    "It turns out that he was right all the way.",
+    "It clarifies that he was right all along.",
+    "It turned out that he was justice all along."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "It turns out = מתברר. all along = לאורך כל הדרך, מההתחלה. לצדוק: be right.",
+   "variants": [
+    {
+     "he": "מתברר שזה לא כל כך פשוט.",
+     "en": "It turns out that it's not so simple."
+    },
+    {
+     "he": "ידעתי את זה לאורך כל הדרך.",
+     "en": "I knew it all along."
+    }
+   ]
+  },
+  {
+   "id": "e6-the-more",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nככל שאני קורא יותר על זה, אני מבין פחות.",
+   "answer": "The more I read about it, the less I understand.",
+   "lures": [
+    "As more I read about it, less I understand.",
+    "The more I read about it, I understand less.",
+    "How much I read more about it, I understand less."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "המבנה קבוע משני צדדיו: the more ..., the less. בלי as ובלי how much.",
+   "variants": [
+    {
+     "he": "ככל שמתרגלים יותר, זה נעשה קל יותר.",
+     "en": "The more you practice, the easier it gets."
+    },
+    {
+     "he": "ככל שמוקדם יותר, טוב יותר.",
+     "en": "The sooner, the better."
+    }
+   ]
+  },
+  {
+   "id": "e6-not-only",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא לא רק כתב את הספר, אלא גם הוציא אותו לאור בעצמו.",
+   "answer": "He not only wrote the book but also published it himself.",
+   "lures": [
+    "He not only wrote the book but also published it by his own.",
+    "He not only wrote the book, rather also published it alone himself.",
+    "He wrote not only the book but he also took it out to light himself."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "not only ... but also. בעצמו: himself או on his own, לא by his own. להוציא לאור: publish.",
+   "variants": [
+    {
+     "he": "היא לא רק מלמדת אלא גם חוקרת.",
+     "en": "She not only teaches but also does research."
+    },
+    {
+     "he": "עשיתי את זה לבד.",
+     "en": "I did it on my own."
+    }
+   ]
+  },
+  {
+   "id": "e6-in-terms",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nמבחינת עלות, זו האפשרות הטובה ביותר.",
+   "answer": "In terms of cost, this is the best option.",
+   "lures": [
+    "From the side of cost, this is the best option.",
+    "In terms of the cost, this is the most best option.",
+    "From aspect of cost, this is the best possibility."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "מבחינת = in terms of. הטוב ביותר: the best, בלי most.",
+   "variants": [
+    {
+     "he": "מבחינת זמן, אנחנו בסדר.",
+     "en": "In terms of time, we're fine."
+    },
+    {
+     "he": "זו האפשרות הזולה ביותר.",
+     "en": "This is the cheapest option."
+    }
+   ]
+  },
+  {
+   "id": "e6-even-though",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא הגיע בזמן, אף על פי שהרכבת איחרה.",
+   "answer": "He arrived on time even though the train was late.",
+   "lures": [
+    "He arrived in time even the train was late.",
+    "He arrived on time even if that the train was late.",
+    "He came at time although that the train was late."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "even though = אף על פי ש, על דבר שקרה באמת. even if = גם אם, על דבר שאולי יקרה. אחריהם אין that.",
+   "variants": [
+    {
+     "he": "אני אלך גם אם ירד גשם.",
+     "en": "I'll go even if it rains."
+    },
+    {
+     "he": "היא חייכה אף על פי שהייתה עייפה.",
+     "en": "She smiled even though she was tired."
+    }
+   ]
+  },
+  {
+   "id": "e6-whether",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהשאלה היא אם זה בכלל אפשרי.",
+   "answer": "The question is whether it is possible at all.",
+   "lures": [
+    "The question is if is it possible at all.",
+    "The question is whether is it possible in general.",
+    "The question is that if it possible at all."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "אחרי whether סדר המילים הוא של משפט רגיל: it is, לא is it. בכלל בשאלה: at all.",
+   "variants": [
+    {
+     "he": "אני לא יודע אם הוא יבוא.",
+     "en": "I don't know whether he will come."
+    },
+    {
+     "he": "זה בכלל משנה?",
+     "en": "Does it matter at all?"
+    }
+   ]
+  },
+  {
+   "id": "e6-had-i",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאילו ידעתי, הייתי פועל אחרת.",
+   "answer": "If I had known, I would have acted differently.",
+   "lures": [
+    "If I would know, I would act different.",
+    "If I knew, I had acted differently.",
+    "If I was knowing, I would have acted differently."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "תנאי על עבר שלא קרה: if + had + צורה שלישית, ובחלק השני would have + צורה שלישית.",
+   "variants": [
+    {
+     "he": "אילו שאלת, הייתי עוזר לך.",
+     "en": "If you had asked, I would have helped you."
+    },
+    {
+     "he": "אילו יצאנו מוקדם, לא היינו מאחרים.",
+     "en": "If we had left early, we wouldn't have been late."
+    }
+   ]
+  },
+  {
+   "id": "e6-so-that",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא דיבר לאט כדי שכולם יבינו.",
+   "answer": "He spoke slowly so that everyone could understand.",
+   "lures": [
+    "He spoke slowly for that everyone will understand.",
+    "He spoke slow so that everyone could to understand.",
+    "He spoke slowly in order that everyone understands."
+   ],
+   "tags": [
+    "מחשבה מורכבת"
+   ],
+   "why": "כדי ש = so that, ואחריו can או could. slowly הוא תואר הפועל; אחרי could אין to.",
+   "variants": [
+    {
+     "he": "כתבתי את זה כדי שלא אשכח.",
+     "en": "I wrote it down so that I wouldn't forget."
+    },
+    {
+     "he": "דבר בקול רם כדי שנשמע אותך.",
+     "en": "Speak up so that we can hear you."
+    }
+   ]
+  }
+ ]
+}

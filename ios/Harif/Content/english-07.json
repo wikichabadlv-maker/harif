@@ -1,0 +1,371 @@
+{
+ "unit": 7,
+ "title": "המילה המדויקת",
+ "years": "פעלים וצירופים שמחליפים תרגום מילולי מעברית",
+ "atoms": [
+  {
+   "id": "e7-relate",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מזדהה עם הדמות הזאת.",
+   "answer": "I can relate to this character.",
+   "lures": [
+    "I can be recognized with this character.",
+    "I identify myself with this character.",
+    "I can relate with this character."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "להזדהות עם מישהו או להבין אותו מבפנים: relate to. המילה recognize היא לזהות פנים או קול.",
+   "variants": [
+    {
+     "he": "קשה לי להזדהות עם הגישה הזאת.",
+     "en": "I find it hard to relate to this approach."
+    },
+    {
+     "he": "זיהיתי אותו מיד.",
+     "en": "I recognized him immediately."
+    }
+   ]
+  },
+  {
+   "id": "e7-affect",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nההחלטה הזאת תשפיע על כולנו.",
+   "answer": "This decision will affect all of us.",
+   "lures": [
+    "This decision will affect on all of us.",
+    "This decision will effect on all of us.",
+    "This decision will influence on all us."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "affect הוא הפועל, ובא בלי on. effect הוא שם העצם: have an effect on.",
+   "variants": [
+    {
+     "he": "למזג האוויר יש השפעה על מצב הרוח.",
+     "en": "The weather has an effect on our mood."
+    },
+    {
+     "he": "זה לא השפיע עליי בכלל.",
+     "en": "It didn't affect me at all."
+    }
+   ]
+  },
+  {
+   "id": "e7-eventually",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבסופו של דבר הוא הסכים.",
+   "answer": "Eventually, he agreed.",
+   "lures": [
+    "Actually, he agreed.",
+    "In the end of the thing, he agreed.",
+    "Finally of all, he agreed."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "eventually = בסופו של דבר, אחרי זמן. actually = למעשה, בעצם. שתי מילים שדוברי עברית מחליפים.",
+   "variants": [
+    {
+     "he": "בעצם, אני לא בטוח.",
+     "en": "Actually, I'm not sure."
+    },
+    {
+     "he": "בסופו של דבר מצאנו פתרון.",
+     "en": "Eventually, we found a solution."
+    }
+   ]
+  },
+  {
+   "id": "e7-claim",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא טוען שהמסמך מזויף.",
+   "answer": "He claims that the document is fake.",
+   "lures": [
+    "He argues that the document is faked one.",
+    "He pretends that the document is fake.",
+    "He claims that the document fake."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "claim = לטעון שמשהו נכון. pretend = להעמיד פנים. argue = לנמק עמדה בוויכוח.",
+   "variants": [
+    {
+     "he": "היא העמידה פנים שהיא ישנה.",
+     "en": "She pretended to be asleep."
+    },
+    {
+     "he": "הוא טוען שלא היה שם.",
+     "en": "He claims that he wasn't there."
+    }
+   ]
+  },
+  {
+   "id": "e7-assume",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני מניח שהוא יודע על זה.",
+   "answer": "I assume he knows about it.",
+   "lures": [
+    "I suppose that he know about it.",
+    "I put that he knows about it.",
+    "I assume he is knowing about it."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "assume = להניח בלי הוכחה. know לא בא בצורת ing.",
+   "variants": [
+    {
+     "he": "אל תניח שכולם מסכימים.",
+     "en": "Don't assume that everyone agrees."
+    },
+    {
+     "he": "הנחתי שכבר שמעת.",
+     "en": "I assumed you had already heard."
+    }
+   ]
+  },
+  {
+   "id": "e7-avoid",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא נמנע מלענות על השאלה.",
+   "answer": "He avoided answering the question.",
+   "lures": [
+    "He avoided to answer the question.",
+    "He avoided from answering the question.",
+    "He prevented to answer on the question."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "אחרי avoid בא פועל עם ing, בלי from. answer בא בלי on.",
+   "variants": [
+    {
+     "he": "אני משתדל להימנע מוויכוחים.",
+     "en": "I try to avoid arguments."
+    },
+    {
+     "he": "היא נמנעה מלהסתכל עליו.",
+     "en": "She avoided looking at him."
+    }
+   ]
+  },
+  {
+   "id": "e7-deal",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהממשלה צריכה לטפל בבעיה הזאת.",
+   "answer": "The government needs to deal with this problem.",
+   "lures": [
+    "The government need to treat this problem.",
+    "The government needs to take care on this problem.",
+    "The government needs to deal this problem."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "לטפל בבעיה: deal with. המילה treat היא לטפל בחולה או להתייחס למישהו.",
+   "variants": [
+    {
+     "he": "איך אתה מתמודד עם לחץ?",
+     "en": "How do you deal with stress?"
+    },
+    {
+     "he": "הרופא טיפל בפצועים.",
+     "en": "The doctor treated the wounded."
+    }
+   ]
+  },
+  {
+   "id": "e7-realize",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nרק אחר כך הבנתי מה קרה.",
+   "answer": "Only later did I realize what had happened.",
+   "lures": [
+    "Only later I realized what happened.",
+    "Only after that I understood what was happened.",
+    "Only later did I realized what had happened."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "כשמשפט נפתח ב־Only later הסדר מתהפך: did I realize. realize = לקלוט פתאום.",
+   "variants": [
+    {
+     "he": "לא קלטתי כמה זה מאוחר.",
+     "en": "I didn't realize how late it was."
+    },
+    {
+     "he": "רק אז הבנתי את הטעות שלי.",
+     "en": "Only then did I realize my mistake."
+    }
+   ]
+  },
+  {
+   "id": "e7-point-out",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהיא הצביעה על טעות בחישוב.",
+   "answer": "She pointed out a mistake in the calculation.",
+   "lures": [
+    "She pointed on a mistake in the calculation.",
+    "She showed on a mistake at the calculation.",
+    "She pointed out on a mistake in the calculation."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "point out = להסב תשומת לב למשהו. בלי on.",
+   "variants": [
+    {
+     "he": "תודה שהסבת את תשומת ליבי.",
+     "en": "Thank you for pointing that out."
+    },
+    {
+     "he": "הוא ציין שהמחיר עלה.",
+     "en": "He pointed out that the price had gone up."
+    }
+   ]
+  },
+  {
+   "id": "e7-come-up",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא העלה רעיון מעניין.",
+   "answer": "He came up with an interesting idea.",
+   "lures": [
+    "He raised up an interesting idea.",
+    "He came with an interesting idea.",
+    "He brought up with an interesting idea."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "come up with = להמציא או להעלות רעיון או פתרון.",
+   "variants": [
+    {
+     "he": "אני צריך למצוא פתרון.",
+     "en": "I need to come up with a solution."
+    },
+    {
+     "he": "מי המציא את השם הזה?",
+     "en": "Who came up with this name?"
+    }
+   ]
+  },
+  {
+   "id": "e7-in-charge",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nמי אחראי על הפרויקט?",
+   "answer": "Who is in charge of the project?",
+   "lures": [
+    "Who is responsible on the project?",
+    "Who is in charge on the project?",
+    "Who responsible of the project?"
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "in charge of או responsible for. אף פעם לא on.",
+   "variants": [
+    {
+     "he": "היא אחראית על התקציב.",
+     "en": "She is responsible for the budget."
+    },
+    {
+     "he": "אני אחראי כאן.",
+     "en": "I'm in charge here."
+    }
+   ]
+  },
+  {
+   "id": "e7-worth",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהספר הזה שווה קריאה.",
+   "answer": "This book is worth reading.",
+   "lures": [
+    "This book is worth to read.",
+    "This book worths reading.",
+    "This book is worth of reading."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "אחרי be worth בא פועל עם ing. worth אינו פועל.",
+   "variants": [
+    {
+     "he": "זה לא שווה את המאמץ.",
+     "en": "It's not worth the effort."
+    },
+    {
+     "he": "שווה לנסות.",
+     "en": "It's worth trying."
+    }
+   ]
+  },
+  {
+   "id": "e7-used-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nפעם חשבתי אחרת.",
+   "answer": "I used to think differently.",
+   "lures": [
+    "I was used to think differently.",
+    "Once I was thinking different.",
+    "I used to thinking differently."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "used to + פועל = הרגל או מצב בעבר שנגמר. be used to + ing = להיות רגיל למשהו.",
+   "variants": [
+    {
+     "he": "פעם גרנו בעיר אחרת.",
+     "en": "We used to live in another city."
+    },
+    {
+     "he": "אני רגיל לקום מוקדם.",
+     "en": "I'm used to getting up early."
+    }
+   ]
+  },
+  {
+   "id": "e7-make-sense",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nההסבר שלו לא הגיוני.",
+   "answer": "His explanation doesn't make sense.",
+   "lures": [
+    "His explanation isn't logic.",
+    "His explanation doesn't make a sense.",
+    "His explanation don't make sense."
+   ],
+   "tags": [
+    "מילה מדויקת"
+   ],
+   "why": "make sense = להיות הגיוני. logic הוא שם עצם; התואר הוא logical.",
+   "variants": [
+    {
+     "he": "עכשיו זה הגיוני.",
+     "en": "Now it makes sense."
+    },
+    {
+     "he": "זה נשמע לך הגיוני?",
+     "en": "Does that make sense to you?"
+    }
+   ]
+  }
+ ]
+}

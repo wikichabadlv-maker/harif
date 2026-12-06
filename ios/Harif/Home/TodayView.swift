@@ -170,6 +170,7 @@ struct TodayView: View {
             case 13: pick = mind.atoms.filter { $0.id.hasPrefix("m4-") }.shuffled(); opening = nil
             case 14: pick = mind.atoms.filter { ["m5-perUnit", "m5-estimate", "m5-deal"].contains($0.id) }.shuffled()
             case 15: pick = mind.atoms.filter { $0.id.hasPrefix("m5-") && !["m5-perUnit", "m5-estimate", "m5-deal", "m5-compareFrac"].contains($0.id) }.shuffled()
+            case 16, 17: pick = mind.atoms.filter { $0.world == .english && $0.audio == nil && $0.lures.count >= 2 }; opening = .ask
             case 12:
                 studying = StudyPlan(atoms: mind.drill(), practice: true, endless: true)
                 return

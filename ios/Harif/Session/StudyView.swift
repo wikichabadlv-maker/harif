@@ -129,7 +129,8 @@ struct StudyView: View {
                     case .order:
                         OrderProbe(atoms: step.atoms) { advance() }
                     case .ask:
-                        question(atom, mind.state(atom.id).nextProbe(available: available(for: atom)))
+                        question(atom, Stagehand.screen == "study" && (16...17).contains(Stagehand.stage)
+                                 ? .recall : mind.state(atom.id).nextProbe(available: available(for: atom)))
                             .onAppear {
                                 anchors = mind.anchors(for: atom)
                                 options = (atom.lures.prefix(3) + [atom.answer]).shuffled()
@@ -347,6 +348,19 @@ struct StudyView: View {
                     Button("הבא") { record(atom, correct: picked == atom.answer, probe: probe) }
                         .prominent(Gallery.ink, text: Gallery.onInk).frame(maxWidth: .infinity)
                 }
+            } else if let twist = twist(atom), !revealed || solved != nil {
+                if solved == nil {
+                    WordProbe(atom: atom, mode: twist) { right in
+                        committed = .now
+                        solved = right
+                        withAnimation(Gallery.snap) { revealed = true }
+                    }
+                } else {
+                    Button { record(atom, correct: solved ?? false, probe: probe) } label: {
+                        Text("הבא").frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .prominent(Gallery.ink, text: Gallery.onInk)
+                }
             } else if builds(atom), !revealed || solved != nil {
                 if solved == nil {
                     BuildProbe(atom: atom) { right in
@@ -396,6 +410,18 @@ struct StudyView: View {
                     .prominent(Gallery.green, text: .white)
                 }
             }
+        }
+    }
+
+    /// An English sentence comes back in four ways in turn: said aloud, built
+    /// from tiles, with its key word missing, and with a mistake to find.
+    private func twist(_ atom: Atom) -> WordProbe.Mode? {
+        guard atom.world == .english, atom.audio == nil, atom.generator == nil else { return nil }
+        let turn = Stagehand.screen == "study" && (16...17).contains(Stagehand.stage) ? Stagehand.stage - 14 : mind.state(atom.id).reviews % 4
+        switch turn {
+        case 2: return WordProbe.gap(in: atom) != nil ? .gap : nil
+        case 3: return WordProbe.slip(in: atom) != nil ? .slip : (WordProbe.gap(in: atom) != nil ? .gap : nil)
+        default: return nil
         }
     }
 
