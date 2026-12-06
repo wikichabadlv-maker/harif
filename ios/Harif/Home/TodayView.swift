@@ -146,6 +146,7 @@ struct TodayView: View {
             if path.isEmpty {
                 switch Stagehand.screen {
                 case "world": path.append(Atom.World.allCases[min(Stagehand.stage, 3)])
+                case "place": path.append(Atom.World.math)
                 case "story": path.append("history-deep-1-revolution")
                 case "talk": talking = Talk.all.first
                 case "picture": picturing = Picture.all.first
@@ -166,6 +167,9 @@ struct TodayView: View {
             case 9: pick = mind.atoms.filter { $0.generator.map(MathPicture.has) ?? false }.shuffled(); opening = nil
             case 10: pick = mind.atoms.filter { $0.world == .english }; opening = nil
             case 11: pick = mind.due().filter { mind.state($0.id).bestProbe == .place && $0.why != nil }
+            case 13: pick = mind.atoms.filter { $0.id.hasPrefix("m4-") }.shuffled(); opening = nil
+            case 14: pick = mind.atoms.filter { ["m5-perUnit", "m5-estimate", "m5-deal"].contains($0.id) }.shuffled()
+            case 15: pick = mind.atoms.filter { $0.id.hasPrefix("m5-") && !["m5-perUnit", "m5-estimate", "m5-deal", "m5-compareFrac"].contains($0.id) }.shuffled()
             case 12:
                 studying = StudyPlan(atoms: mind.drill(), practice: true, endless: true)
                 return

@@ -14,30 +14,52 @@ struct MathProbe: View {
 
     var body: some View {
         VStack(spacing: 18) {
-            Text(problem.text)
-                .font(Gallery.display(54))
+            Text(problem.text.clear)
+                .font(Gallery.display(problem.text.count > 24 ? 30 : 54))
                 .minimumScaleFactor(0.5)
-                .lineLimit(2)
+                .lineLimit(4)
                 .multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity)
 
-            Text(typed.isEmpty ? " " : typed)
-                .font(Gallery.serif(40))
+            if problem.choices.isEmpty || verdict != nil {
+            Text(typed.isEmpty ? " " : typed.clear)
+                .font(Gallery.serif(problem.choices.isEmpty ? 40 : 26))
                 .frame(maxWidth: .infinity, minHeight: 64)
                 .foregroundStyle(verdict == nil ? Gallery.ink : .white)
                 .background(verdict == nil ? Gallery.raised : (verdict == true ? Gallery.green : Gallery.red),
                             in: .rect(cornerRadius: 22))
+            }
 
             if verdict == false {
-                Text("התשובה: \(problem.answer)").font(.title3.bold())
+                Text("התשובה: \(problem.answer)".clear).font(.title3.bold())
             }
-            if verdict != nil, let hook = atom.hook {
-                Text(hook).font(.callout).foregroundStyle(Gallery.quiet)
-                    .environment(\.layoutDirection, .rightToLeft)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+            if verdict != nil {
+                // The way to the answer, for these very numbers.
+                VStack(spacing: 6) {
+                    if !problem.steps.isEmpty {
+                        Text("הדרך").font(.caption.weight(.heavy)).foregroundStyle(Gallery.quiet)
+                        ForEach(Array(problem.steps.enumerated()), id: \.offset) { _, step in
+                            Text(step.clear).font(.title3.weight(.semibold)).multilineTextAlignment(.center)
+                        }
+                    } else if let hook = atom.hook {
+                        Text(hook).font(.callout).foregroundStyle(Gallery.quiet).multilineTextAlignment(.center)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .padding(problem.steps.isEmpty ? 0 : 14)
+                .background(problem.steps.isEmpty ? Color.clear : Gallery.raised, in: .rect(cornerRadius: 22))
             }
 
-            if verdict == nil {
+            if verdict == nil, !problem.choices.isEmpty {
+                VStack(spacing: 10) {
+                    ForEach(problem.choices, id: \.self) { choice in
+                        Button { typed = choice; check() } label: {
+                            Text(choice.clear).font(.title2.bold()).frame(maxWidth: .infinity).padding(.vertical, 12)
+                        }
+                        .buttonStyle(.glass)
+                    }
+                }
+            } else if verdict == nil {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10), count: 3), spacing: 10) {
                     ForEach(keys, id: \.self) { key in
                         Button { press(key) } label: {

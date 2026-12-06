@@ -22,22 +22,16 @@ final class Sound {
 
     /// Quiet mode: the app makes no sound at all and never takes the phone's
     /// audio, so music from another app plays on undisturbed.
-    static var quiet: Bool {
-        get { UserDefaults.standard.bool(forKey: "quiet") }
-        set {
-            UserDefaults.standard.set(newValue, forKey: "quiet")
-            if newValue { shared.crier.stopSpeaking(at: .immediate) }
-        }
-    }
+    nonisolated static var quiet: Bool { UserDefaults.standard.bool(forKey: "quiet") }
 
     /// Called once at launch: until something has to be heard, the app only
     /// ever mixes with whatever is already playing.
-    static func settle() {
+    nonisolated static func settle() {
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
     }
 
     /// Hands the phone's audio back, so music that was lowered for a spoken line comes up again.
-    static func release() {
+    nonisolated static func release() {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 

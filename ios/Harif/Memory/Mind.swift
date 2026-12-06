@@ -260,6 +260,23 @@ final class Mind: ObservableObject {
         return recall
     }
 
+    /// Marks things as already known, after a placement test: they are not
+    /// taught, and come back for a check in a few weeks like any firm memory.
+    func skip(_ ids: [String], at now: Date = .now) {
+        for id in ids where state(id).mastery == .new {
+            var state = AtomState()
+            let days = Double.random(in: 14...35)
+            state.trace = Trace(stage: .review, step: nil, stability: days, difficulty: 4,
+                                due: now.addingTimeInterval(days * 86_400), lastReview: now)
+            state.mastery = .consolidating
+            state.successDays = [Self.dayKey(now)]
+            state.reviews = 1
+            state.bestProbe = .recall
+            states[id] = state
+        }
+        save()
+    }
+
     /// Weekly: refit the personal model if there is enough history.
     func maintain(now: Date = .now) {
         let week: TimeInterval = 7 * 86_400

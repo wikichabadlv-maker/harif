@@ -60,6 +60,7 @@ struct LessonCard: View {
             } else if atom.generator != nil {
                 Text(atom.title ?? atom.cue).font(Gallery.serif(32))
                 if let key = atom.generator, MathPicture.has(key) { MathPicture(key: key) }
+                if let key = atom.generator { Worked(key: key) }
             } else if atom.kind == .story {
                 // A story is simply told; what it is asked about comes later.
                 Text(atom.title ?? atom.cue).font(Gallery.serif(30)).fixedSize(horizontal: false, vertical: true)
@@ -108,6 +109,33 @@ struct LessonCard: View {
             Spacer()
             Button { voice.say(text) } label: { Image(systemName: "speaker.wave.2.fill").padding(6) }
                 .buttonStyle(.glass)
+        }
+    }
+}
+
+/// A solved example of a skill, with fresh numbers and every step shown,
+/// so the method is seen once before it is tried.
+struct Worked: View {
+    var key: String
+    @State private var problem = MathProblem(text: "", answer: "")
+
+    var body: some View {
+        VStack(spacing: 8) {
+            if !problem.steps.isEmpty {
+                Text("דוגמה פתורה").font(.caption.weight(.heavy)).foregroundStyle(Gallery.quiet)
+                Text(problem.text.clear).font(Gallery.serif(problem.text.count > 24 ? 20 : 30)).multilineTextAlignment(.center)
+                ForEach(Array(problem.steps.enumerated()), id: \.offset) { _, step in
+                    Text(step.clear).font(.title3.weight(.semibold)).multilineTextAlignment(.center)
+                }
+                Text("התשובה: \(problem.answer)".clear).font(.headline).foregroundStyle(Gallery.green)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(problem.steps.isEmpty ? 0 : 18)
+        .background(problem.steps.isEmpty ? Color.clear : Gallery.raised, in: .rect(cornerRadius: 24))
+        .onAppear {
+            var rng = SystemRandomNumberGenerator()
+            problem = MathDrill.problem(for: key, using: &rng)
         }
     }
 }

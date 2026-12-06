@@ -8,6 +8,7 @@ struct WorldView: View {
     @State private var studying: StudyPlan?
     @State private var talking: Talk?
     @State private var reading: Read?
+    @State private var placing = Stagehand.screen == "place"
 
     var body: some View {
         let units = mind.units.filter { $0.world == world || $0.atoms.contains { $0.world == world } }
@@ -45,6 +46,25 @@ struct WorldView: View {
                 .buttonStyle(.plain)
                 .disabled(known.isEmpty)
                 .padding(.horizontal, 16)
+
+                if world == .math, mind.atoms.contains(where: { $0.id.hasPrefix("m1-") && mind.state($0.id).mastery == .new }) {
+                    Button { placing = true } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("מבחן מיקום").font(Gallery.serif(21))
+                                Text("מדלגים על מה שכבר ידוע לך, ומגיעים מהר לחומר המעניין")
+                                    .font(.caption).foregroundStyle(Gallery.quiet)
+                            }
+                            Spacer()
+                            Image(systemName: "forward.fill").font(.title2)
+                        }
+                        .padding(16)
+                        .frame(maxWidth: .infinity)
+                        .background(Gallery.raised, in: .rect(cornerRadius: 24))
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.horizontal, 16)
+                }
 
                 let reads = Read.all.filter { $0.world == world }
                 if !reads.isEmpty {
@@ -122,6 +142,7 @@ struct WorldView: View {
         .fullScreenCover(item: $studying) { StudyView(plan: $0) }
         .fullScreenCover(item: $talking) { TalkView(talk: $0) }
         .fullScreenCover(item: $reading) { ReadView(read: $0) }
+        .fullScreenCover(isPresented: $placing) { PlacementView() }
     }
 }
 
