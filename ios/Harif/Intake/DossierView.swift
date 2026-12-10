@@ -50,6 +50,7 @@ struct DossierView: View {
         case 2: quiz = DossierQuiz.Plan(title: "תרגול", cards: cards)
         case 3: quiz = DossierQuiz.Plan(title: "מבחן דמה", cards: cards, exam: true)
         case 4: quiz = DossierQuiz.Plan(title: "תרגול", cards: cards.filter { $0.order != nil })
+        case 5, 6, 7: path = [dossier.chapters[Stagehand.stage - 4].id]
         default: break
         }
     }
@@ -313,7 +314,19 @@ struct DossierBlock: View {
         case "pairs":
             pairs
         case "tree":
-            tree
+            if (block.nodes ?? []).contains(where: { $0.level == 0 }) {
+                OrgChart(nodes: block.nodes ?? [])
+            } else {
+                tree
+            }
+        case "ranks":
+            RankLadder(rows: block.rows ?? [])
+        case "strip":
+            StripMap(rows: block.rows ?? [])
+        case "steps":
+            RisingSteps(rows: block.rows ?? [])
+        case "map":
+            PlacesMap(rows: block.rows ?? [])
         case "quote":
             quote
         case "tip":
