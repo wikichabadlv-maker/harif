@@ -6,6 +6,9 @@ struct SettingsView: View {
     @State private var refused = false
     @AppStorage("quiet") private var quiet = false
     @AppStorage("sound.off") private var effectsOff = false
+    @AppStorage("textSize") private var textSize = 0
+    @EnvironmentObject private var mind: Mind
+    @State private var exported: URL?
 
     private var time: Binding<Date> {
         Binding {
@@ -41,6 +44,30 @@ struct SettingsView: View {
                     Text(quiet
                          ? "האפליקציה לא משמיעה דבר ולא נוגעת במוזיקה שמתנגנת ברקע. תרגילי ההאזנה מחכים, סרטים רצים עם כתוביות בלבד, ואפשר עדיין לדבר למיקרופון."
                          : "כשהאפליקציה מקריאה משפט, מוזיקה מהרקע מונמכת לרגע וחוזרת. במצב שקט היא לא משמיעה דבר.")
+                }
+
+                Section {
+                    Picker("גודל הטקסט בלימוד", selection: $textSize) {
+                        Text("רגיל").tag(0)
+                        Text("גדול").tag(1)
+                        Text("גדול מאוד").tag(2)
+                    }
+                } header: {
+                    Text("קריאה")
+                } footer: {
+                    Text("חל על מסך היום, הספרייה, כרטיסי הלימוד, ההסברים והקריאות.")
+                }
+
+                Section {
+                    if let url = exported {
+                        ShareLink(item: url) { Label("לשתף את הקובץ", systemImage: "square.and.arrow.up") }
+                    } else {
+                        Button { exported = mind.export() } label: { Label("להכין קובץ של נתוני השימוש שלי", systemImage: "doc.badge.gearshape") }
+                    }
+                } header: {
+                    Text("הנתונים שלי")
+                } footer: {
+                    Text("האפליקציה רושמת כל תשובה, כמה זמן לקח לך, מה פתחת, מה סיימת ומה נטשת, ומתאימה את עצמה לפי זה (ראה ״מה למדתי עליך״ בלשונית המוח שלי). הכול נשמר רק על האייפון. הקובץ הזה מיועד לשליחה ל-Claude לניתוח מעמיק; אין בו דבר מלבד נתוני הלימוד.")
                 }
 
                 Section("בדיקות") {

@@ -140,9 +140,9 @@ struct WorldView: View {
         .background(Gallery.paper)
         .foregroundStyle(Gallery.ink)
         .fullScreenCover(item: $studying) { StudyView(plan: $0) }
-        .fullScreenCover(item: $talking) { TalkView(talk: $0) }
-        .fullScreenCover(item: $reading) { ReadView(read: $0) }
-        .fullScreenCover(isPresented: $placing) { PlacementView() }
+        .fullScreenCover(item: $talking) { talk in TalkView(talk: talk).tracked("talk", talk.id) { Talk.done.contains(talk.id) } }
+        .fullScreenCover(item: $reading) { read in ReadView(read: read).tracked("read", read.id, world: read.world) { Read.done.contains(read.id) } }
+        .fullScreenCover(isPresented: $placing) { PlacementView().tracked("place", "math") }
     }
 }
 

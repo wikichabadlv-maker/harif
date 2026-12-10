@@ -53,6 +53,29 @@ final class Partner: ObservableObject {
         """)
     }
 
+    /// Only the teacher, with no character: for talks where nobody answers.
+    func openTeacher() {
+        if case .available = SystemLanguageModel.default.availability { ready = true }
+    }
+
+    /// Up to three expressions a fluent speaker would have used in this talk,
+    /// each as "English | Hebrew meaning".
+    func upgrades(for talk: String, topic: String) async -> [(en: String, he: String)] {
+        guard ready else { return [] }
+        let teacher = LanguageModelSession(instructions: """
+        An adult Hebrew speaker at intermediate level spoke for a minute in English about: \(topic). \
+        Suggest exactly three natural expressions or collocations, a little above his level, that would have \
+        made this talk sound more fluent and precise. Use only expressions that fit what he actually said. \
+        Answer in exactly three lines, each: expression | short Hebrew translation
+        """)
+        guard let answer = try? await teacher.respond(to: talk) else { return [] }
+        return answer.content.split(separator: "\n").compactMap { line in
+            let parts = line.split(separator: "|").map { $0.trimmingCharacters(in: .whitespaces.union(CharacterSet(charactersIn: "-•*0123456789."))) }
+            guard parts.count == 2, !parts[0].isEmpty else { return nil }
+            return (parts[0], parts[1])
+        }.prefix(3).map { $0 }
+    }
+
     func reply(to said: String) async -> String? {
         guard let session else { return nil }
         let answer = try? await session.respond(to: said)

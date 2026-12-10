@@ -18,6 +18,8 @@ struct BrainView: View {
                     figure(studied == 0 ? "–" : "\(Int((mind.forecast() * 100).rounded()))%", "זכירה עכשיו")
                 }
 
+                InsightsCard()
+
                 card("מה מחכה") {
                     row("עכשיו", "\(mind.due().count)")
                     row("עד מחר", "\(mind.dueWithin(days: 1))")

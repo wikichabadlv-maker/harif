@@ -1,0 +1,556 @@
+[
+ {
+  "id": "printing",
+  "world": "history",
+  "title": "הדפוס ששינה את העולם",
+  "prompt": "How did the printing press change the world?",
+  "plan": [
+   "מה היה לפני גוטנברג: ספרים מועתקים ביד, יקרים ונדירים",
+   "מה השתנה: ספרים זולים, רעיונות שמתפשטים מהר",
+   "דוגמה אחת: לותר והרפורמה",
+   "ומה דומה לזה היום: האינטרנט"
+  ],
+  "phrases": [
+   {
+    "en": "Before that, ...",
+    "he": "לפני כן..."
+   },
+   {
+    "en": "As a result, ...",
+    "he": "כתוצאה מכך..."
+   },
+   {
+    "en": "spread like wildfire",
+    "he": "התפשט כמו אש בשדה קוצים"
+   },
+   {
+    "en": "for the first time in history",
+    "he": "לראשונה בהיסטוריה"
+   },
+   {
+    "en": "It's not an exaggeration to say that ...",
+    "he": "לא מוגזם לומר ש..."
+   }
+  ],
+  "image": "art-h2-gutenberg"
+ },
+ {
+  "id": "ai",
+  "world": "english",
+  "title": "בינה מלאכותית: ברכה או סכנה",
+  "prompt": "Will artificial intelligence make our lives better or worse?",
+  "plan": [
+   "עמדה ברורה במשפט הראשון",
+   "שתי סיבות, עם דוגמה לכל אחת",
+   "הצד השני: מה הכי מפחיד אנשים",
+   "סיכום: מה צריך לעשות"
+  ],
+  "phrases": [
+   {
+    "en": "On the one hand, ... on the other hand, ...",
+    "he": "מצד אחד... מצד שני..."
+   },
+   {
+    "en": "I'd argue that ...",
+    "he": "הייתי טוען ש..."
+   },
+   {
+    "en": "The real danger is ...",
+    "he": "הסכנה האמיתית היא..."
+   },
+   {
+    "en": "That said, ...",
+    "he": "עם זאת..."
+   },
+   {
+    "en": "In the long run, ...",
+    "he": "בטווח הארוך..."
+   }
+  ]
+ },
+ {
+  "id": "rebbe-leader",
+  "world": "chabad",
+  "title": "מה הופך מנהיג לגדול",
+  "prompt": "What makes someone a great leader? Give an example from history.",
+  "plan": [
+   "הגדרה שלך במשפט אחד",
+   "דוגמה: מנהיג שאתה מכיר היטב, מחב״ד או מההיסטוריה",
+   "מה הוא עשה שאחרים לא עשו",
+   "מה אפשר ללמוד מזה היום"
+  ],
+  "phrases": [
+   {
+    "en": "He had a clear vision",
+    "he": "הייתה לו חזון ברור"
+   },
+   {
+    "en": "He took responsibility for ...",
+    "he": "הוא לקח אחריות על..."
+   },
+   {
+    "en": "He inspired people to ...",
+    "he": "הוא נתן השראה לאנשים ל..."
+   },
+   {
+    "en": "What set him apart was ...",
+    "he": "מה שייחד אותו היה..."
+   },
+   {
+    "en": "He led by example",
+    "he": "הוא הוביל בדוגמה אישית"
+   }
+  ],
+  "image": "art-world-chabad"
+ },
+ {
+  "id": "napoleon",
+  "world": "history",
+  "title": "הטעות הגדולה של נפוליאון",
+  "prompt": "Why did Napoleon's invasion of Russia fail?",
+  "plan": [
+   "מה הוא רצה להשיג",
+   "מה הרוסים עשו: נסיגה ואדמה חרוכה",
+   "החורף, הרעב והנסיגה",
+   "מה הלקח"
+  ],
+  "phrases": [
+   {
+    "en": "He underestimated ...",
+    "he": "הוא הקל ראש ב..."
+   },
+   {
+    "en": "They kept retreating",
+    "he": "הם המשיכו לסגת"
+   },
+   {
+    "en": "By the time he reached Moscow, ...",
+    "he": "עד שהגיע למוסקבה..."
+   },
+   {
+    "en": "It turned into a disaster",
+    "he": "זה הפך לאסון"
+   },
+   {
+    "en": "The lesson is that ...",
+    "he": "הלקח הוא ש..."
+   }
+  ],
+  "image": "art-h4-retreat"
+ },
+ {
+  "id": "childhood-place",
+  "world": "english",
+  "title": "המקום שגדלת בו",
+  "prompt": "Describe the place where you grew up and how it has changed.",
+  "plan": [
+   "איפה ומתי",
+   "תמונה אחת: רחוב, בית, ריח",
+   "מה השתנה מאז",
+   "איך אתה מרגיש כשאתה חוזר לשם"
+  ],
+  "phrases": [
+   {
+    "en": "I grew up in ...",
+    "he": "גדלתי ב..."
+   },
+   {
+    "en": "There used to be ...",
+    "he": "פעם היה שם..."
+   },
+   {
+    "en": "It has changed a lot since then",
+    "he": "זה השתנה הרבה מאז"
+   },
+   {
+    "en": "What I remember most is ...",
+    "he": "מה שאני זוכר יותר מכול הוא..."
+   },
+   {
+    "en": "These days, ...",
+    "he": "בימינו..."
+   }
+  ]
+ },
+ {
+  "id": "phones",
+  "world": "english",
+  "title": "הטלפון: כלי או התמכרות",
+  "prompt": "Do smartphones make us smarter or more distracted?",
+  "plan": [
+   "עמדה",
+   "דוגמה מהחיים שלך",
+   "מה אומרים המחקרים (בערך, במילים שלך)",
+   "מה אתה עושה כדי לשלוט בזה"
+  ],
+  "phrases": [
+   {
+    "en": "I have to admit that ...",
+    "he": "אני חייב להודות ש..."
+   },
+   {
+    "en": "It's easy to get distracted",
+    "he": "קל להתפזר"
+   },
+   {
+    "en": "Studies suggest that ...",
+    "he": "מחקרים מראים ש..."
+   },
+   {
+    "en": "I try to limit ...",
+    "he": "אני מנסה להגביל..."
+   },
+   {
+    "en": "It depends on how you use it",
+    "he": "זה תלוי איך משתמשים בזה"
+   }
+  ]
+ },
+ {
+  "id": "book",
+  "world": "english",
+  "title": "ספר שהשפיע עליך",
+  "prompt": "Tell me about a book that changed the way you think.",
+  "plan": [
+   "שם הספר ובמה הוא עוסק, בשני משפטים",
+   "רעיון אחד שנשאר איתך",
+   "איך זה שינה משהו אצלך",
+   "למי היית ממליץ עליו ולמה"
+  ],
+  "phrases": [
+   {
+    "en": "It's about ...",
+    "he": "הוא עוסק ב..."
+   },
+   {
+    "en": "What struck me was ...",
+    "he": "מה שהדהים אותי היה..."
+   },
+   {
+    "en": "It made me realize that ...",
+    "he": "זה גרם לי להבין ש..."
+   },
+   {
+    "en": "I'd recommend it to anyone who ...",
+    "he": "הייתי ממליץ עליו לכל מי ש..."
+   },
+   {
+    "en": "It stayed with me",
+    "he": "זה נשאר איתי"
+   }
+  ],
+  "image": "pic-library"
+ },
+ {
+  "id": "1948",
+  "world": "history",
+  "title": "הקמת המדינה: הרגע המכריע",
+  "prompt": "What was the most important moment in the founding of Israel, in your opinion?",
+  "plan": [
+   "בחר רגע אחד: כ״ט בנובמבר, ההכרזה, או מלחמת העצמאות",
+   "מה קרה בדיוק",
+   "למה דווקא הוא",
+   "מה היה קורה בלעדיו"
+  ],
+  "phrases": [
+   {
+    "en": "In my view, the turning point was ...",
+    "he": "לדעתי נקודת המפנה הייתה..."
+   },
+   {
+    "en": "Against all odds, ...",
+    "he": "נגד כל הסיכויים..."
+   },
+   {
+    "en": "If it hadn't been for ..., ...",
+    "he": "אלמלא..."
+   },
+   {
+    "en": "It was a matter of survival",
+    "he": "זה היה עניין של הישרדות"
+   },
+   {
+    "en": "declared independence",
+    "he": "הכריזו על עצמאות"
+   }
+  ],
+  "image": "film-1948-0"
+ },
+ {
+  "id": "advice",
+  "world": "english",
+  "title": "עצה לעצמך הצעיר",
+  "prompt": "What advice would you give to your younger self?",
+  "plan": [
+   "העצה עצמה במשפט אחד",
+   "מה קרה שלימד אותך אותה",
+   "מה היה משתנה אילו ידעת קודם",
+   "משפט סיום"
+  ],
+  "phrases": [
+   {
+    "en": "If I could go back, I would ...",
+    "he": "אילו יכולתי לחזור, הייתי..."
+   },
+   {
+    "en": "I wish I had known that ...",
+    "he": "הלוואי שהייתי יודע ש..."
+   },
+   {
+    "en": "Looking back, ...",
+    "he": "במבט לאחור..."
+   },
+   {
+    "en": "I learned the hard way that ...",
+    "he": "למדתי בדרך הקשה ש..."
+   },
+   {
+    "en": "Don't take it for granted",
+    "he": "אל תיקח את זה כמובן מאליו"
+   }
+  ]
+ },
+ {
+  "id": "story-chassid",
+  "world": "chabad",
+  "title": "סיפור חסידי שאתה אוהב",
+  "prompt": "Tell a Hasidic story you love, and explain what it teaches.",
+  "plan": [
+   "מי ואיפה",
+   "מה קרה, בקצרה ובסדר",
+   "הרגע המפתיע",
+   "המסר ולמה הוא חשוב לך"
+  ],
+  "phrases": [
+   {
+    "en": "The story goes that ...",
+    "he": "הסיפור מספר ש..."
+   },
+   {
+    "en": "At that moment, ...",
+    "he": "באותו רגע..."
+   },
+   {
+    "en": "To everyone's surprise, ...",
+    "he": "להפתעת כולם..."
+   },
+   {
+    "en": "The point of the story is ...",
+    "he": "הנקודה של הסיפור היא..."
+   },
+   {
+    "en": "It teaches us that ...",
+    "he": "זה מלמד אותנו ש..."
+   }
+  ],
+  "image": "art-c5-lubavitch"
+ },
+ {
+  "id": "war1914",
+  "world": "history",
+  "title": "איך פרצה מלחמת העולם הראשונה",
+  "prompt": "How did one assassination lead to a world war?",
+  "plan": [
+   "סרייבו, יוני 1914",
+   "הבריתות: מי היה קשור למי",
+   "שרשרת ההחלטות של יולי",
+   "למה אף אחד לא עצר"
+  ],
+  "phrases": [
+   {
+    "en": "It triggered a chain reaction",
+    "he": "זה הצית תגובת שרשרת"
+   },
+   {
+    "en": "Each side was bound by ...",
+    "he": "כל צד היה מחויב ל..."
+   },
+   {
+    "en": "Nobody expected that ...",
+    "he": "אף אחד לא ציפה ש..."
+   },
+   {
+    "en": "Within weeks, ...",
+    "he": "בתוך שבועות..."
+   },
+   {
+    "en": "It got out of control",
+    "he": "זה יצא משליטה"
+   }
+  ],
+  "image": "art-h6-trench"
+ },
+ {
+  "id": "work",
+  "world": "english",
+  "title": "העבודה שלך במילים פשוטות",
+  "prompt": "Explain what you do for work to someone who knows nothing about it.",
+  "plan": [
+   "מה אתה עושה, במשפט אחד בלי מונחים מקצועיים",
+   "יום טיפוסי",
+   "מה החלק הכי קשה ומה הכי מספק",
+   "דבר שאנשים לא יודעים על התחום"
+  ],
+  "phrases": [
+   {
+    "en": "Basically, I ...",
+    "he": "בעיקרון, אני..."
+   },
+   {
+    "en": "A typical day looks like ...",
+    "he": "יום טיפוסי נראה כך..."
+   },
+   {
+    "en": "The hardest part is ...",
+    "he": "החלק הקשה ביותר הוא..."
+   },
+   {
+    "en": "What I enjoy most is ...",
+    "he": "מה שאני הכי נהנה ממנו הוא..."
+   },
+   {
+    "en": "Most people don't realize that ...",
+    "he": "רוב האנשים לא יודעים ש..."
+   }
+  ],
+  "image": "pic-meeting"
+ },
+ {
+  "id": "city",
+  "world": "english",
+  "title": "העיר שהיית רוצה לגור בה",
+  "prompt": "If you could live in any city in the world, which would it be and why?",
+  "plan": [
+   "שם העיר",
+   "שלוש סיבות",
+   "החיסרון",
+   "האם באמת היית עובר"
+  ],
+  "phrases": [
+   {
+    "en": "I've always been drawn to ...",
+    "he": "תמיד נמשכתי ל..."
+   },
+   {
+    "en": "The main reason is ...",
+    "he": "הסיבה העיקרית היא..."
+   },
+   {
+    "en": "The downside is that ...",
+    "he": "החיסרון הוא ש..."
+   },
+   {
+    "en": "It would be worth it",
+    "he": "זה היה שווה את זה"
+   },
+   {
+    "en": "I'm not sure I could actually ...",
+    "he": "אני לא בטוח שבאמת הייתי יכול..."
+   }
+  ],
+  "image": "pic-station"
+ },
+ {
+  "id": "memory",
+  "world": "english",
+  "title": "איך זוכרים דברים",
+  "prompt": "What is the best way to remember what you learn?",
+  "plan": [
+   "מה לא עובד: קריאה חוזרת",
+   "מה עובד: לשלוף מהזיכרון, במרווחים",
+   "דוגמה ממה שאתה עושה באפליקציה",
+   "טיפ אחד לאחרים"
+  ],
+  "phrases": [
+   {
+    "en": "It turns out that ...",
+    "he": "מתברר ש..."
+   },
+   {
+    "en": "The trick is to ...",
+    "he": "הטריק הוא ל..."
+   },
+   {
+    "en": "over and over again",
+    "he": "שוב ושוב"
+   },
+   {
+    "en": "It feels harder, but ...",
+    "he": "זה מרגיש קשה יותר, אבל..."
+   },
+   {
+    "en": "spaced repetition",
+    "he": "חזרה מרווחת"
+   }
+  ]
+ },
+ {
+  "id": "columbus",
+  "world": "history",
+  "title": "קולומבוס: גיבור או נבל",
+  "prompt": "Was Columbus a hero or a villain?",
+  "plan": [
+   "מה הוא עשה ב־1492",
+   "למה מעריצים אותו",
+   "למה מבקרים אותו",
+   "העמדה שלך, עם הסתייגות"
+  ],
+  "phrases": [
+   {
+    "en": "He is remembered as ...",
+    "he": "זוכרים אותו כ..."
+   },
+   {
+    "en": "By today's standards, ...",
+    "he": "לפי אמות המידה של היום..."
+   },
+   {
+    "en": "It's more complicated than that",
+    "he": "זה מסובך יותר"
+   },
+   {
+    "en": "Both things can be true",
+    "he": "שני הדברים יכולים להיות נכונים"
+   },
+   {
+    "en": "He paved the way for ...",
+    "he": "הוא סלל את הדרך ל..."
+   }
+  ],
+  "image": "art-h3-columbus"
+ },
+ {
+  "id": "decision",
+  "world": "english",
+  "title": "החלטה קשה שקיבלת",
+  "prompt": "Talk about a difficult decision you had to make.",
+  "plan": [
+   "מה הייתה הדילמה",
+   "מה שקלת: בעד ונגד",
+   "מה החלטת ואיך",
+   "האם היית מחליט שוב אותו דבר"
+  ],
+  "phrases": [
+   {
+    "en": "I was torn between ...",
+    "he": "הייתי קרוע בין..."
+   },
+   {
+    "en": "I weighed the pros and cons",
+    "he": "שקלתי בעד ונגד"
+   },
+   {
+    "en": "In the end, I decided to ...",
+    "he": "בסוף החלטתי..."
+   },
+   {
+    "en": "It turned out to be ...",
+    "he": "זה התברר כ..."
+   },
+   {
+    "en": "I'd do the same thing again",
+    "he": "הייתי עושה את אותו דבר שוב"
+   }
+  ]
+ }
+]
