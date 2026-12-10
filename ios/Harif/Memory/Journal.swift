@@ -142,10 +142,16 @@ extension Mind {
         var hours = Array(repeating: 0, count: 24)
         for event in recent { hours[Calendar.current.component(.hour, from: event.at)] += 1 }
         // The best window of three hours in a row.
-        let best = (0..<24).max { a, b in
-            (0..<3).reduce(0) { $0 + hours[(a + $1) % 24] } < (0..<3).reduce(0) { $0 + hours[(b + $1) % 24] }
-        } ?? 20
-        let share = Double((0..<3).reduce(0) { $0 + hours[(best + $1) % 24] }) / Double(recent.count)
+        var best = 20
+        var most = -1
+        for start in 0..<24 {
+            let sum: Int = hours[start] + hours[(start + 1) % 24] + hours[(start + 2) % 24]
+            if sum > most {
+                most = sum
+                best = start
+            }
+        }
+        let share: Double = Double(most) / Double(recent.count)
         return String(format: "%02d:00 עד %02d:00 (%d%% מהתשובות)", best, (best + 3) % 24, Int(share * 100))
     }
 
