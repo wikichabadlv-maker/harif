@@ -153,7 +153,7 @@ struct RankLadder: View {
                 HStack(spacing: 12) {
                     Text("\(index + 1)").font(.caption.weight(.heavy).monospacedDigit())
                         .foregroundStyle(Gallery.quiet).frame(width: 18)
-                    Insignia(spec: row.first ?? "", size: 40)
+                    Insignia(spec: row.first ?? "", size: 54)
                     VStack(alignment: .leading, spacing: 2) {
                         Text((row.count > 1 ? row[1] : "").clear).font(.subheadline.weight(.heavy))
                         Text((row.count > 2 ? row[2] : "").clear).font(.footnote).foregroundStyle(Gallery.quiet)
