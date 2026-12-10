@@ -7,6 +7,7 @@ struct DossierView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage("dossier.extras") private var extras = true
     @State private var quiz: DossierQuiz.Plan?
+    @State private var drill: Drill?
     @State private var path: [String] = []
     @State private var staged = false
 
@@ -37,6 +38,7 @@ struct DossierView: View {
         }
         .tint(Gallery.accent)
         .fullScreenCover(item: $quiz) { DossierQuiz(plan: $0) }
+        .fullScreenCover(item: $drill) { DrillView(drill: $0, extras: extras) }
         .onAppear(perform: stage)
     }
 
@@ -51,6 +53,10 @@ struct DossierView: View {
         case 3: quiz = DossierQuiz.Plan(title: "מבחן דמה", cards: cards, exam: true)
         case 4: quiz = DossierQuiz.Plan(title: "תרגול", cards: cards.filter { $0.order != nil })
         case 5, 6, 7: path = [dossier.chapters[Stagehand.stage - 4].id]
+        case 8: drill = .senior
+        case 9: drill = .match
+        case 10: drill = .chart
+        case 11: drill = .sprint
         default: break
         }
     }
@@ -73,6 +79,9 @@ struct DossierView: View {
 
                 progress(held: held, total: all.count)
                 actions(dossier)
+
+                Text("לתרגל אחרת").font(Gallery.serif(24)).padding(.horizontal, 6).padding(.top, 6)
+                DrillShelf(material: DrillMaterial(dossier, extras: extras)) { drill = $0 }
 
                 Text("הפרקים").font(Gallery.serif(24)).padding(.horizontal, 6).padding(.top, 6)
                 ForEach(Array(dossier.chapters.enumerated()), id: \.element.id) { index, chapter in
@@ -263,6 +272,7 @@ struct ChapterPage: View {
     var chapter: Dossier.Chapter
     var number: Int
     var practise: () -> Void
+    @StateObject private var reader = ChapterReader()
 
     var body: some View {
         ScrollView {
@@ -287,6 +297,16 @@ struct ChapterPage: View {
         .background(Gallery.paper)
         .foregroundStyle(Gallery.ink)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            if ChapterReader.available {
+                ToolbarItem(placement: .primaryAction) {
+                    Button { reader.toggle(chapter) } label: {
+                        Label(reader.speaking ? "לעצור" : "להאזין", systemImage: reader.speaking ? "stop.fill" : "headphones")
+                    }
+                }
+            }
+        }
+        .onDisappear { reader.stop() }
     }
 }
 
