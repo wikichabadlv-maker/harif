@@ -270,7 +270,7 @@ struct SeniorDrill: View {
                 Text(shown ? name(index).clear : " ").font(.headline)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 22)
+            .frame(height: 210)
             .background(Gallery.raised, in: .rect(cornerRadius: 28))
             .overlay {
                 RoundedRectangle(cornerRadius: 28)
