@@ -31,6 +31,12 @@ struct StudyView: View {
     /// Counts right answers; each one sets off a burst.
     @State private var cheers = 0
     @State private var answered = 0
+    /// New atoms in a row he said he already knows; at three the rest of the unit is offered.
+    @State private var easyRun: [String] = []
+    @State private var offerUnit = false
+    /// Worlds whose easy first rung is skipped for him; worked out once a sitting.
+    @State private var easyWorlds: Set<Atom.World> = []
+    @State private var opened = Date.now
 
     /// One thing on the screen: a new atom being told, an atom being asked,
     /// or a small game with a few atoms met earlier in the sitting.
@@ -123,7 +129,8 @@ struct StudyView: View {
                 ScrollView {
                     switch step.kind {
                     case .teach:
-                        LessonCard(atom: atom, voice: voice) { advance() }
+                        LessonCard(atom: atom, voice: voice, next: { easyRun = []; advance() },
+                                   known: plan.endless ? nil : { knew(atom) })
                     case .match:
                         MatchProbe(atoms: step.atoms) { advance() }
                     case .order:
@@ -191,9 +198,30 @@ struct StudyView: View {
         .foregroundStyle(Gallery.ink)
         .background(Gallery.paper)
         .overlay { Burst(trigger: cheers).allowsHitTesting(false) }
+        .confirmationDialog("נראה שהיחידה הזאת קלה לך", isPresented: $offerUnit, titleVisibility: .visible) {
+            Button("לדלג על כל היחידה") {
+                guard let last = easyRun.last else { return }
+                let rest = mind.unitRest(of: last).map(\.id)
+                mind.skip(rest)
+                Journal.shared.note("skipUnit", last, counts: ["atoms": rest.count])
+                withAnimation(Gallery.land) { drop(Set(rest), from: index) }
+                easyRun = []
+            }
+            Button("להמשיך כרגיל", role: .cancel) { easyRun = [] }
+        } message: {
+            Text("מה שתדלג עליו לא יילמד עכשיו, ויחזור כבדיקה קצרה בעוד כמה שבועות. אם תטעה בו, הוא ייכנס ללימוד רגיל.")
+        }
         .sensoryFeedback(.success, trigger: cheers)
+        .onDisappear {
+            let kind = plan.endless ? "drill" : (plan.practice ? "practice" : "plan")
+            Journal.shared.note("sitting", kind, seconds: Date.now.timeIntervalSince(opened),
+                                done: plan.endless || index >= steps.count,
+                                counts: ["answered": answered, "right": cheers, "steps": steps.count, "reached": index])
+        }
         .onAppear {
             guard steps.isEmpty else { return }
+            opened = .now
+            easyWorlds = Set(Atom.World.allCases.filter { mind.skipsEasyRung($0) })
             reading = plan.read
             switch plan.opening {
             case .match?: steps = [Step(kind: .match, atoms: Array(plan.atoms.filter(MatchProbe.fits).prefix(4)))]
@@ -208,6 +236,28 @@ struct StudyView: View {
                 }
             }
         }
+    }
+
+    /// He already knows this atom: it is not asked later in the sitting, and
+    /// after three in a row the rest of its unit can go the same way.
+    private func knew(_ atom: Atom) {
+        mind.known(atom.id)
+        Journal.shared.note("known", atom.id, world: atom.world)
+        drop([atom.id])
+        easyRun.append(atom.id)
+        if easyRun.count >= 3, mind.unitRest(of: atom.id).count > 2 { offerUnit = true }
+        advance()
+    }
+
+    /// Takes the given atoms out of what is still ahead in the sitting.
+    private func drop(_ ids: Set<String>, from start: Int? = nil) {
+        let first = start ?? index + 1
+        let ahead = steps.indices.filter { $0 >= first }
+        let keep = ahead.filter { i in
+            guard steps[i].kind == .ask || steps[i].kind == .teach, let id = steps[i].atoms.first?.id else { return true }
+            return !ids.contains(id)
+        }
+        steps = Array(steps.prefix(first)) + keep.map { steps[$0] }
     }
 
     /// Moves on from a lesson or a game; nothing is recorded for those.
@@ -438,7 +488,8 @@ struct StudyView: View {
     private func available(for atom: Atom) -> Set<Probe> {
         var probes: Set<Probe> = [.recall]
         if atom.generator != nil { return probes }
-        if atom.lures.count >= 2 { probes.insert(.recognize) }
+        // Where he almost never misses the pick-one question, it is skipped.
+        if atom.lures.count >= 2, !easyWorlds.contains(atom.world) { probes.insert(.recognize) }
         if atom.why != nil, atom.title != nil, atom.world == .history || atom.world == .chabad, atom.kind != .story {
             probes.insert(.explain)
         }

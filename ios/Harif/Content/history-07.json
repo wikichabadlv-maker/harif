@@ -21,7 +21,8 @@
     "1926",
     "1939"
    ],
-   "source": "https://en.wikipedia.org/wiki/Treaty_of_Versailles"
+   "source": "https://en.wikipedia.org/wiki/Treaty_of_Versailles",
+   "hook": "נחתם באולם המראות, בדיוק חמש שנים אחרי הרצח בסרייבו. המצביא הצרפתי פוש אמר: זה לא שלום, זו שביתת נשק לעשרים שנה. הוא טעה בחודשיים."
   },
   {
    "id": "c7-rashab",
@@ -62,7 +63,8 @@
     "1929",
     "1905"
    ],
-   "source": "https://en.wikipedia.org/wiki/San_Remo_conference"
+   "source": "https://en.wikipedia.org/wiki/San_Remo_conference",
+   "hook": "ועידת סן רמו, אפריל 1920. הנציב העליון הראשון, הרברט סמואל, היה יהודי, ועלה לתורה בבית הכנסת 'החורבה' בשבת נחמו."
   },
   {
    "id": "h7-ussr",
@@ -81,7 +83,8 @@
     "1931",
     "1907"
    ],
-   "source": "https://en.wikipedia.org/wiki/Soviet_Union"
+   "source": "https://en.wikipedia.org/wiki/Soviet_Union",
+   "hook": "דצמבר 1922. המדינה הגדולה בעולם, שישית מהיבשה. החזיקה מעמד 69 שנים, כמעט בדיוק אורך חיי אדם."
   },
   {
    "id": "h7-mussolini",
@@ -100,7 +103,8 @@
     "1931",
     "1907"
    ],
-   "source": "https://en.wikipedia.org/wiki/March_on_Rome"
+   "source": "https://en.wikipedia.org/wiki/March_on_Rome",
+   "hook": "כ־30 אלף 'חולצות שחורות' צעדו לרומא, ומוסוליני עצמו הגיע ברכבת לילה. המלך פשוט מינה אותו לראש ממשלה."
   },
   {
    "id": "h7-lenin",
@@ -119,7 +123,8 @@
     "1933",
     "1909"
    ],
-   "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin"
+   "source": "https://en.wikipedia.org/wiki/Vladimir_Lenin",
+   "hook": "במכתב שכתב לפני מותו הזהיר לנין שסטלין גס מדי ויש לסלקו מתפקידו. המכתב הוסתר. גופתו החנוטה מוצגת בכיכר האדומה עד היום."
   },
   {
    "id": "c7-rayatz",
@@ -179,7 +184,8 @@
     "1936",
     "1949"
    ],
-   "source": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929"
+   "source": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929",
+   "hook": "'יום חמישי השחור' ו'יום שלישי השחור', סוף אוקטובר. בשיא השפל היה כל אמריקני רביעי מובטל."
   },
   {
    "id": "h7-hebron",
@@ -199,7 +205,8 @@
     "1936",
     "1949"
    ],
-   "source": "https://en.wikipedia.org/wiki/1929_Hebron_massacre"
+   "source": "https://en.wikipedia.org/wiki/1929_Hebron_massacre",
+   "hook": "שבת, י״ח באב. משפחות ערביות הסתירו בבתיהן מאות יהודים והצילו אותם. הבריטים פינו את הניצולים, ויישוב של מאות שנים נקטע."
   },
   {
    "id": "h7-hitler",
@@ -220,7 +227,8 @@
     "9 בנובמבר 1938",
     "1 בספטמבר 1933"
    ],
-   "source": "https://en.wikipedia.org/wiki/Adolf_Hitler's_rise_to_power"
+   "source": "https://en.wikipedia.org/wiki/Adolf_Hitler's_rise_to_power",
+   "hook": "הוא לא תפס את השלטון בכוח: הנשיא הזקן הינדנבורג מינה אותו לקנצלר, והשמרנים היו בטוחים שישלטו בו."
   },
   {
    "id": "h7-nuremberg",
@@ -241,7 +249,8 @@
     "1942",
     "1955"
    ],
-   "source": "https://en.wikipedia.org/wiki/Nuremberg_Laws"
+   "source": "https://en.wikipedia.org/wiki/Nuremberg_Laws",
+   "hook": "הוכרזו בכינוס המפלגה השנתי. הגדירו מיהו יהודי לפי הסבים והסבתות, ואסרו נישואין בין יהודים לגרמנים."
   },
   {
    "id": "h7-spain",
@@ -260,7 +269,8 @@
     "1945",
     "1921"
    ],
-   "source": "https://en.wikipedia.org/wiki/Spanish_Civil_War"
+   "source": "https://en.wikipedia.org/wiki/Spanish_Civil_War",
+   "hook": "חזרה גנרלית למלחמת העולם: מטוסים גרמניים הפציצו את העיירה גרניקה, ופיקאסו צייר את הציור המפורסם."
   },
   {
    "id": "h7-purge",
@@ -279,7 +289,8 @@
     "1944",
     "1957"
    ],
-   "source": "https://en.wikipedia.org/wiki/Great_Purge"
+   "source": "https://en.wikipedia.org/wiki/Great_Purge",
+   "hook": "1937 עד 1938. לפי רישומי המשטר עצמו כ־680 אלף הוצאו להורג בשנתיים, כאלף ביום. לכל מחוז נקבעה מכסה."
   },
   {
    "id": "h7-kristallnacht",
@@ -300,7 +311,8 @@
     "1 בספטמבר 1939",
     "30 בינואר 1938"
    ],
-   "source": "https://en.wikipedia.org/wiki/Kristallnacht"
+   "source": "https://en.wikipedia.org/wiki/Kristallnacht",
+   "hook": "כ־30 אלף גברים יהודים נשלחו למחנות ריכוז, והקהילה היהודית חויבה לשלם קנס של מיליארד מרק על הנזק שנגרם לה."
   },
   {
    "id": "h7-ww2",
@@ -321,7 +333,8 @@
     "22 ביוני 1941",
     "3 בספטמבר 1940"
    ],
-   "source": "https://en.wikipedia.org/wiki/Invasion_of_Poland"
+   "source": "https://en.wikipedia.org/wiki/Invasion_of_Poland",
+   "hook": "4:45 בבוקר, אוניית המערכה שלזוויג־הולשטיין פותחת באש על דנציג. בריטניה וצרפת הכריזו מלחמה כעבור יומיים."
   },
   {
    "id": "c7-america",
@@ -363,7 +376,8 @@
     "1 בספטמבר 1941",
     "7 בדצמבר 1941"
    ],
-   "source": "https://en.wikipedia.org/wiki/Operation_Barbarossa"
+   "source": "https://en.wikipedia.org/wiki/Operation_Barbarossa",
+   "hook": "יותר משלושה מיליון חיילים, הפלישה הגדולה בהיסטוריה. כמעט באותו תאריך שבו חצה נפוליאון את הניימן, 129 שנה קודם."
   },
   {
    "id": "c7-rebbe-america",
@@ -404,7 +418,8 @@
     "6 ביוני 1941",
     "22 ביוני 1941"
    ],
-   "source": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor"
+   "source": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor",
+   "hook": "יום ראשון בבוקר, הוואי. רוזוולט: 'תאריך שייזכר לדיראון'. ארבעה ימים אחר כך הכריז היטלר מלחמה על ארצות הברית."
   },
   {
    "id": "h7-wannsee",
@@ -424,7 +439,8 @@
     "1951",
     "1927"
    ],
-   "source": "https://en.wikipedia.org/wiki/Wannsee_Conference"
+   "source": "https://en.wikipedia.org/wiki/Wannsee_Conference",
+   "hook": "וילה על שפת אגם בברלין, עם ארוחת בוקר. היידריך ניהל, אייכמן רשם את הפרוטוקול. שמונה מ־15 המשתתפים היו בעלי תואר דוקטור."
   },
   {
    "id": "h7-stalingrad",
@@ -444,7 +460,8 @@
     "1950",
     "1963"
    ],
-   "source": "https://en.wikipedia.org/wiki/Battle_of_Stalingrad"
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Stalingrad",
+   "hook": "הארמייה השישית הגרמנית כותרה ונכנעה בפברואר 1943. לוחמים נלחמו על בניין אחד שבועות. כשני מיליון נפגעים משני הצדדים."
   },
   {
    "id": "h7-ghetto",
@@ -465,7 +482,8 @@
     "1950",
     "1963"
    ],
-   "source": "https://en.wikipedia.org/wiki/Warsaw_Ghetto_Uprising"
+   "source": "https://en.wikipedia.org/wiki/Warsaw_Ghetto_Uprising",
+   "hook": "מרדכי אנילביץ', בן 24. כמה מאות לוחמים עם אקדחים ובקבוקי תבערה, כמעט חודש מול טנקים, תותחים ולהביורים."
   },
   {
    "id": "h7-dday",
@@ -485,7 +503,8 @@
     "8 במאי 1944",
     "7 בדצמבר 1944"
    ],
-   "source": "https://en.wikipedia.org/wiki/Normandy_landings"
+   "source": "https://en.wikipedia.org/wiki/Normandy_landings",
+   "hook": "כ־156 אלף חיילים ביום אחד, חמישה חופים. מזג האוויר דחה את הפלישה ביום, ואייזנהאואר הכין מראש מכתב שנוטל אחריות לכישלון."
   },
   {
    "id": "c7-levik",
@@ -524,7 +543,8 @@
     "6 באוגוסט 1945",
     "11 בנובמבר 1945"
    ],
-   "source": "https://en.wikipedia.org/wiki/Victory_in_Europe_Day"
+   "source": "https://en.wikipedia.org/wiki/Victory_in_Europe_Day",
+   "hook": "היטלר התאבד בבונקר בברלין שמונה ימים קודם. בברית המועצות חוגגים את הניצחון ב־9 במאי, כי במוסקבה כבר היה אחרי חצות."
   },
   {
    "id": "h7-hiroshima",
@@ -545,7 +565,8 @@
     "7 בדצמבר 1945",
     "6 ביוני 1944"
    ],
-   "source": "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki"
+   "source": "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki",
+   "hook": "8:15 בבוקר. המטוס נקרא 'אנולה גיי', על שם אמו של הטייס, והפצצה 'ילד קטן'. שלושה ימים אחר כך: נגסאקי."
   }
  ]
 }

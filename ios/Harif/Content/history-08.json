@@ -20,7 +20,8 @@
     "1954",
     "1967"
    ],
-   "source": "https://en.wikipedia.org/wiki/Partition_of_India"
+   "source": "https://en.wikipedia.org/wiki/Partition_of_India",
+   "hook": "חצות הלילה, 15 באוגוסט. גנדי לא חגג: כ־15 מיליון נעקרו מבתיהם בחלוקה, וכמיליון נהרגו. הוא עצמו נרצח כחצי שנה אחר כך."
   },
   {
    "id": "h8-partition",
@@ -41,7 +42,8 @@
     "ב' בנובמבר 1917",
     "כ\"ט בנובמבר 1948"
    ],
-   "source": "https://en.wikipedia.org/wiki/United_Nations_Partition_Plan_for_Palestine"
+   "source": "https://en.wikipedia.org/wiki/United_Nations_Partition_Plan_for_Palestine",
+   "hook": "היישוב כולו צמוד למקלטי הרדיו, סופר קולות מדינה אחר מדינה. ברחובות רקדו עד הבוקר, ובן־גוריון לא רקד: הוא ידע שמלחמה בפתח."
   },
   {
    "id": "h8-israel",
@@ -61,7 +63,8 @@
     "ה' באייר תש\"ט (1949)",
     "כ\"ח באייר תשכ\"ז (1967)"
    ],
-   "source": "https://en.wikipedia.org/wiki/Israeli_Declaration_of_Independence"
+   "source": "https://en.wikipedia.org/wiki/Israeli_Declaration_of_Independence",
+   "hook": "יום שישי, ארבע אחר הצהריים, מוזיאון תל אביב. הטקס נמשך 32 דקות. טרומן הכיר במדינה 11 דקות אחרי כניסת ההכרזה לתוקף."
   },
   {
    "id": "h8-nato",
@@ -81,7 +84,8 @@
     "1956",
     "1969"
    ],
-   "source": "https://en.wikipedia.org/wiki/NATO"
+   "source": "https://en.wikipedia.org/wiki/NATO",
+   "hook": "12 מדינות מייסדות. סעיף 5: התקפה על אחת היא התקפה על כולן. הופעל פעם אחת בלבד, אחרי 11 בספטמבר 2001."
   },
   {
    "id": "h8-china",
@@ -101,7 +105,8 @@
     "1956",
     "1969"
    ],
-   "source": "https://en.wikipedia.org/wiki/Proclamation_of_the_People's_Republic_of_China"
+   "source": "https://en.wikipedia.org/wiki/Proclamation_of_the_People's_Republic_of_China",
+   "hook": "1 באוקטובר 1949, מאו בכיכר טיין־אן־מן. הלאומנים של צ'יאנג קאי־שק נסוגו לאי טייוואן, והמחלוקת נמשכת עד היום."
   },
   {
    "id": "c8-kfar",
@@ -161,7 +166,8 @@
     "1959",
     "1935"
    ],
-   "source": "https://en.wikipedia.org/wiki/Korean_War"
+   "source": "https://en.wikipedia.org/wiki/Korean_War",
+   "hook": "הגבול בסוף המלחמה נשאר כמעט בדיוק היכן שהיה בתחילתה, קו הרוחב 38. הסכם שלום לא נחתם עד היום."
   },
   {
    "id": "c8-rebbe",
@@ -200,7 +206,8 @@
     "1960",
     "1973"
    ],
-   "source": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Joseph_Stalin"
+   "source": "https://en.wikipedia.org/wiki/Death_and_state_funeral_of_Joseph_Stalin",
+   "hook": "השבץ הכה בו בפורים תשי״ג. שכב שעות על הרצפה, כי שומריו פחדו להיכנס לחדרו בלי רשות, ומת כעבור ארבעה ימים."
   },
   {
    "id": "h8-sinai",
@@ -220,7 +227,8 @@
     "1965",
     "1941"
    ],
-   "source": "https://en.wikipedia.org/wiki/Suez_Crisis"
+   "source": "https://en.wikipedia.org/wiki/Suez_Crisis",
+   "hook": "מאה שעות עד תעלת סואץ. ארצות הברית וברית המועצות, יחד, אילצו את שלושתן לסגת: הסימן שבריטניה וצרפת כבר אינן מעצמות."
   },
   {
    "id": "h8-sputnik",
@@ -242,7 +250,8 @@
     "1964",
     "1977"
    ],
-   "source": "https://en.wikipedia.org/wiki/Sputnik_1"
+   "source": "https://en.wikipedia.org/wiki/Sputnik_1",
+   "hook": "כדור מתכת בקוטר של כחצי מטר שמשדר 'ביפ ביפ'. ארבע שנים אחר כך כבר היה גגארין בחלל."
   },
   {
    "id": "h8-wall",
@@ -263,7 +272,8 @@
     "1968",
     "1981"
    ],
-   "source": "https://en.wikipedia.org/wiki/Berlin_Wall"
+   "source": "https://en.wikipedia.org/wiki/Berlin_Wall",
+   "hook": "13 באוגוסט, לילה בין שבת לראשון. אנשים התעוררו וגילו גדר תיל בינם לבין מקום העבודה והמשפחה. עמדה 28 שנה."
   },
   {
    "id": "h8-cuba",
@@ -284,7 +294,8 @@
     "1971",
     "1947"
    ],
-   "source": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+   "source": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis",
+   "hook": "מטוס ריגול אמריקני צילם טילים סובייטיים 150 קילומטר מפלורידה. קנדי הטיל הסגר ימי, וחרושצ'וב מצמץ ראשון."
   },
   {
    "id": "h8-kennedy",
@@ -303,7 +314,8 @@
     "1970",
     "1983"
    ],
-   "source": "https://en.wikipedia.org/wiki/Assassination_of_John_F._Kennedy"
+   "source": "https://en.wikipedia.org/wiki/Assassination_of_John_F._Kennedy",
+   "hook": "מכונית פתוחה, יום שישי בצהריים. החשוד, לי הארווי אוסוולד, נורה למוות יומיים אחר כך, בשידור חי בטלוויזיה."
   },
   {
    "id": "h8-sixday",
@@ -324,7 +336,8 @@
     "יוני 1956",
     "מאי 1948"
    ],
-   "source": "https://en.wikipedia.org/wiki/Six-Day_War"
+   "source": "https://en.wikipedia.org/wiki/Six-Day_War",
+   "hook": "חיל האוויר המצרי הושמד על הקרקע בשלוש השעות הראשונות. 'הר הבית בידינו' נשמע ביום השלישי, כ״ח באייר."
   },
   {
    "id": "h8-moon",
@@ -344,7 +357,8 @@
     "4 באוקטובר 1957",
     "12 באפריל 1961"
    ],
-   "source": "https://en.wikipedia.org/wiki/Apollo_11"
+   "source": "https://en.wikipedia.org/wiki/Apollo_11",
+   "hook": "'צעד קטן לאדם, צעד ענק לאנושות'. כ־600 מיליון צפו בשידור חי. למחשב החללית היה פחות כוח מלשעון חכם."
   },
   {
    "id": "h8-kippur",
@@ -365,7 +379,8 @@
     "1980",
     "1993"
    ],
-   "source": "https://en.wikipedia.org/wiki/Yom_Kippur_War"
+   "source": "https://en.wikipedia.org/wiki/Yom_Kippur_War",
+   "hook": "שתיים בצהריים, יום הכיפורים. כ־2,650 חיילים נפלו. ועדת אגרנט, 'המחדל', והתפטרות גולדה מאיר."
   },
   {
    "id": "h8-iran",
@@ -384,7 +399,8 @@
     "1986",
     "1999"
    ],
-   "source": "https://en.wikipedia.org/wiki/Iranian_Revolution"
+   "source": "https://en.wikipedia.org/wiki/Iranian_Revolution",
+   "hook": "השאה ברח בינואר, וח'ומייני נחת בטהרן בפברואר אחרי 15 שנות גלות. בנובמבר נתפסו 52 בני ערובה בשגרירות האמריקנית, ל־444 יום."
   },
   {
    "id": "h8-peace",
@@ -404,7 +420,8 @@
     "1986",
     "1999"
    ],
-   "source": "https://en.wikipedia.org/wiki/Egypt–Israel_peace_treaty"
+   "source": "https://en.wikipedia.org/wiki/Egypt–Israel_peace_treaty",
+   "hook": "סאדאת נחת בלוד בנובמבר 1977, ושלושים שנות מלחמה נגמרו בתוך 16 חודשים. הוא נרצח ב־1981 במצעד לציון מלחמת יום הכיפורים."
   },
   {
    "id": "h8-chernobyl",
@@ -423,7 +440,8 @@
     "1995",
     "1971"
    ],
-   "source": "https://en.wikipedia.org/wiki/Chernobyl_disaster"
+   "source": "https://en.wikipedia.org/wiki/Chernobyl_disaster",
+   "hook": "יומיים שתקה מוסקבה, עד שחיישנים בשוודיה מדדו קרינה. העיר פריפיאט, כ־50 אלף תושבים, עומדת ריקה עד היום."
   },
   {
    "id": "c8-sefarim",
@@ -482,7 +500,8 @@
     "13 באוגוסט 1961",
     "3 באוקטובר 1990"
    ],
-   "source": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+   "source": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+   "hook": "דובר מזרח־גרמני התבלבל במסיבת עיתונאים ואמר שהמעבר נפתח 'מיד'. אלפים נהרו למחסומים, והשומרים פשוט פתחו."
   },
   {
    "id": "h8-gulf",
@@ -502,7 +521,8 @@
     "1998",
     "2011"
    ],
-   "source": "https://en.wikipedia.org/wiki/Gulf_War"
+   "source": "https://en.wikipedia.org/wiki/Gulf_War",
+   "hook": "39 טילי סקאד נורו על ישראל. חדרים אטומים, מסכות גז, ומלחמה שהסתיימה בפורים."
   },
   {
    "id": "h8-ussr",
@@ -522,7 +542,8 @@
     "1998",
     "2011"
    ],
-   "source": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union"
+   "source": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union",
+   "hook": "25 בדצמבר: גורבצ'וב מתפטר בטלוויזיה, והדגל האדום מורד מעל הקרמלין. מדינה אחת הפכה ל־15."
   }
  ]
 }

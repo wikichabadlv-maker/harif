@@ -24,7 +24,8 @@
     "1477"
    ],
    "source": "https://en.wikipedia.org/wiki/Alhambra_Decree",
-   "image": "art-h3-spain"
+   "image": "art-h3-spain",
+   "hook": "המועד האחרון ליציאה חל סמוך לתשעה באב. דון יצחק אברבנאל, שר האוצר, הציע למלכים הון כדי לבטל את הצו, ויצא עם הגולים."
   },
   {
    "id": "h3-columbus",
@@ -46,7 +47,8 @@
     "1477"
    ],
    "source": "https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus",
-   "image": "art-h3-columbus"
+   "image": "art-h3-columbus",
+   "hook": "שלוש ספינות: ניניה, פינטה וסנטה מריה. עד יום מותו היה בטוח שהגיע לאסיה, ולכן ילידי אמריקה נקראו 'אינדיאנים'."
   },
   {
    "id": "h3-portugal",
@@ -66,7 +68,8 @@
     "1504",
     "1517"
    ],
-   "source": "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Portugal"
+   "source": "https://en.wikipedia.org/wiki/History_of_the_Jews_in_Portugal",
+   "hook": "חמש שנים אחרי גירוש ספרד. רבים ממגורשי ספרד מצאו מקלט בפורטוגל, ונלכדו שם: הנמלים נסגרו והם הוטבלו בכוח."
   },
   {
    "id": "h3-dagama",
@@ -85,7 +88,8 @@
     "1507",
     "1483"
    ],
-   "source": "https://en.wikipedia.org/wiki/Vasco_da_Gama"
+   "source": "https://en.wikipedia.org/wiki/Vasco_da_Gama",
+   "hook": "יצא עם ארבע ספינות וכ־170 איש, וחזרו כשליש מהם. מטען הפלפל והקינמון כיסה את עלות המסע פי כמה וכמה."
   },
   {
    "id": "h3-ottoman",
@@ -105,7 +109,8 @@
     "1525",
     "1501"
    ],
-   "source": "https://en.wikipedia.org/wiki/Ottoman–Mamluk_War_(1516–1517)"
+   "source": "https://en.wikipedia.org/wiki/Ottoman–Mamluk_War_(1516–1517)",
+   "hook": "1516 עד 1917: בדיוק 400 שנה ושנה. הסולטן סולימאן בנה אחר כך את חומות ירושלים שעומדות עד היום."
   },
   {
    "id": "h3-luther",
@@ -127,7 +132,8 @@
     "1537"
    ],
    "source": "https://en.wikipedia.org/wiki/Ninety-five_Theses",
-   "image": "art-h3-luther"
+   "image": "art-h3-luther",
+   "hook": "95 תזות נגד מכירת מחילות עוונות, שלפי המסורת נתלו על דלת הכנסייה בוויטנברג. הדפוס הפיץ אותן בגרמניה בתוך שבועות."
   },
   {
    "id": "h3-magellan",
@@ -147,7 +153,8 @@
     "1531",
     "1507"
    ],
-   "source": "https://en.wikipedia.org/wiki/Magellan_expedition"
+   "source": "https://en.wikipedia.org/wiki/Magellan_expedition",
+   "hook": "יצאו 5 ספינות וכ־270 איש; חזרה ספינה אחת עם 18 איש, אחרי שלוש שנים. הם גילו שאיבדו יום שלם בלוח השנה."
   },
   {
    "id": "h3-copernicus",
@@ -166,7 +173,8 @@
     "1550",
     "1563"
    ],
-   "source": "https://en.wikipedia.org/wiki/De_revolutionibus_orbium_coelestium"
+   "source": "https://en.wikipedia.org/wiki/De_revolutionibus_orbium_coelestium",
+   "hook": "הוא עיכב את הפרסום כשלושים שנה מחשש לתגובה. הספר הוקדש לאפיפיור, ונכנס לרשימת הספרים האסורים רק ב־1616."
   },
   {
    "id": "h3-shulchan",
@@ -186,7 +194,8 @@
     "1572",
     "1585"
    ],
-   "source": "https://en.wikipedia.org/wiki/Shulchan_Aruch"
+   "source": "https://en.wikipedia.org/wiki/Shulchan_Aruch",
+   "hook": "רבי יוסף קארו נולד בספרד וגורש ממנה בילדותו. הרמ״א מקרקוב הוסיף את 'המפה' על 'השולחן', וכך התקבל הספר גם באשכנז."
   },
   {
    "id": "h3-arizal",
@@ -207,7 +216,8 @@
     "1581",
     "1557"
    ],
-   "source": "https://en.wikipedia.org/wiki/Isaac_Luria"
+   "source": "https://en.wikipedia.org/wiki/Isaac_Luria",
+   "hook": "נפטר בגיל 38, בה׳ באב. כמעט דבר לא כתב בעצמו: כל 'כתבי האר״י' נכתבו בידי תלמידיו."
   },
   {
    "id": "h3-armada",
@@ -228,7 +238,8 @@
     "1573"
    ],
    "source": "https://en.wikipedia.org/wiki/Spanish_Armada",
-   "image": "art-h3-armada"
+   "image": "art-h3-armada",
+   "hook": "כ־130 ספינות יצאו מספרד. האנגלים שילחו בהן ספינות בוערות, והסערות סביב סקוטלנד ואירלנד גמרו את המלאכה."
   },
   {
    "id": "h3-maharal",
@@ -247,7 +258,8 @@
     "1616",
     "1629"
    ],
-   "source": "https://en.wikipedia.org/wiki/Judah_Loew_ben_Bezalel"
+   "source": "https://en.wikipedia.org/wiki/Judah_Loew_ben_Bezalel",
+   "hook": "קברו בבית העלמין הישן בפראג הוא מוקד עלייה עד היום. אגדת הגולם נקשרה בשמו רק כמאתיים שנה אחרי מותו."
   },
   {
    "id": "h3-galileo",
@@ -267,7 +279,8 @@
     "1595"
    ],
    "source": "https://en.wikipedia.org/wiki/Galileo_Galilei",
-   "image": "art-h3-galileo"
+   "image": "art-h3-galileo",
+   "hook": "ראה ארבעה ירחים סובבים את צדק: הוכחה שלא הכול סובב את הארץ. את שנותיו האחרונות עשה במעצר בית, עיוור."
   },
   {
    "id": "h3-30",
@@ -287,7 +300,8 @@
     "1627",
     "1603"
    ],
-   "source": "https://en.wikipedia.org/wiki/Thirty_Years'_War"
+   "source": "https://en.wikipedia.org/wiki/Thirty_Years'_War",
+   "hook": "התחילה כשאצילים פרוטסטנטים בפראג השליכו את נציגי הקיסר מחלון הטירה. בחלקים מגרמניה מת כשליש מהאוכלוסייה."
   },
   {
    "id": "h3-mayflower",
@@ -308,7 +322,8 @@
     "1605"
    ],
    "source": "https://en.wikipedia.org/wiki/Mayflower",
-   "image": "art-h3-mayflower"
+   "image": "art-h3-mayflower",
+   "hook": "102 נוסעים, 66 ימים בים. חצי מהם מתו בחורף הראשון. חג ההודיה האמריקני זוכר את הקציר הראשון שלהם."
   },
   {
    "id": "h3-westphalia",
@@ -328,7 +343,8 @@
     "1657",
     "1633"
    ],
-   "source": "https://en.wikipedia.org/wiki/Peace_of_Westphalia"
+   "source": "https://en.wikipedia.org/wiki/Peace_of_Westphalia",
+   "hook": "הרעיון שנולד שם: כל שליט קובע בארצו, ואף אחד מבחוץ לא מתערב. על זה בנוי הסדר הבינלאומי עד היום."
   },
   {
    "id": "h3-tach",
@@ -349,7 +365,8 @@
     "1657",
     "1633"
    ],
-   "source": "https://en.wikipedia.org/wiki/Khmelnytsky_Uprising"
+   "source": "https://en.wikipedia.org/wiki/Khmelnytsky_Uprising",
+   "hook": "חמלניצקי והקוזקים. נמירוב, טולצ'ין, בר. כ׳ בסיוון נקבע ליום צום. אותה שנה בדיוק שבה מערב אירופה חתמה על שלום."
   },
   {
    "id": "h3-charles",
@@ -368,7 +385,8 @@
     "1656",
     "1669"
    ],
-   "source": "https://en.wikipedia.org/wiki/Execution_of_Charles_I"
+   "source": "https://en.wikipedia.org/wiki/Execution_of_Charles_I",
+   "hook": "הפעם הראשונה שעם שופט את מלכו ועורף אותו בפומבי. הוא לבש שתי חולצות, כדי שלא ירעד מקור ויחשבו שהוא מפחד."
   },
   {
    "id": "h3-return",
@@ -388,7 +406,8 @@
     "1665",
     "1641"
    ],
-   "source": "https://en.wikipedia.org/wiki/Resettlement_of_the_Jews_in_England"
+   "source": "https://en.wikipedia.org/wiki/Resettlement_of_the_Jews_in_England",
+   "hook": "מנשה בן ישראל, רב ומדפיס מאמסטרדם, שכנו של רמברנדט. היתר רשמי לא ניתן; פשוט הפסיקו לאכוף את האיסור."
   },
   {
    "id": "h3-shabtai",
@@ -408,7 +427,8 @@
     "1675",
     "1651"
    ],
-   "source": "https://en.wikipedia.org/wiki/Sabbatai_Zevi"
+   "source": "https://en.wikipedia.org/wiki/Sabbatai_Zevi",
+   "hook": "הסולטן הציב לו ברירה: להתאסלם או למות. בקהילות כבר מכרו בתים וארזו לקראת הגאולה, וגליקל מהמלן מספרת על חביות האוכל שהכין חמיה לדרך."
   },
   {
    "id": "h3-newton",
@@ -429,7 +449,8 @@
     "1707"
    ],
    "source": "https://en.wikipedia.org/wiki/Philosophiæ_Naturalis_Principia_Mathematica",
-   "image": "art-h3-newton"
+   "image": "art-h3-newton",
+   "hook": "כתב את הספר בפחות משנתיים, אחרי שהאלי (של השביט) שאל אותו שאלה. האלי גם שילם על ההדפסה מכיסו."
   },
   {
    "id": "h3-glorious",
@@ -449,7 +470,8 @@
     "1697",
     "1673"
    ],
-   "source": "https://en.wikipedia.org/wiki/Glorious_Revolution"
+   "source": "https://en.wikipedia.org/wiki/Glorious_Revolution",
+   "hook": "המלך ג'יימס הקתולי ברח, ובתו מרי ובעלה וילם מהולנד הוזמנו למלוך, בתנאי שיחתמו על מגילת זכויות."
   },
   {
    "id": "c3-besht-born",
@@ -488,7 +510,8 @@
     "1723"
    ],
    "source": "https://en.wikipedia.org/wiki/Saint_Petersburg",
-   "image": "art-h3-petersburg"
+   "image": "art-h3-petersburg",
+   "hook": "פטר הגדול, שגובהו היה יותר משני מטרים, עבד בעצמו כנגר במספנות הולנד. רבבות צמיתים מתו בבניית העיר על הביצות."
   },
   {
    "id": "h3-louis14",
@@ -507,7 +530,8 @@
     "1722",
     "1735"
    ],
-   "source": "https://en.wikipedia.org/wiki/Louis_XIV"
+   "source": "https://en.wikipedia.org/wiki/Louis_XIV",
+   "hook": "'מלך השמש'. עלה לכס בגיל ארבע. מיוחסת לו האמירה 'המדינה היא אני'. בוורסאי בנה אולם מראות באורך 73 מטר."
   },
   {
    "id": "c3-besht-revealed",
@@ -566,7 +590,8 @@
     "1765",
     "1741"
    ],
-   "source": "https://en.wikipedia.org/wiki/Seven_Years'_War"
+   "source": "https://en.wikipedia.org/wiki/Seven_Years'_War",
+   "hook": "צ'רצ'יל קרא לה מלחמת העולם הראשונה האמיתית. החובות שבריטניה צברה בה הם שהביאו את המיסים על המושבות באמריקה."
   }
  ]
 }

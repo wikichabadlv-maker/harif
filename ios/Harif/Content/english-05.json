@@ -8,16 +8,16 @@
    "world": "english",
    "kind": "phrase",
    "cue": "הקשב. מה נאמר?",
-   "answer": "רוצה לקפוץ אליי אחר כך?",
+   "answer": "תודיע לי מה אתה מחליט.",
    "lures": [
-    "אתה רוצה לבוא מאוחר?",
-    "רצית לעבור על זה אחר כך?"
+    "תן לי לדעת מה החלטת.",
+    "אל תגיד לי מה אתה מחליט."
    ],
-   "audio": "Do you wanna come over later?",
+   "audio": "Lemme know what you decide.",
    "tags": [
     "האזנה"
    ],
-   "why": "wanna = want to. come over = לבוא לבית של מישהו."
+   "why": "lemme = let me. let me know = תודיע לי."
   },
   {
    "id": "e5-kinda",
@@ -152,16 +152,16 @@
    "world": "english",
    "kind": "phrase",
    "cue": "הקשב. מה נאמר?",
-   "answer": "לצערי לא אוכל להגיע הערב.",
+   "answer": "לא הייתי צריך להגיד את זה.",
    "lures": [
-    "אני מפחד שלא אכין את זה הערב.",
-    "אני חושש לעשות את זה הלילה."
+    "לא יכולתי להגיד את זה.",
+    "לא אמרתי את זה."
    ],
-   "audio": "I'm afraid I can't make it tonight.",
+   "audio": "I shouldn't have said that.",
    "tags": [
     "האזנה"
    ],
-   "why": "make it = להצליח להגיע. I'm afraid = לצערי."
+   "why": "shouldn't have + צורה שלישית = חרטה על משהו שנעשה. בדיבור: shouldn't've."
   },
   {
    "id": "e5-so-far",

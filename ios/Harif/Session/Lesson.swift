@@ -9,6 +9,8 @@ struct LessonCard: View {
     @EnvironmentObject private var mind: Mind
     @State private var drift = false
     var next: () -> Void
+    /// "I already know this": the atom is not taught and comes back as a check in weeks.
+    var known: (() -> Void)? = nil
 
     /// The Hebrew side of an English atom, without the standing question.
     private var meaning: String {
@@ -70,6 +72,11 @@ struct LessonCard: View {
                     if let link = mind.link(for: atom) {
                         Label(link, systemImage: "link").font(.footnote.weight(.semibold)).foregroundStyle(Gallery.quiet)
                     }
+                    if let other = mind.meanwhile(for: atom) {
+                        Label(other, systemImage: "arrow.left.arrow.right")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(Gallery.color(of: atom.world == .history ? .chabad : .history))
+                    }
                 }
                 Text(atom.title ?? atom.cue).font(Gallery.serif(30)).fixedSize(horizontal: false, vertical: true)
                 if atom.answer != atom.title, atom.answer != atom.year.map(String.init) {
@@ -79,14 +86,19 @@ struct LessonCard: View {
             }
 
             if atom.hook != nil || atom.why != nil {
-                VStack(alignment: .leading, spacing: 8) {
-                    if let hook = atom.hook { Text(hook) }
+                VStack(alignment: .leading, spacing: 10) {
+                    if let hook = atom.hook {
+                        Label { Text(hook) } icon: { Image(systemName: "eye.fill").foregroundStyle(Gallery.color(of: atom.world)) }
+                            .font(.body.weight(.medium))
+                    }
                     if atom.kind == .story, let source = atom.source {
                         Text(source.replacingOccurrences(of: "קורפוס: ", with: "")).font(.caption).foregroundStyle(Gallery.quiet)
                     }
-                    if let why = atom.why { Text(why) }
+                    if let why = atom.why {
+                        Label { Text(why) } icon: { Image(systemName: "questionmark.bubble.fill").foregroundStyle(Gallery.quiet) }
+                    }
                 }
-                .lineSpacing(4)
+                .lineSpacing(6)
                 .padding(18)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .background(Gallery.raised, in: .rect(cornerRadius: 24))
@@ -96,6 +108,14 @@ struct LessonCard: View {
                 Text(atom.generator != nil ? "לנסות" : "הבנתי, הלאה").frame(maxWidth: .infinity).padding(.vertical, 6)
             }
             .prominent(Gallery.ink, text: Gallery.onInk)
+            if let known {
+                // Material below his level is skipped in one tap, not sat through.
+                Button(action: known) {
+                    Label("את זה אני כבר יודע", systemImage: "forward.fill")
+                        .font(.subheadline.weight(.semibold)).frame(maxWidth: .infinity).padding(.vertical, 4)
+                }
+                .buttonStyle(.glass)
+            }
         }
         .padding(22)
         .onAppear {

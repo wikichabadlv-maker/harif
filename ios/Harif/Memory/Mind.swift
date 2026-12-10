@@ -96,11 +96,19 @@ final class Mind: ObservableObject {
         var queues = Atom.World.allCases.map { world in
             atoms.filter { $0.world == world && state($0.id).mastery == .new && !waiting.contains($0.id) && heard($0) }
         }
+        // A world he is struggling in (under 70% right this month) brings new
+        // material at half the pace: its reviews need the room first.
+        let slow = Set(accuracyByWorld.filter { $0.share < 0.7 }.map(\.world))
         var picked: [Atom] = []
+        var round = 0
         while picked.count < limit, queues.contains(where: { !$0.isEmpty }) {
-            for index in queues.indices where !queues[index].isEmpty && picked.count < limit {
+            let only = queues.indices.filter { !queues[$0].isEmpty }
+            let resting = round % 2 == 1 && only.contains { !slow.contains(Atom.World.allCases[$0]) }
+            for index in only where picked.count < limit {
+                if resting, slow.contains(Atom.World.allCases[index]) { continue }
                 picked.append(queues[index].removeFirst())
             }
+            round += 1
         }
         return picked
     }
@@ -206,6 +214,66 @@ final class Mind: ObservableObject {
         let gap = abs(other - year)
         let side = year > other ? "אחרי" : "לפני"
         return (gap == 1 ? "שנה אחת" : "\(gap) שנים") + " \(side): \(title) (\(other.yearLabel))"
+    }
+
+    /// The other history: what happened in Chabad near a world event, or in
+    /// the world near a Chabad one. Knowledge holds better as one web than as
+    /// two separate lists. Prefers what was already studied.
+    func meanwhile(for atom: Atom) -> String? {
+        guard let year = atom.year, year > 1600, atom.world == .history || atom.world == .chabad else { return nil }
+        let other: Atom.World = atom.world == .history ? .chabad : .history
+        let pool = atoms.filter { $0.world == other && $0.year != nil && $0.title != nil && abs(($0.year ?? 0) - year) <= 12 }
+        guard !pool.isEmpty else { return nil }
+        let known = pool.filter { state($0.id).mastery > .new }
+        let near = (known.isEmpty ? pool : known).min { abs(($0.year ?? 0) - year) < abs(($1.year ?? 0) - year) }
+        guard let near, let when = near.year, let title = near.title else { return nil }
+        let label = other == .chabad ? "באותם ימים בחב״ד" : "באותם ימים בעולם"
+        return "\(label): \(title) (\(when.yearLabel))"
+    }
+
+    /// The learner already knows this: it is not taught, and comes back for
+    /// a check in a few weeks. Too easy material costs attention and teaches nothing.
+    func known(_ id: String) { skip([id]) }
+
+    /// New atoms of the same unit still waiting, for "the whole unit is easy for me".
+    func unitRest(of id: String) -> [Atom] {
+        guard let unit = units.first(where: { $0.atoms.contains { $0.id == id } }) else { return [] }
+        return unit.atoms.filter { state($0.id).mastery == .new }
+    }
+
+    // MARK: Today and this week
+
+    /// Answers given since the start of today.
+    var answeredToday: Int {
+        let start = Calendar.current.startOfDay(for: .now)
+        return log.reversed().prefix { $0.at >= start }.count
+    }
+
+    /// Minutes of study today, from the time between answers (pauses longer
+    /// than two minutes are not counted).
+    var minutesToday: Int {
+        let start = Calendar.current.startOfDay(for: .now)
+        let times = log.filter { $0.at >= start }.map(\.at)
+        guard times.count > 1 else { return times.isEmpty ? 0 : 1 }
+        var seconds = 0.0
+        for (a, b) in zip(times, times.dropFirst()) { seconds += min(b.timeIntervalSince(a), 120) }
+        return Int((seconds / 60).rounded(.up))
+    }
+
+    /// Atoms met for the first time in the last seven days.
+    var learnedThisWeek: Int {
+        let start = Date.now.addingTimeInterval(-7 * 86_400)
+        var first: [String: Date] = [:]
+        for event in log where first[event.atom] == nil { first[event.atom] = event.at }
+        return first.values.filter { $0 >= start }.count
+    }
+
+    /// Recall answers that were right, out of all, in the last seven days.
+    var weekAccuracy: Double? {
+        let start = Date.now.addingTimeInterval(-7 * 86_400)
+        let week = log.filter { $0.at >= start && !$0.inGame }
+        guard week.count >= 10 else { return nil }
+        return Double(week.filter { $0.recall != .again }.count) / Double(week.count)
     }
 
     /// Keeps a memory aid of the learner's own; an empty one removes it.
