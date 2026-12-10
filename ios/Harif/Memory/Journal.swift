@@ -73,7 +73,8 @@ final class Journal: ObservableObject {
     var minutesByKind: [(kind: String, minutes: Int)] {
         var sums: [String: Double] = [:]
         for entry in recent(21) { if let seconds = entry.seconds { sums[entry.kind, default: 0] += seconds } }
-        return sums.map { ($0.key, Int(($0.value / 60).rounded())) }.filter { $0.1 > 0 }.sorted { $0.1 > $1.1 }
+        let all: [(kind: String, minutes: Int)] = sums.map { (kind: $0.key, minutes: Int(($0.value / 60).rounded())) }
+        return all.filter { $0.minutes > 0 }.sorted { $0.minutes > $1.minutes }
     }
 
     /// Kinds that are opened and left within twenty seconds more often than not.
@@ -158,19 +159,23 @@ extension Mind {
             all[world, default: 0] += 1
             if event.recall != .again { right[world, default: 0] += 1 }
         }
-        return Atom.World.allCases.compactMap { world in
-            guard let count = all[world], count >= 15 else { return nil }
-            return (world, Double(right[world] ?? 0) / Double(count), count)
+        var out: [(world: Atom.World, share: Double, count: Int)] = []
+        for world in Atom.World.allCases {
+            guard let count = all[world], count >= 15 else { continue }
+            out.append((world: world, share: Double(right[world] ?? 0) / Double(count), count: count))
         }
+        return out
     }
 
     /// Right answers out of all, by the kind of question.
     var accuracyByProbe: [(probe: Probe, share: Double, count: Int)] {
-        Probe.allCases.compactMap { probe in
+        var out: [(probe: Probe, share: Double, count: Int)] = []
+        for probe in Probe.allCases {
             let events = log.suffix(2000).filter { $0.probe == probe && !$0.inGame }
-            guard events.count >= 15 else { return nil }
-            return (probe, Double(events.filter { $0.recall != .again }.count) / Double(events.count), events.count)
+            guard events.count >= 15 else { continue }
+            out.append((probe: probe, share: Double(events.filter { $0.recall != .again }.count) / Double(events.count), count: events.count))
         }
+        return out
     }
 
     /// In a world where the first, easy question is almost never missed, it is
@@ -243,35 +248,35 @@ struct InsightsCard: View {
     }
 
     private var findings: [(what: String, so: String?)] {
-        var out: [(String, String?)] = []
-        if let hours = mind.favouriteHours { out.append(("השעות שלך: \(hours)", nil)) }
+        var out: [(what: String, so: String?)] = []
+        if let hours = mind.favouriteHours { out.append((what: "השעות שלך: \(hours)", so: nil)) }
         if let minutes = journal.usualMinutes {
-            out.append(("סשן רגיל שלך נמשך כ־\(minutes) דקות", "במסך הבית מוצע סשן באורך הזה"))
+            out.append((what: "סשן רגיל שלך נמשך כ־\(minutes) דקות", so: "במסך הבית מוצע סשן באורך הזה"))
         }
         if let quit = journal.quitRate, quit > 0.4 {
-            out.append(("\(Int(quit * 100))% מהסשנים נעצרים באמצע", "הסשן המוצע קוצר, ומה שנשאר מחכה למחר"))
+            out.append((what: "\(Int(quit * 100))% מהסשנים נעצרים באמצע", so: "הסשן המוצע קוצר, ומה שנשאר מחכה למחר"))
         }
         for item in mind.accuracyByWorld {
             let name = Gallery.name(of: item.world)
             if mind.skipsEasyRung(item.world) {
-                out.append(("\(name): כמעט אינך טועה בשאלות הבחירה", "פריטים חדשים ב\(name) מתחילים ישר משליפה, בלי שלב הבחירה"))
+                out.append((what: "\(name): כמעט אינך טועה בשאלות הבחירה", so: "פריטים חדשים ב\(name) מתחילים ישר משליפה, בלי שלב הבחירה"))
             } else if item.share < 0.7 {
-                out.append(("\(name): \(Int(item.share * 100))% הצלחה בחודש האחרון, הנמוך אצלך", "פריטים חדשים ב\(name) נכנסים לאט יותר, והחזרות קודמות"))
+                out.append((what: "\(name): \(Int(item.share * 100))% הצלחה בחודש האחרון, הנמוך אצלך", so: "פריטים חדשים ב\(name) נכנסים לאט יותר, והחזרות קודמות"))
             } else {
-                out.append(("\(name): \(Int(item.share * 100))% הצלחה (\(item.count) תשובות)", nil))
+                out.append((what: "\(name): \(Int(item.share * 100))% הצלחה (\(item.count) תשובות)", so: nil))
             }
         }
         if let weak = mind.accuracyByProbe.min(by: { $0.share < $1.share }), mind.accuracyByProbe.count > 1 {
             let names: [Probe: String] = [.recognize: "בחירה", .cloze: "השלמה", .recall: "שליפה חופשית", .place: "מיקום בזמן", .explain: "הסבר"]
-            out.append(("סוג השאלה הקשה לך ביותר: \(names[weak.probe] ?? "") (\(Int(weak.share * 100))%)", nil))
+            out.append((what: "סוג השאלה הקשה לך ביותר: \(names[weak.probe] ?? "") (\(Int(weak.share * 100))%)", so: nil))
         }
         let kinds = journal.minutesByKind.filter { $0.kind != "sitting" && $0.kind != "tab" }
-        if let top = kinds.first {
-            out.append(("מחוץ לסשן, הכי הרבה זמן הלך על \(Journal.name(of: top.kind)) (\(top.minutes) דק׳ בשלושה שבועות)", "זה מוצע ראשון בתוכנית היום"))
+        if let top = kinds.first, top.minutes >= 3 {
+            out.append((what: "מחוץ לסשן, הכי הרבה זמן הלך על \(Journal.name(of: top.kind)) (\(top.minutes) דק׳ בשלושה שבועות)", so: "זה מוצע ראשון בתוכנית היום"))
         }
         let left = journal.abandoned
         if !left.isEmpty {
-            out.append(("נפתח ונסגר מהר: " + left.map(Journal.name).joined(separator: ", "), "זה לא מוצע בתוכנית היום, ונשאר בספרייה"))
+            out.append((what: "נפתח ונסגר מהר: " + left.map { Journal.name(of: $0) }.joined(separator: ", "), so: "זה לא מוצע בתוכנית היום, ונשאר בספרייה"))
         }
         return out
     }

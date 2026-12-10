@@ -69,10 +69,10 @@ final class Partner: ObservableObject {
         Answer in exactly three lines, each: expression | short Hebrew translation
         """)
         guard let answer = try? await teacher.respond(to: talk) else { return [] }
-        return answer.content.split(separator: "\n").compactMap { line in
+        return answer.content.split(separator: "\n").compactMap { line -> (en: String, he: String)? in
             let parts = line.split(separator: "|").map { $0.trimmingCharacters(in: .whitespaces.union(CharacterSet(charactersIn: "-•*0123456789."))) }
             guard parts.count == 2, !parts[0].isEmpty else { return nil }
-            return (parts[0], parts[1])
+            return (en: parts[0], he: parts[1])
         }.prefix(3).map { $0 }
     }
 
