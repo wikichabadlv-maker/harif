@@ -51,6 +51,8 @@ struct Dossier: Codable {
         var extra: Bool
         /// For a card that asks to put things in order: the right order.
         var order: [String]?
+        /// A badge to show with the question (see `Insignia`).
+        var pic: String?
     }
 
     var cards: [Card] { chapters.flatMap(\.cards) }
@@ -85,8 +87,13 @@ struct Dossier: Codable {
             Block(kind: "list", items: ["פריט ראשון", "פריט שני", "פריט שלישי"]),
             Block(kind: "note", text: "הערה על משהו שלא נקרא היטב במקור."),
             Block(kind: "extra", text: "פרט שאינו מהדפים עצמם, ולכן הוא מסומן.", source: "אנציקלופדיה לדוגמה"),
+            Block(kind: "ranks", title: "סולם", rows: [["rank-rabat|bars:2", "ראשון", "תנאי"], ["rank-samal|bars:3", "שני", "תנאי"], ["rank-samar|bars:3:leaf", "שלישי", "תנאי"], ["rank-rasal|chev:1", "רביעי", "תנאי"], ["rank-rasar|chev:2", "חמישי", "תנאי"], ["rank-rasam|chev:1:star", "שישי", "תנאי"], ["rank-rasab|chev:2:star", "שביעי", "תנאי"], ["rank-ranag|chev:3:star", "שמיני", "תנאי"], ["rank-sagam|obar:1", "א", "תנאי"], ["rank-segen|obar:2", "ב", "תנאי"], ["rank-seren|obar:3", "ג", "תנאי"], ["rank-rasan|leaf:1", "ד", "תנאי"], ["rank-saal|leaf:2", "ה", "תנאי"], ["rank-alam|leaf:3", "ו", "תנאי"], ["rank-taal|cross:0", "ז", "תנאי"], ["rank-aluf|cross:1", "ח", "תנאי"], ["rank-raal|cross:2", "ט", "תנאי"]]),
+            Block(kind: "steps", title: "מדרגות", rows: [["קטן", "תיאור קצר", "דוגמה"], ["בינוני", "תיאור קצר", "דוגמה"], ["גדול", "תיאור קצר", "דוגמה"]]),
+            Block(kind: "strip", title: "רצועה", rows: [["line", "גבול עליון", ""], ["band", "חלק ראשון", "פרטים"], ["line", "קו מפריד", ""], ["band", "חלק שני", "פרטים"], ["line", "קו מפריד", ""], ["band", "חלק שלישי", "פרטים"], ["line", "קצה", ""]]),
+            Block(kind: "map", title: "מפה", rows: [["פריז", "48.8566", "2.3522", "city", "בירה"], ["מון בלאן", "45.8326", "6.8652", "peak", "פסגה"], ["מרסיי", "43.2965", "5.3698", "water", "נמל"]]),
         ]
         let cards = [
+            Card(id: "s-p", q: "איזה סמל זה?", a: "השביעי", lures: ["השישי", "השמיני", "הרביעי"], hint: nil, extra: false, order: nil, pic: "rank-rasab|chev:2:star"),
             card("s-0", "איזה כוכב לכת הוא הקרוב ביותר לשמש?", "מרקורי", ["נוגה", "מאדים", "ארץ"]),
             card("s-1", "סדר מהקרוב לרחוק", "מרקורי ← נוגה ← ארץ ← מאדים", [], order: ["מרקורי", "נוגה", "ארץ", "מאדים"]),
             card("s-2", "איזה כוכב לכת הוא החם ביותר?", "נוגה", ["מרקורי", "צדק", "מאדים"]),
@@ -96,7 +103,7 @@ struct Dossier: Codable {
             Chapter(id: "s\(n)", icon: ["sun.max.fill", "globe", "moon.fill", "sparkles"][n - 1],
                     title: ["מערכת השמש", "כדור הארץ", "הירח", "הכוכבים"][n - 1],
                     lead: "שורת פתיחה קצרה שאומרת מה יש בפרק.", blocks: blocks,
-                    cards: cards.map { Card(id: "\(n)-" + $0.id, q: $0.q, a: $0.a, lures: $0.lures, hint: $0.hint, extra: false, order: $0.order) })
+                    cards: cards.map { Card(id: "\(n)-" + $0.id, q: $0.q, a: $0.a, lures: $0.lures, hint: $0.hint, extra: false, order: $0.order, pic: $0.pic) })
         }
         return Dossier(title: "תיק לדוגמה", subtitle: "חומר למבחן", about: "כל החומר, מסודר לפרקים קצרים.",
                        plan: [["היום", "קריאה אחת של הכול, ותרגול אחרי כל פרק."], ["לפני השינה", "סבב קצר של חזרה חכמה."], ["מחר בבוקר", "מבחן דמה, בלי להציץ."]],

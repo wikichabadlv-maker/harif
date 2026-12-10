@@ -313,7 +313,19 @@ struct DossierBlock: View {
         case "pairs":
             pairs
         case "tree":
-            tree
+            if (block.nodes ?? []).contains(where: { $0.level == 0 }) {
+                OrgChart(nodes: block.nodes ?? [])
+            } else {
+                tree
+            }
+        case "ranks":
+            RankLadder(rows: block.rows ?? [])
+        case "strip":
+            StripMap(rows: block.rows ?? [])
+        case "steps":
+            RisingSteps(rows: block.rows ?? [])
+        case "map":
+            PlacesMap(rows: block.rows ?? [])
         case "quote":
             quote
         case "tip":

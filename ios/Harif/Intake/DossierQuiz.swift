@@ -167,6 +167,11 @@ private struct QuizCard: View {
                     Label("הרחבה · לא מהדפים", systemImage: "globe")
                         .font(.caption.weight(.heavy)).foregroundStyle(Gallery.blue)
                 }
+                if let pic = card.pic {
+                    Insignia(spec: pic, size: 96)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 10)
+                }
                 Text(card.q.clear)
                     .font(Gallery.serif(26, black: false))
                     .lineSpacing(3)
