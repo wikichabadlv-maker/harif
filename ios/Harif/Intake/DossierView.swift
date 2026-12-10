@@ -50,6 +50,7 @@ struct DossierView: View {
         case 2: quiz = DossierQuiz.Plan(title: "תרגול", cards: cards)
         case 3: quiz = DossierQuiz.Plan(title: "מבחן דמה", cards: cards, exam: true)
         case 4: quiz = DossierQuiz.Plan(title: "תרגול", cards: cards.filter { $0.order != nil })
+        case 5, 6, 7: path = [dossier.chapters[Stagehand.stage - 4].id]
         default: break
         }
     }

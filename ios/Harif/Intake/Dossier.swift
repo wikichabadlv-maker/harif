@@ -102,7 +102,8 @@ struct Dossier: Codable {
         let chapters = (1...4).map { n in
             Chapter(id: "s\(n)", icon: ["sun.max.fill", "globe", "moon.fill", "sparkles"][n - 1],
                     title: ["מערכת השמש", "כדור הארץ", "הירח", "הכוכבים"][n - 1],
-                    lead: "שורת פתיחה קצרה שאומרת מה יש בפרק.", blocks: blocks,
+                    lead: "שורת פתיחה קצרה שאומרת מה יש בפרק.",
+                    blocks: [blocks, [blocks[9]], [blocks[3], blocks[10]], [blocks[11], blocks[12]]][n - 1],
                     cards: cards.map { Card(id: "\(n)-" + $0.id, q: $0.q, a: $0.a, lures: $0.lures, hint: $0.hint, extra: false, order: $0.order, pic: $0.pic) })
         }
         return Dossier(title: "תיק לדוגמה", subtitle: "חומר למבחן", about: "כל החומר, מסודר לפרקים קצרים.",
