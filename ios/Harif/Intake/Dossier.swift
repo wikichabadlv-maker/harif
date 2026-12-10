@@ -91,6 +91,7 @@ struct Dossier: Codable {
             Block(kind: "steps", title: "מדרגות", rows: [["קטן", "תיאור קצר", "דוגמה"], ["בינוני", "תיאור קצר", "דוגמה"], ["גדול", "תיאור קצר", "דוגמה"]]),
             Block(kind: "strip", title: "רצועה", rows: [["line", "גבול עליון", ""], ["band", "חלק ראשון", "פרטים"], ["line", "קו מפריד", ""], ["band", "חלק שני", "פרטים"], ["line", "קו מפריד", ""], ["band", "חלק שלישי", "פרטים"], ["line", "קצה", ""]]),
             Block(kind: "map", title: "מפה", rows: [["פריז", "48.8566", "2.3522", "city", "בירה"], ["מון בלאן", "45.8326", "6.8652", "peak", "פסגה"], ["מרסיי", "43.2965", "5.3698", "water", "נמל"]]),
+            Block(kind: "tree", title: "עץ שני", nodes: [.init(level: 0, text: "כדור הארץ"), .init(level: 1, text: "יבשות"), .init(level: 2, text: "אסיה"), .init(level: 2, text: "אפריקה"), .init(level: 1, text: "אוקיינוסים"), .init(level: 2, text: "השקט")]),
         ]
         let cards = [
             Card(id: "s-p", q: "איזה סמל זה?", a: "השביעי", lures: ["השישי", "השמיני", "הרביעי"], hint: nil, extra: false, order: nil, pic: "rank-rasab|chev:2:star"),
@@ -103,7 +104,7 @@ struct Dossier: Codable {
             Chapter(id: "s\(n)", icon: ["sun.max.fill", "globe", "moon.fill", "sparkles"][n - 1],
                     title: ["מערכת השמש", "כדור הארץ", "הירח", "הכוכבים"][n - 1],
                     lead: "שורת פתיחה קצרה שאומרת מה יש בפרק.",
-                    blocks: [blocks, [blocks[9]], [blocks[3], blocks[10]], [blocks[11], blocks[12]]][n - 1],
+                    blocks: [blocks, [blocks[9]], [blocks[3], blocks[10]], [blocks[11], blocks[12], blocks[13]]][n - 1],
                     cards: cards.map { Card(id: "\(n)-" + $0.id, q: $0.q, a: $0.a, lures: $0.lures, hint: $0.hint, extra: false, order: $0.order, pic: $0.pic) })
         }
         return Dossier(title: "תיק לדוגמה", subtitle: "חומר למבחן", about: "כל החומר, מסודר לפרקים קצרים.",
