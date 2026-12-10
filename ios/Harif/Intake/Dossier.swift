@@ -1,0 +1,232 @@
+import CryptoKit
+import Foundation
+
+/// A closed body of material to be learnt well in a day or two, for a test:
+/// chapters to read, and cards that ask it back. It is not part of the
+/// long-term memory engine: its schedule is squeezed into hours, not months.
+/// The material ships sealed; the learner opens it once with a code.
+struct Dossier: Codable {
+    var title: String
+    var subtitle: String
+    var about: String
+    /// What to do when, as pairs of a time and an instruction.
+    var plan: [[String]]
+    var chapters: [Chapter]
+
+    struct Chapter: Codable, Identifiable {
+        var id: String
+        var icon: String
+        var title: String
+        var lead: String
+        var blocks: [Block]
+        var cards: [Card]
+    }
+
+    /// One piece of a chapter's page. `kind` is one of: h, p, list, pairs,
+    /// tree, quote, tip, note, extra. An "extra" is not from the source
+    /// pages and always names where it comes from.
+    struct Block: Codable {
+        var kind: String
+        var text: String?
+        var title: String?
+        var items: [String]?
+        var rows: [[String]]?
+        var nodes: [Node]?
+        var by: String?
+        var source: String?
+
+        struct Node: Codable {
+            var level: Int
+            var text: String
+        }
+    }
+
+    struct Card: Codable, Identifiable {
+        var id: String
+        var q: String
+        var a: String
+        var lures: [String]
+        var hint: String?
+        /// True when the card asks about an expansion, not about the pages.
+        var extra: Bool
+        /// For a card that asks to put things in order: the right order.
+        var order: [String]?
+    }
+
+    var cards: [Card] { chapters.flatMap(\.cards) }
+
+    /// Opens the sealed material with the learner's code. The file holds
+    /// nonce, ciphertext and tag (AES-GCM) in base64; the key is the SHA-256
+    /// of the code's letters and digits in capitals.
+    static func open(code: String, bundle: Bundle = .main) -> Dossier? {
+        let clean = String(code.uppercased().filter { $0.isLetter || $0.isNumber })
+        guard !clean.isEmpty,
+              let url = bundle.url(forResource: "dossier", withExtension: "txt"),
+              let text = try? String(contentsOf: url, encoding: .utf8),
+              let sealed = Data(base64Encoded: text.trimmingCharacters(in: .whitespacesAndNewlines)),
+              let box = try? AES.GCM.SealedBox(combined: sealed) else { return nil }
+        let key = SymmetricKey(data: Data(SHA256.hash(data: Data(clean.utf8))))
+        guard let plain = try? AES.GCM.open(box, using: key) else { return nil }
+        return try? JSONDecoder().decode(Dossier.self, from: plain)
+    }
+
+    /// A harmless stand-in with every kind of block, for the build machine's photographs.
+    static let sample: Dossier = {
+        func card(_ id: String, _ q: String, _ a: String, _ lures: [String], order: [String]? = nil) -> Card {
+            Card(id: id, q: q, a: a, lures: lures, hint: "רמז לדוגמה", extra: false, order: order)
+        }
+        let blocks: [Block] = [
+            Block(kind: "h", text: "כותרת משנה"),
+            Block(kind: "p", text: "פסקה לדוגמה שמסבירה את הנושא בשפה פשוטה, בשתיים או שלוש שורות, כדי לראות איך נראה טקסט רץ."),
+            Block(kind: "pairs", title: "טבלה", rows: [["מרקורי", "הקרוב ביותר לשמש"], ["נוגה", "החם ביותר"], ["ארץ", "הבית"]]),
+            Block(kind: "tree", title: "עץ", nodes: [.init(level: 0, text: "השמש"), .init(level: 1, text: "כוכבי לכת סלעיים"), .init(level: 2, text: "מאדים"), .init(level: 1, text: "ענקי גז")]),
+            Block(kind: "quote", text: "ואף על פי כן, נוע תנוע", by: "מיוחס לגלילאו"),
+            Block(kind: "tip", text: "משפט קצר שעוזר לזכור את הסדר."),
+            Block(kind: "list", items: ["פריט ראשון", "פריט שני", "פריט שלישי"]),
+            Block(kind: "note", text: "הערה על משהו שלא נקרא היטב במקור."),
+            Block(kind: "extra", text: "פרט שאינו מהדפים עצמם, ולכן הוא מסומן.", source: "אנציקלופדיה לדוגמה"),
+        ]
+        let cards = [
+            card("s-0", "איזה כוכב לכת הוא הקרוב ביותר לשמש?", "מרקורי", ["נוגה", "מאדים", "ארץ"]),
+            card("s-1", "סדר מהקרוב לרחוק", "מרקורי ← נוגה ← ארץ ← מאדים", [], order: ["מרקורי", "נוגה", "ארץ", "מאדים"]),
+            card("s-2", "איזה כוכב לכת הוא החם ביותר?", "נוגה", ["מרקורי", "צדק", "מאדים"]),
+            card("s-3", "כמה כוכבי לכת יש במערכת השמש?", "שמונה", ["תשעה", "שבעה", "עשרה"]),
+        ]
+        let chapters = (1...4).map { n in
+            Chapter(id: "s\(n)", icon: ["sun.max.fill", "globe", "moon.fill", "sparkles"][n - 1],
+                    title: ["מערכת השמש", "כדור הארץ", "הירח", "הכוכבים"][n - 1],
+                    lead: "שורת פתיחה קצרה שאומרת מה יש בפרק.", blocks: blocks,
+                    cards: cards.map { Card(id: "\(n)-" + $0.id, q: $0.q, a: $0.a, lures: $0.lures, hint: $0.hint, extra: false, order: $0.order) })
+        }
+        return Dossier(title: "תיק לדוגמה", subtitle: "חומר למבחן", about: "כל החומר, מסודר לפרקים קצרים.",
+                       plan: [["היום", "קריאה אחת של הכול, ותרגול אחרי כל פרק."], ["לפני השינה", "סבב קצר של חזרה חכמה."], ["מחר בבוקר", "מבחן דמה, בלי להציץ."]],
+                       chapters: chapters)
+    }()
+}
+
+/// The open dossier and how well each of its cards is known. A card climbs
+/// one box with every right answer and comes back after a growing pause:
+/// minutes at first, then hours, then a day. A miss sends it to the start.
+@MainActor
+final class DossierStore: ObservableObject {
+    static let shared = DossierStore()
+
+    @Published private(set) var dossier: Dossier?
+    @Published private(set) var marks: [String: Mark] = [:]
+    @Published private(set) var read: Set<String> = []
+
+    struct Mark: Codable {
+        var box = 0
+        var due = Date.distantPast
+        var seen = 0
+        var missed = 0
+    }
+
+    private struct Saved: Codable {
+        var marks: [String: Mark]
+        var read: Set<String>
+    }
+
+    /// The pause before a card returns, by the box it has reached.
+    static let pauses: [TimeInterval] = [0, 600, 3600, 4 * 3600, 12 * 3600, 24 * 3600, 72 * 3600]
+    /// From this box on a card counts as held.
+    static let held = 3
+
+    private let file: URL = {
+        let folder = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder.appendingPathComponent("dossier-progress.json")
+    }()
+
+    private init() {
+        if Stagehand.screen == "dossier" {
+            dossier = Dossier.sample
+            return
+        }
+        if let data = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode(Saved.self, from: data) {
+            marks = saved.marks
+            read = saved.read
+        }
+        if let code = UserDefaults.standard.string(forKey: "dossier.code") {
+            dossier = Dossier.open(code: code)
+        }
+    }
+
+    /// True when the code opened the material. The code is then kept on the phone.
+    func unlock(_ code: String) -> Bool {
+        guard let opened = Dossier.open(code: code) else { return false }
+        dossier = opened
+        UserDefaults.standard.set(code, forKey: "dossier.code")
+        return true
+    }
+
+    func mark(_ id: String) -> Mark { marks[id] ?? Mark() }
+
+    func answer(_ card: Dossier.Card, right: Bool, at now: Date = .now) {
+        var mark = self.mark(card.id)
+        mark.seen += 1
+        if right {
+            mark.box = min(mark.box + 1, Self.pauses.count - 1)
+            mark.due = now.addingTimeInterval(Self.pauses[mark.box])
+        } else {
+            mark.box = 0
+            mark.missed += 1
+            mark.due = now
+        }
+        marks[card.id] = mark
+        save()
+    }
+
+    func finish(_ chapter: String) {
+        guard !read.contains(chapter) else { return }
+        read.insert(chapter)
+        save()
+    }
+
+    private func save() {
+        guard Stagehand.screen != "dossier" else { return }
+        if let data = try? JSONEncoder().encode(Saved(marks: marks, read: read)) {
+            try? data.write(to: file, options: .atomic)
+        }
+    }
+
+    // MARK: What the screens ask
+
+    func cards(extras: Bool) -> [Dossier.Card] {
+        (dossier?.cards ?? []).filter { extras || !$0.extra }
+    }
+
+    /// Cards already met whose pause has passed, the longest waiting first.
+    func due(extras: Bool, at now: Date = .now) -> [Dossier.Card] {
+        cards(extras: extras)
+            .filter { mark($0.id).seen > 0 && mark($0.id).due <= now }
+            .sorted { mark($0.id).due < mark($1.id).due }
+    }
+
+    func fresh(extras: Bool) -> [Dossier.Card] {
+        cards(extras: extras).filter { mark($0.id).seen == 0 }
+    }
+
+    /// One round of review: what is due, then new cards, about twenty in all.
+    func round(extras: Bool) -> [Dossier.Card] {
+        let due = Array(self.due(extras: extras).prefix(20))
+        let room = max(20 - due.count, due.isEmpty ? 12 : 0)
+        return due + Array(fresh(extras: extras).prefix(room))
+    }
+
+    /// When the next card comes back, if nothing is due now.
+    func nextDue(extras: Bool) -> Date? {
+        cards(extras: extras).filter { mark($0.id).seen > 0 }.map { mark($0.id).due }.min()
+    }
+
+    func heldCount(in cards: [Dossier.Card]) -> Int {
+        cards.filter { mark($0.id).box >= Self.held }.count
+    }
+
+    /// The cards that fell most often, for a last look before the test.
+    func weak(extras: Bool) -> [Dossier.Card] {
+        cards(extras: extras)
+            .filter { mark($0.id).missed > 0 && mark($0.id).box < Self.held }
+            .sorted { mark($0.id).missed > mark($1.id).missed }
+    }
+}

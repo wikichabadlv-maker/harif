@@ -12,6 +12,8 @@ struct TodayView: View {
     @State private var living: Mission?
     @State private var filming: StudyUnit?
     @State private var reading: Read?
+    /// The sealed dossier of material for a test (see Intake/).
+    @State private var intake = false
 
     var body: some View {
         let due = mind.due().count
@@ -32,6 +34,10 @@ struct TodayView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 18) {
+                    Button { intake = true } label: { DossierCard() }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 16)
+
                     HStack(alignment: .lastTextBaseline, spacing: 12) {
                         Text("\(mind.lockedCount)")
                             .font(Gallery.display(64))
@@ -140,6 +146,7 @@ struct TodayView: View {
         .fullScreenCover(item: $living) { LiveTalk(mission: $0) }
         .fullScreenCover(item: $filming) { FilmView(unit: $0) }
         .fullScreenCover(item: $reading) { ReadView(read: $0) }
+        .fullScreenCover(isPresented: $intake) { DossierView() }
         .task { mind.maintain() }
         .onAppear {
             // Photograph hook: open straight onto one kind of question.
@@ -152,6 +159,7 @@ struct TodayView: View {
                 case "picture": picturing = Picture.all.first
                 case "live": living = Mission.all.first
                 case "film": filming = mind.units.first(where: \.isDeep)
+                case "dossier": intake = true
                 case "read": reading = Read.all.dropFirst(Stagehand.stage).first
                 case "reader": path.append(Stagehand.stage == 1 ? "english-01" : "history-04")
                 default: break
