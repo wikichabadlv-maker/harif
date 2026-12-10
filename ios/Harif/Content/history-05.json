@@ -21,7 +21,8 @@
     "1828",
     "1841"
    ],
-   "source": "https://en.wikipedia.org/wiki/Greek_War_of_Independence"
+   "source": "https://en.wikipedia.org/wiki/Greek_War_of_Independence",
+   "hook": "לורד ביירון, המשורר האנגלי המפורסם בדורו, נסע להילחם לצד היוונים ומת שם מקדחת. כ־400 שנה שלטו העות'מאנים ביוון."
   },
   {
    "id": "h5-monroe",
@@ -40,7 +41,8 @@
     "שארצות הברית תישאר ניטרלית במלחמות אירופה לעולם",
     "שמקסיקו תסופח לארצות הברית"
    ],
-   "source": "https://en.wikipedia.org/wiki/Monroe_Doctrine"
+   "source": "https://en.wikipedia.org/wiki/Monroe_Doctrine",
+   "hook": "1823. באותם ימים לא היה לארצות הברית צי שיאכוף זאת: הצי הבריטי הוא שעשה את העבודה, מטעמיו שלו."
   },
   {
    "id": "h5-decembrists",
@@ -60,7 +62,8 @@
     "1832",
     "1845"
    ],
-   "source": "https://en.wikipedia.org/wiki/Decembrist_revolt"
+   "source": "https://en.wikipedia.org/wiki/Decembrist_revolt",
+   "hook": "דצמבר, כיכר הסנאט בפטרבורג, כ־3,000 חיילים עומדים בקור שעות ולא יודעים מה לעשות. חמישה נתלו, והשאר הוגלו לסיביר, ונשותיהם הלכו אחריהם."
   },
   {
    "id": "h5-nicholas",
@@ -80,7 +83,8 @@
     "אלכסנדר השני",
     "פאבל הראשון"
    ],
-   "source": "https://en.wikipedia.org/wiki/Nicholas_I_of_Russia"
+   "source": "https://en.wikipedia.org/wiki/Nicholas_I_of_Russia",
+   "hook": "שלושים שנות שלטון, 1825 עד 1855. סיסמת משטרו: אורתודוקסיה, אוטוקרטיה, לאומיות."
   },
   {
    "id": "h5-cantonists",
@@ -100,7 +104,8 @@
     "1834",
     "1847"
    ],
-   "source": "https://en.wikipedia.org/wiki/Cantonist"
+   "source": "https://en.wikipedia.org/wiki/Cantonist",
+   "hook": "ילדים מגיל 12, ולעיתים קרובות צעירים יותר, ל־25 שנות שירות שנמנו רק מגיל 18. 'חאפערס', חוטפים, ארבו לילדי עניים ברחובות."
   },
   {
    "id": "h5-railway",
@@ -121,7 +126,8 @@
     "1815"
    ],
    "source": "https://en.wikipedia.org/wiki/Liverpool_and_Manchester_Railway",
-   "image": "art-h5-railway"
+   "image": "art-h5-railway",
+   "hook": "הקטר 'רוקט' של סטיבנסון, כ־45 קמ״ש. ביום הפתיחה נדרס למוות חבר פרלמנט שירד אל המסילה: ההרוג המפורסם הראשון של הרכבת."
   },
   {
    "id": "h5-july",
@@ -141,7 +147,8 @@
     "1839",
     "1815"
    ],
-   "source": "https://en.wikipedia.org/wiki/July_Revolution"
+   "source": "https://en.wikipedia.org/wiki/July_Revolution",
+   "hook": "הציור 'החירות מובילה את העם' של דלקרואה, אישה מניפה דגל מעל בריקדה, צויר על שלושת הימים האלה."
   },
   {
    "id": "h5-victoria",
@@ -160,7 +167,8 @@
     "אן",
     "מרי השנייה"
    ],
-   "source": "https://en.wikipedia.org/wiki/Queen_Victoria"
+   "source": "https://en.wikipedia.org/wiki/Queen_Victoria",
+   "hook": "עלתה לכס בגיל 18 ומלכה כמעט 64 שנה, עד 1901. אחרי מות בעלה אלברט לבשה שחורים ארבעים שנה."
   },
   {
    "id": "h5-opium",
@@ -180,7 +188,8 @@
     "1846",
     "1859"
    ],
-   "source": "https://en.wikipedia.org/wiki/First_Opium_War"
+   "source": "https://en.wikipedia.org/wiki/First_Opium_War",
+   "hook": "בריטניה קנתה מסין תה בכסף טוב, ורצתה למכור לה משהו בחזרה. הונג קונג נשארה בריטית עד 1997."
   },
   {
    "id": "h5-damascus",
@@ -200,7 +209,8 @@
     "1849",
     "1825"
    ],
-   "source": "https://en.wikipedia.org/wiki/Damascus_affair"
+   "source": "https://en.wikipedia.org/wiki/Damascus_affair",
+   "hook": "הפעם הראשונה שיהודי המערב התארגנו יחד למען יהודים רחוקים. מונטיפיורי מלונדון וכרמיה מפריז הפליגו לאלכסנדריה אל מוחמד עלי."
   },
   {
    "id": "h5-telegraph",
@@ -221,7 +231,8 @@
     "1829"
    ],
    "source": "https://en.wikipedia.org/wiki/Samuel_Morse",
-   "image": "art-h5-telegraph"
+   "image": "art-h5-telegraph",
+   "hook": "המברק, מוושינגטון לבולטימור, אמר: 'מה פעל אל', פסוק מפרשת בלק."
   },
   {
    "id": "h5-famine",
@@ -240,7 +251,8 @@
     "1852",
     "1865"
    ],
-   "source": "https://en.wikipedia.org/wiki/Great_Famine_(Ireland)"
+   "source": "https://en.wikipedia.org/wiki/Great_Famine_(Ireland)",
+   "hook": "אוכלוסיית אירלנד ירדה מכ־8 מיליון לכ־6 מיליון, ולא חזרה לגודלה עד היום. בזמן הרעב המשיכו לייצא מהאי תבואה לאנגליה."
   },
   {
    "id": "h5-1848",
@@ -260,7 +272,8 @@
     "1857",
     "1833"
    ],
-   "source": "https://en.wikipedia.org/wiki/Revolutions_of_1848"
+   "source": "https://en.wikipedia.org/wiki/Revolutions_of_1848",
+   "hook": "כחמישים מהפכות בשנה אחת, מסיציליה עד דנמרק. מטרניך, האיש של קונגרס וינה, ברח מווינה מחופש."
   },
   {
    "id": "h5-manifesto",
@@ -279,7 +292,8 @@
     "הגל ופוירבך",
     "פרודון ובקונין"
    ],
-   "source": "https://en.wikipedia.org/wiki/The_Communist_Manifesto"
+   "source": "https://en.wikipedia.org/wiki/The_Communist_Manifesto",
+   "hook": "יצא לאור בלונדון בפברואר 1848, שבועות לפני שפרצו המהפכות. מסתיים במילים: פועלי כל העולם, התאחדו."
   },
   {
    "id": "h5-goldrush",
@@ -299,7 +313,8 @@
     "1833"
    ],
    "source": "https://en.wikipedia.org/wiki/California_gold_rush",
-   "image": "art-h5-goldrush"
+   "image": "art-h5-goldrush",
+   "hook": "קראו להם 'בני ארבעים ותשע'. מי שהתעשר באמת היו מוכרי האתים והמכנסיים: לוי שטראוס, יהודי מבוואריה, התחיל כך."
   },
   {
    "id": "h5-crimea",
@@ -320,7 +335,8 @@
     "1860",
     "1873"
    ],
-   "source": "https://en.wikipedia.org/wiki/Crimean_War"
+   "source": "https://en.wikipedia.org/wiki/Crimean_War",
+   "hook": "פלורנס נייטינגייל, 'הגברת עם המנורה', הפכה שם את הסיעוד למקצוע. המלחמה הראשונה שצולמה ושדווחה בטלגרף."
   },
   {
    "id": "h5-alexander2",
@@ -339,7 +355,8 @@
     "אלכסנדר השלישי",
     "ניקולאי השני"
    ],
-   "source": "https://en.wikipedia.org/wiki/Alexander_II_of_Russia"
+   "source": "https://en.wikipedia.org/wiki/Alexander_II_of_Russia",
+   "hook": "'הצאר המשחרר'. עלה לכס ב־1855, באמצע התבוסה בקרים, ושחרר את הצמיתים שש שנים אחר כך."
   },
   {
    "id": "h5-darwin",
@@ -359,7 +376,8 @@
     "1866",
     "1879"
    ],
-   "source": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species"
+   "source": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species",
+   "hook": "חמש שנים הפליג בספינה 'ביגל', והמתין יותר מעשרים שנה לפני שפרסם. המהדורה הראשונה נמכרה ביום אחד."
   },
   {
    "id": "h5-serfs",
@@ -378,7 +396,8 @@
     "1868",
     "1881"
    ],
-   "source": "https://en.wikipedia.org/wiki/Emancipation_reform_of_1861"
+   "source": "https://en.wikipedia.org/wiki/Emancipation_reform_of_1861",
+   "hook": "שנתיים לפני שלינקולן שחרר את העבדים, ובלי מלחמה. אבל האיכרים חויבו לשלם על האדמה במשך עשרות שנים."
   },
   {
    "id": "h5-italy",
@@ -397,7 +416,8 @@
     "1868",
     "1881"
    ],
-   "source": "https://en.wikipedia.org/wiki/Unification_of_Italy"
+   "source": "https://en.wikipedia.org/wiki/Unification_of_Italy",
+   "hook": "גריבלדי הפליג לסיציליה עם אלף מתנדבים בחולצות אדומות. רומא עצמה הצטרפה רק ב־1870."
   },
   {
    "id": "h5-civilwar",
@@ -418,7 +438,8 @@
     "1881"
    ],
    "source": "https://en.wikipedia.org/wiki/American_Civil_War",
-   "image": "art-h5-civilwar"
+   "image": "art-h5-civilwar",
+   "hook": "היריות הראשונות נורו על מבצר סאמטר. כ־620 אלף מתו: יותר מכל מלחמות ארצות הברית האחרות עד וייטנאם יחד."
   },
   {
    "id": "h5-emancipation",
@@ -437,7 +458,8 @@
     "1870",
     "1883"
    ],
-   "source": "https://en.wikipedia.org/wiki/Emancipation_Proclamation"
+   "source": "https://en.wikipedia.org/wiki/Emancipation_Proclamation",
+   "hook": "נכנסה לתוקף ב־1 בינואר 1863. היא לא חלה על מדינות העבדות שנשארו נאמנות לצפון; את העבדות כולה ביטל התיקון ה־13, ב־1865."
   },
   {
    "id": "h5-lincoln",
@@ -456,7 +478,8 @@
     "1872",
     "1885"
    ],
-   "source": "https://en.wikipedia.org/wiki/Assassination_of_Abraham_Lincoln"
+   "source": "https://en.wikipedia.org/wiki/Assassination_of_Abraham_Lincoln",
+   "hook": "תיאטרון פורד, יום שישי, חמישה ימים אחרי הכניעה. היורה, השחקן ג'ון וילקס בות', קפץ לבמה וצעק בלטינית: כך תמיד לעריצים."
   },
   {
    "id": "h5-meiji",
@@ -475,7 +498,8 @@
     "1877",
     "1853"
    ],
-   "source": "https://en.wikipedia.org/wiki/Meiji_Restoration"
+   "source": "https://en.wikipedia.org/wiki/Meiji_Restoration",
+   "hook": "בתוך דור אחד עברה יפן מסמוראים עם חרבות לרכבות, לחוקה ולצי מודרני. הקיסר היה בן 15 כשהכול התחיל."
   },
   {
    "id": "h5-suez",
@@ -496,7 +520,8 @@
     "1889"
    ],
    "source": "https://en.wikipedia.org/wiki/Suez_Canal",
-   "image": "art-h5-suez"
+   "image": "art-h5-suez",
+   "hook": "הצרפתי פרדיננד דה לספס, עשר שנות חפירה, 164 קילומטר. בלי התעלה היה צריך להקיף את כל אפריקה."
   },
   {
    "id": "h5-germany",
@@ -516,7 +541,8 @@
     "1878",
     "1891"
    ],
-   "source": "https://en.wikipedia.org/wiki/Unification_of_Germany"
+   "source": "https://en.wikipedia.org/wiki/Unification_of_Germany",
+   "hook": "ההכרזה נערכה באולם המראות בוורסאי, בלב צרפת המובסת. 48 שנים אחר כך נחתם באותו אולם בדיוק חוזה ורסאי."
   },
   {
    "id": "c5-lubavitch",

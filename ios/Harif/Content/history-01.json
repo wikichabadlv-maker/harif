@@ -21,7 +21,8 @@
     "בערך 600 לפנה״ס"
    ],
    "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
-   "image": "art-h1-pyramid"
+   "image": "art-h1-pyramid",
+   "hook": "כ־2.3 מיליון גושי אבן, כל אחד במשקל של מכונית ויותר. כשקלאופטרה חיה, הפירמידה כבר הייתה עתיקה יותר ממה שקלאופטרה עתיקה בעינינו."
   },
   {
    "id": "h1-hammurabi",
@@ -41,7 +42,8 @@
     "בערך 500 לפנה״ס"
    ],
    "source": "https://en.wikipedia.org/wiki/Code_of_Hammurabi",
-   "image": "art-h1-hammurabi"
+   "image": "art-h1-hammurabi",
+   "hook": "עמוד בזלת שחור בגובה אדם ורבע, ועליו 282 סעיפים. הוא עומד היום בלובר, ובראשו המלך מקבל את החוקים מאל השמש."
   },
   {
    "id": "h1-david",
@@ -61,7 +63,8 @@
     "בערך 700 לפנה״ס",
     "בערך 2000 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/David"
+   "source": "https://en.wikipedia.org/wiki/David",
+   "hook": "דוד קנה את גורן ארוונה היבוסי בכסף מלא, ועליה בנה שלמה בנו את המקדש. שבע שנים מלך בחברון, ו־33 בירושלים."
   },
   {
    "id": "h1-samaria",
@@ -82,7 +85,8 @@
     "662 לפנה״ס",
     "832 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Assyrian_captivity"
+   "source": "https://en.wikipedia.org/wiki/Assyrian_captivity",
+   "hook": "אשור לא רק כבשה: היא החליפה אוכלוסיות. את ישראל הגלתה מזרחה, והביאה במקומם עמים אחרים, השומרונים."
   },
   {
    "id": "h1-churban1",
@@ -104,7 +108,8 @@
     "526 לפנה״ס",
     "696 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(587_BC)"
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(587_BC)",
+   "hook": "תשעה באב. צדקיהו, המלך האחרון, ראה את בניו נשחטים, ואז נוקרו עיניו: זה הדבר האחרון שראה."
   },
   {
    "id": "h1-confucius",
@@ -124,7 +129,8 @@
     "491 לפנה״ס",
     "661 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Confucius"
+   "source": "https://en.wikipedia.org/wiki/Confucius",
+   "hook": "הוא חי בדור של חורבן הבית הראשון. בזמן שיהודה גולה לבבל, בסין מורה נודד מלמד: מה ששנוא עליך אל תעשה לאחר."
   },
   {
    "id": "h1-cyrus",
@@ -145,7 +151,8 @@
     "478 לפנה״ס",
     "648 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Edict_of_Cyrus"
+   "source": "https://en.wikipedia.org/wiki/Edict_of_Cyrus",
+   "hook": "גליל חרס בגודל כדור רוגבי, כתוב בכתב יתדות, שמור במוזיאון הבריטי. ישעיהו קורא לכורש 'משיחו' של ה׳."
   },
   {
    "id": "h1-bayit2",
@@ -166,7 +173,8 @@
     "456 לפנה״ס",
     "626 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Second_Temple"
+   "source": "https://en.wikipedia.org/wiki/Second_Temple",
+   "hook": "הזקנים שזכרו את הבית הראשון בכו בקול כשראו את היסוד, והצעירים הריעו בשמחה, ואי אפשר היה להבחין בין הקולות."
   },
   {
    "id": "h1-marathon",
@@ -187,7 +195,8 @@
     "600 לפנה״ס"
    ],
    "source": "https://en.wikipedia.org/wiki/Battle_of_Marathon",
-   "image": "art-h1-marathon"
+   "image": "art-h1-marathon",
+   "hook": "כ־42 קילומטר בין מרתון לאתונה. לפי האגדה השליח אמר 'ניצחנו' ונפל מת. עשרת אלפים אתונאים מול צבא פרסי כפול ויותר."
   },
   {
    "id": "h1-socrates",
@@ -207,7 +216,8 @@
     "339 לפנה״ס",
     "509 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Socrates"
+   "source": "https://en.wikipedia.org/wiki/Socrates",
+   "hook": "הוא יכול היה לברוח, וחבריו כבר שיחדו את הסוהר. הוא סירב, שתה את כוס הרוש והמשיך לדבר עד שרגליו קפאו."
   },
   {
    "id": "h1-alexander",
@@ -228,7 +238,8 @@
     "433 לפנה״ס"
    ],
    "source": "https://en.wikipedia.org/wiki/Alexander_the_Great",
-   "image": "art-h1-alexander"
+   "image": "art-h1-alexander",
+   "hook": "בעשר שנים מיוון עד הודו, בלי להפסיד קרב אחד. כששאלו אותו על ערש דווי למי יוריש את הממלכה, ענה: לחזק ביותר."
   },
   {
    "id": "h1-qin",
@@ -247,7 +258,8 @@
     "161 לפנה״ס",
     "331 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Qin_Shi_Huang"
+   "source": "https://en.wikipedia.org/wiki/Qin_Shi_Huang",
+   "hook": "כ־8,000 חיילי חרס בגודל אדם, לכל אחד פנים אחרות. איכרים שחפרו באר גילו אותם רק ב־1974."
   },
   {
    "id": "h1-maccabees",
@@ -268,7 +280,8 @@
     "107 לפנה״ס",
     "277 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Maccabean_Revolt"
+   "source": "https://en.wikipedia.org/wiki/Maccabean_Revolt",
+   "hook": "מודיעין: פקיד המלך דורש להקריב לאליל, יהודי ניגש למזבח, ומתתיהו הזקן הורג אותו ואת הפקיד וקורא: מי לה׳ אליי."
   },
   {
    "id": "h1-chanuka",
@@ -288,7 +301,8 @@
     "104 לפנה״ס",
     "274 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Hanukkah"
+   "source": "https://en.wikipedia.org/wiki/Hanukkah",
+   "hook": "כ״ה בכסלו, בדיוק שלוש שנים מהיום שבו חולל המזבח. חגגו שמונה ימים, כמו חג הסוכות שלא יכלו לחגוג כשהסתתרו בהרים."
   },
   {
    "id": "h1-carthage",
@@ -307,7 +321,8 @@
     "86 לפנה״ס",
     "256 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Third_Punic_War"
+   "source": "https://en.wikipedia.org/wiki/Third_Punic_War",
+   "hook": "שלוש שנות מצור. קאטו הזקן סיים כל נאום בסנאט, על כל נושא, באותן מילים: ואת קרתגו יש להחריב."
   },
   {
    "id": "h1-pompey",
@@ -329,7 +344,8 @@
     "3 לפנה״ס",
     "173 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(63_BC)"
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(63_BC)",
+   "hook": "שני אחים, הורקנוס ואריסטובולוס, ביקשו כל אחד את עזרת רומא נגד אחיו. פומפיוס נכנס לקודש הקודשים, ומצא אותו ריק."
   },
   {
    "id": "h1-caesar",
@@ -350,7 +366,8 @@
     "154 לפנה״ס"
    ],
    "source": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar",
-   "image": "art-h1-caesar"
+   "image": "art-h1-caesar",
+   "hook": "23 דקירות, ורק אחת מהן קטלנית. ט״ו במרץ. בין הקושרים היה ברוטוס, שקיסר ראה בו כמעט בן."
   },
   {
    "id": "h1-augustus",
@@ -369,7 +386,8 @@
     "-33 לפנה״ס",
     "137 לפנה״ס"
    ],
-   "source": "https://en.wikipedia.org/wiki/Augustus"
+   "source": "https://en.wikipedia.org/wiki/Augustus",
+   "hook": "החודש אוגוסט נקרא על שמו, ויולי על שם דודו ומאמצו יוליוס. הוא אמר: מצאתי את רומא עיר של לבנים והשארתי אותה עיר של שיש."
   },
   {
    "id": "h1-churban2",
@@ -391,7 +409,8 @@
     "63"
    ],
    "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(70_CE)",
-   "image": "art-h1-churban2"
+   "image": "art-h1-churban2",
+   "hook": "שער טיטוס ברומא עומד עד היום, ועליו תבליט של חיילים נושאים את המנורה. יהודים נמנעו במשך דורות מלעבור תחתיו."
   },
   {
    "id": "h1-masada",
@@ -412,7 +431,8 @@
     "66"
    ],
    "source": "https://en.wikipedia.org/wiki/Siege_of_Masada",
-   "image": "art-h1-masada"
+   "image": "art-h1-masada",
+   "hook": "הסוללה שהרומאים שפכו כדי להגיע לראש ההר נראית עד היום. 960 איש לפי יוסף בן מתתיהו, המקור היחיד לסיפור."
   },
   {
    "id": "h1-barkochba",
@@ -432,7 +452,8 @@
     "115",
     "200"
    ],
-   "source": "https://en.wikipedia.org/wiki/Bar_Kokhba_revolt"
+   "source": "https://en.wikipedia.org/wiki/Bar_Kokhba_revolt",
+   "hook": "רבי עקיבא ראה בו משיח. מכתבים בחתימת ידו, 'שמעון בן כוסבה', נמצאו במערות מדבר יהודה ב־1960."
   },
   {
    "id": "h1-mishna",
@@ -452,7 +473,8 @@
     "בערך שנת 500",
     "בערך שנת 350"
    ],
-   "source": "https://en.wikipedia.org/wiki/Mishnah"
+   "source": "https://en.wikipedia.org/wiki/Mishnah",
+   "hook": "רבי יהודה הנשיא, בציפורי. שישה סדרים, 63 מסכתות. סימן לסדרים: זמ״ן נק״ט (זרעים, מועד, נשים, נזיקין, קודשים, טהרות)."
   },
   {
    "id": "h1-milan",
@@ -471,7 +493,8 @@
     "70",
     "395"
    ],
-   "source": "https://en.wikipedia.org/wiki/Edict_of_Milan"
+   "source": "https://en.wikipedia.org/wiki/Edict_of_Milan",
+   "hook": "שנה קודם, לפי המסורת הנוצרית, ראה קונסטנטינוס צלב בשמיים לפני קרב. בתוך שבעים שנה נעשתה הנצרות דת המדינה."
   },
   {
    "id": "h1-rome",
@@ -491,7 +514,8 @@
     "622"
    ],
    "source": "https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire",
-   "image": "art-h1-rome"
+   "image": "art-h1-rome",
+   "hook": "שמו של הקיסר האחרון היה רומולוס אוגוסטולוס: שם מייסד העיר ושם הקיסר הראשון, על נער."
   },
   {
    "id": "h1-talmud",
@@ -511,7 +535,8 @@
     "בערך שנת 800",
     "בערך שנת 350"
    ],
-   "source": "https://en.wikipedia.org/wiki/Talmud"
+   "source": "https://en.wikipedia.org/wiki/Talmud",
+   "hook": "כ־2,700 דפים, פרי של כ־300 שנות דיונים בישיבות בבל. הוא נחתם בערך כשרומא נפלה."
   }
  ]
 }

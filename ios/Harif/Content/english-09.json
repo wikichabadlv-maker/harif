@@ -1,0 +1,371 @@
+{
+ "unit": 9,
+ "title": "לספר סיפור בלי להתבלבל בזמנים",
+ "years": "14 מבנים שמחזיקים סיפור בעבר: מה קרה, מה קרה לפני, ומה כמעט קרה",
+ "atoms": [
+  {
+   "id": "e9-had-left",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nכשהגעתי לתחנה, הרכבת כבר יצאה.",
+   "answer": "When I got to the station, the train had already left.",
+   "lures": [
+    "When I got to the station, the train already left.",
+    "When I got to the station, the train has already left.",
+    "When I got to the station, the train was already leave."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "מה שקרה לפני הרגע שעליו מספרים: had + הצורה השלישית. בלי had נשמע כאילו הרכבת יצאה כשהגעת.",
+   "variants": [
+    {
+     "he": "כשהתקשרתי, הוא כבר הלך לישון.",
+     "en": "When I called, he had already gone to bed."
+    },
+    {
+     "he": "הבנתי ששכחתי את המפתחות בבית.",
+     "en": "I realized I had left my keys at home."
+    }
+   ]
+  },
+  {
+   "id": "e9-was-doing",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nקראתי ספר כשהטלפון צלצל.",
+   "answer": "I was reading a book when the phone rang.",
+   "lures": [
+    "I read a book when the phone was ringing.",
+    "I was read a book when the phone rang.",
+    "I was reading a book when the phone was rang."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "פעולה ארוכה ברקע: was + ing. הפעולה הקצרה שקטעה אותה: עבר פשוט.",
+   "variants": [
+    {
+     "he": "הלכנו הביתה כשהתחיל לרדת גשם.",
+     "en": "We were walking home when it started to rain."
+    },
+    {
+     "he": "הוא ישן כשהגעתי.",
+     "en": "He was sleeping when I arrived."
+    }
+   ]
+  },
+  {
+   "id": "e9-about-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבדיוק עמדתי לצאת כשהוא התקשר.",
+   "answer": "I was just about to leave when he called.",
+   "lures": [
+    "I was just going leave when he called.",
+    "I just stood to leave when he called.",
+    "I was just about leaving when he called."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "be about to = עומד לעשות משהו ממש עכשיו. אחריו הפועל בצורת הבסיס.",
+   "variants": [
+    {
+     "he": "עמדתי להגיד את אותו דבר.",
+     "en": "I was about to say the same thing."
+    },
+    {
+     "he": "הסרט עומד להתחיל.",
+     "en": "The movie is about to start."
+    }
+   ]
+  },
+  {
+   "id": "e9-didnt-die",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא לא מת; הוא שרד את המלחמה.",
+   "answer": "He didn't die; he survived the war.",
+   "lures": [
+    "He didn't dead; he survived the war.",
+    "He didn't died; he survived the war.",
+    "He wasn't die; he survived the war."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "אחרי didn't בא תמיד פועל בצורת הבסיס: die, לא died ולא dead. dead הוא שם תואר: he is dead.",
+   "variants": [
+    {
+     "he": "היא לא הלכה לפגישה.",
+     "en": "She didn't go to the meeting."
+    },
+    {
+     "he": "הם לא ידעו על זה.",
+     "en": "They didn't know about it."
+    }
+   ]
+  },
+  {
+   "id": "e9-ended-up",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nתכננו לנסוע לצפון, אבל בסוף נשארנו בבית.",
+   "answer": "We planned to go north, but we ended up staying home.",
+   "lures": [
+    "We planned to go north, but we ended up to stay home.",
+    "We planned to go north, but in the end we were stay home.",
+    "We planned to go north, but we ended staying home."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "end up + ing = להגיע בסוף למצב שלא תכננת.",
+   "variants": [
+    {
+     "he": "בסוף שילמתי כפול.",
+     "en": "I ended up paying double."
+    },
+    {
+     "he": "הוא התחיל כמתנדב ובסוף ניהל את המקום.",
+     "en": "He started as a volunteer and ended up running the place."
+    }
+   ]
+  },
+  {
+   "id": "e9-would",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nכשהייתי ילד, היינו הולכים לסבא כל שבת.",
+   "answer": "When I was a kid, we would go to my grandfather's every Shabbat.",
+   "lures": [
+    "When I was a kid, we were going to my grandfather's every Shabbat.",
+    "When I was a kid, we used go to my grandfather's every Shabbat.",
+    "When I was a kid, we would went to my grandfather's every Shabbat."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "הרגל בעבר: would + פועל, או used to + פועל. לא was going, שמתאר רגע אחד.",
+   "variants": [
+    {
+     "he": "כל ערב היה אבי קורא לנו סיפור.",
+     "en": "Every evening my father would read us a story."
+    },
+    {
+     "he": "פעם גרנו ליד הים.",
+     "en": "We used to live near the sea."
+    }
+   ]
+  },
+  {
+   "id": "e9-it-was-then",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nרק אז הבנתי שטעיתי.",
+   "answer": "It was only then that I realized I had been wrong.",
+   "lures": [
+    "It was only then I realized I am wrong.",
+    "Only then I realized that I was mistake.",
+    "It was only then that I realized I have been wrong."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "It was only then that... מדגיש את רגע ההבנה. had been: הטעות קדמה להבנה.",
+   "variants": [
+    {
+     "he": "רק אחרי שנים הבנתי מה הוא התכוון.",
+     "en": "It was only years later that I understood what he had meant."
+    },
+    {
+     "he": "רק כשחזרתי הביתה שמתי לב.",
+     "en": "It was only when I got home that I noticed."
+    }
+   ]
+  },
+  {
+   "id": "e9-as-soon-as",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nברגע שראיתי אותו, ידעתי שמשהו קרה.",
+   "answer": "As soon as I saw him, I knew something had happened.",
+   "lures": [
+    "As soon as I saw him, I knew something happens.",
+    "As soon I saw him, I knew something had happened.",
+    "As soon as I have seen him, I knew something happened."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "as soon as = ברגע ש. something had happened: זה קרה לפני שראית אותו.",
+   "variants": [
+    {
+     "he": "ברגע שהוא נכנס, כולם השתתקו.",
+     "en": "As soon as he walked in, everyone went quiet."
+    },
+    {
+     "he": "אתקשר ברגע שאגיע.",
+     "en": "I'll call as soon as I arrive."
+    }
+   ]
+  },
+  {
+   "id": "e9-managed",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלמרות הכול, הצלחנו להגיע בזמן.",
+   "answer": "In spite of everything, we managed to get there on time.",
+   "lures": [
+    "In spite of everything, we succeeded to get there on time.",
+    "Despite of everything, we managed to get there on time.",
+    "In spite everything, we managed getting there on time."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "הצלחתי לעשות: managed to do. אחרי succeed לא בא to: succeeded in getting. despite בלי of.",
+   "variants": [
+    {
+     "he": "הצלחת לדבר איתו?",
+     "en": "Did you manage to talk to him?"
+    },
+    {
+     "he": "הוא הצליח לשכנע אותם.",
+     "en": "He managed to convince them."
+    }
+   ]
+  },
+  {
+   "id": "e9-had-been-doing",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nחיכינו שעתיים כשהוא סוף סוף הופיע.",
+   "answer": "We had been waiting for two hours when he finally showed up.",
+   "lures": [
+    "We were waiting since two hours when he finally showed up.",
+    "We have been waiting for two hours when he finally showed up.",
+    "We had waiting for two hours when he finally showed up."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "כמה זמן משהו נמשך עד רגע מסוים בעבר: had been + ing + for. show up = להופיע, להגיע.",
+   "variants": [
+    {
+     "he": "עבדתי שם חמש שנים כשהחברה נסגרה.",
+     "en": "I had been working there for five years when the company closed."
+    },
+    {
+     "he": "הם כבר רבו שבועות לפני שזה התפוצץ.",
+     "en": "They had been arguing for weeks before it blew up."
+    }
+   ]
+  },
+  {
+   "id": "e9-was-supposed",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא היה אמור להגיע בשמונה, אבל הוא לא הופיע.",
+   "answer": "He was supposed to arrive at eight, but he never showed up.",
+   "lures": [
+    "He was suppose to arrive at eight, but he never showed up.",
+    "He supposed to arrive at eight, but he never showed up.",
+    "He was supposed arriving at eight, but he never showed up."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "was supposed to = היה אמור, ובדרך כלל לא קרה. never showed up חזק יותר מ־didn't come.",
+   "variants": [
+    {
+     "he": "הפגישה הייתה אמורה להימשך שעה.",
+     "en": "The meeting was supposed to last an hour."
+    },
+    {
+     "he": "זה לא היה אמור לקרות.",
+     "en": "This wasn't supposed to happen."
+    }
+   ]
+  },
+  {
+   "id": "e9-all-of-a-sudden",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nפתאום כבו כל האורות.",
+   "answer": "All of a sudden, all the lights went out.",
+   "lures": [
+    "In a sudden, all the lights went out.",
+    "All of sudden, all the lights turned off themselves.",
+    "Suddenly all the lights were go out."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "all of a sudden = פתאום, בסיפור. האור כבה: went out. המכונה נכבתה: went off.",
+   "variants": [
+    {
+     "he": "פתאום הוא קם ויצא.",
+     "en": "All of a sudden, he got up and left."
+    },
+    {
+     "he": "האש כבתה מעצמה.",
+     "en": "The fire went out by itself."
+    }
+   ]
+  },
+  {
+   "id": "e9-by-the-time",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nעד שהמשטרה הגיעה, הגנב כבר נעלם.",
+   "answer": "By the time the police arrived, the thief had disappeared.",
+   "lures": [
+    "Until the police arrived, the thief had disappeared.",
+    "By the time the police arrived, the thief disappeared already.",
+    "By the time the police have arrived, the thief had disappeared."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "by the time = עד הרגע ש (ואז כבר מאוחר). until מתאר משהו שנמשך עד אותו רגע: I waited until he came.",
+   "variants": [
+    {
+     "he": "עד שהבנתי את הטעות, כבר היה מאוחר מדי.",
+     "en": "By the time I realized the mistake, it was too late."
+    },
+    {
+     "he": "חיכיתי עד שהוא סיים.",
+     "en": "I waited until he finished."
+    }
+   ]
+  },
+  {
+   "id": "e9-little-did",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלא ידעתי אז שזו הפעם האחרונה שאראה אותו.",
+   "answer": "Little did I know that it was the last time I would see him.",
+   "lures": [
+    "Little I knew that it was the last time I will see him.",
+    "I didn't knew that it was the last time I would see him.",
+    "Little did I knew that it was the last time I would see him."
+   ],
+   "tags": [
+    "סיפור בעבר"
+   ],
+   "why": "Little did I know: פתיחה של מספר סיפורים, עם היפוך (did I). העתיד מנקודת מבט של העבר: would, לא will.",
+   "variants": [
+    {
+     "he": "לא ידענו שהכול עומד להשתנות.",
+     "en": "Little did we know that everything was about to change."
+    },
+    {
+     "he": "הוא אמר שיחזור מחר.",
+     "en": "He said he would come back the next day."
+    }
+   ]
+  }
+ ]
+}

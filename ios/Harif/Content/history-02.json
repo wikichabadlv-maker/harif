@@ -21,7 +21,8 @@
     "631",
     "607"
    ],
-   "source": "https://en.wikipedia.org/wiki/Hijrah"
+   "source": "https://en.wikipedia.org/wiki/Hijrah",
+   "hook": "מוחמד עוזב את מכה לעיר מדינה. מכאן מתחיל לוח השנה המוסלמי: שנת 622 היא שנת 1."
   },
   {
    "id": "h2-jerusalem638",
@@ -41,7 +42,8 @@
     "647",
     "623"
    ],
-   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(636–637)"
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(636–637)",
+   "hook": "שש שנים בלבד אחרי מות מוחמד. הביזנטים אסרו על יהודים לגור בעיר כ־500 שנה, מאז אדריאנוס."
   },
   {
    "id": "h2-tours",
@@ -61,7 +63,8 @@
     "741",
     "717"
    ],
-   "source": "https://en.wikipedia.org/wiki/Battle_of_Tours"
+   "source": "https://en.wikipedia.org/wiki/Battle_of_Tours",
+   "hook": "קרל מרטל, 'הפטיש', סבו של קרל הגדול. בדיוק מאה שנה אחרי מות מוחמד, צבאות האסלאם כבר במרכז צרפת."
   },
   {
    "id": "h2-charlemagne",
@@ -82,7 +85,8 @@
     "785"
    ],
    "source": "https://en.wikipedia.org/wiki/Charlemagne",
-   "image": "art-h2-charlemagne"
+   "image": "art-h2-charlemagne",
+   "hook": "האפיפיור הניח את הכתר על ראשו בהפתעה, בזמן שכרע להתפלל. קל לזכור: שנת 800 עגולה, חג המולד."
   },
   {
    "id": "h2-saadia",
@@ -102,7 +106,8 @@
     "951",
     "927"
    ],
-   "source": "https://en.wikipedia.org/wiki/Saadia_Gaon"
+   "source": "https://en.wikipedia.org/wiki/Saadia_Gaon",
+   "hook": "נולד במצרים, והתמנה לגאון סורא אף שלא היה מבני בבל. תרגם את התורה לערבית, התפסיר, שיהודי תימן קוראים בו עד היום."
   },
   {
    "id": "h2-rashi",
@@ -123,7 +128,8 @@
     "940"
    ],
    "source": "https://en.wikipedia.org/wiki/Rashi",
-   "image": "art-h2-rashi"
+   "image": "art-h2-rashi",
+   "hook": "לפי המסורת התפרנס מכרם. כתב הדפוס שנקרא 'כתב רש״י' לא היה כתב ידו: מדפיסים באיטליה בחרו בו כ־400 שנה אחריו."
   },
   {
    "id": "h2-hastings",
@@ -143,7 +149,8 @@
     "1051"
    ],
    "source": "https://en.wikipedia.org/wiki/Battle_of_Hastings",
-   "image": "art-h2-hastings"
+   "image": "art-h2-hastings",
+   "hook": "המלך הרולד נהרג, לפי המסורת, מחץ בעינו. שטיח באייה, רקמה באורך 70 מטר, מספר את הקרב כמו קומיקס."
   },
   {
    "id": "h2-tatnu",
@@ -164,7 +171,8 @@
     "1105",
     "1081"
    ],
-   "source": "https://en.wikipedia.org/wiki/Rhineland_massacres"
+   "source": "https://en.wikipedia.org/wiki/Rhineland_massacres",
+   "hook": "שפייר, וורמס, מגנצא. את סימן השנה תתנ״ו קראו 'רָנּו', מהפסוק 'רנו ליעקב שמחה', והיא הפכה לשנת אבל."
   },
   {
    "id": "h2-crusade",
@@ -186,7 +194,8 @@
     "1119"
    ],
    "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1099)",
-   "image": "art-h2-crusade"
+   "image": "art-h2-crusade",
+   "hook": "שלוש שנים בדיוק אחרי תתנ״ו: אותו מסע שהתחיל בטבח קהילות הריין הסתיים בטבח בירושלים."
   },
   {
    "id": "h2-saladin",
@@ -207,7 +216,8 @@
     "1194",
     "1207"
    ],
-   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1187)"
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Jerusalem_(1187)",
+   "hook": "88 שנה בלבד החזיקו הצלבנים בירושלים. צלאח א־דין, בניגוד להם, הניח לתושבים לפדות את עצמם ולצאת."
   },
   {
    "id": "h2-rambam",
@@ -227,7 +237,8 @@
     "1270",
     "1135"
    ],
-   "source": "https://en.wikipedia.org/wiki/Maimonides"
+   "source": "https://en.wikipedia.org/wiki/Maimonides",
+   "hook": "'ממשה עד משה לא קם כמשה'. רופא החצר של הסולטן בקהיר, שכתב לתלמידו שהוא חוזר הביתה רעב ומוצא חצר מלאה חולים."
   },
   {
    "id": "h2-magna",
@@ -248,7 +259,8 @@
     "1235"
    ],
    "source": "https://en.wikipedia.org/wiki/Magna_Carta",
-   "image": "art-h2-magna"
+   "image": "art-h2-magna",
+   "hook": "הברונים אילצו את המלך ג'ון לחתום באחו רנימיד שליד התמזה. 63 סעיפים; המפורסם: אין לאסור אדם חופשי אלא במשפט חבריו."
   },
   {
    "id": "h2-genghis",
@@ -268,7 +280,8 @@
     "1234",
     "1247"
    ],
-   "source": "https://en.wikipedia.org/wiki/Genghis_Khan"
+   "source": "https://en.wikipedia.org/wiki/Genghis_Khan",
+   "hook": "נולד בשם טמוג'ין, יתום שגדל בעוני בערבה. מקום קברו נשמר בסוד ולא נמצא עד היום."
   },
   {
    "id": "h2-talmud-burn",
@@ -288,7 +301,8 @@
     "1251",
     "1227"
    ],
-   "source": "https://en.wikipedia.org/wiki/Disputation_of_Paris"
+   "source": "https://en.wikipedia.org/wiki/Disputation_of_Paris",
+   "hook": "24 עגלות מלאות כתבי יד, בימים שכל ספר הועתק ביד. המהר״ם מרוטנבורג ראה, וכתב את הקינה 'שאלי שרופה באש'."
   },
   {
    "id": "h2-baghdad",
@@ -308,7 +322,8 @@
     "1267",
     "1243"
    ],
-   "source": "https://en.wikipedia.org/wiki/Siege_of_Baghdad"
+   "source": "https://en.wikipedia.org/wiki/Siege_of_Baghdad",
+   "hook": "אמרו שהחידקל זרם שחור מדיו הספרים שהושלכו אליו. את הח'ליף גלגלו המונגולים בשטיח ורמסו בסוסים."
   },
   {
    "id": "h2-ramban",
@@ -329,7 +344,8 @@
     "1270",
     "1283"
    ],
-   "source": "https://en.wikipedia.org/wiki/Disputation_of_Barcelona"
+   "source": "https://en.wikipedia.org/wiki/Disputation_of_Barcelona",
+   "hook": "ארבעה ימים מול מומר בשם פבלו כריסטיאני, לפני המלך חיימה. המלך נתן לרמב״ן 300 דינרים, ואמר שלא ראה אדם שאין הדין עמו טוען יפה כל כך."
   },
   {
    "id": "h2-england",
@@ -350,7 +366,8 @@
     "1299",
     "1275"
    ],
-   "source": "https://en.wikipedia.org/wiki/Edict_of_Expulsion"
+   "source": "https://en.wikipedia.org/wiki/Edict_of_Expulsion",
+   "hook": "הגירוש הכללי הראשון של יהודים ממדינה שלמה באירופה. 366 שנה לא היו יהודים באנגליה, כולל כל ימי שייקספיר."
   },
   {
    "id": "h2-france",
@@ -371,7 +388,8 @@
     "1315",
     "1291"
    ],
-   "source": "https://en.wikipedia.org/wiki/Great_Exile_of_1306"
+   "source": "https://en.wikipedia.org/wiki/Great_Exile_of_1306",
+   "hook": "פיליפ היפה. שנה אחר כך עשה את אותו דבר לאבירי מסדר ההיכל: מעצר ביום אחד והחרמת הרכוש."
   },
   {
    "id": "h2-100",
@@ -391,7 +409,8 @@
     "1344",
     "1357"
    ],
-   "source": "https://en.wikipedia.org/wiki/Hundred_Years'_War"
+   "source": "https://en.wikipedia.org/wiki/Hundred_Years'_War",
+   "hook": "116 שנה למעשה. התחילה כי מלך אנגליה טען לכתר צרפת, והסתיימה כשלאנגליה נשארה ביבשת רק העיר קאלה."
   },
   {
    "id": "h2-plague",
@@ -412,7 +431,8 @@
     "1333"
    ],
    "source": "https://en.wikipedia.org/wiki/Black_Death",
-   "image": "art-h2-plague"
+   "image": "art-h2-plague",
+   "hook": "הגיעה בספינות מסחר מהים השחור, עם פרעושים של חולדות. הרופאים חבשו מסכה עם מקור ארוך ממולא עשבים."
   },
   {
    "id": "h2-joan",
@@ -431,7 +451,8 @@
     "1438",
     "1451"
    ],
-   "source": "https://en.wikipedia.org/wiki/Joan_of_Arc"
+   "source": "https://en.wikipedia.org/wiki/Joan_of_Arc",
+   "hook": "בת 17 כשהסירה את המצור מעל אורליאן. האנגלים שרפו אותה על המוקד ברואן, והכנסייה ששרפה אותה הכריזה עליה קדושה ב־1920."
   },
   {
    "id": "h2-constantinople",
@@ -451,7 +472,8 @@
     "1473"
    ],
    "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
-   "image": "art-h2-constantinople"
+   "image": "art-h2-constantinople",
+   "hook": "הסולטן מהמט, בן 21, העביר 70 ספינות ביבשה, על בולי עץ משומנים, כדי לעקוף את השרשרת שחסמה את הנמל."
   },
   {
    "id": "h2-gutenberg",
@@ -472,7 +494,8 @@
     "1475"
    ],
    "source": "https://en.wikipedia.org/wiki/Gutenberg_Bible",
-   "image": "art-h2-gutenberg"
+   "image": "art-h2-gutenberg",
+   "hook": "כ־180 עותקים של התנ״ך בלטינית, 42 שורות בעמוד. גוטנברג עצמו פשט רגל, והמלווה שלו לקח את בית הדפוס."
   }
  ]
 }

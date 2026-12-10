@@ -1,0 +1,371 @@
+{
+ "unit": 10,
+ "title": "להתווכח כמו מבוגר",
+ "years": "14 מהלכים של טיעון: להסתייג, להודות בנקודה, לחדד ולסכם",
+ "atoms": [
+  {
+   "id": "e10-that-said",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהתוכנית טובה. עם זאת, היא יקרה מדי.",
+   "answer": "The plan is good. That said, it's too expensive.",
+   "lures": [
+    "The plan is good. With that, it's too expensive.",
+    "The plan is good. That saying, it's too expensive.",
+    "The plan is good. Said that, it's too expensive."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "That said = עם זאת. בא בתחילת משפט חדש, אחרי שהודית במשהו.",
+   "variants": [
+    {
+     "he": "הוא מוכשר. עם זאת, אין לו ניסיון.",
+     "en": "He's talented. That said, he has no experience."
+    },
+    {
+     "he": "נהניתי מהספר. עם זאת, הסוף חלש.",
+     "en": "I enjoyed the book. That said, the ending is weak."
+    }
+   ]
+  },
+  {
+   "id": "e10-fair-point",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזו נקודה הוגנת, אבל אני עדיין לא משוכנע.",
+   "answer": "That's a fair point, but I'm still not convinced.",
+   "lures": [
+    "That's a right point, but I'm still not convinced.",
+    "It's a fair point, but I still don't convinced.",
+    "That's a fair point, but I'm still not convincing."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "a fair point: מודים שהטיעון טוב בלי להסכים למסקנה. convinced = משוכנע; convincing = משכנע.",
+   "variants": [
+    {
+     "he": "הטיעון שלו לא משכנע.",
+     "en": "His argument isn't convincing."
+    },
+    {
+     "he": "נקודה טובה, לא חשבתי על זה.",
+     "en": "Good point, I hadn't thought of that."
+    }
+   ]
+  },
+  {
+   "id": "e10-not-that",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה לא שאני מתנגד לרעיון; אני פשוט חושב שזה מוקדם מדי.",
+   "answer": "It's not that I'm against the idea; I just think it's too early.",
+   "lures": [
+    "It's not that I'm against to the idea; I just think it's too early.",
+    "It's not I'm against the idea; I just think it's too soon early.",
+    "This is not that I against the idea; I just think it's too early."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "It's not that..., I just... = מבטל פירוש שגוי לפני שאומרים את העמדה האמיתית. against בלי to.",
+   "variants": [
+    {
+     "he": "זה לא שלא אכפת לי; פשוט אין לי זמן.",
+     "en": "It's not that I don't care; I just don't have time."
+    },
+    {
+     "he": "אני בעד ההצעה.",
+     "en": "I'm in favor of the proposal."
+    }
+   ]
+  },
+  {
+   "id": "e10-tend-to",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאנשים נוטים להאמין למה שנוח להם.",
+   "answer": "People tend to believe what is convenient for them.",
+   "lures": [
+    "People tend believing what is convenient for them.",
+    "People are tending to believe what convenient for them.",
+    "People tend to believe in what is comfortable to them."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "tend to + פועל: הכללה זהירה, במקום 'always'. convenient = נוח (מתאים); comfortable = נוח לגוף.",
+   "variants": [
+    {
+     "he": "אני נוטה להסכים איתך.",
+     "en": "I tend to agree with you."
+    },
+    {
+     "he": "זה נוטה לקרות בחורף.",
+     "en": "It tends to happen in winter."
+    }
+   ]
+  },
+  {
+   "id": "e10-to-be-fair",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלמען ההגינות, הוא הזהיר אותנו מראש.",
+   "answer": "To be fair, he did warn us in advance.",
+   "lures": [
+    "For the fairness, he warned us in advance.",
+    "To be fair, he did warned us in advance.",
+    "To be fairly, he warned us before."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "To be fair = למען ההגינות. did warn: did לפני פועל בסיס מדגיש שזה באמת קרה.",
+   "variants": [
+    {
+     "he": "למען ההגינות, זו לא הייתה אשמתו.",
+     "en": "To be fair, it wasn't his fault."
+    },
+    {
+     "he": "אני כן מבין את הטענה שלך.",
+     "en": "I do understand your argument."
+    }
+   ]
+  },
+  {
+   "id": "e10-on-the-contrary",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה לא החליש אותו. להפך, זה חיזק אותו.",
+   "answer": "It didn't weaken him. On the contrary, it made him stronger.",
+   "lures": [
+    "It didn't weaken him. On the opposite, it made him stronger.",
+    "It didn't weaken him. In contrary, it made him more strong.",
+    "It didn't weak him. On the contrary, it did him stronger."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "On the contrary = להפך, אחרי שלילה. On the other hand = מצד שני, כשמוסיפים צד נוסף ולא סותרים.",
+   "variants": [
+    {
+     "he": "מצד שני, זה ייקח יותר זמן.",
+     "en": "On the other hand, it will take longer."
+    },
+    {
+     "he": "להפך, אני שמח ששאלת.",
+     "en": "On the contrary, I'm glad you asked."
+    }
+   ]
+  },
+  {
+   "id": "e10-take-into-account",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nצריך לקחת בחשבון גם את המחיר.",
+   "answer": "We need to take the cost into account as well.",
+   "lures": [
+    "We need to take the cost in account as well.",
+    "We need to take in calculation the cost as well.",
+    "We need to take the cost on consideration as well."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "take something into account = לקחת בחשבון. אותו דבר: take into consideration.",
+   "variants": [
+    {
+     "he": "לא לקחתי בחשבון את הפקקים.",
+     "en": "I didn't take the traffic into account."
+    },
+    {
+     "he": "בהתחשב בגילו, זה מרשים.",
+     "en": "Considering his age, it's impressive."
+    }
+   ]
+  },
+  {
+   "id": "e10-in-a-sense",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבמובן מסוים, שניהם צודקים.",
+   "answer": "In a sense, they are both right.",
+   "lures": [
+    "In some meaning, they are both right.",
+    "In a sense, they both are rights.",
+    "In certain sense, both of them is right."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "in a sense = במובן מסוים. right כשם תואר לא מקבל s. both אחרי are.",
+   "variants": [
+    {
+     "he": "במובן מסוים, זה היה ניצחון.",
+     "en": "In a sense, it was a victory."
+    },
+    {
+     "he": "שניהם טועים.",
+     "en": "They are both wrong."
+    }
+   ]
+  },
+  {
+   "id": "e10-boils-down",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבסופו של דבר, הכול מסתכם בשאלה של אמון.",
+   "answer": "In the end, it all boils down to a question of trust.",
+   "lures": [
+    "In the end, it all boils to a question of trust.",
+    "At the end, it all sums to a question of trust.",
+    "In the end, it all boils down on a question of trust."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "boil down to = להסתכם ב, כשמזקקים טיעון ארוך לעיקר. in the end = בסופו של דבר; at the end of = בסוף של משהו.",
+   "variants": [
+    {
+     "he": "זה מסתכם בכסף.",
+     "en": "It boils down to money."
+    },
+    {
+     "he": "בסוף הספר הוא מת.",
+     "en": "At the end of the book, he dies."
+    }
+   ]
+  },
+  {
+   "id": "e10-by-no-means",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה בשום אופן לא פתרון מושלם.",
+   "answer": "This is by no means a perfect solution.",
+   "lures": [
+    "This is by no way a perfect solution.",
+    "This is in no means a perfect solution.",
+    "This is not by any mean a perfect solution."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "by no means = בשום אופן לא. דרך מנומסת וחזקה להסתייג.",
+   "variants": [
+    {
+     "he": "הוא בשום אופן לא טיפש.",
+     "en": "He is by no means stupid."
+    },
+    {
+     "he": "זה ממש לא ברור.",
+     "en": "It is by no means clear."
+    }
+   ]
+  },
+  {
+   "id": "e10-as-opposed",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא מדבר על עובדות, בניגוד לתחושות.",
+   "answer": "He is talking about facts, as opposed to feelings.",
+   "lures": [
+    "He is talking about facts, in opposite to feelings.",
+    "He is talking on facts, as opposite to feelings.",
+    "He is talking about facts, as opposed of feelings."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "as opposed to = בניגוד ל, כשמציבים שני דברים זה מול זה. talk about, לא talk on.",
+   "variants": [
+    {
+     "he": "אני מעדיף לקרוא, בניגוד לצפייה.",
+     "en": "I prefer reading, as opposed to watching."
+    },
+    {
+     "he": "בניגוד למה שחושבים, זה פשוט.",
+     "en": "Contrary to what people think, it's simple."
+    }
+   ]
+  },
+  {
+   "id": "e10-the-thing-is",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהעניין הוא שאין לנו מספיק מידע כדי להחליט.",
+   "answer": "The thing is, we don't have enough information to decide.",
+   "lures": [
+    "The thing is, we don't have enough informations to decide.",
+    "The matter is, we haven't enough information for decide.",
+    "The thing is that, we don't have information enough to decide."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "The thing is, ... = העניין הוא ש. information לא מקבל s אף פעם. enough בא לפני שם העצם.",
+   "variants": [
+    {
+     "he": "העניין הוא שהוא לא יודע על זה.",
+     "en": "The thing is, he doesn't know about it."
+    },
+    {
+     "he": "קיבלתי עצה טובה.",
+     "en": "I got some good advice."
+    }
+   ]
+  },
+  {
+   "id": "e10-would-argue",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהייתי טוען שהבעיה עמוקה יותר.",
+   "answer": "I would argue that the problem goes deeper.",
+   "lures": [
+    "I would argue that the problem is going more deep.",
+    "I would claim on that the problem goes deeper.",
+    "I would to argue that the problem goes deeper."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "I would argue that = הייתי טוען ש: מציג עמדה בלי להישמע תוקפני. argue כאן אינו לריב.",
+   "variants": [
+    {
+     "he": "יש שיטענו שזה לא הוגן.",
+     "en": "Some would argue that it's unfair."
+    },
+    {
+     "he": "הם רבו כל הלילה.",
+     "en": "They argued all night."
+    }
+   ]
+  },
+  {
+   "id": "e10-neither",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאף אחד משני ההסברים לא משכנע אותי.",
+   "answer": "Neither explanation convinces me.",
+   "lures": [
+    "Neither explanations convince me.",
+    "Both explanations don't convince me.",
+    "Neither of explanation doesn't convince me."
+   ],
+   "tags": [
+    "טיעון"
+   ],
+   "why": "neither + שם עצם ביחיד + פועל ביחיד. בלי שלילה נוספת: neither כבר שולל.",
+   "variants": [
+    {
+     "he": "אף אחד מהם לא ענה.",
+     "en": "Neither of them answered."
+    },
+    {
+     "he": "שתי האפשרויות טובות.",
+     "en": "Both options are good."
+    }
+   ]
+  }
+ ]
+}
