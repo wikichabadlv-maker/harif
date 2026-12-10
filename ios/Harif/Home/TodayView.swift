@@ -15,6 +15,8 @@ struct TodayView: View {
     @State private var speaking: TalkTopic?
     @State private var placing = false
     @ObservedObject private var journal = Journal.shared
+    /// The sealed dossier of material for a test (see Intake/).
+    @State private var intake = false
 
     var body: some View {
         let due = mind.due().count
@@ -35,6 +37,11 @@ struct TodayView: View {
                 }
 
                 VStack(alignment: .leading, spacing: 18) {
+                    // What has a deadline comes before everything else.
+                    Button { intake = true } label: { DossierCard() }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 16)
+
                     dayPlan
                     week
 
@@ -94,6 +101,7 @@ struct TodayView: View {
         .fullScreenCover(item: $reading) { read in ReadView(read: read).tracked("read", read.id, world: read.world) { Read.done.contains(read.id) } }
         .fullScreenCover(item: $speaking) { topic in Monologue(speech: topic).tracked("speech", topic.id) { TalkTopic.done.contains(topic.id) } }
         .fullScreenCover(isPresented: $placing) { PlacementView().tracked("place", "math") }
+        .fullScreenCover(isPresented: $intake) { DossierView().tracked("intake", "dossier") }
         .task { mind.maintain() }
         .onAppear {
             // Photograph hook: open straight onto one kind of question.
@@ -107,6 +115,7 @@ struct TodayView: View {
                 case "picture": picturing = Picture.all.first
                 case "live": living = Mission.all.first
                 case "film": filming = mind.units.first(where: \.isDeep)
+                case "dossier": intake = true
                 case "read": reading = Read.all.dropFirst(Stagehand.stage).first
                 case "reader": path.append(Stagehand.stage == 1 ? "english-01" : "history-04")
                 default: break
