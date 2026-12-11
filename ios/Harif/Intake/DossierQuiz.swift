@@ -13,7 +13,7 @@ struct DossierQuiz: View {
         var exam = false
     }
 
-    enum Mode { case choice, recall, order }
+    enum Mode { case choice, recall, order, open }
 
     var plan: Plan
     @ObservedObject private var store = DossierStore.shared
@@ -71,6 +71,7 @@ struct DossierQuiz: View {
 
     private func mode(for card: Dossier.Card) -> Mode {
         if card.order != nil { return .order }
+        if card.points != nil { return .open }
         if plan.exam || card.lures.count < 2 { return .recall }
         return store.mark(card.id).box < 2 ? .choice : .recall
     }
@@ -145,6 +146,8 @@ private struct QuizCard: View {
     @State private var chain: [String] = []
     @State private var slips = 0
     @State private var wrongChip: String?
+    @State private var written = ""
+    @State private var ticked: Set<Int> = []
 
     init(card: Dossier.Card, mode: DossierQuiz.Mode, exam: Bool, done: @escaping (Bool) -> Void) {
         self.card = card
@@ -155,7 +158,7 @@ private struct QuizCard: View {
         switch mode {
         case .choice: pool = (Array(card.lures.prefix(3)) + [card.a]).shuffled()
         case .order: pool = (card.order ?? []).shuffled()
-        case .recall: pool = []
+        case .recall, .open: pool = []
         }
         _options = State(initialValue: pool)
     }
@@ -181,6 +184,7 @@ private struct QuizCard: View {
                 case .choice: choice
                 case .recall: recall
                 case .order: ordering
+                case .open: open
                 }
             }
             .padding(.horizontal, 20)
@@ -251,6 +255,68 @@ private struct QuizCard: View {
                     }
                     .prominent(Gallery.green)
                 }
+            }
+        }
+    }
+
+    // MARK: An open question
+
+    /// The learner answers in his own words, then checks himself against
+    /// the points a full answer makes. Seven points in ten count as knowing.
+    private var open: some View {
+        let points = card.points ?? []
+        return VStack(alignment: .leading, spacing: 14) {
+            Label("שאלה פתוחה", systemImage: "square.and.pencil")
+                .font(.caption.weight(.heavy)).foregroundStyle(Color(hex: 0x7A4BC2))
+            if !turned {
+                Text("ענה במילים שלך: בכתב כאן, בקול או בראש. נסה לכסות \(points.count) נקודות.")
+                    .font(.subheadline).foregroundStyle(Gallery.quiet)
+                TextEditor(text: $written)
+                    .font(.body)
+                    .scrollContentBackground(.hidden)
+                    .frame(minHeight: 130)
+                    .padding(10)
+                    .background(Gallery.raised, in: .rect(cornerRadius: 18))
+                Button {
+                    Juice.tap()
+                    withAnimation(Gallery.land) { turned = true }
+                } label: {
+                    Text("להשוות לתשובה").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
+                }
+                .buttonStyle(.glass)
+            } else {
+                if !written.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("מה שכתבת").font(.caption.weight(.heavy)).foregroundStyle(Gallery.quiet)
+                        Text(written.clear).font(.subheadline)
+                    }
+                    .padding(14)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .background(Gallery.raised, in: .rect(cornerRadius: 18))
+                }
+                answer
+                Text("סמן כל נקודה שהופיעה בתשובה שלך:").font(.subheadline.weight(.bold))
+                ForEach(Array(points.enumerated()), id: \.offset) { index, point in
+                    Button {
+                        Juice.tap()
+                        if ticked.contains(index) { ticked.remove(index) } else { ticked.insert(index) }
+                    } label: {
+                        HStack(alignment: .firstTextBaseline, spacing: 10) {
+                            Image(systemName: ticked.contains(index) ? "checkmark.circle.fill" : "circle")
+                                .foregroundStyle(ticked.contains(index) ? Gallery.green : Gallery.quiet)
+                            Text(point.clear).font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading)
+                            Spacer(minLength: 0)
+                        }
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(ticked.contains(index) ? Gallery.green.opacity(0.14) : Gallery.raised, in: .rect(cornerRadius: 16))
+                    }
+                    .buttonStyle(.plain)
+                }
+                let enough = ticked.count * 10 >= points.count * 7
+                Text("\(ticked.count) מתוך \(points.count) נקודות." + (enough ? "" : " השאלה תחזור."))
+                    .font(.footnote.weight(.bold)).foregroundStyle(enough ? Gallery.green : Gallery.red)
+                next(knew: enough)
             }
         }
     }

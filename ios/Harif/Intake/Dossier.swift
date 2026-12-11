@@ -20,6 +20,8 @@ struct Dossier: Codable {
         var lead: String
         var blocks: [Block]
         var cards: [Card]
+        /// True for a chapter that is there to enrich, not part of the source pages.
+        var bonus: Bool?
     }
 
     /// One piece of a chapter's page. `kind` is one of: h, p, list, pairs,
@@ -53,6 +55,8 @@ struct Dossier: Codable {
         var order: [String]?
         /// A badge to show with the question (see `Insignia`).
         var pic: String?
+        /// For an open question: the points a full answer has to make.
+        var points: [String]?
     }
 
     var cards: [Card] { chapters.flatMap(\.cards) }
@@ -95,16 +99,24 @@ struct Dossier: Codable {
         ]
         let cards = [
             Card(id: "s-p", q: "איזה סמל זה?", a: "השביעי", lures: ["השישי", "השמיני", "הרביעי"], hint: nil, extra: false, order: nil, pic: "rank-rasab|chev:2:star"),
+            Card(id: "s-o", q: "תאר במילים שלך את מערכת השמש.", a: "שמש אחת במרכז, ושמונה כוכבי לכת סביבה: ארבעה סלעיים קרובים וארבעה ענקים רחוקים.", lures: [], hint: nil, extra: false, order: nil, pic: nil, points: ["שמש במרכז", "שמונה כוכבי לכת", "ארבעה סלעיים קרובים", "ארבעה ענקים רחוקים"]),
             card("s-0", "איזה כוכב לכת הוא הקרוב ביותר לשמש?", "מרקורי", ["נוגה", "מאדים", "ארץ"]),
             card("s-1", "סדר מהקרוב לרחוק", "מרקורי ← נוגה ← ארץ ← מאדים", [], order: ["מרקורי", "נוגה", "ארץ", "מאדים"]),
             card("s-2", "איזה כוכב לכת הוא החם ביותר?", "נוגה", ["מרקורי", "צדק", "מאדים"]),
             card("s-3", "כמה כוכבי לכת יש במערכת השמש?", "שמונה", ["תשעה", "שבעה", "עשרה"]),
         ]
+        let aids: [Block] = [
+            Block(kind: "plain", text: "הסבר פשוט: השמש במרכז, והכול סובב סביבה.\nכוכב לכת = גוף גדול שמקיף שמש\nירח = גוף שמקיף כוכב לכת", source: "הסבר לדוגמה"),
+            Block(kind: "fact", text: "יום אחד בנוגה ארוך משנה שלמה בנוגה.", source: "דוגמה"),
+            Block(kind: "extra", text: "מרקורי: הקרוב ביותר לשמש.\nנוגה: החם ביותר.\nקיצור = פירוש הקיצור", source: "מקור לדוגמה"),
+            Block(kind: "chain", title: "מי מעל מי", items: ["קו ראשון", "קו שני", "כאן שני הקווים נפגשים"], rows: [["t", "הראש", "מעל כולם", "rank-raal"], ["a", "ראשון", "נותן הוראות", "rank-aluf"], ["a", "שני", "עוזר לו", "rank-taal"], ["b", "מומחה", "קובע איך עושים", "rank-aluf"], ["m", "המפגש", "מקבל משני הקווים", "rank-alam"], ["m", "הבא", "מתחתיו", "rank-saal"]], source: "דוגמה"),
+            Block(kind: "cards", title: "אריחים", rows: [["house.fill", "ראשון", "מה שהוא עושה, במילים פשוטות.", "למשל: דוגמה קטנה.", ""], ["antenna.radiowaves.left.and.right", "שני", "עוד הסבר פשוט.", "", ""]], source: "דוגמה"),
+        ]
         let chapters = (1...4).map { n in
             Chapter(id: "s\(n)", icon: ["sun.max.fill", "globe", "moon.fill", "sparkles"][n - 1],
                     title: ["מערכת השמש", "כדור הארץ", "הירח", "הכוכבים"][n - 1],
                     lead: "שורת פתיחה קצרה שאומרת מה יש בפרק.",
-                    blocks: [blocks, [blocks[9]], [blocks[3], blocks[10]], [blocks[11], blocks[12], blocks[13]]][n - 1],
+                    blocks: [Stagehand.stage == 12 ? aids : blocks, [blocks[9]], [blocks[3], blocks[10]], [blocks[11], blocks[12], blocks[13]]][n - 1],
                     cards: cards.map { Card(id: "\(n)-" + $0.id, q: $0.q, a: $0.a, lures: $0.lures, hint: $0.hint, extra: false, order: $0.order, pic: $0.pic) })
         }
         return Dossier(title: "תיק לדוגמה", subtitle: "חומר למבחן", about: "כל החומר, מסודר לפרקים קצרים.",

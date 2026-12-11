@@ -53,6 +53,8 @@ struct DossierView: View {
         case 3: quiz = DossierQuiz.Plan(title: "מבחן דמה", cards: cards, exam: true)
         case 4: quiz = DossierQuiz.Plan(title: "תרגול", cards: cards.filter { $0.order != nil })
         case 5, 6, 7: path = [dossier.chapters[Stagehand.stage - 4].id]
+        case 12: path = [dossier.chapters[0].id]
+        case 13: quiz = DossierQuiz.Plan(title: "שאלות פתוחות", cards: cards.filter { $0.points != nil })
         case 8: drill = .senior
         case 9: drill = .match
         case 10: drill = .chart
@@ -170,6 +172,16 @@ struct DossierView: View {
                 .buttonStyle(.glass)
                 .disabled(weak.isEmpty)
             }
+
+            let open = store.cards(extras: extras).filter { $0.points != nil }
+            if !open.isEmpty {
+                Button {
+                    quiz = DossierQuiz.Plan(title: "שאלות פתוחות", cards: Array(open.shuffled().prefix(6)))
+                } label: {
+                    actionLabel(icon: "square.and.pencil", title: "שאלות פתוחות", detail: "\(open.count) שאלות לענות עליהן במילים שלך, עם בדיקה עצמית")
+                }
+                .buttonStyle(.glass)
+            }
         }
     }
 
@@ -209,6 +221,9 @@ struct DossierView: View {
                 Text("\(number). " + chapter.title.clear).font(Gallery.serif(19)).multilineTextAlignment(.leading)
                 Text(chapter.lead.clear).font(.footnote).foregroundStyle(Gallery.quiet).lineLimit(2).multilineTextAlignment(.leading)
                 HStack(spacing: 6) {
+                    if chapter.bonus == true {
+                        Label("העשרה", systemImage: "sparkles").foregroundStyle(Gallery.blue)
+                    }
                     if store.read.contains(chapter.id) {
                         Label("נקרא", systemImage: "checkmark.circle.fill").foregroundStyle(Gallery.green)
                     }
@@ -357,7 +372,15 @@ struct DossierBlock: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(Gallery.quiet.opacity(0.5), style: StrokeStyle(lineWidth: 1.2, dash: [5, 4])) }
         case "extra":
-            extra
+            ExtraCard(block: block)
+        case "plain":
+            PlainCard(block: block)
+        case "fact":
+            FactCard(block: block)
+        case "cards":
+            PlainTiles(block: block)
+        case "chain":
+            RoleChain(block: block)
         default:
             Text(text).font(.body).lineSpacing(5)
         }
@@ -439,20 +462,6 @@ struct DossierBlock: View {
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(fill, in: .rect(cornerRadius: 20))
-    }
-
-    private var extra: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Label("הרחבה · לא מהדפים", systemImage: "globe").font(.caption.weight(.heavy)).foregroundStyle(Gallery.blue)
-            Text(text).font(.subheadline).lineSpacing(4)
-            if let source = block.source {
-                Text("מקור: " + source.clear).font(.caption).foregroundStyle(Gallery.quiet)
-            }
-        }
-        .padding(14)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Gallery.blue.opacity(0.08), in: .rect(cornerRadius: 20))
-        .overlay { RoundedRectangle(cornerRadius: 20).strokeBorder(Gallery.blue.opacity(0.7), lineWidth: 1.2) }
     }
 }
 
