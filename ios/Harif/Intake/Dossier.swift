@@ -117,7 +117,7 @@ struct Dossier: Codable {
                     title: ["מערכת השמש", "כדור הארץ", "הירח", "הכוכבים"][n - 1],
                     lead: "שורת פתיחה קצרה שאומרת מה יש בפרק.",
                     blocks: [Stagehand.stage == 12 ? aids : blocks, [blocks[9]], [blocks[3], blocks[10]], [blocks[11], blocks[12], blocks[13]]][n - 1],
-                    cards: cards.map { Card(id: "\(n)-" + $0.id, q: $0.q, a: $0.a, lures: $0.lures, hint: $0.hint, extra: false, order: $0.order, pic: $0.pic) })
+                    cards: cards.map { Card(id: "\(n)-" + $0.id, q: $0.q, a: $0.a, lures: $0.lures, hint: $0.hint, extra: false, order: $0.order, pic: $0.pic, points: $0.points) })
         }
         return Dossier(title: "תיק לדוגמה", subtitle: "חומר למבחן", about: "כל החומר, מסודר לפרקים קצרים.",
                        plan: [["היום", "קריאה אחת של הכול, ותרגול אחרי כל פרק."], ["לפני השינה", "סבב קצר של חזרה חכמה."], ["מחר בבוקר", "מבחן דמה, בלי להציץ."]],
