@@ -105,6 +105,7 @@ extension Dossier.Station {
             case "tip": grow("לזכור", split(block.text))
             case "note": grow("שים לב", split(block.text))
             case "fact": grow("הידעת?", split(block.text))
+            case "extra": grow("הרחבה, לא מהדפים", split(block.text))
             case "quote": grow("לשון הדף", [.init(level: 0, text: block.text ?? "")])
             case "list": grow(block.title, (block.items ?? []).map { .init(level: 0, text: $0) })
             case "pairs": grow(block.title, (block.rows ?? []).map { .init(level: 0, text: $0.joined(separator: ": ")) })
