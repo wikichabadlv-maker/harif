@@ -8,6 +8,10 @@ struct DossierView: View {
     @AppStorage("dossier.extras") private var extras = true
     @State private var quiz: DossierQuiz.Plan?
     @State private var drill: Drill?
+    @State private var station: Dossier.Station?
+    @State private var stationStart: Int?
+    /// 1 is the way of stations, 0 is reading chapters and answering cards.
+    @AppStorage("dossier.track") private var track = 1
     @State private var path: [String] = []
     @State private var staged = false
 
@@ -39,6 +43,7 @@ struct DossierView: View {
         .tint(Gallery.accent)
         .fullScreenCover(item: $quiz) { DossierQuiz(plan: $0) }
         .fullScreenCover(item: $drill) { DrillView(drill: $0, extras: extras) }
+        .fullScreenCover(item: $station) { StationRun(station: $0, start: stationStart) }
         .onAppear(perform: stage)
     }
 
@@ -59,6 +64,10 @@ struct DossierView: View {
         case 9: drill = .match
         case 10: drill = .chart
         case 11: drill = .sprint
+        case 14: track = 1
+        case 15, 16, 17, 18, 19, 20:
+            stationStart = Stagehand.stage - 15
+            station = dossier.stations?[Stagehand.stage == 17 ? 1 : 0]
         default: break
         }
     }
@@ -79,7 +88,32 @@ struct DossierView: View {
                 }
                 .padding(.horizontal, 6)
 
-                progress(held: held, total: all.count)
+                let stations = dossier.stations ?? []
+                if !stations.isEmpty {
+                    Picker("דרך הלימוד", selection: $track) {
+                        Text("מסלול התחנות").tag(1)
+                        Text("קריאה ותרגול").tag(0)
+                    }
+                    .pickerStyle(.segmented)
+                }
+                if track == 1, !stations.isEmpty {
+                    StationShelf(stations: stations) {
+                        stationStart = nil
+                        station = $0
+                    }
+                } else {
+                    reading(dossier, held: held, total: all.count)
+                }
+            }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 60)
+        }
+    }
+
+    /// The first way of learning: chapters to read, cards, drills and the plan.
+    private func reading(_ dossier: Dossier, held: Int, total: Int) -> some View {
+        Group {
+                progress(held: held, total: total)
                 actions(dossier)
 
                 Text("לתרגל אחרת").font(Gallery.serif(24)).padding(.horizontal, 6).padding(.top, 6)
@@ -114,9 +148,6 @@ struct DossierView: View {
                 .tint(Gallery.blue)
                 .padding(14)
                 .background(Gallery.raised, in: .rect(cornerRadius: 24))
-            }
-            .padding(.horizontal, 16)
-            .padding(.bottom, 60)
         }
     }
 

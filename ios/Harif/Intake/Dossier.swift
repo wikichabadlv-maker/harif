@@ -12,6 +12,8 @@ struct Dossier: Codable {
     /// What to do when, as pairs of a time and an instruction.
     var plan: [[String]]
     var chapters: [Chapter]
+    /// The same material cut into small stations, for the second way of learning.
+    var stations: [Station]?
 
     struct Chapter: Codable, Identifiable {
         var id: String
@@ -121,7 +123,7 @@ struct Dossier: Codable {
         }
         return Dossier(title: "תיק לדוגמה", subtitle: "חומר למבחן", about: "כל החומר, מסודר לפרקים קצרים.",
                        plan: [["היום", "קריאה אחת של הכול, ותרגול אחרי כל פרק."], ["לפני השינה", "סבב קצר של חזרה חכמה."], ["מחר בבוקר", "מבחן דמה, בלי להציץ."]],
-                       chapters: chapters)
+                       chapters: chapters, stations: Dossier.sampleStations)
     }()
 }
 
@@ -135,6 +137,8 @@ final class DossierStore: ObservableObject {
     @Published private(set) var dossier: Dossier?
     @Published private(set) var marks: [String: Mark] = [:]
     @Published private(set) var read: Set<String> = []
+    /// The days on which each station earned a star, as "2026-12-13".
+    @Published private(set) var starDays: [String: [String]] = [:]
 
     struct Mark: Codable {
         var box = 0
@@ -146,6 +150,7 @@ final class DossierStore: ObservableObject {
     private struct Saved: Codable {
         var marks: [String: Mark]
         var read: Set<String>
+        var stars: [String: [String]]?
     }
 
     /// The pause before a card returns, by the box it has reached.
@@ -167,6 +172,7 @@ final class DossierStore: ObservableObject {
         if let data = try? Data(contentsOf: file), let saved = try? JSONDecoder().decode(Saved.self, from: data) {
             marks = saved.marks
             read = saved.read
+            starDays = saved.stars ?? [:]
         }
         if let code = UserDefaults.standard.string(forKey: "dossier.code") {
             dossier = Dossier.open(code: code)
@@ -198,6 +204,35 @@ final class DossierStore: ObservableObject {
         save()
     }
 
+    /// An answer given in a station, for the card of the reading way it matches.
+    func answer(id: String, right: Bool) {
+        guard let card = dossier?.cards.first(where: { $0.id == id }) else { return }
+        answer(card, right: right)
+    }
+
+    // MARK: Stations
+
+    private static func day(_ date: Date) -> String {
+        let parts = Calendar.current.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
+    }
+
+    func stars(_ station: String) -> Int { starDays[station]?.count ?? 0 }
+
+    func starredToday(_ station: String, at now: Date = .now) -> Bool {
+        starDays[station]?.contains(Self.day(now)) ?? false
+    }
+
+    /// A good blank page earns the station a star, one a day. True when the
+    /// star is new. The open cards the station covers are strengthened too.
+    func earn(_ station: Dossier.Station, at now: Date = .now) -> Bool {
+        for id in station.cards ?? [] { answer(id: id, right: true) }
+        guard !starredToday(station.id, at: now) else { return false }
+        starDays[station.id, default: []].append(Self.day(now))
+        save()
+        return true
+    }
+
     func finish(_ chapter: String) {
         guard !read.contains(chapter) else { return }
         read.insert(chapter)
@@ -206,7 +241,7 @@ final class DossierStore: ObservableObject {
 
     private func save() {
         guard Stagehand.screen != "dossier" else { return }
-        if let data = try? JSONEncoder().encode(Saved(marks: marks, read: read)) {
+        if let data = try? JSONEncoder().encode(Saved(marks: marks, read: read, stars: starDays)) {
             try? data.write(to: file, options: .atomic)
         }
     }
