@@ -21,6 +21,8 @@ extension Dossier {
         var cases: Exercise
         /// Open cards of the reading way that a good blank page also strengthens.
         var cards: [String]?
+        /// The name of the station's picture in the bundle, when it has one.
+        var art: String?
     }
 
     /// `kind` is "pick" (rows of question, answer and maybe the id of a card
@@ -55,7 +57,7 @@ extension Dossier {
                 : Exercise(kind: "pick", title: "של מי המשפט?", options: ["מרקורי", "נוגה", "ארץ", "מאדים"], items: [["הקרוב ביותר לשמש", "מרקורי"], ["החם ביותר", "נוגה"], ["הבית שלנו", "ארץ"], ["הכוכב האדום", "מאדים"]]),
             blank: Blank(ask: "כתוב מהזיכרון כל מה שאתה יודע על מערכת השמש.", points: ["שמש במרכז", "שמונה כוכבי לכת", "ארבעה סלעיים קרובים", "ארבעה ענקים רחוקים"]),
             cases: Exercise(kind: "pick", title: "מקרים", options: ["מרקורי", "נוגה", "ארץ", "מאדים"], items: [["חללית רוצה לנחות על הכוכב החם ביותר. לאן?", "נוגה"], ["איזה כוכב משלים הקפה בזמן הקצר ביותר?", "מרקורי"]]),
-            cards: nil)
+            cards: nil, art: ["intake-field", "intake-ops", "intake-bi"][n - 1])
     }
 }
 
@@ -99,11 +101,24 @@ struct StationShelf: View {
         let stars = store.stars(station.id)
         let tint = DossierView.tints[(number - 1) % DossierView.tints.count]
         return HStack(spacing: 14) {
-            ZStack {
-                RoundedRectangle(cornerRadius: 16).fill(stars >= 3 ? Gallery.green : tint)
-                Image(systemName: stars >= 3 ? "checkmark" : station.icon).font(.title3.weight(.bold)).foregroundStyle(.white)
+            if let picture = ArtBanner.picture(station.art) {
+                Color.clear.frame(width: 84, height: 64)
+                    .overlay { Image(uiImage: picture).resizable().scaledToFill() }
+                    .clipShape(.rect(cornerRadius: 16))
+                    .overlay(alignment: .bottomTrailing) {
+                        Image(systemName: stars >= 3 ? "checkmark" : station.icon)
+                            .font(.caption2.weight(.bold)).foregroundStyle(.white)
+                            .frame(width: 24, height: 24)
+                            .background(stars >= 3 ? Gallery.green : tint, in: .circle)
+                            .offset(x: 5, y: 5)
+                    }
+            } else {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 16).fill(stars >= 3 ? Gallery.green : tint)
+                    Image(systemName: stars >= 3 ? "checkmark" : station.icon).font(.title3.weight(.bold)).foregroundStyle(.white)
+                }
+                .frame(width: 52, height: 52)
             }
-            .frame(width: 52, height: 52)
             VStack(alignment: .leading, spacing: 3) {
                 Text("\(number). " + station.title.clear).font(Gallery.serif(19)).multilineTextAlignment(.leading)
                 Text(status(station, stars: stars).clear).font(.footnote).foregroundStyle(Gallery.quiet).lineLimit(2).multilineTextAlignment(.leading)
@@ -232,6 +247,7 @@ struct StationRun: View {
                 Text(verdict.clear).font(.title3.weight(.semibold)).multilineTextAlignment(.center)
                 Text(stars >= 3 ? "התחנה נסגרה: שלוש שליפות מוצלחות בשלושה ימים." : "התחנה תיסגר אחרי שלושה כוכבים בשלושה ימים שונים.")
                     .font(.subheadline).foregroundStyle(Gallery.quiet).multilineTextAlignment(.center)
+                StationSheet(station: station)
                 Button { dismiss() } label: {
                     Text("לכל התחנות").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
                 }
@@ -288,11 +304,28 @@ private struct StoryStep: View {
     var station: Dossier.Station
     var done: () -> Void
 
+    @State private var reel = false
+
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 14) {
+                ArtBanner(name: station.art, height: 190)
                 StepTag(text: "סיפור")
                 Text(station.title.clear).font(Gallery.serif(32))
+                Button { reel = true } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "play.fill").font(.headline).foregroundStyle(.white)
+                            .frame(width: 42, height: 42).background(Gallery.red, in: .circle)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("הסבר מונפש").font(.headline)
+                            Text("התמונה נבנית שורה אחרי שורה, עם הקראה.").font(.caption).foregroundStyle(Gallery.quiet)
+                        }
+                        Spacer(minLength: 0)
+                    }
+                    .padding(12)
+                    .background(Gallery.raised, in: .rect(cornerRadius: 22))
+                }
+                .buttonStyle(.plain)
                 ForEach(Array(station.story.enumerated()), id: \.offset) { _, block in
                     DossierBlock(block: block)
                 }
@@ -300,6 +333,11 @@ private struct StoryStep: View {
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 40)
+        }
+        .fullScreenCover(isPresented: $reel) { StationReel(station: station) }
+        .onAppear {
+            // Photograph hook: `-screen dossier -stage 21` opens the film.
+            if Stagehand.screen == "dossier", Stagehand.stage == 21 { reel = true }
         }
     }
 }

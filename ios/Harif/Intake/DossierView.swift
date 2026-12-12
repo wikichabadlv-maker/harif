@@ -64,9 +64,9 @@ struct DossierView: View {
         case 10: drill = .chart
         case 11: drill = .sprint
         case 14: track = 1
-        case 15, 16, 17, 18, 19, 20:
+        case 15, 16, 17, 18, 19, 20, 21:
             if let station = dossier.stations?[Stagehand.stage == 17 ? 1 : 0] {
-                visit = StationVisit(station: station, start: Stagehand.stage - 15)
+                visit = StationVisit(station: station, start: Stagehand.stage == 21 ? 0 : Stagehand.stage - 15)
             }
         default: break
         }
