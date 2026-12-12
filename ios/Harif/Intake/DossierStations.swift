@@ -59,6 +59,13 @@ extension Dossier {
     }
 }
 
+/// One opening of a station, and the step to open it on (nil: the station decides).
+struct StationVisit: Identifiable {
+    var station: Dossier.Station
+    var start: Int?
+    var id: String { station.id }
+}
+
 // MARK: The list of stations
 
 struct StationShelf: View {

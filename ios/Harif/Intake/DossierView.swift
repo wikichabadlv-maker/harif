@@ -8,8 +8,7 @@ struct DossierView: View {
     @AppStorage("dossier.extras") private var extras = true
     @State private var quiz: DossierQuiz.Plan?
     @State private var drill: Drill?
-    @State private var station: Dossier.Station?
-    @State private var stationStart: Int?
+    @State private var visit: StationVisit?
     /// 1 is the way of stations, 0 is reading chapters and answering cards.
     @AppStorage("dossier.track") private var track = 1
     @State private var path: [String] = []
@@ -43,7 +42,7 @@ struct DossierView: View {
         .tint(Gallery.accent)
         .fullScreenCover(item: $quiz) { DossierQuiz(plan: $0) }
         .fullScreenCover(item: $drill) { DrillView(drill: $0, extras: extras) }
-        .fullScreenCover(item: $station) { StationRun(station: $0, start: stationStart) }
+        .fullScreenCover(item: $visit) { StationRun(station: $0.station, start: $0.start) }
         .onAppear(perform: stage)
     }
 
@@ -66,8 +65,9 @@ struct DossierView: View {
         case 11: drill = .sprint
         case 14: track = 1
         case 15, 16, 17, 18, 19, 20:
-            stationStart = Stagehand.stage - 15
-            station = dossier.stations?[Stagehand.stage == 17 ? 1 : 0]
+            if let station = dossier.stations?[Stagehand.stage == 17 ? 1 : 0] {
+                visit = StationVisit(station: station, start: Stagehand.stage - 15)
+            }
         default: break
         }
     }
@@ -97,10 +97,7 @@ struct DossierView: View {
                     .pickerStyle(.segmented)
                 }
                 if track == 1, !stations.isEmpty {
-                    StationShelf(stations: stations) {
-                        stationStart = nil
-                        station = $0
-                    }
+                    StationShelf(stations: stations) { visit = StationVisit(station: $0, start: nil) }
                 } else {
                     reading(dossier, held: held, total: all.count)
                 }
