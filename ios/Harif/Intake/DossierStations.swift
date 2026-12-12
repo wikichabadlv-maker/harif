@@ -337,7 +337,9 @@ private struct StoryStep: View {
         .fullScreenCover(isPresented: $reel) { StationReel(station: station) }
         .onAppear {
             // Photograph hook: `-screen dossier -stage 21` opens the film.
-            if Stagehand.screen == "dossier", Stagehand.stage == 21 { reel = true }
+            if Stagehand.screen == "dossier", Stagehand.stage == 21 {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { reel = true }
+            }
         }
     }
 }
