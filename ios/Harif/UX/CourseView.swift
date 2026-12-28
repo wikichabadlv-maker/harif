@@ -22,7 +22,7 @@ struct CourseView: View {
             if let chapter {
                 VStack(alignment: .leading, spacing: 20) {
                     hero(chapter)
-                    picker.padding(.horizontal, 16)
+                    picker
                     nextCard(chapter).padding(.horizontal, 16)
                     if !due.isEmpty || progress.done.count >= 2 { memory.padding(.horizontal, 16) }
                     Text("התחנות").font(Gallery.serif(24)).padding(.horizontal, 22).padding(.top, 4)
@@ -75,6 +75,9 @@ struct CourseView: View {
     }
 
     private var picker: some View {
+        // Up to four chapters share the width; more of them slide.
+        ScrollViewReader { reader in
+        ScrollView(.horizontal) {
         HStack(spacing: 8) {
             ForEach(chapters) { item in
                 let count = item.stations.filter { progress.done.contains($0.id) }.count
@@ -91,7 +94,7 @@ struct CourseView: View {
                         }
                     }
                     .padding(.horizontal, 12).padding(.vertical, 12)
-                    .frame(maxWidth: .infinity)
+                    .containerRelativeFrame(.horizontal, count: 4, spacing: 8)
                     .background(Gallery.raised, in: .rect(cornerRadius: 18))
                     .overlay {
                         RoundedRectangle(cornerRadius: 18)
@@ -101,7 +104,14 @@ struct CourseView: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("פרק \(item.number), \(item.title). \(count) מתוך \(item.stations.count) תחנות")
                 .accessibilityAddTraits(item.number == number ? .isSelected : [])
+                .id(item.number)
             }
+        }
+        }
+        .contentMargins(.horizontal, 16, for: .scrollContent)
+        .scrollIndicators(.hidden)
+        .onAppear { reader.scrollTo(number, anchor: .center) }
+        .onChange(of: number) { withAnimation(Gallery.land) { reader.scrollTo(number, anchor: .center) } }
         }
     }
 
