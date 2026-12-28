@@ -77,7 +77,7 @@ private struct Choices: View {
             ForEach(order, id: \.self) { option in
                 Button { pick(option) } label: { row(option) }
                     .buttonStyle(.plain)
-                    .disabled(picked != nil)
+                    .allowsHitTesting(picked == nil)
             }
         }
     }
