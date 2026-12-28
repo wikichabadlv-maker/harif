@@ -1422,7 +1422,7 @@
     "title": "להוכיח שאני טועה",
     "ask": "איך חוקרים בלי לשמוע רק את מה שרוצים?",
     "minutes": 6,
-    "art": "ux-team",
+    "art": "ux-board",
     "steps": [
      {
       "kind": "idea",
@@ -1924,7 +1924,7 @@
     "title": "לפני ששולחים שאלון",
     "ask": "איך תוכנית המחקר שלך תשרוד מפגש עם אנשים?",
     "minutes": 7,
-    "art": "ux-team",
+    "art": "ux-board",
     "steps": [
      {
       "kind": "case",
