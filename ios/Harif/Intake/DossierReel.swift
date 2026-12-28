@@ -137,10 +137,17 @@ final class ReelVoice: NSObject, ObservableObject, AVSpeechSynthesizerDelegate {
         synthesizer.delegate = self
     }
 
+    /// Set by a screen on which the voice was asked for in spite of quiet mode.
+    var overQuiet = false
+
+    /// The best Hebrew voice on the phone, if there is one at all.
+    static var hebrew: AVSpeechSynthesisVoice? {
+        AVSpeechSynthesisVoice.speechVoices().filter { $0.language.hasPrefix("he") || $0.language.hasPrefix("iw") }
+            .max { $0.quality.rawValue < $1.quality.rawValue } ?? AVSpeechSynthesisVoice(language: "he-IL")
+    }
+
     private var voice: AVSpeechSynthesisVoice? {
-        guard !Sound.quiet else { return nil }
-        return AVSpeechSynthesisVoice.speechVoices().filter { $0.language == "he-IL" }
-            .max { $0.quality.rawValue < $1.quality.rawValue }
+        Sound.quiet && !overQuiet ? nil : Self.hebrew
     }
 
     /// With no voice (quiet mode, or no Hebrew voice on the phone) the line
