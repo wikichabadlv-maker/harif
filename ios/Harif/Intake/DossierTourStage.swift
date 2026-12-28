@@ -120,7 +120,10 @@ struct CommanderRound: View {
 
     @ObservedObject private var store = DossierStore.shared
     @AppStorage("dossier.voice") private var aloud = true
+    @AppStorage("quiet") private var quiet = false
+    @AppStorage("dossier.voice.over") private var overQuiet = false
     @StateObject private var voice = ReelVoice()
+    @State private var hasVoice = true
     @State private var phase = Phase.enter
     @State private var index = 0
     @State private var total = 0
@@ -138,8 +141,12 @@ struct CommanderRound: View {
         }
         .foregroundStyle(Juice.paper)
         .environment(\.colorScheme, .dark)
-        .onDisappear { voice.hush() }
+        .onDisappear {
+            voice.hush()
+            if aloud { Sound.release() }
+        }
         .onAppear {
+            hasVoice = ReelVoice.hebrew != nil
             guard Stagehand.screen == "dossier" else { return }
             if Stagehand.demo { phase = .check } else { begin() }
         }
@@ -164,10 +171,36 @@ struct CommanderRound: View {
             Text("עונים בקול, בעמידה: משפט פתיחה, כמה סעיפים יש, פירוט, דוגמה. נתקעת? ״את זה אני לא זוכר בוודאות. מה שאני כן יודע הוא…״".clear)
                 .font(.body).multilineTextAlignment(.center).opacity(0.8).lineSpacing(4)
             Toggle("המפקד שואל בקול", isOn: $aloud).tint(Gallery.red).font(.headline).padding(.top, 10)
+            if aloud { voiceCheck }
             Spacer()
             WideButton(title: "אני מוכן") { begin() }
         }
         .padding(28)
+    }
+
+    /// Why nothing would be heard, with the way out, or else a line to try.
+    @ViewBuilder private var voiceCheck: some View {
+        if !hasVoice {
+            Text("אין באייפון קול בעברית, ולכן המפקד שותק. להורדה: הגדרות, נגישות, הקראה ודיבור, קולות, עברית.")
+                .font(.subheadline).foregroundStyle(Gallery.ochre).multilineTextAlignment(.center)
+        } else if quiet, !overQuiet {
+            VStack(spacing: 10) {
+                Text("מצב שקט דולק באפליקציה, ולכן המפקד שותק.").font(.subheadline).foregroundStyle(Gallery.ochre).multilineTextAlignment(.center)
+                Button("השמע רק את המפקד") {
+                    overQuiet = true
+                    speak("עמוד. המפקד נכנס.")
+                }
+                .font(.headline).foregroundStyle(Gallery.ochre)
+            }
+        } else {
+            Button { speak("עמוד. המפקד נכנס.") } label: { Label("בדיקת קול", systemImage: "speaker.wave.2.fill") }
+                .font(.headline).foregroundStyle(Gallery.ochre)
+        }
+    }
+
+    private func speak(_ line: String) {
+        voice.overQuiet = overQuiet
+        voice.say(line) {}
     }
 
     private var answering: some View {
@@ -176,6 +209,10 @@ struct CommanderRound: View {
             Spacer()
             Text((ask?.q ?? "").clear).font(Gallery.serif(34)).multilineTextAlignment(.center).lineSpacing(6).minimumScaleFactor(0.6)
             ring
+            if aloud, hasVoice, !quiet || overQuiet {
+                Button { speak(ask?.q ?? "") } label: { Label("שוב", systemImage: "speaker.wave.2.fill") }
+                    .font(.headline).foregroundStyle(Gallery.ochre)
+            }
             Spacer()
             WideButton(title: "עניתי") { answered() }
         }
@@ -282,7 +319,7 @@ struct CommanderRound: View {
         guard let ask else { go(.end); return }
         go(.answer)
         run(90)
-        if aloud, Stagehand.screen != "dossier" { voice.say(ask.q) {} }
+        if aloud, Stagehand.screen != "dossier" { speak(ask.q) }
     }
 
     private func run(_ seconds: Double) {
@@ -301,7 +338,7 @@ struct CommanderRound: View {
             probe = more
             go(.probe)
             run(30)
-            if aloud { voice.say(more) {} }
+            if aloud { speak(more) }
         } else {
             go(.check)
         }
