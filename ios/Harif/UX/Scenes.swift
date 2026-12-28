@@ -464,8 +464,8 @@ struct GaugeStep: View {
                     Text(step.text ?? "").font(.callout).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                     scale
                     VStack(spacing: 10) {
-                        line("מאשר מ־\(Int(confirm))% ומעלה", value: $confirm, range: 50...90, tint: Gallery.green)
-                        line("מפריך מ־\(Int(refute))% ומטה", value: $refute, range: 10...45, tint: Gallery.red)
+                        line("מאשר מ־\(Int(confirm))% ומעלה", value: Binding(get: { confirm }, set: { confirm = min(95, max($0, refute + 10)) }), tint: Gallery.green)
+                        line("מפריך מ־\(Int(refute))% ומטה", value: Binding(get: { refute }, set: { refute = max(5, min($0, confirm - 10)) }), tint: Gallery.red)
                     }
                     .disabled(!past.isEmpty || asking)
                     .opacity(past.isEmpty ? 1 : 0.5)
@@ -527,10 +527,10 @@ struct GaugeStep: View {
         .accessibilityLabel("מפריך עד \(Int(refute)) אחוז, מאשר מ־\(Int(confirm)) אחוז. התוצאה: \(answers.isEmpty ? "עוד לא נשאלו" : "\(share) אחוז")")
     }
 
-    private func line(_ title: String, value: Binding<Double>, range: ClosedRange<Double>, tint: Color) -> some View {
+    private func line(_ title: String, value: Binding<Double>, tint: Color) -> some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title).font(.subheadline.weight(.bold)).monospacedDigit()
-            Slider(value: value, in: range, step: 5).tint(tint).accessibilityLabel(title)
+            Slider(value: value, in: 0...100, step: 5).tint(tint).accessibilityLabel(title)
         }
     }
 

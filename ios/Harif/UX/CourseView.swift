@@ -54,7 +54,10 @@ struct CourseView: View {
     private func hero(_ chapter: Chapter) -> some View {
         ZStack(alignment: .bottomLeading) {
             if let art = chapter.art, Juice.has(art) {
-                ArtHeader(image: art, height: 380)
+                // A wide picture must not widen the page with it.
+                Color.clear.frame(height: 380).frame(maxWidth: .infinity)
+                    .overlay { ArtHeader(image: art, height: 380) }
+                    .clipped()
             } else {
                 LinearGradient(colors: [Gallery.color(of: .ux), Gallery.paper], startPoint: .top, endPoint: .bottom).frame(height: 380)
             }

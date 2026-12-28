@@ -174,11 +174,21 @@ struct CourseButton: View {
     var action: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            Text(title).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
+        Group {
+            if enabled {
+                Button(action: action) {
+                    Text(title).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
+                }
+                .prominent(Gallery.red, text: .white)
+            } else {
+                // Still readable while it waits, unlike a dimmed glass button.
+                Text(title).font(.headline).foregroundStyle(Gallery.quiet)
+                    .frame(maxWidth: .infinity).padding(.vertical, 15)
+                    .background(Gallery.quiet.opacity(0.16), in: .capsule)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityHint("ייפתח אחרי שתענה")
+            }
         }
-        .prominent(Gallery.red, text: .white)
-        .disabled(!enabled)
         .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 12)
     }
 }
