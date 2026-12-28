@@ -13,6 +13,8 @@ struct SprintStep: View {
     @State private var left = SprintStep.pace
     @State private var stage = Stage.ready
     @State private var chosen: Int?
+    /// Kept as state, because a running task sees the environment as it was when it began.
+    @State private var awake = true
 
     private enum Stage { case ready, drawing, wall }
     private static let pace = 30.0
@@ -28,6 +30,7 @@ struct SprintStep: View {
             }
         }
         .onAppear(perform: rehearse)
+        .onChange(of: phase) { awake = phase == .active }
     }
 
     // MARK: - Before
@@ -116,7 +119,7 @@ struct SprintStep: View {
         while left > 0 {
             try? await Task.sleep(for: .milliseconds(100))
             guard !Task.isCancelled, stage == .drawing else { return }
-            guard phase == .active else { continue }
+            guard awake else { continue }
             let before = Int(left.rounded(.up))
             left -= 0.1
             if before <= 4, Int(left.rounded(.up)) < before { Juice.tap() }

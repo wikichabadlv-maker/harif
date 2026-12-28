@@ -166,7 +166,7 @@ struct CourseView: View {
     private func stage() {
         guard Stagehand.screen == "ux", playing == nil else { return }
         let code = Stagehand.stage
-        if (1...9).contains(code) { number = code }
+        if (1...10).contains(code) { number = code }
         guard code >= 100, let chapter = chapters.first(where: { $0.number == code / 100 }) else { return }
         number = chapter.number
         let index = code / 10 % 10 - 1

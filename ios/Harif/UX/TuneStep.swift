@@ -21,6 +21,7 @@ struct TuneStep: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            ScrollViewReader { reader in
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(step.title ?? "").font(Gallery.serif(28))
@@ -34,8 +35,14 @@ struct TuneStep: View {
                             .background(Gallery.raised, in: .rect(cornerRadius: 22))
                             .id(last).transition(.opacity)
                     }
+                    Color.clear.frame(height: 1).id("why")
                 }
                 .padding(20)
+            }
+            .onChange(of: last) {
+                // The reason must be seen without hunting for it.
+                withAnimation(still ? nil : Gallery.land) { reader.scrollTo("why", anchor: .bottom) }
+            }
             }
             CourseButton(enabled: tried.count == switches.count, action: next)
         }
