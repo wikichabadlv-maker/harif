@@ -386,6 +386,9 @@ struct LeversStep: View {
             // Another plane, another order: the eye has to look again.
             if round >= 2 { swapped = Bool.random() }
             left = 1
+            // The full bar has to be drawn once before it starts to run down.
+            try? await Task.sleep(for: .milliseconds(60))
+            guard mine == ticket else { return }
             let time = spoken ? 6.0 : (round < 2 ? 2.2 : 1.35)
             withAnimation(.linear(duration: time)) { left = 0 }
             try? await Task.sleep(for: .seconds(time))

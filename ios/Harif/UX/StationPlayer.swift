@@ -91,8 +91,9 @@ struct StationPlayer: View {
         guard !saved, Stagehand.screen != "ux" else { return }
         saved = true
         let again = CourseProgress.shared.done.contains(station.id) || station.id == "ux-mix"
+            // Ticking a list says nothing about speed, so his usual pace is reported.
         for (atom, result) in results where mind.atom(atom) != nil {
-            _ = mind.answer(atom, correct: result.right, latency: 6, probe: result.probe, inGame: again)
+            _ = mind.answer(atom, correct: result.right, latency: mind.personal.medianLatency[result.probe] ?? 6, probe: result.probe, inGame: again)
         }
         if station.id != "ux-mix" { CourseProgress.shared.finish(station.id) }
     }
