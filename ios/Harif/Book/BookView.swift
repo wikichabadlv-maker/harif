@@ -205,7 +205,7 @@ private struct Opening: View {
 
     var body: some View {
         if !seen, let film = Film.of(0) {
-            FilmView(number: 0, title: "החוט", film: film, button: "להתחיל", close: close) { withAnimation(Gallery.land) { seen = true } }
+            LoomFilm(number: 0, title: "החוט", film: film, button: "להתחיל", close: close) { withAnimation(Gallery.land) { seen = true } }
         } else {
             MessageOpening(close: close)
         }

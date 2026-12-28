@@ -402,7 +402,7 @@ struct ChapterSheet: View {
         .background(Loom.night.ignoresSafeArea()).foregroundStyle(Loom.cream)
         .fullScreenCover(isPresented: $watching) {
             if let film = Film.of(chapter.number) {
-                FilmView(number: chapter.number, title: chapter.title, film: film, button: "חזרה", close: { watching = false }) { watching = false }
+                LoomFilm(number: chapter.number, title: chapter.title, film: film, button: "חזרה", close: { watching = false }) { watching = false }
                     .preferredColorScheme(.dark)
             }
         }

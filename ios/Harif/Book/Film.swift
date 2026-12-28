@@ -122,7 +122,7 @@ final class FilmDeck: NSObject, ObservableObject, AVAudioPlayerDelegate {
     }
 }
 
-struct FilmView: View {
+struct LoomFilm: View {
     var number: Int
     var title: String
     var film: Film

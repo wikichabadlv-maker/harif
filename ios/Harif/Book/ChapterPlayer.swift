@@ -32,7 +32,7 @@ struct ChapterPlayer: View {
                 case 0: play
                 case 1:
                     if film, let reel = Film.of(chapter.number) {
-                        FilmView(number: chapter.number, title: "פרק \(chapter.number) · \(chapter.title)", film: reel, button: "ומה השרשרת?") {
+                        LoomFilm(number: chapter.number, title: "פרק \(chapter.number) · \(chapter.title)", film: reel, button: "ומה השרשרת?") {
                             withAnimation(Gallery.land) { film = false }
                         }
                     } else {
