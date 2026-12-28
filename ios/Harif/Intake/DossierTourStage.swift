@@ -70,7 +70,7 @@ private struct Choices: View {
     var options: [String]
     var picked: String?
     var pick: (String) -> Void
-    @State private var order: [String] = []
+    @State private var order: [String]
 
     var body: some View {
         VStack(spacing: 10) {
@@ -80,7 +80,13 @@ private struct Choices: View {
                     .disabled(picked != nil)
             }
         }
-        .onAppear { if order.isEmpty { order = options.shuffled() } }
+    }
+
+    init(options: [String], picked: String?, pick: @escaping (String) -> Void) {
+        self.options = options
+        self.picked = picked
+        self.pick = pick
+        _order = State(initialValue: options.shuffled())
     }
 
     private func row(_ option: String) -> some View {
@@ -133,7 +139,8 @@ struct CommanderRound: View {
         .environment(\.colorScheme, .dark)
         .onDisappear { voice.hush() }
         .onAppear {
-            if Stagehand.screen == "dossier" { index = 0; begin() }
+            guard Stagehand.screen == "dossier" else { return }
+            if Stagehand.demo { phase = .check } else { begin() }
         }
     }
 
@@ -181,6 +188,7 @@ struct CommanderRound: View {
             Image(systemName: "waveform").font(.title.weight(.bold)).opacity(0.7)
         }
         .frame(width: 96, height: 96)
+        .environment(\.layoutDirection, .leftToRight)
         .accessibilityHidden(true)
     }
 
@@ -473,7 +481,7 @@ struct ClockGame: View {
     var done: () -> Void
 
     @ObservedObject private var store = DossierStore.shared
-    @State private var queue: [Dossier.Slot] = []
+    @State private var queue: [Dossier.Slot]
     @State private var index = 0
     @State private var minutes = 720.0
     @State private var grip: Double?
@@ -499,7 +507,17 @@ struct ClockGame: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Gallery.paper)
         .foregroundStyle(Gallery.ink)
-        .onAppear { if queue.isEmpty { queue = slots.shuffled() } }
+        .onAppear {
+            guard Stagehand.screen == "dossier", Stagehand.demo, let slot else { return }
+            check(slot)
+            choose(slot.options[0], slot)
+        }
+    }
+
+    init(slots: [Dossier.Slot], done: @escaping () -> Void) {
+        self.slots = slots
+        self.done = done
+        _queue = State(initialValue: slots.shuffled())
     }
 
     private func play(_ slot: Dossier.Slot) -> some View {
@@ -621,7 +639,7 @@ struct ShiftGame: View {
     var done: () -> Void
 
     @ObservedObject private var store = DossierStore.shared
-    @State private var queue: [Dossier.Scene] = []
+    @State private var queue: [Dossier.Scene]
     @State private var index = 0
     @State private var picked: String?
     @State private var clean = 0
@@ -641,7 +659,16 @@ struct ShiftGame: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Gallery.paper)
         .foregroundStyle(Gallery.ink)
-        .onAppear { if queue.isEmpty { queue = scenes } }
+        .onAppear {
+            guard Stagehand.screen == "dossier", Stagehand.demo, let scene = queue.first else { return }
+            choose(scene.options.last ?? "", scene)
+        }
+    }
+
+    init(scenes: [Dossier.Scene], done: @escaping () -> Void) {
+        self.scenes = scenes
+        self.done = done
+        _queue = State(initialValue: scenes)
     }
 
     private func play(_ scene: Dossier.Scene) -> some View {
