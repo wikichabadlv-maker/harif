@@ -311,11 +311,9 @@ struct StolenPlay: View {
         VStack(spacing: 8) {
             HStack { Text("כמה חיבבת").foregroundStyle(Loom.coral); Spacer(); Text("כמה מתאים").foregroundStyle(Loom.gold) }.font(.subheadline.weight(.heavy))
             Canvas { context, size in
-                for (index, person) in Townsfolk.all.enumerated() {
-                    // People with the same mark are set a little apart.
-                    let nudge = CGFloat(index) * 5 - 12
-                    func y(_ mark: Int) -> CGFloat { size.height - 26 - (size.height - 52) * CGFloat(mark - 1) / 4 + nudge }
-                    let from = CGPoint(x: size.width - 62, y: y(liking[person.name] ?? 1)), to = CGPoint(x: 62, y: y(marks[person.name] ?? 1))
+                let left = Self.spread(marks, height: size.height), right = Self.spread(liking, height: size.height)
+                for person in Townsfolk.all {
+                    let from = CGPoint(x: size.width - 62, y: right[person.name] ?? 0), to = CGPoint(x: 62, y: left[person.name] ?? 0)
                     var path = Path()
                     path.move(to: from)
                     path.addCurve(to: to, control1: CGPoint(x: size.width * 0.6, y: from.y), control2: CGPoint(x: size.width * 0.4, y: to.y))
@@ -328,6 +326,17 @@ struct StolenPlay: View {
         }
         .padding(16).background(Loom.table, in: .rect(cornerRadius: 24))
         .accessibilityHidden(true)
+    }
+
+    /// Where each name stands: by its mark, and never on top of another name.
+    private static func spread(_ marks: [String: Int], height: CGFloat) -> [String: CGFloat] {
+        let gap: CGFloat = 21, top: CGFloat = 14, bottom = height - 14
+        let order = Townsfolk.all.map(\.name).sorted { (marks[$0] ?? 1, $1) > (marks[$1] ?? 1, $0) }
+        var spots = order.map { top + (bottom - top) * CGFloat(5 - (marks[$0] ?? 1)) / 4 }
+        for index in spots.indices.dropFirst() { spots[index] = max(spots[index], spots[index - 1] + gap) }
+        var limit = bottom
+        for index in spots.indices.reversed() { spots[index] = min(spots[index], limit); limit = spots[index] - gap }
+        return Dictionary(uniqueKeysWithValues: zip(order, spots))
     }
 
     private func tie(_ title: String, _ value: Double, _ color: Color) -> some View {
@@ -472,7 +481,7 @@ struct FlightPlay: View {
                 VStack(spacing: 4) {
                     Text(known ? "\(sealed[safe: item] ?? 0)" : " ").font(.caption2.weight(.bold))
                     RoundedRectangle(cornerRadius: 4).fill(known ? Loom.cream : Loom.quiet.opacity(0.2)).frame(height: known ? CGFloat(sealed[safe: item] ?? 0) * 5 : 4)
-                    Image(systemName: said[safe: item].map(Self.symbol) ?? "circle").font(.system(size: 10)).foregroundStyle(said[safe: item].map(Self.color) ?? Loom.quiet.opacity(0.3))
+                    Image(systemName: said[safe: item].map(Self.symbol) ?? "circle").font(.system(size: 10)).frame(height: 13).foregroundStyle(said[safe: item].map(Self.color) ?? Loom.quiet.opacity(0.3))
                 }
                 .frame(maxWidth: .infinity)
             }
@@ -517,9 +526,12 @@ struct FlightPlay: View {
         return PlayPage(title: "פותחים את המעטפה", button: "ומה זה אומר?", action: done) {
             VStack(alignment: .leading, spacing: 12) {
                 Text("נכתב לפני הנחיתה הראשונה").font(.caption.weight(.heavy)).foregroundStyle(Loom.night.opacity(0.6))
-                Text(sealed.map(String.init).joined(separator: "  ·  ")).font(.title3.weight(.black)).monospacedDigit().environment(\.layoutDirection, .rightToLeft)
+                // One number over each landing below, in the same order.
+                HStack(spacing: 5) {
+                    ForEach(sealed.indices, id: \.self) { item in Text("\(sealed[item])").font(.headline.weight(.black)).monospacedDigit().minimumScaleFactor(0.7).lineLimit(1).frame(maxWidth: .infinity) }
+                }
             }
-            .foregroundStyle(Loom.night).padding(20).frame(maxWidth: .infinity, alignment: .leading).background(Loom.cream, in: .rect(cornerRadius: 10))
+            .foregroundStyle(Loom.night).padding(.horizontal, 12).padding(.vertical, 18).frame(maxWidth: .infinity, alignment: .leading).background(Loom.cream, in: .rect(cornerRadius: 10))
             history
             Finding(big: "כל הציונים נקבעו מראש", text: "שום דבר שאמרת לא שינה נחיתה אחת." + (belief == 3 ? " וזה בדיוק מה שחשדת." : ""), color: Loom.coral)
             VStack(alignment: .leading, spacing: 10) {

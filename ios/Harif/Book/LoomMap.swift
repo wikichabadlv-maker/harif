@@ -165,7 +165,7 @@ struct LoomMap: View {
     private func title(_ text: String, _ color: Color) -> some View {
         Text(text).font(.caption.weight(.heavy)).foregroundStyle(color)
             .padding(.horizontal, 9).padding(.vertical, 4)
-            .background(Loom.night.opacity(0.85), in: .capsule)
+            .background(Loom.night, in: .capsule)
             .fixedSize()
     }
 
@@ -204,7 +204,7 @@ struct LoomMap: View {
                     .font(.footnote.weight(.bold))
                     .foregroundStyle(done && !hidden ? Loom.cream : Loom.quiet)
                     .padding(.horizontal, 7).padding(.vertical, 2)
-                    .background(Loom.night.opacity(0.8), in: .capsule)
+                    .background(Loom.night, in: .capsule)
                     .fixedSize()
                     .contentTransition(.opacity)
             }

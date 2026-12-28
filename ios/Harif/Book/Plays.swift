@@ -421,7 +421,9 @@ struct TruthPlay: View {
     private var reading: Bool { step < before.count }
 
     var body: some View {
-        Group {
+        // Not a Group: an empty one never appears, and the lists are drawn on appearing.
+        ZStack {
+            Color.clear
             if reading {
                 PlayPage(title: claims[before[step]].t, text: "רק תגיד: מעניין אותך?") {
                     PlainChoice(text: "מעניין") { move() }
