@@ -15,6 +15,7 @@ struct LibraryView: View {
     @State private var speaking: TalkTopic?
     @State private var road = false
     @State private var course = false
+    @State private var book = false
     @State private var shelf: Shelf = .all
 
     enum Shelf: String, CaseIterable, Identifiable {
@@ -31,6 +32,9 @@ struct LibraryView: View {
                         .font(.subheadline).foregroundStyle(Gallery.quiet).padding(.horizontal, 22)
 
                     courseBanner
+                    Button { book = true } label: { BookBanner() }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 16)
 
                     Picker("מדף", selection: $shelf) {
                         ForEach(Shelf.allCases) { Text($0.rawValue).tag($0) }
@@ -66,11 +70,13 @@ struct LibraryView: View {
             }
         }
         .fullScreenCover(isPresented: $course) { CourseView { course = false } }
+        .fullScreenCover(isPresented: $book) { BookView { book = false } }
         .onAppear {
             switch Stagehand.screen {
             case "library": shelf = Shelf.allCases[min(Stagehand.stage, 3)]
             case "road": road = true
             case "ux": course = true
+            case "book": book = true
             case "speech": speaking = TalkTopic.all.first
             default: break
             }

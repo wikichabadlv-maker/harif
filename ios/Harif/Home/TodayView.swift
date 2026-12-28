@@ -18,6 +18,7 @@ struct TodayView: View {
     /// The sealed dossier of material for a test (see Intake/).
     @State private var intake = false
     @State private var course = false
+    @State private var book = false
 
     var body: some View {
         let due = mind.due().count
@@ -44,6 +45,10 @@ struct TodayView: View {
                         .padding(.horizontal, 16)
 
                     Button { course = true } label: { CourseBanner() }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 16)
+
+                    Button { book = true } label: { BookBanner() }
                         .buttonStyle(.plain)
                         .padding(.horizontal, 16)
 
@@ -110,6 +115,7 @@ struct TodayView: View {
         .fullScreenCover(isPresented: $placing) { PlacementView().tracked("place", "math") }
         .fullScreenCover(isPresented: $intake) { DossierView().tracked("intake", "dossier") }
         .fullScreenCover(isPresented: $course) { CourseView { course = false } }
+        .fullScreenCover(isPresented: $book) { BookView { book = false } }
         .task { mind.maintain() }
         .onAppear {
             // Photograph hook: open straight onto one kind of question.
