@@ -185,15 +185,19 @@ struct LoomMap: View {
         let loose = slack.contains(number)
         let hidden = blank && !recalled.contains(number)
         let lit = idea.map { chapter.ideas.contains($0) } ?? true
-        let size: CGFloat = number == 9 ? 58 : 44
+        let size: CGFloat = number == 9 ? 78 : 60
         return Button { tap?(number) } label: {
             VStack(spacing: 4) {
                 ZStack {
                     if number == next && !blank { Beacon(size: size) }
                     Circle().fill(done && !hidden ? color(number) : Loom.table)
+                    if done && !hidden, let face = UIImage(named: Film.face(number)) {
+                        Image(uiImage: face).resizable().scaledToFill().frame(width: size, height: size).clipShape(.circle)
+                    }
                     Circle().strokeBorder(color(number), style: StrokeStyle(lineWidth: 2.5, dash: loose || !done || hidden ? [5, 4] : []))
-                    Text("\(number)").font(.system(size: number == 9 ? 22 : 17, weight: .black, design: .rounded))
-                        .foregroundStyle(done && !hidden ? Loom.night : Loom.cream)
+                    if !(done && !hidden) {
+                        Text("\(number)").font(.system(size: number == 9 ? 22 : 17, weight: .black, design: .rounded)).foregroundStyle(Loom.cream)
+                    }
                 }
                 .frame(width: size, height: size)
                 Text(hidden ? "?" : (done || number == next ? chapter.word : "עוד לא"))

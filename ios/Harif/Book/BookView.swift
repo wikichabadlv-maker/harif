@@ -56,7 +56,7 @@ struct BookView: View {
         .fullScreenCover(item: $showing) { item in
             Group {
                 switch item {
-                case .opening: MessageOpening { showing = nil }
+                case .opening: Opening { showing = nil }
                 case .chapter(let chapter):
                     ChapterPlayer(chapter: chapter) { showing = nil }
                         .tracked("book", "\(chapter.number)") { progress.tied(chapter.number) }
@@ -103,7 +103,7 @@ struct BookView: View {
     /// The one thing to do now. What has gone slack comes before new weaving,
     /// and never more than a few minutes of it.
     private var step: (small: String, big: String, button: String, go: Showing)? {
-        if !progress.opened { return ("לפני הכול", "הודעה אחת, וכל מה שכבר קראת", "להתחיל · 3 דק׳", .opening) }
+        if !progress.opened { return ("לפני הכול", "סרט קצר, והודעה אחת שלא נענתה", "להתחיל · 4 דק׳", .opening) }
         if !situations.isEmpty {
             return (situations.count == 1 ? "קשר אחד התרופף" : "\(situations.count) קשרים התרופפו", "מצבים מהחיים. איזה פרק זה?", "לחזק · כ־\(max(1, situations.count)) דק׳", .review)
         }
@@ -152,6 +152,7 @@ struct BookView: View {
 
     private var footer: some View {
         VStack(spacing: 10) {
+            if progress.opened { row("play.rectangle.fill", "הסרט הראשון", "על מה כל זה, בחצי דקה", Loom.coral) { showing = .opening } }
             if progress.trunkDone {
                 row("cup.and.saucer.fill", "קפה רימון", "שלושה אנשים שלא מסכימים איתך", Loom.gold) { showing = .cafe }
             }
@@ -179,13 +180,13 @@ struct BookView: View {
         .buttonStyle(Press())
     }
 
-    /// Photograph hook: 1 the opening, 2 a round of situations, 3 the café,
+    /// Photograph hook: 1 the opening, 7 its film, 2 a round of situations, 3 the café,
     /// 4 a chapter's sheet, 5 the blank map, 6 a lit idea; from 10 up a
-    /// chapter and its part, as chapter times ten plus part.
+    /// chapter and its part, as chapter times ten plus part (7 for its film).
     private func stage() {
         guard Stagehand.screen == "book", showing == nil else { return }
         switch Stagehand.stage {
-        case 1: showing = .opening
+        case 1, 7: showing = .opening
         case 2: showing = .review
         case 3: showing = .cafe
         case 4: showing = book.chapter(4).map { .sheet($0) }
@@ -193,6 +194,20 @@ struct BookView: View {
         case 6: idea = 1
         case 10...: showing = book.chapter(Stagehand.stage / 10).map { .chapter($0) }
         default: break
+        }
+    }
+}
+
+/// First the film that says what this is, and then the message from Omer.
+private struct Opening: View {
+    var close: () -> Void
+    @State private var seen = Stagehand.screen == "book" && Stagehand.stage == 1
+
+    var body: some View {
+        if !seen, let film = Film.of(0) {
+            FilmView(number: 0, title: "החוט", film: film, button: "להתחיל", close: close) { withAnimation(Gallery.land) { seen = true } }
+        } else {
+            MessageOpening(close: close)
         }
     }
 }
@@ -205,7 +220,10 @@ struct BookBanner: View {
         let due = progress.due().count
         ZStack(alignment: .bottomLeading) {
             Loom.night
-            BannerYarn()
+            if let picture = ArtBanner.picture(Film.face(progress.opened ? progress.next?.number ?? 0 : 0)) {
+                Color.clear.overlay { Image(uiImage: picture).resizable().scaledToFill() }.clipped()
+                LinearGradient(colors: [Loom.night.opacity(0.1), Loom.night.opacity(0.92)], startPoint: .top, endPoint: .bottom)
+            } else { BannerYarn() }
             VStack(alignment: .leading, spacing: 4) {
                 Text("לחשוב מהר, לחשוב לאט").font(.caption.weight(.heavy)).foregroundStyle(Loom.gold)
                 Text(due > 0 ? (due == 1 ? "קשר אחד התרופף" : "\(due) קשרים התרופפו") : (progress.opened ? progress.next?.ask ?? "הגזע קשור" : "החוט שמחבר את הכול"))

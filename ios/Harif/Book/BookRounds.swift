@@ -46,7 +46,7 @@ struct MessageOpening: View {
                                 if ended {
                                     VStack(alignment: .leading, spacing: 10) {
                                         Text(opening.bottom).font(Gallery.serif(23)).lineSpacing(3)
-                                        Text("אלה שבעת הפרקים שכבר קראת. כל אחד מהם הוא חלק באותו חוט.").font(.callout).foregroundStyle(Loom.cream.opacity(0.85))
+                                        Text("אלה שבעת הפרקים הראשונים. לא צריך לזכור אותם מהקריאה: נבנה כל אחד מהתחלה.").font(.callout).foregroundStyle(Loom.cream.opacity(0.85))
                                         Text(opening.note).font(.footnote).foregroundStyle(Loom.quiet)
                                     }
                                     .fixedSize(horizontal: false, vertical: true)
@@ -176,6 +176,7 @@ struct SituationRound: View {
                     ThoughtField(text: $text)
                     if open {
                         VStack(alignment: .leading, spacing: 8) {
+                            ArtBanner(name: Film.proof(chapter.number), height: 170, corner: 16)
                             Text("פרק \(chapter.number) · \(chapter.word)").font(Gallery.serif(24)).foregroundStyle(Loom.gold)
                             Text(item.a).font(.body).lineSpacing(3)
                             Text("ההוכחה: \(chapter.proof.name)").font(.callout.weight(.bold)).foregroundStyle(Loom.mint)
@@ -353,6 +354,7 @@ struct ChapterSheet: View {
 
     @State private var pulled: Set<String> = Stagehand.demo ? ["מילים על זקנה והליכה".clear] : []
     @State private var shakes: CGFloat = 0
+    @State private var watching = false
     private var carrying: Bool { chapter.studies.contains { $0.status == .carry && pulled.contains($0.name) } }
 
     var body: some View {
@@ -365,6 +367,14 @@ struct ChapterSheet: View {
             .padding(.horizontal, 16).padding(.vertical, 8)
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
+                    ArtBanner(name: Film.face(chapter.number), height: 200, corner: 26)
+                        .overlay(alignment: .bottomLeading) {
+                            if Film.of(chapter.number) != nil {
+                                Button { watching = true } label: { Label("לצפות שוב בסרט", systemImage: "play.fill").font(.subheadline.weight(.bold)).padding(.horizontal, 4).padding(.vertical, 3) }
+                                    .buttonStyle(.glass).padding(12)
+                            }
+                        }
+                    if Echo.has(chapter.number) { EchoBar(number: chapter.number, ask: "כך הסברת את הפרק", only: true) }
                     VStack(alignment: .leading, spacing: 6) {
                         Text("פרק \(chapter.number) · \(chapter.title)").font(.subheadline.weight(.heavy)).foregroundStyle(Loom.gold)
                         Text(chapter.gain).font(Gallery.serif(28)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
@@ -390,6 +400,12 @@ struct ChapterSheet: View {
             CourseButton(title: "לעבור שוב על הפרק", action: again)
         }
         .background(Loom.night.ignoresSafeArea()).foregroundStyle(Loom.cream)
+        .fullScreenCover(isPresented: $watching) {
+            if let film = Film.of(chapter.number) {
+                FilmView(number: chapter.number, title: chapter.title, film: film, button: "חזרה", close: { watching = false }) { watching = false }
+                    .preferredColorScheme(.dark)
+            }
+        }
     }
 
     private var verdict: String {

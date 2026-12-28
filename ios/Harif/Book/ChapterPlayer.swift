@@ -7,7 +7,9 @@ struct ChapterPlayer: View {
     var close: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var still
-    @State private var part = Stagehand.screen == "book" && Stagehand.stage >= 10 ? Stagehand.stage % 10 : 0
+    @State private var part = Stagehand.screen == "book" && Stagehand.stage >= 10 ? min(Stagehand.stage % 10, 7) % 7 + (Stagehand.stage % 10 == 7 ? 1 : 0) : 0
+    /// The film opens the story, and the chain of the chapter follows it.
+    @State private var film = !(Stagehand.screen == "book" && Stagehand.stage % 10 == 1)
 
     /// After the sixth chapter comes a question that seems to belong nowhere.
     private var asides: Bool { chapter.number == 6 }
@@ -28,7 +30,14 @@ struct ChapterPlayer: View {
             Group {
                 switch part {
                 case 0: play
-                case 1: StoryPart(chapter: chapter, next: advance)
+                case 1:
+                    if film, let reel = Film.of(chapter.number) {
+                        FilmView(number: chapter.number, title: "פרק \(chapter.number) · \(chapter.title)", film: reel, button: "ומה השרשרת?") {
+                            withAnimation(Gallery.land) { film = false }
+                        }
+                    } else {
+                        StoryPart(chapter: chapter, next: advance)
+                    }
                 case 2: LinkPart(chapter: chapter, next: advance)
                 case 3 where asides: LikingPlay(done: advance)
                 default: KnotEnd(chapter: chapter, close: close)
@@ -82,6 +91,7 @@ private struct StoryPart: View {
             ScrollViewReader { scroll in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 0) {
+                        ArtBanner(name: Film.face(chapter.number), height: 190, corner: 26).padding(.bottom, 16)
                         HStack(alignment: .top) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("פרק \(chapter.number) · \(chapter.title)").font(.subheadline.weight(.heavy)).foregroundStyle(Loom.gold)
@@ -141,6 +151,7 @@ private struct StoryPart: View {
     private var proof: some View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 10) {
+                ArtBanner(name: Film.proof(chapter.number), height: 180, corner: 18).padding(.bottom, 4)
                 Text("ההוכחה לזכור").font(.caption.weight(.heavy)).foregroundStyle(Loom.gold)
                 Text(chapter.proof.name).font(Gallery.serif(25))
                 Text(chapter.proof.text).font(.body).lineSpacing(4)
@@ -250,6 +261,7 @@ private struct LinkPart: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         Text("במשפט אחד: מה הפרק הוסיף?").font(Gallery.serif(27))
+                        EchoBar(number: chapter.number, ask: "להסביר בקול לאדם זר")
                         ThoughtField(text: $mine)
                         if phase >= 1 {
                             VStack(alignment: .leading, spacing: 8) {
@@ -270,7 +282,7 @@ private struct LinkPart: View {
                             Text(chapter.stranger.fix).font(.body).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                                 .padding(18).frame(maxWidth: .infinity, alignment: .leading)
                                 .background(Loom.mint.opacity(0.18), in: .rect(cornerRadius: 22))
-                            Text("סמן מה אמרת, גם אם במילים אחרות").font(.headline)
+                            Text("הקשב להסבר שלך, או היזכר בו, וסמן מה היה בו").font(.headline)
                             ForEach(chapter.points.indices, id: \.self) { index in
                                 TickRow(text: chapter.points[index], on: ticks.contains(index)) {
                                     if ticks.contains(index) { ticks.remove(index) } else { ticks.insert(index) }
@@ -296,7 +308,7 @@ private struct LinkPart: View {
 struct ThoughtField: View {
     @Binding var text: String
     var body: some View {
-        TextField("כתוב, הכתב, או פשוט אמור בקול", text: $text, axis: .vertical)
+        TextField("או בכתב, במילים שלך", text: $text, axis: .vertical)
             .lineLimit(2...7).padding(16)
             .background(Loom.table, in: .rect(cornerRadius: 20))
             .overlay { RoundedRectangle(cornerRadius: 20).strokeBorder(Loom.quiet.opacity(0.35)) }
