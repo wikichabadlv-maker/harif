@@ -11,6 +11,8 @@ struct DossierView: View {
     @State private var visit: StationVisit?
     /// 1 is the way of stations, 0 is reading chapters and answering cards.
     @AppStorage("dossier.track") private var track = 1
+    /// True for the tour of the paper material, false for the older material.
+    @AppStorage("dossier.tour") private var touring = true
     @State private var path: [String] = []
     @State private var staged = false
 
@@ -51,6 +53,8 @@ struct DossierView: View {
         guard Stagehand.screen == "dossier", !staged, let dossier = store.dossier else { return }
         staged = true
         let cards = dossier.chapters[0].cards
+        // The older photographs show the older material.
+        touring = Stagehand.stage >= 22
         switch Stagehand.stage {
         case 1: path = [dossier.chapters[0].id]
         case 2: quiz = DossierQuiz.Plan(title: "תרגול", cards: cards)
@@ -77,16 +81,28 @@ struct DossierView: View {
     private func home(_ dossier: Dossier) -> some View {
         let all = store.cards(extras: extras)
         let held = store.heldCount(in: all)
+        let tour = touring ? dossier.tour : nil
         return ScrollView {
             VStack(alignment: .leading, spacing: 18) {
+                if let other = dossier.tour {
+                    Picker("החומר", selection: $touring) {
+                        Text(other.title.clear).tag(true)
+                        Text(dossier.title.clear).tag(false)
+                    }
+                    .pickerStyle(.segmented)
+                }
                 VStack(alignment: .leading, spacing: 6) {
                     Text(dossier.subtitle.clear)
                         .font(.caption.weight(.heavy))
                         .foregroundStyle(Gallery.red)
-                    Text(dossier.title.clear).font(Gallery.serif(36))
-                    Text(dossier.about.clear).font(.subheadline).foregroundStyle(Gallery.quiet)
+                    Text((tour?.title ?? dossier.title).clear).font(Gallery.serif(36))
+                    Text((tour?.lead ?? dossier.about).clear).font(.subheadline).foregroundStyle(Gallery.quiet)
                 }
                 .padding(.horizontal, 6)
+
+                if let tour {
+                    TourHome(tour: tour)
+                } else {
 
                 let stations = dossier.stations ?? []
                 if !stations.isEmpty {
@@ -100,6 +116,7 @@ struct DossierView: View {
                     StationShelf(stations: stations) { visit = StationVisit(station: $0, start: nil) }
                 } else {
                     reading(dossier, held: held, total: all.count)
+                }
                 }
             }
             .padding(.horizontal, 16)

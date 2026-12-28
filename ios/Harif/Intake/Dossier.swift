@@ -14,6 +14,8 @@ struct Dossier: Codable {
     var chapters: [Chapter]
     /// The same material cut into small stations, for the second way of learning.
     var stations: [Station]?
+    /// Material that stays on paper: pointers, games and oral practice.
+    var tour: Tour?
 
     struct Chapter: Codable, Identifiable {
         var id: String
@@ -123,7 +125,7 @@ struct Dossier: Codable {
         }
         return Dossier(title: "תיק לדוגמה", subtitle: "חומר למבחן", about: "כל החומר, מסודר לפרקים קצרים.",
                        plan: [["היום", "קריאה אחת של הכול, ותרגול אחרי כל פרק."], ["לפני השינה", "סבב קצר של חזרה חכמה."], ["מחר בבוקר", "מבחן דמה, בלי להציץ."]],
-                       chapters: chapters, stations: Dossier.sampleStations)
+                       chapters: chapters, stations: Dossier.sampleStations, tour: Dossier.sampleTour)
     }()
 }
 
@@ -139,6 +141,14 @@ final class DossierStore: ObservableObject {
     @Published private(set) var read: Set<String> = []
     /// The days on which each station earned a star, as "2026-12-13".
     @Published private(set) var starDays: [String: [String]] = [:]
+    /// How each question, unit and game of the tour went, oldest first.
+    /// Only an id, a score and a time: never an answer.
+    @Published private(set) var recalls: [String: [Recall]] = [:]
+
+    struct Recall: Codable {
+        var score: Int
+        var at: Date
+    }
 
     struct Mark: Codable {
         var box = 0
@@ -151,6 +161,7 @@ final class DossierStore: ObservableObject {
         var marks: [String: Mark]
         var read: Set<String>
         var stars: [String: [String]]?
+        var recalls: [String: [Recall]]?
     }
 
     /// The pause before a card returns, by the box it has reached.
@@ -173,6 +184,7 @@ final class DossierStore: ObservableObject {
             marks = saved.marks
             read = saved.read
             starDays = saved.stars ?? [:]
+            recalls = saved.recalls ?? [:]
         }
         if let code = UserDefaults.standard.string(forKey: "dossier.code") {
             dossier = Dossier.open(code: code)
@@ -233,6 +245,19 @@ final class DossierStore: ObservableObject {
         return true
     }
 
+    // MARK: The tour
+
+    func recall(_ id: String, score: Int, at now: Date = .now) {
+        recalls[id, default: []].append(Recall(score: score, at: now))
+        save()
+    }
+
+    /// Ticks a thing off, or back on.
+    func settle(_ id: String) {
+        if recalls[id] == nil { recalls[id] = [Recall(score: 2, at: .now)] } else { recalls[id] = nil }
+        save()
+    }
+
     func finish(_ chapter: String) {
         guard !read.contains(chapter) else { return }
         read.insert(chapter)
@@ -241,7 +266,7 @@ final class DossierStore: ObservableObject {
 
     private func save() {
         guard Stagehand.screen != "dossier" else { return }
-        if let data = try? JSONEncoder().encode(Saved(marks: marks, read: read, stars: starDays)) {
+        if let data = try? JSONEncoder().encode(Saved(marks: marks, read: read, stars: starDays, recalls: recalls)) {
             try? data.write(to: file, options: .atomic)
         }
     }
