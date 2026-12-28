@@ -105,6 +105,7 @@ final class Journal: ObservableObject {
         case "picture": "תיאור תמונה"
         case "speech": "נאום דקה"
         case "place": "מבחן מיקום"
+        case "course": "קורס חוויית משתמש"
         case "intake": "קליטה לגדוד"
         default: kind
         }
@@ -208,7 +209,7 @@ extension Mind {
             var done: [String: [String]]
         }
         var done: [String: [String]] = [:]
-        for key in ["reads.done", "missions.done", "speeches.done", "talks.done", "pictures.done"] {
+        for key in ["reads.done", "missions.done", "speeches.done", "talks.done", "pictures.done", "ux.done"] {
             done[key] = UserDefaults.standard.stringArray(forKey: key) ?? []
         }
         let pack = Pack(exported: .now, build: Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "",

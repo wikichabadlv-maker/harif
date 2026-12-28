@@ -451,7 +451,7 @@ struct RunnerGame: View {
                 made.append(RunnerAsk(field: "גאוגרפיה", cue: cue, answer: right, choices: ([right] + others).shuffled()))
             }
         }
-        let names: [Atom.World: String] = [.history: "היסטוריה", .chabad: "חב״ד", .english: "אנגלית", .math: "חשבון"]
+        let names: [Atom.World: String] = [.history: "היסטוריה", .chabad: "חב״ד", .english: "אנגלית", .math: "חשבון", .ux: "חוויית משתמש"]
         let pool = mind.gamePool(minimum: 8) { atom in
             atom.lures.count >= 2 && atom.generator == nil && atom.audio == nil && atom.answer.count < 48 && atom.cue.count < 110
         }

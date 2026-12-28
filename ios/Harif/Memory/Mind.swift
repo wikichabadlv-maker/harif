@@ -93,7 +93,9 @@ final class Mind: ObservableObject {
     /// atoms of a deep dive wait until its story has been read.
     func fresh(limit: Int) -> [Atom] {
         let waiting = Set(units.filter { $0.isDeep && !read.contains($0.id) }.flatMap { $0.atoms.map(\.id) })
-        var queues = Atom.World.allCases.map { world in
+        // What belongs to the course arrives through its stations, and only then comes back here.
+        let worlds = Atom.World.allCases.filter { $0 != .ux }
+        var queues = worlds.map { world in
             atoms.filter { $0.world == world && state($0.id).mastery == .new && !waiting.contains($0.id) && heard($0) }
         }
         // A world he is struggling in (under 70% right this month) brings new
@@ -103,9 +105,9 @@ final class Mind: ObservableObject {
         var round = 0
         while picked.count < limit, queues.contains(where: { !$0.isEmpty }) {
             let only = queues.indices.filter { !queues[$0].isEmpty }
-            let resting = round % 2 == 1 && only.contains { !slow.contains(Atom.World.allCases[$0]) }
+            let resting = round % 2 == 1 && only.contains { !slow.contains(worlds[$0]) }
             for index in only where picked.count < limit {
-                if resting, slow.contains(Atom.World.allCases[index]) { continue }
+                if resting, slow.contains(worlds[index]) { continue }
                 picked.append(queues[index].removeFirst())
             }
             round += 1

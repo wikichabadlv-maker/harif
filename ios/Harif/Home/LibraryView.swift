@@ -14,6 +14,7 @@ struct LibraryView: View {
     @State private var filming: StudyUnit?
     @State private var speaking: TalkTopic?
     @State private var road = false
+    @State private var course = false
     @State private var shelf: Shelf = .all
 
     enum Shelf: String, CaseIterable, Identifiable {
@@ -28,6 +29,8 @@ struct LibraryView: View {
                     Text("ספרייה").font(Gallery.display(56)).padding(.horizontal, 22).padding(.top, 8)
                     Text("מה שבוחרים לפי מצב הרוח. מה שעוד לא עשית מופיע ראשון.")
                         .font(.subheadline).foregroundStyle(Gallery.quiet).padding(.horizontal, 22)
+
+                    courseBanner
 
                     Picker("מדף", selection: $shelf) {
                         ForEach(Shelf.allCases) { Text($0.rawValue).tag($0) }
@@ -62,10 +65,12 @@ struct LibraryView: View {
                     .buttonStyle(.glass).padding(.horizontal, 16).padding(.top, 8)
             }
         }
+        .fullScreenCover(isPresented: $course) { CourseView { course = false } }
         .onAppear {
             switch Stagehand.screen {
             case "library": shelf = Shelf.allCases[min(Stagehand.stage, 3)]
             case "road": road = true
+            case "ux": course = true
             case "speech": speaking = TalkTopic.all.first
             default: break
             }
@@ -78,6 +83,13 @@ struct LibraryView: View {
             if let detail { Text(detail).font(.footnote).foregroundStyle(Gallery.quiet) }
         }
         .padding(.horizontal, 22).padding(.top, 8)
+    }
+
+    /// What he is learning right now stands above the shelves.
+    private var courseBanner: some View {
+        Button { course = true } label: { CourseBanner() }
+            .buttonStyle(.plain)
+            .padding(.horizontal, 16)
     }
 
     private var roadBanner: some View {

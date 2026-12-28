@@ -15,6 +15,7 @@ enum Gallery {
     static let blue = Color(hex: 0x2F6FDE)
     static let ochre = Color(hex: 0xF2C14E)
     static let green = Color(hex: 0x1E8C5A)
+    static let violet = Color(hex: 0x7A4BA8)
 
     /// The accent of controls: vermilion by day, ochre by night.
     static let accent = Color(light: 0xE8452C, dark: 0xF2C14E)
@@ -29,6 +30,7 @@ enum Gallery {
         case .chabad: red
         case .english: green
         case .math: ochre
+        case .ux: violet
         }
     }
 
@@ -38,6 +40,7 @@ enum Gallery {
         case .chabad: "חב״ד"
         case .english: "אנגלית"
         case .math: "חשבון"
+        case .ux: "חוויית משתמש"
         }
     }
 
@@ -48,6 +51,7 @@ enum Gallery {
         case .chabad: "art-world-chabad"
         case .english: "art-world-english"
         case .math: "art-world-math"
+        case .ux: "ux-market"
         }
     }
 

@@ -17,6 +17,7 @@ struct TodayView: View {
     @ObservedObject private var journal = Journal.shared
     /// The sealed dossier of material for a test (see Intake/).
     @State private var intake = false
+    @State private var course = false
 
     var body: some View {
         let due = mind.due().count
@@ -39,6 +40,10 @@ struct TodayView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     // What has a deadline comes before everything else.
                     Button { intake = true } label: { DossierCard() }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 16)
+
+                    Button { course = true } label: { CourseBanner() }
                         .buttonStyle(.plain)
                         .padding(.horizontal, 16)
 
@@ -84,7 +89,9 @@ struct TodayView: View {
             .ignoresSafeArea(edges: .top)
             .background(Gallery.paper)
             .foregroundStyle(Gallery.ink)
-            .navigationDestination(for: Atom.World.self) { WorldView(world: $0) }
+            .navigationDestination(for: Atom.World.self) { world in
+                if world == .ux { CourseView() } else { WorldView(world: world) }
+            }
             .navigationDestination(for: String.self) { id in
                 if let unit = mind.units.first(where: { $0.id == id }) {
                     if unit.isDeep { StoryView(unit: unit).tracked("story", unit.id, world: unit.world) { mind.read.contains(unit.id) } } else { UnitReader(unit: unit) }
@@ -102,6 +109,7 @@ struct TodayView: View {
         .fullScreenCover(item: $speaking) { topic in Monologue(speech: topic).tracked("speech", topic.id) { TalkTopic.done.contains(topic.id) } }
         .fullScreenCover(isPresented: $placing) { PlacementView().tracked("place", "math") }
         .fullScreenCover(isPresented: $intake) { DossierView().tracked("intake", "dossier") }
+        .fullScreenCover(isPresented: $course) { CourseView { course = false } }
         .task { mind.maintain() }
         .onAppear {
             // Photograph hook: open straight onto one kind of question.

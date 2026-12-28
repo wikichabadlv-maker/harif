@@ -49,7 +49,7 @@ struct Atom: Codable, Identifiable, Equatable {
     }
 
     enum World: String, Codable, CaseIterable {
-        case history, chabad, english, math
+        case history, chabad, english, math, ux
     }
 
     enum Kind: String, Codable, CaseIterable {

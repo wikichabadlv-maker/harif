@@ -318,6 +318,7 @@ struct StudyView: View {
                 // Explaining why is harder than naming, and it is what ties a fact to the others.
                 Text(atom.kind == .person || atom.kind == .place
                      ? "ספר בקול, במילים שלך: מה אתה יודע על זה, ולמה זה חשוב? ורק אז הצץ."
+                     : atom.world == .ux ? "הסבר בקול, במילים שלך: מה זה אומר, ולמה זה חשוב? ורק אז הצץ."
                      : "הסבר בקול, במילים שלך: למה זה קרה, ולמה זה חשוב? ורק אז הצץ.")
                     .font(.callout).foregroundStyle(Gallery.quiet)
             }
@@ -490,7 +491,7 @@ struct StudyView: View {
         if atom.generator != nil { return probes }
         // Where he almost never misses the pick-one question, it is skipped.
         if atom.lures.count >= 2, !easyWorlds.contains(atom.world) { probes.insert(.recognize) }
-        if atom.why != nil, atom.title != nil, atom.world == .history || atom.world == .chabad, atom.kind != .story {
+        if atom.why != nil, atom.title != nil, [.history, .chabad, .ux].contains(atom.world), atom.kind != .story {
             probes.insert(.explain)
         }
         if atom.year != nil, mind.anchors(for: atom).count >= 3 { probes.insert(.place) }
