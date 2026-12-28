@@ -14,6 +14,8 @@ struct Film: Codable {
         /// The camera: from (across 0...1, zoom) to (across, zoom).
         var f: [Double]
         var s: [Line]
+        /// A living scene instead of a picture, by the name of its clip.
+        var v: String?
     }
 
     struct Line: Codable {
@@ -147,7 +149,7 @@ struct FilmView: View {
             TimelineView(.animation(paused: !deck.playing)) { _ in
                 let now = deck.time
                 VStack(spacing: 0) {
-                    FilmStage(film: film, now: now, still: still)
+                    FilmStage(film: film, now: now, playing: deck.playing, still: still)
                         .overlay(alignment: .bottom) { pop(now) }
                     caption(now)
                     thread(now)
@@ -287,14 +289,15 @@ struct FilmView: View {
 private struct FilmStage: View {
     var film: Film
     var now: Double
+    var playing: Bool
     var still: Bool
 
     var body: some View {
         GeometryReader { box in
             let index = film.shots.lastIndex { $0.t <= now } ?? 0
             ZStack {
-                if index > 0, now - film.shots[index].t < 1 { picture(index - 1, box.size) }
-                picture(index, box.size)
+                if index > 0, now - film.shots[index].t < 1 { picture(index - 1, box.size).id(index - 1) }
+                picture(index, box.size).id(index)
                     .opacity(index == 0 || film.shots[index - 1].p == film.shots[index].p ? 1 : min(1, (now - film.shots[index].t) / 0.9))
                 if !still { dust }
                 LinearGradient(stops: [.init(color: Loom.night.opacity(0.7), location: 0), .init(color: .clear, location: 0.2),
@@ -314,7 +317,9 @@ private struct FilmStage: View {
         let end = index + 1 < film.shots.count ? film.shots[index + 1].t + 1 : film.seconds
         let raw = min(1, max(0, (now - shot.t) / max(0.1, end - shot.t)))
         let share = still ? 0.5 : CGFloat(raw * raw * (3 - 2 * raw))
-        if let image = UIImage(named: "book-" + shot.p), shot.f.count == 4 {
+        if let clip = shot.v, !still, let url = Bundle.main.url(forResource: clip, withExtension: "mp4") {
+            ClipLayer(url: url, playing: playing && now < end).frame(width: size.width, height: size.height)
+        } else if let image = UIImage(named: "book-" + shot.p), shot.f.count == 4 {
             let across = CGFloat(shot.f[0]) + CGFloat(shot.f[2] - shot.f[0]) * share
             let zoom = CGFloat(shot.f[1]) + CGFloat(shot.f[3] - shot.f[1]) * share
             let height = size.height * zoom
@@ -344,6 +349,41 @@ private struct FilmStage: View {
         .blendMode(.plusLighter)
         .allowsHitTesting(false)
     }
+}
+
+/// A silent clip that fills its frame. It plays once and rests on its last
+/// picture, so that a long sentence never makes the scene start over.
+private struct ClipLayer: UIViewRepresentable {
+    var url: URL
+    var playing: Bool
+
+    final class Screen: UIView {
+        override static var layerClass: AnyClass { AVPlayerLayer.self }
+        let player = AVPlayer()
+        func load(_ url: URL) {
+            player.replaceCurrentItem(with: AVPlayerItem(url: url))
+            player.isMuted = true
+            player.actionAtItemEnd = .pause
+            player.preventsDisplaySleepDuringVideoPlayback = false
+            let layer = layer as? AVPlayerLayer
+            layer?.player = player
+            layer?.videoGravity = .resizeAspectFill
+        }
+    }
+
+    func makeUIView(context: Context) -> Screen {
+        let screen = Screen()
+        screen.load(url)
+        if playing { screen.player.play() }
+        return screen
+    }
+
+    func updateUIView(_ screen: Screen, context: Context) {
+        if playing, screen.player.rate == 0, screen.player.currentTime().seconds < (screen.player.currentItem?.duration.seconds ?? 0) - 0.1 { screen.player.play() }
+        if !playing { screen.player.pause() }
+    }
+
+    static func dismantleUIView(_ screen: Screen, coordinator: ()) { screen.player.pause() }
 }
 
 // MARK: His own voice
