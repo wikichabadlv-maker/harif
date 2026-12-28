@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "book-bird.jpg",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

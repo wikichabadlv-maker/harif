@@ -317,8 +317,18 @@ private struct FilmStage: View {
         let end = index + 1 < film.shots.count ? film.shots[index + 1].t + 1 : film.seconds
         let raw = min(1, max(0, (now - shot.t) / max(0.1, end - shot.t)))
         let share = still ? 0.5 : CGFloat(raw * raw * (3 - 2 * raw))
-        if let clip = shot.v, !still, let url = Bundle.main.url(forResource: clip, withExtension: "mp4") {
-            ClipLayer(url: url, playing: playing && now < end).frame(width: size.width, height: size.height)
+        if let clip = shot.v, !still, shot.f.count == 4, let url = Bundle.main.url(forResource: clip, withExtension: "mp4") {
+            // A living scene is ten seconds long, and the camera follows what happens in it.
+            let run = CGFloat(min(1, max(0, (now - shot.t) / 10)))
+            let across = CGFloat(shot.f[0]) + CGFloat(shot.f[2] - shot.f[0]) * run * run * (3 - 2 * run)
+            let height = size.height * (1 + 0.06 * share)
+            let width = max(size.width, height * 1.6)
+            let room = max(0, (width - size.width) / 2)
+            ClipLayer(url: url, playing: playing && now < end)
+                .frame(width: width, height: height)
+                .offset(x: max(-room, min(room, width * (0.5 - across))))
+                .frame(width: size.width, height: size.height)
+                .clipped()
         } else if let image = UIImage(named: "book-" + shot.p), shot.f.count == 4 {
             let across = CGFloat(shot.f[0]) + CGFloat(shot.f[2] - shot.f[0]) * share
             let zoom = CGFloat(shot.f[1]) + CGFloat(shot.f[3] - shot.f[1]) * share
