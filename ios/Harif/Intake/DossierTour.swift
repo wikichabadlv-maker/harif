@@ -1,9 +1,8 @@
 import SwiftUI
 
-/// A third way of learning, for material that has to stay on paper. The app
-/// holds no content of those pages: it says which page to open, what to do
-/// with it, asks out loud, and remembers how it went. Only what is free to be
-/// here is here in full. The next thing to do is always one button.
+/// A third way of learning, for an oral exam: read a card, cover it, say it
+/// aloud, play a few cases, answer the commander. What has to stay on paper is
+/// only pointed at by its page. The next thing to do is always one button.
 extension Dossier {
     struct Tour: Codable {
         var title: String
@@ -35,6 +34,15 @@ extension Dossier {
         var acts: [[String]]
         /// Places in `terms` worth a look before this unit.
         var terms: [Int]?
+        /// To read, cover and say: title, memory hook, and the points by line.
+        var cards: [[String]]?
+        /// Short cases on this unit alone. `time` is a small heading here.
+        var scenes: [Scene]?
+
+        /// The unit that is learnt by playing the whole day.
+        var isDay: Bool { (cards ?? []).isEmpty && acts.isEmpty }
+        /// Can be learnt with the phone alone.
+        var isHere: Bool { page == nil || !(cards ?? []).isEmpty }
     }
 
     struct Ask: Codable, Identifiable {
@@ -68,8 +76,14 @@ extension Dossier {
     static let sampleTour: Tour = {
         let names = ["השמש", "הקרובים", "הרחוקים", "ארץ", "הירח", "מאדים", "צדק", "שבתאי", "שביטים", "כוכבים", "גלקסיות"]
         let units = names.enumerated().map { index, name in
-            Unit(id: "u\(index + 1)", icon: "globe", title: name, page: index == 2 ? nil : "ספר לדוגמה, עמ׳ \(index + 1)",
-                 acts: [["קרא את העמוד פעם אחת, ואמור במילים שלך על מה הוא.", "3"], ["הפוך את הדף וצייר את המבנה מהזיכרון.", "4"]], terms: index == 0 ? [0, 1] : nil)
+            let acts = [["קרא את העמוד פעם אחת, ואמור במילים שלך על מה הוא.", "3"], ["הפוך את הדף וצייר את המבנה מהזיכרון.", "4"]]
+            var unit = Unit(id: "u\(index + 1)", icon: "globe", title: name, page: index == 2 || index == 3 ? nil : "ספר לדוגמה, עמ׳ \(index + 1)",
+                            acts: index == 2 || index == 3 ? [] : acts, terms: index == 0 ? [0, 1] : nil)
+            if index == 3 {
+                unit.cards = [["כדור הארץ", "הבית שלנו, השלישי בתור.", "השלישי מהשמש\nרוב פני השטח הם מים\nיש לו ירח אחד\nמקיף את השמש בשנה אחת, ומסתובב סביב עצמו ביממה אחת"]]
+                unit.scenes = [Scene(time: "מי זה?", text: "מהחלון רואים ימים כחולים וירח אחד. איפה אתה?", options: ["ליד ארץ", "ליד מאדים", "ליד צדק"], rule: "לארץ יש ירח אחד.")]
+            }
+            return unit
         }
         let asks = units.flatMap { unit in
             (1...3).map { n in
@@ -155,12 +169,12 @@ extension DossierStore {
         let today = met.filter { unit in calendar.isDate(recalls["u:" + unit.id]?.first?.at ?? .distantPast, inSameDayAs: now) }.count
         let span = max(1, days ?? 3)
         let quota = max(1, Int((Double(tour.units.count - met.count + today) / Double(span)).rounded(.up)))
-        if today < quota, let unit = tour.units.first(where: { recalls["u:" + $0.id] == nil && (paper || $0.page == nil) }) {
+        if today < quota, let unit = tour.units.first(where: { recalls["u:" + $0.id] == nil && (paper || $0.isHere) }) {
             return TourRound.unit(unit)
         }
         let newest = met.compactMap { recalls["u:" + $0.id]?.first?.at }.max() ?? .distantPast
         let lastExam = last("g:exam")?.at ?? .distantPast
-        if paper, met.count == tour.units.count, now.timeIntervalSince(newest) >= Self.cold, now.timeIntervalSince(lastExam) > 12 * 3600 {
+        if met.count == tour.units.count, now.timeIntervalSince(newest) >= Self.cold, now.timeIntervalSince(lastExam) > 12 * 3600 {
             return TourRound(.exam, title: "סימולציה מלאה", why: "כל השאלות ברצף, כמו במבחן.", minutes: 45)
         }
         if known.count >= 3 {
@@ -193,6 +207,11 @@ struct TourRound: Identifiable {
     }
 
     static func unit(_ unit: Dossier.Unit) -> TourRound {
+        let cards = unit.cards ?? []
+        if !cards.isEmpty {
+            let minutes = cards.count + ((unit.scenes ?? []).count + 1) / 2 + (unit.terms == nil ? 3 : 5)
+            return TourRound(.paper(unit), title: unit.title, why: "כרטיס, מכסים, אומרים בקול. ואז כמה מצבים ושלוש שאלות.", minutes: minutes)
+        }
         guard let page = unit.page else {
             return TourRound(.shift, title: unit.title, why: "יום שלם במחלקה, מצב אחרי מצב. הכול בטלפון.", minutes: 7)
         }
@@ -206,7 +225,7 @@ struct TourRound: Identifiable {
 struct TourHome: View {
     var tour: Dossier.Tour
     @ObservedObject private var store = DossierStore.shared
-    @AppStorage("dossier.paper") private var paper = true
+    @AppStorage("dossier.paper.near") private var paper = false
     @AppStorage("dossier.exam") private var examStamp = 0.0
     @State private var round: TourRound?
     @State private var asking = false
@@ -217,7 +236,7 @@ struct TourHome: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             nextCard
-            paperSwitch
+            if tour.units.contains(where: { !$0.acts.isEmpty }) { paperSwitch }
             map
             Text("מה בא לך עכשיו?").font(Gallery.serif(24)).padding(.horizontal, 6).padding(.top, 4)
             shelf
@@ -232,7 +251,7 @@ struct TourHome: View {
         .onAppear(perform: stage)
     }
 
-    /// Photograph hooks: `-screen dossier -stage 22..28`.
+    /// Photograph hooks: `-screen dossier -stage 22..29`.
     private func stage() {
         guard Stagehand.screen == "dossier", !staged else { return }
         staged = true
@@ -243,6 +262,7 @@ struct TourHome: View {
         case 26: round = TourRound(.shift, title: "יום", why: "", minutes: 3)
         case 27: round = TourRound(.terms([0, 1]), title: "מילון", why: "", minutes: 3)
         case 28: asking = true
+        case 29: round = TourRound.unit(tour.units[3])
         default: break
         }
     }
@@ -330,10 +350,8 @@ struct TourHome: View {
             choice("text.book.closed.fill", "מילון בפשטות", "\(tour.terms.count) מונחים, קלף אחרי קלף") {
                 TourRound(.terms(Array(tour.terms.indices)), title: "מילון בפשטות", why: "", minutes: 5)
             }
-            if paper {
-                choice("checklist", "סימולציה מלאה", "\(tour.exam.count) שאלות, ציון מתוך 100" + best) {
-                    TourRound(.exam, title: "סימולציה מלאה", why: "", minutes: 45)
-                }
+            choice("checklist", "סימולציה מלאה", "\(tour.exam.count) שאלות, ציון מתוך 100" + best) {
+                TourRound(.exam, title: "סימולציה מלאה", why: "", minutes: 45)
             }
         }
     }

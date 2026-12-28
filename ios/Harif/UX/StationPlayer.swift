@@ -91,8 +91,9 @@ struct StationPlayer: View {
         guard !saved, Stagehand.screen != "ux" else { return }
         saved = true
         let again = CourseProgress.shared.done.contains(station.id) || station.id == "ux-mix"
+        // Ticking a list says nothing about speed, so his usual pace is reported.
         for (atom, result) in results where mind.atom(atom) != nil {
-            _ = mind.answer(atom, correct: result.right, latency: 6, probe: result.probe, inGame: again)
+            _ = mind.answer(atom, correct: result.right, latency: mind.personal.medianLatency[result.probe] ?? 6, probe: result.probe, inGame: again)
         }
         if station.id != "ux-mix" { CourseProgress.shared.finish(station.id) }
     }
@@ -174,11 +175,21 @@ struct CourseButton: View {
     var action: () -> Void
 
     var body: some View {
-        Button(action: action) {
-            Text(title).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
+        Group {
+            if enabled {
+                Button(action: action) {
+                    Text(title).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
+                }
+                .prominent(Gallery.red, text: .white)
+            } else {
+                // Still readable while it waits, unlike a dimmed glass button.
+                Text(title).font(.headline).foregroundStyle(Gallery.quiet)
+                    .frame(maxWidth: .infinity).padding(.vertical, 15)
+                    .background(Gallery.quiet.opacity(0.16), in: .capsule)
+                    .accessibilityAddTraits(.isButton)
+                    .accessibilityHint("ייפתח אחרי שתענה")
+            }
         }
-        .prominent(Gallery.red, text: .white)
-        .disabled(!enabled)
         .padding(.horizontal, 20).padding(.top, 8).padding(.bottom, 12)
     }
 }

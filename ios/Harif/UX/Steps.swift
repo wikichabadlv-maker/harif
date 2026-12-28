@@ -280,8 +280,9 @@ struct SortStep: View {
             .minimumScaleFactor(0.7)
             .padding(24)
             .frame(maxWidth: .infinity, minHeight: 130, maxHeight: 190)
-            .background(Gallery.raised, in: .rect(cornerRadius: 28))
-            .shadow(color: .black.opacity(0.12), radius: 14, y: 8)
+            .background {
+                RoundedRectangle(cornerRadius: 28).fill(Gallery.raised).shadow(color: .black.opacity(0.14), radius: 14, y: 8)
+            }
             .environment(\.layoutDirection, .rightToLeft)
     }
 
@@ -348,8 +349,8 @@ struct SortStep: View {
         }
     }
 
-    /// Deep enough for white text on each.
-    private static let tints: [Color] = [Color(hex: 0x2459B8), Color(hex: 0xC23A22), Color(hex: 0x1A7A4E), Color(hex: 0x7A4BA8), Color(hex: 0x8A6410)]
+    /// Deep enough for white text on each, and never the red and green that say wrong and right.
+    private static let tints: [Color] = [Color(hex: 0x2459B8), Color(hex: 0x7A4BA8), Color(hex: 0x8A6410), Color(hex: 0x17716B), Color(hex: 0xA0366B)]
 
     private func send(to place: Int) {
         guard solved == nil, deck.indices.contains(index) else { return }

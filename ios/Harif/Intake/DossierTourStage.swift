@@ -49,6 +49,7 @@ private struct RoundEnd: View {
     var icon: String
     var title: String
     var text: String
+    var button = "סיימתי"
     var done: () -> Void
 
     var body: some View {
@@ -58,7 +59,7 @@ private struct RoundEnd: View {
             Text(title.clear).font(Gallery.serif(36)).multilineTextAlignment(.center)
             Text(text.clear).font(.title3).multilineTextAlignment(.center).opacity(0.8).lineSpacing(4)
             Spacer()
-            WideButton(title: "סיימתי", action: done)
+            WideButton(title: button, action: done)
         }
         .padding(28)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -119,7 +120,10 @@ struct CommanderRound: View {
 
     @ObservedObject private var store = DossierStore.shared
     @AppStorage("dossier.voice") private var aloud = true
+    @AppStorage("quiet") private var quiet = false
+    @AppStorage("dossier.voice.over") private var overQuiet = false
     @StateObject private var voice = ReelVoice()
+    @State private var hasVoice = true
     @State private var phase = Phase.enter
     @State private var index = 0
     @State private var total = 0
@@ -137,8 +141,12 @@ struct CommanderRound: View {
         }
         .foregroundStyle(Juice.paper)
         .environment(\.colorScheme, .dark)
-        .onDisappear { voice.hush() }
+        .onDisappear {
+            voice.hush()
+            if aloud { Sound.release() }
+        }
         .onAppear {
+            hasVoice = ReelVoice.hebrew != nil
             guard Stagehand.screen == "dossier" else { return }
             if Stagehand.demo { phase = .check } else { begin() }
         }
@@ -163,10 +171,36 @@ struct CommanderRound: View {
             Text("עונים בקול, בעמידה: משפט פתיחה, כמה סעיפים יש, פירוט, דוגמה. נתקעת? ״את זה אני לא זוכר בוודאות. מה שאני כן יודע הוא…״".clear)
                 .font(.body).multilineTextAlignment(.center).opacity(0.8).lineSpacing(4)
             Toggle("המפקד שואל בקול", isOn: $aloud).tint(Gallery.red).font(.headline).padding(.top, 10)
+            if aloud { voiceCheck }
             Spacer()
             WideButton(title: "אני מוכן") { begin() }
         }
         .padding(28)
+    }
+
+    /// Why nothing would be heard, with the way out, or else a line to try.
+    @ViewBuilder private var voiceCheck: some View {
+        if !hasVoice {
+            Text("אין באייפון קול בעברית, ולכן המפקד שותק. להורדה: הגדרות, נגישות, הקראה ודיבור, קולות, עברית.")
+                .font(.subheadline).foregroundStyle(Gallery.ochre).multilineTextAlignment(.center)
+        } else if quiet, !overQuiet {
+            VStack(spacing: 10) {
+                Text("מצב שקט דולק באפליקציה, ולכן המפקד שותק.").font(.subheadline).foregroundStyle(Gallery.ochre).multilineTextAlignment(.center)
+                Button("השמע רק את המפקד") {
+                    overQuiet = true
+                    speak("עמוד. המפקד נכנס.")
+                }
+                .font(.headline).foregroundStyle(Gallery.ochre)
+            }
+        } else {
+            Button { speak("עמוד. המפקד נכנס.") } label: { Label("בדיקת קול", systemImage: "speaker.wave.2.fill") }
+                .font(.headline).foregroundStyle(Gallery.ochre)
+        }
+    }
+
+    private func speak(_ line: String) {
+        voice.overQuiet = overQuiet
+        voice.say(line) {}
     }
 
     private var answering: some View {
@@ -175,6 +209,10 @@ struct CommanderRound: View {
             Spacer()
             Text((ask?.q ?? "").clear).font(Gallery.serif(34)).multilineTextAlignment(.center).lineSpacing(6).minimumScaleFactor(0.6)
             ring
+            if aloud, hasVoice, !quiet || overQuiet {
+                Button { speak(ask?.q ?? "") } label: { Label("שוב", systemImage: "speaker.wave.2.fill") }
+                    .font(.headline).foregroundStyle(Gallery.ochre)
+            }
             Spacer()
             WideButton(title: "עניתי") { answered() }
         }
@@ -209,8 +247,13 @@ struct CommanderRound: View {
             Spacer()
             if let answer = ask?.a {
                 Text("התשובה").font(.headline).foregroundStyle(Gallery.ochre)
-                ScrollView { Text(answer.clear).font(.title2.weight(.semibold)).multilineTextAlignment(.center).lineSpacing(6).frame(maxWidth: .infinity) }
-                    .frame(maxHeight: 300)
+                let long = answer.contains("\n")
+                ScrollView {
+                    Text(answer.clear).font((long ? Font.title3 : .title2).weight(.semibold))
+                        .multilineTextAlignment(long ? .leading : .center).lineSpacing(6)
+                        .frame(maxWidth: .infinity, alignment: long ? .leading : .center)
+                }
+                .frame(maxHeight: 380)
             } else {
                 Image(systemName: "doc.text.magnifyingglass").font(.system(size: 50, weight: .bold)).foregroundStyle(Gallery.ochre)
                 Text("עכשיו לדף").font(.headline)
@@ -276,7 +319,7 @@ struct CommanderRound: View {
         guard let ask else { go(.end); return }
         go(.answer)
         run(90)
-        if aloud, Stagehand.screen != "dossier" { voice.say(ask.q) {} }
+        if aloud, Stagehand.screen != "dossier" { speak(ask.q) }
     }
 
     private func run(_ seconds: Double) {
@@ -295,7 +338,7 @@ struct CommanderRound: View {
             probe = more
             go(.probe)
             run(30)
-            if aloud { voice.say(more) {} }
+            if aloud { speak(more) }
         } else {
             go(.check)
         }
@@ -335,7 +378,10 @@ struct PaperRound: View {
     @State private var step = 0
     @State private var began = Date.now
     @State private var termsLeft = true
+    @State private var cardsLeft = true
+    @State private var scenesLeft = true
     @State private var asking = false
+    @AppStorage("dossier.paper.near") private var paper = false
 
     private var terms: [[String]] { (unit.terms ?? []).filter(tour.terms.indices.contains).map { tour.terms[$0] } }
 
@@ -345,7 +391,11 @@ struct PaperRound: View {
                 TermDeck(terms: terms) { withAnimation(Gallery.land) { termsLeft = false; began = .now } }
             } else if asking {
                 CommanderRound(asks: store.draw(3, from: tour.asks.filter { $0.unit == unit.id }), probes: tour.probes, exam: false, done: done)
-            } else if unit.acts.indices.contains(step) {
+            } else if cardsLeft, let cards = unit.cards, !cards.isEmpty {
+                CoverDeck(cards: cards) { withAnimation(Gallery.land) { cardsLeft = false } }
+            } else if scenesLeft, let scenes = unit.scenes, !scenes.isEmpty {
+                ShiftGame(scenes: scenes, whole: false) { withAnimation(Gallery.land) { scenesLeft = false; began = .now } }
+            } else if unit.acts.indices.contains(step), paper || (unit.cards ?? []).isEmpty {
                 act(unit.acts[step])
             } else {
                 handover
@@ -390,15 +440,107 @@ struct PaperRound: View {
         VStack(spacing: 20) {
             Spacer()
             Image(systemName: "rectangle.portrait.and.arrow.forward").font(.system(size: 54, weight: .bold)).foregroundStyle(Gallery.red)
-            Text("הדף נהפך.").font(Gallery.serif(38))
+            Text("עכשיו בלי להציץ.").font(Gallery.serif(38))
             Text("שלוש שאלות קצרות על מה שעשית עכשיו, ובזה נסגר הסבב.").font(.title3).multilineTextAlignment(.center).foregroundStyle(Gallery.quiet)
             Spacer()
-            WideButton(title: "הפכתי") {
+            WideButton(title: "אני מוכן") {
                 store.recall("u:" + unit.id, score: 2)
                 withAnimation(Gallery.land) { asking = true }
             }
         }
         .padding(28)
+    }
+}
+
+/// Read a card, cover it, say it aloud, and look at what was missed. While it
+/// is covered a tap opens a single line, so a stuck point costs one hint.
+private struct CoverDeck: View {
+    var cards: [[String]]
+    var done: () -> Void
+    private enum Phase { case read, say, check }
+    @State private var index = 0
+    @State private var phase = Phase.read
+    @State private var hints: Set<Int> = []
+
+    private var card: [String] { cards.indices.contains(index) ? cards[index] : [] }
+    private var lines: [String] { (card.last ?? "").components(separatedBy: "\n") }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Text("כרטיס \(min(index + 1, cards.count)) מתוך \(cards.count)").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.quiet).padding(.top, 18)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text((card.first ?? "").clear).font(Gallery.serif(32))
+                    if phase != .say, card.count > 2 {
+                        Label { Text(card[1].clear) } icon: { Image(systemName: "lightbulb.fill") }
+                            .font(.subheadline.weight(.semibold))
+                            .padding(.horizontal, 14).padding(.vertical, 9)
+                            .background(Gallery.ochre.opacity(0.3), in: .rect(cornerRadius: 16))
+                    }
+                    ForEach(lines.indices, id: \.self) { place in row(place) }
+                }
+                .padding(22)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(Gallery.raised, in: .rect(cornerRadius: 30))
+                .id(index)
+            }
+            Text(note).font(.subheadline).foregroundStyle(Gallery.quiet).multilineTextAlignment(.center)
+            WideButton(title: button) { advance() }
+        }
+        .padding(24)
+        .background(Gallery.paper)
+        .foregroundStyle(Gallery.ink)
+        .onAppear { if Stagehand.screen == "dossier", Stagehand.demo { phase = .say; hints = [1] } }
+    }
+
+    private func row(_ place: Int) -> some View {
+        let shown = phase != .say || hints.contains(place)
+        return HStack(alignment: .firstTextBaseline, spacing: 12) {
+            Text("\(place + 1)").font(.headline).foregroundStyle(Gallery.red).frame(width: 22)
+            Text(lines[place].clear).font(.title3).lineSpacing(4)
+                .opacity(shown ? 1 : 0)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background { if !shown { RoundedRectangle(cornerRadius: 10).fill(Gallery.quiet.opacity(0.16)) } }
+        }
+        .contentShape(.rect)
+        .onTapGesture {
+            guard !shown else { return }
+            Juice.tap()
+            withAnimation(Gallery.snap) { _ = hints.insert(place) }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(shown ? lines[place] : "סעיף \(place + 1), מכוסה")
+    }
+
+    private var note: String {
+        switch phase {
+        case .read: "קרא פעם אחת לאט, ומצא את ההיגיון."
+        case .say: "אמור בקול. נתקעת? הקש על סעיף אחד."
+        case .check: "מה פספסת? אמור רק את זה שוב."
+        }
+    }
+
+    private var button: String {
+        switch phase {
+        case .read: "כסה, אני אומר בקול"
+        case .say: "אמרתי, הראה לי"
+        case .check: index + 1 < cards.count ? "הכרטיס הבא" : "למצבים"
+        }
+    }
+
+    private func advance() {
+        Juice.tap(.medium)
+        if phase == .check, index + 1 == cards.count { done(); return }
+        withAnimation(Gallery.land) {
+            switch phase {
+            case .read: phase = .say
+            case .say: phase = .check
+            case .check:
+                index += 1
+                hints = []
+                phase = .read
+            }
+        }
     }
 }
 
@@ -636,6 +778,8 @@ struct ClockGame: View {
 
 struct ShiftGame: View {
     var scenes: [Dossier.Scene]
+    /// The whole day, or a few cases inside a unit's round.
+    var whole = true
     var done: () -> Void
 
     @ObservedObject private var store = DossierStore.shared
@@ -650,8 +794,8 @@ struct ShiftGame: View {
                 play(queue[index])
             } else if !queue.isEmpty {
                 ZStack {
-                    RoundEnd(icon: "moon.stars.fill", title: "סוף היום. \(clean) מתוך \(scenes.count) מיד.",
-                             text: "בפעם הבאה המפקד ישאל על אותם דברים בעל פה, בלי אפשרויות.", done: done)
+                    RoundEnd(icon: whole ? "moon.stars.fill" : "checkmark.seal.fill", title: (whole ? "סוף היום. " : "") + "\(clean) מתוך \(scenes.count) מיד.",
+                             text: whole ? "בפעם הבאה המפקד ישאל על אותם דברים בעל פה, בלי אפשרויות." : "עכשיו אותו חומר בעל פה, בלי אפשרויות.", button: whole ? "סיימתי" : "הלאה", done: done)
                     if clean == scenes.count { Confetti() }
                 }
             }
@@ -665,8 +809,9 @@ struct ShiftGame: View {
         }
     }
 
-    init(scenes: [Dossier.Scene], done: @escaping () -> Void) {
+    init(scenes: [Dossier.Scene], whole: Bool = true, done: @escaping () -> Void) {
         self.scenes = scenes
+        self.whole = whole
         self.done = done
         _queue = State(initialValue: scenes)
     }
@@ -675,7 +820,7 @@ struct ShiftGame: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
                 Spacer()
-                Text(index < scenes.count ? scene.time : "שוב").font(Gallery.display(44)).monospacedDigit().foregroundStyle(Gallery.red)
+                Text(index < scenes.count ? scene.time : "שוב").font(Gallery.display(whole ? 44 : 30)).monospacedDigit().foregroundStyle(Gallery.red)
             }
             GeometryReader { box in
                 let share = min(1, Double(index + 1) / Double(max(1, queue.count)))
@@ -693,7 +838,7 @@ struct ShiftGame: View {
                     if picked != nil {
                         VStack(alignment: .leading, spacing: 6) {
                             Text(scene.rule.clear).font(.body.weight(.semibold))
-                            Text("אמור בקול: מה הכלל, ולמה לדעתך הוא קיים?").font(.subheadline).foregroundStyle(Gallery.quiet)
+                            Text(whole ? "אמור בקול: מה הכלל, ולמה לדעתך הוא קיים?" : "אמור את זה בקול פעם אחת.").font(.subheadline).foregroundStyle(Gallery.quiet)
                         }
                         .padding(16)
                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -719,10 +864,10 @@ struct ShiftGame: View {
     }
 
     private func next() {
-        if index + 1 == queue.count {
+        if whole, index + 1 == queue.count {
             store.recall("g:shift", score: clean == scenes.count ? 2 : 1)
             // The one unit that lives wholly in the app is learnt here.
-            if let unit = store.dossier?.tour?.units.first(where: { $0.page == nil }) { store.recall("u:" + unit.id, score: 2) }
+            if let unit = store.dossier?.tour?.units.first(where: { $0.isDay }) { store.recall("u:" + unit.id, score: 2) }
         }
         withAnimation(Gallery.land) {
             index += 1
