@@ -236,7 +236,7 @@ struct TourHome: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             nextCard
-            paperSwitch
+            if tour.units.contains(where: { !$0.acts.isEmpty }) { paperSwitch }
             map
             Text("מה בא לך עכשיו?").font(Gallery.serif(24)).padding(.horizontal, 6).padding(.top, 4)
             shelf
