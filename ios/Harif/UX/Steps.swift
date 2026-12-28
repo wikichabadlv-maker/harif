@@ -320,7 +320,7 @@ struct SortStep: View {
     }
 
     private var places: some View {
-        let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: buckets.count == 5 ? 3 : min(buckets.count, 3))
+        let columns = Array(repeating: GridItem(.flexible(), spacing: 10), count: buckets.count == 4 ? 2 : min(buckets.count, 3))
         return LazyVGrid(columns: columns, spacing: 10) {
             ForEach(buckets.indices, id: \.self) { place in
                 let tint = Self.tints[place % Self.tints.count]
