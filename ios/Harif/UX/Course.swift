@@ -39,7 +39,7 @@ struct Chapter: Codable, Identifiable {
         var turns: [[Option]]?
     }
 
-    enum Kind: String, Codable { case idea, sort, order, `case`, recall, interview, levers, gauge, sprint, tune }
+    enum Kind: String, Codable { case idea, sort, order, `case`, recall, interview, levers, gauge, sprint, tune, blind, race }
 
     /// One link in a chain of reasoning: how it joins the one before, and what it says.
     struct Beat: Codable {

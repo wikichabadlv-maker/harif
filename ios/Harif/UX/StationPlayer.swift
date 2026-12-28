@@ -69,6 +69,8 @@ struct StationPlayer: View {
         case .gauge: GaugeStep(step: step, next: advance)
         case .sprint: SprintStep(step: step, next: advance)
         case .tune: TuneStep(step: step, next: advance)
+        case .blind: BlindStep(step: step, next: advance)
+        case .race: RaceStep(step: step, next: advance)
         }
     }
 
