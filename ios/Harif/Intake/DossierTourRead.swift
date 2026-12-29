@@ -2,7 +2,7 @@ import SwiftUI
 
 /// The full chapter of a unit, to read before anything is asked. Running text
 /// with its reasoning, places to stop and think, and the source's own words.
-struct UnitReader: View {
+struct TourUnitReader: View {
     var unit: Dossier.Unit
     var button = "קראתי. עכשיו בלי להציץ"
     var done: () -> Void
@@ -114,7 +114,7 @@ struct OriginCard: View {
         VStack(alignment: .leading, spacing: 12) {
             Button { withAnimation(Gallery.snap) { open.toggle() } } label: {
                 HStack {
-                    Label("לשון המקור, מילה במילה", systemImage: "doc.plaintext").font(.headline)
+                    Label("לשון המקור", systemImage: "doc.plaintext").font(.headline)
                     Spacer(minLength: 0)
                     Image(systemName: open ? "chevron.up" : "chevron.down")
                 }
