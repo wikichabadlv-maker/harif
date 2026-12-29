@@ -13,6 +13,11 @@ struct TourStage: View {
             case .shift: ShiftGame(scenes: tour.scenes) { dismiss() }
             case .terms(let places): TermDeck(terms: places.filter(tour.terms.indices.contains).map { tour.terms[$0] }) { dismiss() }
             case .paper(let unit): PaperRound(tour: tour, unit: unit) { dismiss() }
+            case .read(let unit):
+                UnitReader(unit: unit, button: "סיימתי לקרוא") {
+                    DossierStore.shared.finish("t-" + unit.id)
+                    dismiss()
+                }
             case .commander(let asks): CommanderRound(asks: asks, probes: tour.probes, exam: false) { dismiss() }
             case .exam:
                 CommanderRound(asks: tour.exam.compactMap { id in tour.asks.first { $0.id == id } }, probes: tour.probes, exam: true) { dismiss() }
@@ -387,7 +392,9 @@ struct PaperRound: View {
 
     var body: some View {
         Group {
-            if termsLeft, !terms.isEmpty {
+            if !(unit.pages ?? []).isEmpty, !store.read.contains("t-" + unit.id) {
+                UnitReader(unit: unit) { withAnimation(Gallery.land) { store.finish("t-" + unit.id) } }
+            } else if termsLeft, !terms.isEmpty {
                 TermDeck(terms: terms) { withAnimation(Gallery.land) { termsLeft = false; began = .now } }
             } else if asking {
                 CommanderRound(asks: store.draw(3, from: tour.asks.filter { $0.unit == unit.id }), probes: tour.probes, exam: false, done: done)
@@ -395,7 +402,7 @@ struct PaperRound: View {
                 CoverDeck(cards: cards) { withAnimation(Gallery.land) { cardsLeft = false } }
             } else if scenesLeft, let scenes = unit.scenes, !scenes.isEmpty {
                 ShiftGame(scenes: scenes, whole: false) { withAnimation(Gallery.land) { scenesLeft = false; began = .now } }
-            } else if unit.acts.indices.contains(step), paper || (unit.cards ?? []).isEmpty {
+            } else if unit.acts.indices.contains(step), paper || (unit.cards ?? []).isEmpty && (unit.pages ?? []).isEmpty {
                 act(unit.acts[step])
             } else {
                 handover

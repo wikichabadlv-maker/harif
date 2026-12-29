@@ -761,8 +761,10 @@ final class ChapterReader: NSObject, ObservableObject, AVSpeechSynthesizerDelega
         for block in chapter.blocks {
             if let title = block.title { lines.append(title) }
             switch block.kind {
-            case "h", "p", "tip", "note", "quote":
+            case "h", "p", "tip", "note", "quote", "side":
                 lines.append(block.text ?? "")
+            case "think":
+                lines += ["עצור וחשוב. " + (block.text ?? ""), block.by ?? ""]
             case "extra":
                 lines.append("הרחבה, לא מהדפים. " + (block.text ?? ""))
             case "list":
