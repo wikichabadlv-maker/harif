@@ -4,14 +4,14 @@
   "number": 1,
   "title": "מה זה UX?",
   "ask": "למה בוחרים דווקא במוצר אחד, אם כולם עושים אותו דבר?",
-  "art": "ux-cockpit",
+  "art": "ux-1-1",
   "stations": [
    {
     "id": "ux1-1",
     "title": "אותו דבר, ובכל זאת אחר",
     "ask": "למה יש עשר אפליקציות שעושות אותו דבר?",
     "minutes": 8,
-    "art": "ux-market",
+    "art": "ux-1-1",
     "steps": [
      {
       "kind": "case",
@@ -411,7 +411,7 @@
     "title": "שני המעגלים",
     "ask": "איפה נגמר UX ומתחיל UI?",
     "minutes": 9,
-    "art": "ux-team",
+    "art": "ux-1-2",
     "steps": [
      {
       "kind": "lesson",
@@ -1143,7 +1143,7 @@
     "title": "שלושת המעגלים",
     "ask": "למה אותו מקצוע נראה אחרת בכל מקום?",
     "minutes": 9,
-    "art": "ux-team",
+    "art": "ux-1-4",
     "steps": [
      {
       "kind": "lesson",
@@ -1529,14 +1529,14 @@
   "number": 2,
   "title": "למה לפני איך",
   "ask": "איך עוברים מתלונה של אדם לפתרון שבאמת עוזר לו?",
-  "art": "ux-team",
+  "art": "ux-2-2",
   "stations": [
    {
     "id": "ux2-1",
     "title": "עצור ושאל למה",
     "ask": "מה מסתתר מאחורי בקשה?",
     "minutes": 8,
-    "art": "ux-team",
+    "art": "ux-2-1",
     "steps": [
      {
       "kind": "case",
@@ -1916,7 +1916,7 @@
     "title": "חמשת השלבים",
     "ask": "איך נראית הדרך מבעיה לפתרון בדוק?",
     "minutes": 10,
-    "art": "ux-team",
+    "art": "ux-2-2",
     "steps": [
      {
       "kind": "lesson",
@@ -2718,7 +2718,7 @@
     "title": "משפחת השיטות",
     "ask": "אם יש כל כך הרבה שיטות, מה באמת קבוע?",
     "minutes": 9,
-    "art": "ux-market",
+    "art": "ux-2-4",
     "steps": [
      {
       "kind": "lesson",
@@ -3064,7 +3064,7 @@
     "title": "השורש",
     "ask": "איך מוצאים בעיה שאיש לא מתלונן עליה?",
     "minutes": 12,
-    "art": "ux-market",
+    "art": "ux-3-1",
     "steps": [
      {
       "kind": "case",
@@ -4874,7 +4874,7 @@
     "title": "לשבת מול אדם",
     "ask": "איך שואלים כך שיספרו את האמת?",
     "minutes": 12,
-    "art": "ux-ruth",
+    "art": "ux-3-5",
     "steps": [
      {
       "kind": "lesson",
@@ -5405,7 +5405,7 @@
     "title": "לפני ששולחים שאלון",
     "ask": "איך תוכנית המחקר שלך תשרוד מפגש עם אנשים?",
     "minutes": 13,
-    "art": "ux-board",
+    "art": "ux-3-6",
     "steps": [
      {
       "kind": "case",
@@ -5824,14 +5824,14 @@
   "number": 4,
   "title": "מבלגן לבעיה אחת",
   "ask": "יש לך מאה פתקים מהמחקר. איך יודעים איזו בעיה לפתור, ולמי?",
-  "art": "ux-board",
+  "art": "ux-4-3",
   "stations": [
    {
     "id": "ux4-1",
     "title": "מאה פתקים",
     "ask": "איך מתוך הרבה קולות שומעים דבר אחד?",
     "minutes": 10,
-    "art": "ux-board",
+    "art": "ux-team",
     "steps": [
      {
       "kind": "case",
@@ -6216,7 +6216,7 @@
     "title": "הכובע והראש",
     "ask": "למי בעצם אנחנו מעצבים?",
     "minutes": 10,
-    "art": "ux-ruth",
+    "art": "ux-4-2",
     "steps": [
      {
       "kind": "lesson",
@@ -6610,7 +6610,7 @@
     "title": "המסע",
     "ask": "איפה בדרך זה כואב?",
     "minutes": 10,
-    "art": "ux-market",
+    "art": "ux-4-3",
     "steps": [
      {
       "kind": "lesson",
@@ -7005,7 +7005,7 @@
     "title": "שאלה שפותחת",
     "ask": "איך הופכים כאב להזמנה לחשוב?",
     "minutes": 10,
-    "art": "ux-team",
+    "art": "ux-4-4",
     "steps": [
      {
       "kind": "case",
@@ -7403,14 +7403,14 @@
   "number": 5,
   "title": "קודם הרבה, אחר כך טוב",
   "ask": "הבעיה ברורה. איך מגיעים לרעיון שלא היה עולה לך לבד?",
-  "art": "ux-team",
+  "art": "ux-5-1",
   "stations": [
    {
     "id": "ux5-1",
     "title": "החדר בלי שופט",
     "ask": "למה דווקא הרעיון הגרוע שווה משהו?",
     "minutes": 10,
-    "art": "ux-team",
+    "art": "ux-5-1",
     "steps": [
      {
       "kind": "case",
@@ -7784,7 +7784,7 @@
     "title": "שמונה ריבועים",
     "ask": "מה קורה כשאין זמן לחשוב?",
     "minutes": 11,
-    "art": "ux-board",
+    "art": "ux-5-2",
     "steps": [
      {
       "kind": "sprint",
@@ -8163,7 +8163,7 @@
     "title": "שבע ידיות",
     "ask": "מה עושים כשאין אף רעיון?",
     "minutes": 11,
-    "art": "ux-cockpit",
+    "art": "ux-5-3",
     "steps": [
      {
       "kind": "lesson",
@@ -8576,7 +8576,7 @@
     "title": "המטרייה",
     "ask": "איך בוחרים מתוך שישים רעיונות?",
     "minutes": 9,
-    "art": "ux-market",
+    "art": "ux-5-4",
     "steps": [
      {
       "kind": "case",
@@ -8987,14 +8987,14 @@
   "number": 6,
   "title": "השלד לפני הצבע",
   "ask": "יש קונספט. איך הופכים אותו למשהו שאפשר לגעת בו ולבדוק?",
-  "art": "ux-cockpit",
+  "art": "ux-6-2",
   "stations": [
    {
     "id": "ux6-1",
     "title": "הדרך מתפצלת",
     "ask": "כמה צעדים יש ב\"רק להזמין ספר\"?",
     "minutes": 9,
-    "art": "ux-board",
+    "art": "ux-6-1",
     "steps": [
      {
       "kind": "case",
@@ -9347,7 +9347,7 @@
     "title": "איפה אני?",
     "ask": "איך לא הולכים לאיבוד?",
     "minutes": 10,
-    "art": "ux-market",
+    "art": "ux-6-2",
     "steps": [
      {
       "kind": "lesson",
@@ -9716,7 +9716,7 @@
     "title": "לתקן את המסך",
     "ask": "איך העין יודעת לאן ללכת?",
     "minutes": 10,
-    "art": "ux-gloves",
+    "art": "ux-6-3",
     "steps": [
      {
       "kind": "tune",
@@ -10472,7 +10472,7 @@
     "title": "מכוער בכוונה",
     "ask": "כמה גמור צריך להיות מה שבודקים?",
     "minutes": 9,
-    "art": "ux-team",
+    "art": "ux-6-5",
     "steps": [
      {
       "kind": "case",
@@ -10854,14 +10854,14 @@
   "number": 7,
   "title": "לכולם",
   "ask": "מי נשאר בחוץ כשאנחנו מעצבים רק לעצמנו?",
-  "art": "ux-gloves",
+  "art": "ux-7-2",
   "stations": [
    {
     "id": "ux7-1",
     "title": "פיצה בחושך",
     "ask": "איך מזמינים כשלא רואים את המסך?",
     "minutes": 10,
-    "art": "ux-gloves",
+    "art": "ux-7-1",
     "steps": [
      {
       "kind": "blind",
@@ -11165,7 +11165,7 @@
     "title": "מי נשאר בחוץ",
     "ask": "על מי שכחנו לחשוב?",
     "minutes": 9,
-    "art": "ux-ruth",
+    "art": "ux-7-2",
     "steps": [
      {
       "kind": "lesson",
@@ -11521,7 +11521,7 @@
     "title": "זה מתחיל באפיון",
     "ask": "מה המעצב יכול לעשות בלי לכתוב קוד?",
     "minutes": 10,
-    "art": "ux-board",
+    "art": "ux-7-3",
     "steps": [
      {
       "kind": "lesson",
@@ -11838,14 +11838,14 @@
   "number": 8,
   "title": "האם זה עובד?",
   "ask": "איך יודעים שהעיצוב טוב, ולא רק מקווים?",
-  "art": "ux-cockpit",
+  "art": "ux-8-3",
   "stations": [
    {
     "id": "ux8-1",
     "title": "לשתוק ולהסתכל",
     "ask": "למה לא פשוט לשאול?",
     "minutes": 9,
-    "art": "ux-ruth",
+    "art": "ux-8-1",
     "steps": [
      {
       "kind": "case",
@@ -12163,7 +12163,7 @@
     "title": "שישה מדדים",
     "ask": "מה בדיוק לא בסדר?",
     "minutes": 10,
-    "art": "ux-cockpit",
+    "art": "ux-8-2",
     "steps": [
      {
       "kind": "lesson",
@@ -12568,7 +12568,7 @@
     "title": "שתי דלתות",
     "ask": "איך בודקים שינוי קטן בלי להתווכח?",
     "minutes": 10,
-    "art": "ux-market",
+    "art": "ux-8-3",
     "steps": [
      {
       "kind": "case",
@@ -12897,7 +12897,7 @@
     "title": "מרוץ נגד עצמך",
     "ask": "אפשר למדוד לפני שיש משתמשים?",
     "minutes": 8,
-    "art": "ux-board",
+    "art": "ux-8-4",
     "steps": [
      {
       "kind": "race",
@@ -13231,14 +13231,14 @@
   "number": 9,
   "title": "עוזר מהיר מאוד",
   "ask": "מה נשאר למעצב, כשהמכונה עושה הכול מהר יותר?",
-  "art": "ux-board",
+  "art": "ux-9-1",
   "stations": [
    {
     "id": "ux9-1",
     "title": "מי עושה מה",
     "ask": "את מה מוסרים, ואת מה לא?",
     "minutes": 9,
-    "art": "ux-board",
+    "art": "ux-9-1",
     "steps": [
      {
       "kind": "case",
@@ -13633,7 +13633,7 @@
     "title": "לבנות בדיבור",
     "ask": "איך מסבירים למכונה מה לבנות?",
     "minutes": 9,
-    "art": "ux-team",
+    "art": "ux-9-2",
     "steps": [
      {
       "kind": "lesson",
@@ -13969,14 +13969,14 @@
   "number": 10,
   "title": "עכשיו אתה",
   "ask": "איך מראים לעולם שאתה חושב כמו מעצב?",
-  "art": "ux-team",
+  "art": "ux-10-1",
   "stations": [
    {
     "id": "ux10-1",
     "title": "כל הדרך",
     "ask": "איך כל עשרת הפרקים הם סיפור אחד?",
     "minutes": 9,
-    "art": "ux-market",
+    "art": "ux-10-1",
     "steps": [
      {
       "kind": "order",
@@ -14356,7 +14356,7 @@
     "title": "הריאיון",
     "ask": "מה מחפש מי שיושב מולך?",
     "minutes": 10,
-    "art": "ux-team",
+    "art": "ux-10-2",
     "steps": [
      {
       "kind": "interview",
