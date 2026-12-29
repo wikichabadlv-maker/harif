@@ -2,12 +2,12 @@
  "number": 17,
  "art": [
   "book-coins",
-  null,
+  "book-beads",
   "book-slide",
-  null,
+  "book-peas",
   "book-knot",
   "book-thread",
-  null,
+  "book-seesaw",
   "book-cake"
  ],
  "live": [

@@ -1,0 +1,12 @@
+{
+  "images": [
+    {
+      "filename": "book-star.jpg",
+      "idiom": "universal"
+    }
+  ],
+  "info": {
+    "author": "xcode",
+    "version": 1
+  }
+}

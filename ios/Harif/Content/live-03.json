@@ -1,14 +1,14 @@
 {
  "number": 3,
  "art": [
-  "book-purse",
+  "book-hillwalk",
   "book-glass",
   "book-cake",
-  null,
+  "book-radish",
   "book-chair",
   "book-hare",
   "book-slide",
-  null
+  "book-scale"
  ],
  "live": [
   {

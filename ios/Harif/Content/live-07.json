@@ -2,8 +2,8 @@
  "number": 7,
  "art": [
   "book-hare",
-  null,
-  null,
+  "book-fish",
+  "book-portrait",
   "book-trays",
   "book-thread",
   "book-eye",
