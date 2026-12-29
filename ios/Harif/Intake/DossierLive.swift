@@ -387,9 +387,9 @@ private struct LiveLanes: View {
                     .offset(x: box.size.width - CGFloat(hand) * unit - 1)
             }
             .contentShape(.rect)
-            .gesture(DragGesture(minimumDistance: 8).onChanged { drag in
-                hand = min(span, max(0, Double((box.size.width - drag.location.x) / unit)))
-            })
+            .onTapGesture { point in
+                withAnimation(Gallery.land) { hand = min(span, max(0, Double((box.size.width - point.x) / unit))) }
+            }
         }
         .environment(\.layoutDirection, .leftToRight)
         .frame(height: 28)
@@ -415,7 +415,7 @@ private struct LiveKeys: View {
                     Circle().fill(.white.opacity(0.6)).frame(width: 3, height: 3)
                         .offset(x: CGFloat((star * 83) % 280) - 140, y: -CGFloat((star * 47) % 120) - 10)
                 }
-                Image(systemName: "paperplane.fill").font(.system(size: 44)).rotationEffect(.degrees(-45))
+                Image(systemName: "paperplane.fill").font(.system(size: 44)).rotationEffect(.degrees(-135))
                     .foregroundStyle(flown ? Gallery.ochre : Juice.paper)
                     .offset(y: flown ? -180 : -16)
                     .scaleEffect(flown ? 0.5 : 1)
@@ -868,7 +868,7 @@ private struct LiveLinked: View {
                     ForEach(people, id: \.self) { person in
                         VStack(alignment: .leading, spacing: 1) {
                             Text(person).font(.caption2).foregroundStyle(Juice.paper.opacity(0.6))
-                            Text(linked ? "← \(room)" : "חדר 4").font(.footnote.weight(.bold))
+                            Text(linked ? room : "חדר 4").font(.footnote.weight(.bold))
                                 .foregroundStyle(!linked && renamed ? Gallery.red : Juice.paper)
                                 .contentTransition(.numericText())
                         }
