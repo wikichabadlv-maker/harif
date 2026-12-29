@@ -37,9 +37,19 @@ struct Chapter: Codable, Identifiable {
         var need: String?
         var truth: String?
         var turns: [[Option]]?
+        var parts: [Part]?
     }
 
-    enum Kind: String, Codable { case idea, sort, order, `case`, recall, interview, levers, gauge, sprint, tune, blind, race }
+    /// One block of a lesson: a paragraph, a heading, a worked case, a
+    /// question to stop at, a doubt, or the thread to the next station.
+    struct Part: Codable {
+        enum Shape: String, Codable { case text, head, story, ask, doubt, link, row }
+        var k: Shape
+        var h: String?
+        var t: String
+    }
+
+    enum Kind: String, Codable { case idea, sort, order, `case`, recall, interview, levers, gauge, sprint, tune, blind, race, lesson }
 
     /// One link in a chain of reasoning: how it joins the one before, and what it says.
     struct Beat: Codable {
