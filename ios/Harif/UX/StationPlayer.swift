@@ -115,12 +115,21 @@ private struct StationEnd: View {
     @Environment(\.accessibilityReduceMotion) private var still
     @State private var shown = 0
 
+    private var chapterDone: Bool {
+        if Stagehand.screen == "ux", Stagehand.demo { return true }
+        guard let chapter = Chapter.all.first(where: { $0.stations.contains { $0.id == station.id } }) else { return false }
+        return CourseProgress.shared.next(in: chapter) == nil
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    ArtBanner(name: station.art, height: 210, corner: 30)
-                    Text(station.id == "ux-mix" ? "ערבבת היטב" : "זה אצלך").font(Gallery.display(56))
+                    // A chapter that was just finished gets the cup. Any other station, the key.
+                    Drawn(name: chapterDone ? .trophy : .unlock)
+                        .frame(maxWidth: .infinity).frame(height: 250)
+                        .background(Color(hex: 0xF6EFE2), in: .rect(cornerRadius: 30))
+                    Text(station.id == "ux-mix" ? "ערבבת היטב" : (chapterDone ? "פרק שלם אצלך" : "זה אצלך")).font(Gallery.display(56))
                     Text(station.ask).font(.title3.weight(.medium)).foregroundStyle(Gallery.quiet)
                     if !held.isEmpty { list("נזכרת לבד", held, symbol: "checkmark.circle.fill", tint: Gallery.green, from: 0) }
                     if !slipped.isEmpty { list("יחזור אליך מוקדם יותר", slipped, symbol: "arrow.uturn.backward.circle.fill", tint: Gallery.ochre, from: held.count) }
@@ -139,7 +148,7 @@ private struct StationEnd: View {
             }
             CourseButton(title: "סיום", action: close)
         }
-        .overlay { if !still { Confetti() } }
+        .overlay { if !still { Drawn(name: .confetti, fills: true).ignoresSafeArea() } }
         .onAppear {
             Sound.play(.cheer)
             Juice.success()
