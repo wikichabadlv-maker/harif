@@ -171,7 +171,7 @@ struct LoomFilm: View {
             .padding(.horizontal, 16).padding(.top, 8)
         }
         .onAppear {
-            if Stagehand.screen == "book" { deck.seek(film.seconds * 0.62) } else { deck.play() }
+            if Stagehand.screen == "book" && Stagehand.demo { deck.seek(film.seconds * 0.62) } else { deck.play() }
         }
         .onDisappear { deck.stop() }
         .onChange(of: phase) { if phase == .background { deck.pause() } }
