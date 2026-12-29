@@ -43,10 +43,13 @@ struct Chapter: Codable, Identifiable {
     /// One block of a lesson: a paragraph, a heading, a worked case, a
     /// question to stop at, a doubt, or the thread to the next station.
     struct Part: Codable {
-        enum Shape: String, Codable { case text, head, story, ask, doubt, link, row }
+        enum Shape: String, Codable { case text, head, story, ask, doubt, link, row, fig }
         var k: Shape
         var h: String?
         var t: String
+        /// The kind of a living figure, and its rows. A case keeps the symbol of each scene in the rows.
+        var f: String?
+        var d: [[String]]?
     }
 
     enum Kind: String, Codable { case idea, sort, order, `case`, recall, interview, levers, gauge, sprint, tune, blind, race, lesson }

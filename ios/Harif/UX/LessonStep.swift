@@ -16,16 +16,28 @@ struct LessonStep: View {
     @State private var open: Set<Int> = []
     @State private var asking = false
 
-    private var parts: [Chapter.Part] { step.parts ?? [] }
+    private var parts: [Chapter.Part] {
+        let all = step.parts ?? []
+        // For photographs: only what moves.
+        return UserDefaults.standard.bool(forKey: "figs") ? all.filter { $0.k == .fig || $0.k == .story } : all
+    }
     private var place: String { "ux.place.\(station)" }
     private var tint: Color { Gallery.color(of: .ux) }
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                ArtBanner(name: art, height: 200, corner: 28).padding(.bottom, 18)
+                ArtBanner(name: art, height: 220, corner: 28)
+                    .visualEffect { [still] content, box in
+                        let y = still ? 0 : box.frame(in: .scrollView).minY
+                        return content
+                            .scaleEffect(y > 0 ? 1 + y / 320 : max(0.86, 1 + y / 1400), anchor: .bottom)
+                            .opacity(y < 0 ? max(0.2, 1 + Double(y) / 260) : 1)
+                    }
+                    .padding(.bottom, 18)
                 ForEach(parts.indices, id: \.self) { index in
                     part(index)
+                        .arrives(still)
                         .padding(.bottom, gap(after: index))
                         .id(index)
                 }
@@ -75,14 +87,9 @@ struct LessonStep: View {
                 .contentShape(.rect)
                 .onTapGesture { if speaking != nil { read(from: index) } }
         case .head:
-            VStack(alignment: .leading, spacing: 10) {
-                Capsule().fill(tint).frame(width: 44, height: 5)
-                Text(part.t).font(Gallery.serif(28)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
-            }
-            .padding(.top, 26)
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
-        case .story: box(part, index: index, symbol: "text.book.closed.fill", label: "מקרה", tint: Gallery.blue)
+            PartHeading(text: part.t, tint: tint).padding(.top, 26)
+        case .story: StoryScenes(part: part, speaking: speaking == index).padding(.horizontal, -8)
+        case .fig: Figure(part: part).padding(.horizontal, -8)
         case .doubt: box(part, index: index, symbol: "exclamationmark.bubble.fill", label: "ומה אם לא?", tint: Gallery.red)
         case .link: box(part, index: index, symbol: "link", label: nil, tint: Gallery.green)
         case .ask: question(part, index: index)
@@ -100,7 +107,7 @@ struct LessonStep: View {
 
     /// Set as a page of a book: large, open and easy to stay with.
     private func paragraph(_ text: String, lead: Bool = false) -> some View {
-        Text(text).font(lead ? .title3.weight(.medium) : .body).lineSpacing(lead ? 7 : 8)
+        MarkedText(text).font(lead ? .title3.weight(.medium) : .body).lineSpacing(lead ? 7 : 8)
             .fixedSize(horizontal: false, vertical: true)
             .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -130,7 +137,7 @@ struct LessonStep: View {
             Label("עצור וחשוב", systemImage: "hand.raised.fill").font(.subheadline.weight(.heavy)).opacity(0.85)
             Text(part.h ?? "").font(.title3.weight(.bold)).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
             if shown {
-                Text(part.t).font(.body).lineSpacing(7).fixedSize(horizontal: false, vertical: true)
+                MarkedText(part.t, ink: .white.opacity(0.28)).font(.body).lineSpacing(7).fixedSize(horizontal: false, vertical: true)
                     .transition(still ? .opacity : .move(edge: .top).combined(with: .opacity))
             } else {
                 Button {
@@ -156,6 +163,7 @@ struct LessonStep: View {
         let here = parts[index].k, then = parts[index + 1].k
         if here == .row, then == .row { return 8 }
         if here == .head { return 8 }
+        if here == .fig || then == .fig || here == .story || then == .story { return 26 }
         return here == .text && then == .text ? 8 : 20
     }
 
@@ -218,7 +226,7 @@ struct LessonStep: View {
         withAnimation(still ? nil : .easeInOut(duration: 0.5)) { at = index }
         // A question is read, and the reading waits there for an answer.
         let waits = part.k == .ask && !open.contains(index)
-        voice.say(waits ? (part.h ?? "") : [part.h, part.t].compactMap { $0 }.joined(separator: ". ")) {
+        voice.say(waits ? (part.h ?? "") : MarkedText.plain([part.h, part.t].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ". "))) {
             guard speaking == index else { return }
             if waits { speaking = nil } else { read(from: index + 1) }
         }
