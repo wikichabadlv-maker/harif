@@ -264,15 +264,18 @@ struct SceneDrill: View {
         return out
     }
 
+    /// Without the marks that keep Hebrew and numbers in order: the key and the scene carry different ones.
+    private func bare(_ text: String) -> String {
+        String(String.UnicodeScalarView(text.unicodeScalars.filter { !(0x200E...0x200F).contains($0.value) && !(0x202A...0x202E).contains($0.value) && !(0x2066...0x2069).contains($0.value) }))
+    }
+
     private func decides(_ index: Int) -> Bool {
-        guard let spot = scene.t.range(of: scene.key) else { return false }
-        var from = scene.t.startIndex
-        for (place, clause) in clauses.enumerated() {
-            guard let to = scene.t.index(from, offsetBy: clause.count, limitedBy: scene.t.endIndex) else { return false }
-            if place == index { return from < spot.upperBound && to > spot.lowerBound }
-            from = to
-        }
-        return false
+        let whole = bare(scene.t)
+        guard let spot = whole.range(of: bare(scene.key)) else { return false }
+        let from = clauses.prefix(index).reduce(0) { $0 + bare($1).count }
+        let to = from + bare(clauses[index]).count
+        let first = whole.distance(from: whole.startIndex, to: spot.lowerBound), last = whole.distance(from: whole.startIndex, to: spot.upperBound)
+        return from < last && to > first
     }
 
     private var words: AttributedString {

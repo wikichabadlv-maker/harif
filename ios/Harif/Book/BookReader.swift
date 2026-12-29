@@ -428,6 +428,7 @@ struct BookReader: View {
                                         .matchedGeometryEffect(id: "hare", in: trail).accessibilityHidden(true)
                                 }
                             }
+                            .zIndex(1)
                         Yarn().stroke(look.color.opacity(open ? 1 : 0.55), style: StrokeStyle(lineWidth: open ? 4 : 2.5, lineCap: .round)).frame(width: 12).frame(maxHeight: .infinity)
                     }
                     .frame(width: 30).contentShape(.rect)

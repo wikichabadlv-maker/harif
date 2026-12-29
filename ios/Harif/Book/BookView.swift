@@ -11,7 +11,7 @@ struct BookView: View {
     @State private var showing: Showing?
 
     enum Showing: Identifiable {
-        case opening, chapter(Book.Chapter), sheet(Book.Chapter), round([BookDrill], daily: Bool), room, blank(exam: Bool), cafe, contents, read(Book.Chapter)
+        case opening, chapter(Book.Chapter), sheet(Book.Chapter), round([BookDrill], daily: Bool), room, walk, blank(exam: Bool), cafe, contents, read(Book.Chapter)
         var id: String {
             switch self {
             case .opening: "opening"
@@ -19,6 +19,7 @@ struct BookView: View {
             case .sheet(let chapter): "sheet\(chapter.number)"
             case .round(let items, _): "round" + (items.first?.id ?? "")
             case .room: "room"
+            case .walk: "walk"
             case .blank(let exam): "blank\(exam)"
             case .cafe: "cafe"
             case .contents: "contents"
@@ -68,6 +69,7 @@ struct BookView: View {
                 case .sheet(let chapter):
                     ChapterSheet(chapter: chapter, read: { showing = .read(chapter) }, again: { showing = .chapter(chapter) }) { showing = nil }
                 case .round(let items, let daily): DailyRound(items: items, daily: daily) { showing = nil }.tracked("book", daily ? "round" : "training") { true }
+                case .walk: WalkPlay { showing = nil }
                 case .room: TrainingRoom(start: { items in showing = .round(items, daily: false) }) { showing = nil }
                 case .blank(let exam): BlankMap(numbers: exam ? Book.trunk : Array(progress.knots.keys).sorted(), exam: exam) { showing = nil }.tracked("book", "map") { true }
                 case .cafe: Cafe { showing = nil }
@@ -178,6 +180,9 @@ struct BookView: View {
             if progress.opened { row("play.rectangle.fill", "הסרט הראשון", "על מה כל זה, בחצי דקה", Loom.coral) { showing = .opening } }
             row("books.vertical.fill", "הספר", shelf.stands ? "הטקסט המלא, מהמבוא ועד המסקנות" : "לטעון את הטקסט המלא", Loom.mint) { showing = .contents }
             row("dumbbell.fill", "חדר האימונים", "לזהות, להוכיח ולהתווכח, בלי הספר ביד", Loom.sky) { showing = .room }
+            if desk.finished(3) || progress.tied(3) {
+                row("figure.walk", "ללכת ולחשב", "ההדגמה של כהנמן, עם הרגליים שלך", Loom.coral) { showing = .walk }
+            }
             if progress.trunkDone {
                 row("cup.and.saucer.fill", "קפה רימון", "שלושה אנשים שלא מסכימים איתך", Loom.gold) { showing = .cafe }
             }
@@ -223,6 +228,7 @@ struct BookView: View {
         case 202: showing = .round([.bench("b01")], daily: false)
         case 203: showing = .round([.table("t01")], daily: false)
         case 204: showing = .room
+        case 205: showing = .walk
         case 10...: showing = book.chapter(Stagehand.stage / 10).map { .chapter($0) }
         default: break
         }
