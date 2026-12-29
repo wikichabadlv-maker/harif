@@ -150,7 +150,7 @@ struct RoundBar: View {
     }
 }
 
-struct RoundEnd: View {
+struct BookRoundEnd: View {
     var title: String
     var text: String
     var close: () -> Void
@@ -186,7 +186,7 @@ struct BlankMap: View {
         VStack(spacing: 0) {
             RoundBar(index: recalled.count, count: numbers.count, close: close)
             if ended {
-                RoundEnd(title: "\(held.count) מתוך \(numbers.count)", text: verdict, close: close)
+                BookRoundEnd(title: "\(held.count) מתוך \(numbers.count)", text: verdict, close: close)
             } else {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 6) {

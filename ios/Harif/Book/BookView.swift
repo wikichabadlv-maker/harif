@@ -11,7 +11,7 @@ struct BookView: View {
     @State private var showing: Showing?
 
     enum Showing: Identifiable {
-        case opening, chapter(Book.Chapter), sheet(Book.Chapter), round([Drill], daily: Bool), room, blank(exam: Bool), cafe, contents, read(Book.Chapter)
+        case opening, chapter(Book.Chapter), sheet(Book.Chapter), round([BookDrill], daily: Bool), room, blank(exam: Bool), cafe, contents, read(Book.Chapter)
         var id: String {
             switch self {
             case .opening: "opening"

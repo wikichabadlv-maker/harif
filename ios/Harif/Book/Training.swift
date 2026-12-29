@@ -67,7 +67,7 @@ struct Training {
 }
 
 /// One thing in a round. Its chapter is never named before he answered.
-enum Drill: Hashable, Identifiable {
+enum BookDrill: Hashable, Identifiable {
     case scene(String), bench(String), table(String), master(String), situation(Int)
     var id: String {
         switch self {
@@ -96,14 +96,14 @@ enum DailyMix {
     static var tables: [String] { ready(Training.shared.tables.map { ($0.id, $0.needs) }) }
 
     /// Four things of different kinds, from different chapters, once a day.
-    static func today() -> [Drill] {
-        var situations = BookProgress.shared.due().filter { (BookProgress.shared.knots[$0]?.stage ?? 0) < 2 }.map(Drill.situation)
-        var masters = spread(BookDesk.shared.due().filter { BookDesk.question($0) != nil }).map(Drill.master)
-        var short = scenes.map(Drill.scene), long = bench.map(Drill.bench) + tables.map(Drill.table)
+    static func today() -> [BookDrill] {
+        var situations = BookProgress.shared.due().filter { (BookProgress.shared.knots[$0]?.stage ?? 0) < 2 }.map(BookDrill.situation)
+        var masters = spread(BookDesk.shared.due().filter { BookDesk.question($0) != nil }).map(BookDrill.master)
+        var short = scenes.map(BookDrill.scene), long = bench.map(BookDrill.bench) + tables.map(BookDrill.table)
         // Bench and table take turns from day to day.
-        if Calendar.current.ordinality(of: .day, in: .era, for: .now).map({ $0 % 2 == 1 }) == true { long = tables.map(Drill.table) + bench.map(Drill.bench) }
-        var list: [Drill] = []
-        func take(_ pool: inout [Drill]) { if !pool.isEmpty { list.append(pool.removeFirst()) } }
+        if Calendar.current.ordinality(of: .day, in: .era, for: .now).map({ $0 % 2 == 1 }) == true { long = tables.map(BookDrill.table) + bench.map(BookDrill.bench) }
+        var list: [BookDrill] = []
+        func take(_ pool: inout [BookDrill]) { if !pool.isEmpty { list.append(pool.removeFirst()) } }
         take(&short); take(&masters); take(&situations); take(&long)
         while list.count < 4 && !(short.isEmpty && situations.isEmpty && masters.isEmpty) {
             take(&situations)
@@ -129,7 +129,7 @@ enum DailyMix {
 // MARK: The round
 
 struct DailyRound: View {
-    var items: [Drill]
+    var items: [BookDrill]
     var daily = true
     var close: () -> Void
 
@@ -156,7 +156,7 @@ struct DailyRound: View {
                 .transition(still ? .opacity : .asymmetric(insertion: .move(edge: .leading).combined(with: .opacity), removal: .opacity))
                 if done { CourseButton(title: index + 1 < items.count ? "הלאה" : "לסיום") { next() } }
             } else {
-                RoundEnd(title: daily ? "זהו להיום" : "עד כאן", text: "מה שהחזיק יחזור רחוק יותר. מה שלא החזיק יחזור מחר, במצב אחר.", close: close)
+                BookRoundEnd(title: daily ? "זהו להיום" : "עד כאן", text: "מה שהחזיק יחזור רחוק יותר. מה שלא החזיק יחזור מחר, במצב אחר.", close: close)
             }
         }
         .background(Loom.night.ignoresSafeArea()).foregroundStyle(Loom.cream)
@@ -172,7 +172,7 @@ struct DailyRound: View {
     private func finish() { withAnimation(still ? nil : Gallery.land) { done = true } }
 
     @ViewBuilder
-    private func drill(_ item: Drill) -> some View {
+    private func drill(_ item: BookDrill) -> some View {
         switch item {
         case .scene(let id): if let scene = Training.shared.scenes.first(where: { $0.id == id }) { SceneDrill(scene: scene, done: finish) }
         case .bench(let id): if let bench = Training.shared.bench.first(where: { $0.id == id }) { BenchDrill(bench: bench, done: finish) }
@@ -690,7 +690,7 @@ struct SituationDrill: View {
 
 /// All three, whenever he wants more than the round of the day.
 struct TrainingRoom: View {
-    var start: ([Drill]) -> Void
+    var start: ([BookDrill]) -> Void
     var close: () -> Void
 
     var body: some View {
@@ -704,9 +704,9 @@ struct TrainingRoom: View {
                 VStack(alignment: .leading, spacing: 14) {
                     Text("חדר האימונים").font(Gallery.display(50))
                     Text("כאן הספר עובר מהדף אל הראש. נפתח רק מה שכבר קראת.").font(.body).lineSpacing(4).foregroundStyle(Loom.quiet).padding(.bottom, 6)
-                    row("magnifyingglass", "איזה רעיון זה?", "רגע מהחיים. לזהות מה פועל בו, או שאין בו טעות בכלל", Loom.sky, DailyMix.scenes.prefix(4).map(Drill.scene), Training.shared.scenes.count)
-                    row("flask.fill", "שולחן הראיות", "לבנות את הניסוי, להמר על התוצאה, ולתקוף אותה", Loom.mint, DailyMix.bench.prefix(1).map(Drill.bench), Training.shared.bench.count)
-                    row("bubble.left.and.bubble.right.fill", "שולחן הוויכוח", "מישהו לא מסכים, והתשובה שלו תלויה בקלף שהנחת", Loom.lilac, DailyMix.tables.prefix(1).map(Drill.table), Training.shared.tables.count)
+                    row("magnifyingglass", "איזה רעיון זה?", "רגע מהחיים. לזהות מה פועל בו, או שאין בו טעות בכלל", Loom.sky, DailyMix.scenes.prefix(4).map(BookDrill.scene), Training.shared.scenes.count)
+                    row("flask.fill", "שולחן הראיות", "לבנות את הניסוי, להמר על התוצאה, ולתקוף אותה", Loom.mint, DailyMix.bench.prefix(1).map(BookDrill.bench), Training.shared.bench.count)
+                    row("bubble.left.and.bubble.right.fill", "שולחן הוויכוח", "מישהו לא מסכים, והתשובה שלו תלויה בקלף שהנחת", Loom.lilac, DailyMix.tables.prefix(1).map(BookDrill.table), Training.shared.tables.count)
                 }
                 .padding(20)
             }
@@ -714,7 +714,7 @@ struct TrainingRoom: View {
         .background(Loom.night.ignoresSafeArea()).foregroundStyle(Loom.cream)
     }
 
-    private func row(_ symbol: String, _ title: String, _ text: String, _ color: Color, _ items: [Drill], _ all: Int) -> some View {
+    private func row(_ symbol: String, _ title: String, _ text: String, _ color: Color, _ items: [BookDrill], _ all: Int) -> some View {
         Button { Juice.tap(); start(items) } label: {
             VStack(alignment: .leading, spacing: 10) {
                 Image(systemName: symbol).font(.title.weight(.bold)).foregroundStyle(Loom.night).frame(width: 58, height: 58).background(color, in: .circle)
