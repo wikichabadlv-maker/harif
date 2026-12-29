@@ -1,13 +1,29 @@
 import SwiftUI
 
-/// One chapter in three parts that never change: something happens to him,
-/// then the story of the chapter, and then he ties it to the map himself.
+/// One chapter in four parts that never change: something happens to him,
+/// then the story of the chapter, then the chapter itself, read whole with a
+/// teacher beside it, and then he ties it to the map himself.
 struct ChapterPlayer: View {
     var chapter: Book.Chapter
     var close: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var still
-    @State private var part = Stagehand.screen == "book" && Stagehand.stage >= 10 ? min(Stagehand.stage % 10, 7) % 7 + (Stagehand.stage % 10 == 7 ? 1 : 0) : 0
+    @ObservedObject private var shelf = BookShelf.shared
+    @State private var part: Int
+
+    /// He comes back into the reading if that is where he left.
+    init(chapter: Book.Chapter, close: @escaping () -> Void) {
+        self.chapter = chapter
+        self.close = close
+        let stage = Stagehand.stage
+        if Stagehand.screen == "book" && stage >= 10 {
+            _part = State(initialValue: [1: 1, 2: 3, 3: 4, 7: 1, 8: 2][stage % 10] ?? 0)
+        } else {
+            let desk = BookDesk.shared, number = chapter.number
+            _part = State(initialValue: BookProgress.shared.tied(number) ? 0 : desk.finished(number) ? 3 : desk.begun(number) ? 2 : 0)
+        }
+    }
+
     /// The film opens the story, and the chain of the chapter follows it.
     @State private var film = !(Stagehand.screen == "book" && Stagehand.stage % 10 == 1)
 
@@ -15,11 +31,17 @@ struct ChapterPlayer: View {
     private var asides: Bool { chapter.number == 6 }
 
     var body: some View {
+        if part == 2, shelf.has(chapter.number) {
+            BookReader(number: chapter.number, close: close, finish: advance)
+        } else { frame }
+    }
+
+    private var frame: some View {
         VStack(spacing: 0) {
             HStack(spacing: 10) {
                 Button(action: close) { Image(systemName: "xmark").font(.headline).frame(width: 26, height: 26) }
                     .buttonStyle(.glass).accessibilityLabel("יציאה מהפרק")
-                ForEach(Array(["חוויה", "סיפור", "קשר"].enumerated()), id: \.offset) { index, name in
+                ForEach(Array(["חוויה", "סיפור", "קריאה", "קשר"].enumerated()), id: \.offset) { index, name in
                     VStack(spacing: 4) {
                         Capsule().fill(index < part ? Loom.mint : (index == part ? Loom.gold : Loom.quiet.opacity(0.3))).frame(height: 6)
                         Text(name).font(.caption2.weight(.bold)).foregroundStyle(index == part ? Loom.cream : Loom.quiet)
@@ -38,8 +60,9 @@ struct ChapterPlayer: View {
                     } else {
                         StoryPart(chapter: chapter, next: advance)
                     }
-                case 2: LinkPart(chapter: chapter, next: advance)
-                case 3 where asides: LikingPlay(done: advance)
+                case 2: ScrollView { BookGate(skip: advance) }
+                case 3: LinkPart(chapter: chapter, next: advance)
+                case 4 where asides: LikingPlay(done: advance)
                 default: KnotEnd(chapter: chapter, close: close)
                 }
             }
@@ -116,7 +139,7 @@ private struct StoryPart: View {
                 }
                 .onChange(of: shown) { withAnimation(Gallery.land) { scroll.scrollTo("foot", anchor: .bottom) } }
             }
-            CourseButton(title: last ? "לקשור למפה" : (shown == chapter.story.count - 1 ? "מה ההוכחה?" : "ואז?")) {
+            CourseButton(title: last ? "לקרוא את הפרק עצמו" : (shown == chapter.story.count - 1 ? "מה ההוכחה?" : "ואז?")) {
                 hush()
                 if last { next() } else { grow() }
             }
