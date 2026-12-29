@@ -273,7 +273,7 @@ private struct TrailFigure: View {
                             Glyph(name: open ? rows[index].at(0) : "lock.fill", size: open ? 24 : 16)
                                 .foregroundStyle(index == at ? Juice.ink : .white)
                                 .frame(width: 60, height: 60)
-                                .background(index == at ? AnyShapeStyle(Gallery.ochre) : AnyShapeStyle(Color.white.opacity(open ? 0.35 : 0.16)), in: .circle)
+                                .background(index == at ? Gallery.ochre : Gallery.green.mix(with: .white, by: open ? 0.35 : 0.16), in: .circle)
                                 .scaleEffect(index == at ? 1.12 : 1)
                         }
                         .buttonStyle(Press())
@@ -674,6 +674,8 @@ private struct GuessFigure: View {
     @State private var open = false
 
     private var row: [String] { rows.first ?? [] }
+    /// A sign clings to its number, a word stands apart from it.
+    private var unit: String { row.at(3).first?.isLetter == true ? " " + row.at(3) : row.at(3) }
 
     var body: some View {
         let low = row.num(0), high = max(row.num(0) + 1, row.num(1)), truth = row.num(2)
@@ -701,7 +703,7 @@ private struct GuessFigure: View {
 
     private func bar(_ name: String, _ value: Double, _ low: Double, _ high: Double, _ tint: Color, hidden: Bool = false) -> some View {
         VStack(spacing: 6) {
-            Text(hidden ? "?" : "\(Int(value))\(row.at(3))").font(Gallery.display(34)).contentTransition(.numericText())
+            Text(hidden ? "?" : "\u{200F}\(Int(value))\(unit)").font(Gallery.display(34)).contentTransition(.numericText())
             GeometryReader { box in
                 VStack {
                     Spacer(minLength: 0)
@@ -1003,8 +1005,9 @@ private struct DiamondFigure: View {
                             .accessibilityElement().accessibilityLabel(rows[index].at(0)).accessibilityAddTraits(.isButton)
                         VStack(spacing: 4) {
                             Glyph(name: rows[index].at(1), size: 22)
-                            Text(rows[index].at(0)).font(.caption.weight(.heavy))
+                            Text(rows[index].at(0)).font(.caption.weight(.heavy)).multilineTextAlignment(.center).minimumScaleFactor(0.8)
                         }
+                        .frame(width: max(10, size.width / 4 - 18))
                         .foregroundStyle(index == pick ? Juice.ink : .white)
                         .allowsHitTesting(false)
                         .position(x: size.width * (1 - (CGFloat(index) + (index % 2 == 0 ? 0.62 : 0.38)) / 4), y: size.height / 2)

@@ -127,8 +127,10 @@ private struct StationEnd: View {
                 VStack(alignment: .leading, spacing: 18) {
                     // A chapter that was just finished gets the cup. Any other station, the key.
                     Drawn(name: chapterDone ? .trophy : .unlock)
+                        .scaleEffect(chapterDone ? 1.45 : 1)
                         .frame(maxWidth: .infinity).frame(height: 250)
                         .background(Color(hex: 0xF6EFE2), in: .rect(cornerRadius: 30))
+                        .clipShape(.rect(cornerRadius: 30))
                     Text(station.id == "ux-mix" ? "ערבבת היטב" : (chapterDone ? "פרק שלם אצלך" : "זה אצלך")).font(Gallery.display(56))
                     Text(station.ask).font(.title3.weight(.medium)).foregroundStyle(Gallery.quiet)
                     if !held.isEmpty { list("נזכרת לבד", held, symbol: "checkmark.circle.fill", tint: Gallery.green, from: 0) }
