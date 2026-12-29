@@ -175,20 +175,21 @@ private struct BarsLive: View {
             }
             GeometryReader { box in
                 let width = box.size.width
+                let long = Swift.max(CGFloat(34), width * CGFloat(value / top))
                 ZStack(alignment: .trailing) {
                     Capsule().fill(Loom.cream.opacity(0.1))
-                    Capsule().fill(color).frame(width: Swift.max(34, width * value / top))
+                    Capsule().fill(color).frame(width: long)
                         .overlay(alignment: .leading) {
                             if !fixed && !shown { Image(systemName: "arrow.left.and.right").font(.caption.weight(.black)).foregroundStyle(Loom.night).padding(.leading, 9) }
                         }
                     if shown && !fixed && touched.contains(index) {
-                        Rectangle().fill(Loom.gold).frame(width: 3, height: 44).offset(x: -width * mine / top)
+                        Rectangle().fill(Loom.gold).frame(width: 3, height: 44).offset(x: -width * CGFloat(mine / top))
                     }
                 }
                 .contentShape(.rect)
                 .gesture(DragGesture(minimumDistance: 6).onChanged { drag in
                     guard !fixed, !shown, guess.indices.contains(index) else { return }
-                    let part = min(1, Swift.max(0, 1 - drag.location.x / Swift.max(width, 1)))
+                    let part = Double(min(1, Swift.max(0, 1 - drag.location.x / Swift.max(width, 1))))
                     if Int(part * 20) != Int(guess[index] / top * 20) { Juice.tap(.soft) }
                     guess[index] = part * top
                     touched.insert(index)
@@ -372,9 +373,6 @@ private struct SortLive: View {
         VStack(alignment: .leading, spacing: 16) {
             if done && index >= cards.count {
                 Text("\(hits) מתוך \(cards.count) כמו שהספר היה ממיין").font(.headline).foregroundStyle(Loom.mint)
-            } else if done && picked == nil && index == 0 {
-                Button("למיין שוב") { index = 0 }.hidden().frame(height: 0)
-                table
             } else { table }
         }
     }

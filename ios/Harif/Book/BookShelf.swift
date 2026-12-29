@@ -224,7 +224,10 @@ final class BookDesk: ObservableObject {
         let saved = staged ? nil : UserDefaults.standard.data(forKey: Self.key)
         state = saved.flatMap { try? JSONDecoder().decode(State.self, from: $0) } ?? State()
         if Self.answered {
-            for number in Guide.numbers { for stop in Guide.of(number)?.stops ?? [] { state.picked["\(stop.at)|\(stop.when.rawValue)"] = stop.right ?? 0 } }
+            for number in Guide.numbers {
+                for exhibit in Exhibit.of(number).live { state.picked[exhibit.key] = 0 }
+                for stop in Guide.of(number)?.stops ?? [] { state.picked["\(stop.at)|\(stop.when.rawValue)"] = stop.right ?? 0 }
+            }
         }
     }
 

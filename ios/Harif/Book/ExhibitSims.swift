@@ -62,16 +62,17 @@ private struct FinsSim: View {
         VStack(spacing: 12) {
             Stage(height: 210) {
                 Canvas { context, size in
-                    let half = size.width * 0.27
-                    for (y, out, color) in [(size.height * 0.3, true, Loom.coral), (size.height * 0.7, false, Loom.gold)] {
+                    let half: CGFloat = size.width * 0.27
+                    let long: CGFloat = 34 * CGFloat(fins)
+                    let rows: [(CGFloat, Bool, Color)] = [(size.height * 0.3, true, Loom.coral), (size.height * 0.7, false, Loom.gold)]
+                    for (y, out, color) in rows {
                         var path = Path()
                         path.move(to: CGPoint(x: size.width / 2 - half, y: y))
                         path.addLine(to: CGPoint(x: size.width / 2 + half, y: y))
-                        let long = 34 * fins
-                        for side in [-1.0, 1.0] {
+                        for side: CGFloat in [-1, 1] {
                             let end = CGPoint(x: size.width / 2 + side * half, y: y)
                             let way = (out ? side : -side) * long * 0.8
-                            for up in [-1.0, 1.0] {
+                            for up: CGFloat in [-1, 1] {
                                 path.move(to: end)
                                 path.addLine(to: CGPoint(x: end.x + way, y: end.y + up * long * 0.6))
                             }
@@ -79,7 +80,7 @@ private struct FinsSim: View {
                         context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: 5, lineCap: .round))
                     }
                     if fins < 0.05 {
-                        for side in [-1.0, 1.0] {
+                        for side: CGFloat in [-1, 1] {
                             var rule = Path()
                             rule.move(to: CGPoint(x: size.width / 2 + side * half, y: 20))
                             rule.addLine(to: CGPoint(x: size.width / 2 + side * half, y: size.height - 20))
@@ -258,24 +259,28 @@ private struct PassesSim: View {
     private func player(_ index: Int, _ time: Double, _ size: CGSize) -> CGPoint {
         let turn = Double(index) * 2 * .pi / 6 + time * 0.35 + sin(time * 0.9 + Double(index)) * 0.35
         let reach = 0.3 + 0.08 * sin(time * 1.3 + Double(index) * 2)
-        return CGPoint(x: size.width * (0.5 + reach * 1.15 * cos(turn)), y: size.height * (0.5 + reach * sin(turn)))
+        let across: Double = 0.5 + reach * 1.15 * cos(turn), down: Double = 0.5 + reach * sin(turn)
+        return CGPoint(x: size.width * CGFloat(across), y: size.height * CGFloat(down))
     }
 
     private func draw(_ context: inout GraphicsContext, _ size: CGSize, _ time: Double) {
         // It walks through the middle, slowly, and stops there for a moment.
-        let walk = time < 5 ? -0.1 : (time < 7.5 ? -0.1 + (time - 5) / 2.5 * 0.6 : (time < 8.7 ? 0.5 : 0.5 + (time - 8.7) / 2.8 * 0.7))
+        var walk = -0.1
+        if time > 8.7 { walk = 0.5 + (time - 8.7) / 4 } else if time > 7.5 { walk = 0.5 } else if time > 5 { walk = -0.1 + (time - 5) * 0.24 }
         let hare = context.resolve(Text(Image(systemName: "hare.fill")).font(.system(size: 40)).foregroundStyle(Color(hex: 0x8D8778)))
-        context.draw(hare, at: CGPoint(x: size.width * walk, y: size.height * 0.52 + 3 * sin(time * 7)))
+        context.draw(hare, at: CGPoint(x: size.width * CGFloat(walk), y: size.height * 0.52 + CGFloat(3 * sin(time * 7))))
         for index in 0..<6 {
             let spot = player(index, time, size)
             let person = context.resolve(Text(Image(systemName: "figure.stand")).font(.system(size: 34, weight: .bold)).foregroundStyle(index < 3 ? Color(hex: 0xB23A1E) : Loom.night))
             context.draw(person, at: spot)
         }
-        for (chain, color, lag) in [(hands, Color.red, 0.0), (others, Color(hex: 0x2A5DB0), 0.4)] {
+        let balls: [([Int], Color, Double)] = [(hands, Color(hex: 0xE0321C), 0), (others, Color(hex: 0x2A5DB0), 0.4)]
+        for (chain, color, lag) in balls {
             let beat = max(0, (time - lag) / 1.15)
-            let index = min(chain.count - 1, Int(beat)), part = min(1, max(0, (beat - Double(index)) * 2 - 1))
+            let index = min(chain.count - 1, Int(beat)), part = CGFloat(min(1, max(0, (beat - Double(index)) * 2 - 1)))
             let from = player(chain[index], time, size), to = player(chain[min(chain.count - 1, index + 1)], time, size)
-            let ball = CGPoint(x: from.x + (to.x - from.x) * part, y: from.y + (to.y - from.y) * part - sin(part * .pi) * 22 + 6)
+            let arc: CGFloat = sin(part * .pi) * 22
+            let ball = CGPoint(x: from.x + (to.x - from.x) * part, y: from.y + (to.y - from.y) * part - arc + 6)
             context.fill(Path(ellipseIn: CGRect(x: ball.x - 8, y: ball.y - 8, width: 16, height: 16)), with: .color(color))
         }
     }
@@ -295,11 +300,12 @@ private struct PupilSim: View {
             Stage(height: 200) {
                 TimelineView(.animation) { clock in
                     let time = clock.date.timeIntervalSinceReferenceDate
+                    let hole = CGFloat(132 * open * (1 + 0.025 * sin(time * 3)))
                     let blink = max(0.06, 1 - pow(max(0, sin(time * 0.9)), 90) * 0.95)
                     ZStack {
                         Eye().fill(Loom.cream)
                         Circle().fill(RadialGradient(colors: [Loom.sky, Color(hex: 0x25477F)], center: .center, startRadius: 10, endRadius: 66)).frame(width: 132, height: 132)
-                        Circle().fill(.black).frame(width: 132 * open * (1 + 0.025 * sin(time * 3)), height: 132 * open * (1 + 0.025 * sin(time * 3)))
+                        Circle().fill(.black).frame(width: hole, height: hole)
                         Circle().fill(.white.opacity(0.85)).frame(width: 15, height: 15).offset(x: 24, y: -26)
                     }
                     .clipShape(Eye()).frame(width: 260, height: 140).scaleEffect(y: blink)
@@ -343,13 +349,14 @@ private struct MichotteSim: View {
                 TimelineView(.animation) { clock in
                     Canvas { context, size in
                         let time = clock.date.timeIntervalSince(start)
-                        let meet = size.width * 0.5, r = 17.0
+                        let meet: CGFloat = size.width * 0.5, r: CGFloat = 17
                         let reach = 0.7
-                        let first = min(1, max(0, time / reach))
-                        let second = min(1, max(0, (time - reach - delay) / reach))
-                        let a = 24 + (meet - r - 24) * first
-                        let b = meet + r + (size.width - 24 - meet - r) * second
-                        for (x, color) in [(a, Color(hex: 0xB23A1E)), (b, Color(hex: 0x2A5DB0))] {
+                        let first = CGFloat(min(1, max(0, time / reach)))
+                        let second = CGFloat(min(1, max(0, (time - reach - delay) / reach)))
+                        let a: CGFloat = 24 + (meet - r - 24) * first
+                        let b: CGFloat = meet + r + (size.width - 24 - meet - r) * second
+                        let pair: [(CGFloat, Color)] = [(a, Color(hex: 0xB23A1E)), (b, Color(hex: 0x2A5DB0))]
+                        for (x, color) in pair {
                             context.fill(Path(ellipseIn: CGRect(x: x - r, y: size.height / 2 - r, width: r * 2, height: r * 2)), with: .color(color))
                         }
                     }
@@ -468,18 +475,19 @@ private struct CorrelateSim: View {
                     axes.move(to: CGPoint(x: 10, y: mid.y)); axes.addLine(to: CGPoint(x: size.width - 10, y: mid.y))
                     axes.move(to: CGPoint(x: mid.x, y: 10)); axes.addLine(to: CGPoint(x: mid.x, y: size.height - 10))
                     context.stroke(axes, with: .color(Loom.quiet.opacity(0.4)), lineWidth: 1)
-                    for (x, noise) in Self.cloud {
-                        let y = r * x + max(0, 1 - r * r).squareRoot() * noise
+                    let slope = CGFloat(r), rest = max(0, 1 - r * r).squareRoot()
+                    for (east, noise) in Self.cloud {
+                        let x = CGFloat(east), y = CGFloat(r * east + rest * noise)
                         let spot = CGPoint(x: mid.x + x * unit, y: mid.y - y * unit)
                         context.fill(Path(ellipseIn: CGRect(x: spot.x - 3.5, y: spot.y - 3.5, width: 7, height: 7)), with: .color(abs(x - 2) < 0.45 ? Loom.gold : Loom.sky.opacity(0.55)))
                     }
                     // The same person, two steps above the middle in one thing: where is he expected in the other?
-                    let from = CGPoint(x: mid.x + 2 * unit, y: mid.y), to = CGPoint(x: mid.x + 2 * unit, y: mid.y - 2 * r * unit)
+                    let from = CGPoint(x: mid.x + 2 * unit, y: mid.y), to = CGPoint(x: mid.x + 2 * unit, y: mid.y - 2 * slope * unit)
                     var equal = Path()
                     equal.move(to: CGPoint(x: mid.x - 3 * unit, y: mid.y + 3 * unit)); equal.addLine(to: CGPoint(x: mid.x + 3 * unit, y: mid.y - 3 * unit))
                     context.stroke(equal, with: .color(Loom.cream.opacity(0.25)), style: StrokeStyle(lineWidth: 1.5, dash: [4, 6]))
                     var guess = Path()
-                    guess.move(to: CGPoint(x: mid.x - 3 * unit, y: mid.y + 3 * r * unit)); guess.addLine(to: CGPoint(x: mid.x + 3 * unit, y: mid.y - 3 * r * unit))
+                    guess.move(to: CGPoint(x: mid.x - 3 * unit, y: mid.y + 3 * slope * unit)); guess.addLine(to: CGPoint(x: mid.x + 3 * unit, y: mid.y - 3 * slope * unit))
                     context.stroke(guess, with: .color(Loom.mint), lineWidth: 3)
                     var rise = Path()
                     rise.move(to: from); rise.addLine(to: to)
@@ -532,7 +540,7 @@ private struct FadeSim: View {
 private struct CorridorSim: View {
     var finish: () -> Void
     @State private var slide = 0.0
-    private let places = [0.2, 0.47, 0.73]
+    private let places: [CGFloat] = [0.2, 0.47, 0.73]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -540,9 +548,9 @@ private struct CorridorSim: View {
                 Canvas { context, size in
                     let gone = CGPoint(x: size.width * 0.98, y: size.height * 0.3)
                     var room = Path()
-                    for y in [0.0, 0.25, 0.75, 1.0] { room.move(to: CGPoint(x: 0, y: size.height * (y * 1.5 - 0.2))); room.addLine(to: gone) }
+                    for y: CGFloat in [0, 0.25, 0.75, 1] { room.move(to: CGPoint(x: 0, y: size.height * (y * 1.5 - 0.2))); room.addLine(to: gone) }
                     for step in 1...7 {
-                        let part = 1 - pow(0.68, Double(step))
+                        let part = CGFloat(1 - pow(0.68, Double(step)))
                         let x = gone.x * part
                         room.move(to: CGPoint(x: x, y: size.height * -0.2 * (1 - part) + gone.y * part))
                         room.addLine(to: CGPoint(x: x, y: size.height * 1.3 * (1 - part) + gone.y * part))
@@ -552,11 +560,12 @@ private struct CorridorSim: View {
                     let feet = places.map { size.height * (0.93 - $0 * 0.45) }
                     for index in places.indices { figure(&context, CGPoint(x: size.width * places[index], y: feet[index]), tall, Loom.night) }
                     // The nearest one, on its way to the farthest.
-                    let x = places[0] + (places[2] - places[0]) * slide, foot = feet[0] + (feet[2] - feet[0]) * slide
+                    let way = CGFloat(slide)
+                    let x = places[0] + (places[2] - places[0]) * way, foot = feet[0] + (feet[2] - feet[0]) * way
                     figure(&context, CGPoint(x: size.width * x, y: foot), tall, Color(hex: 0xB23A1E).opacity(0.75))
                 }
             }
-            .gesture(DragGesture(minimumDistance: 6).onChanged { slide = min(1, max(0, $0.location.x / 300 - 0.25)) })
+            .gesture(DragGesture(minimumDistance: 6).onChanged { slide = Double(min(1, max(0, $0.location.x / 300 - 0.25))) })
             .accessibilityLabel("שלוש דמויות שוות בגובהן במסדרון")
             Text(slide > 0.97 ? "אותו גובה בדיוק" : "החלק את הדמות האדומה אל הרחוקה").font(.headline).foregroundStyle(slide > 0.97 ? Loom.mint : Loom.gold)
             Slider(value: $slide, in: 0...1).tint(Loom.gold).environment(\.layoutDirection, .leftToRight).accessibilityLabel("מיקום הדמות")
@@ -568,7 +577,7 @@ private struct CorridorSim: View {
         let head = tall * 0.2, wide = tall * 0.26
         context.fill(Path(ellipseIn: CGRect(x: foot.x - head / 2, y: foot.y - tall, width: head, height: head)), with: .color(color))
         context.fill(Path(roundedRect: CGRect(x: foot.x - wide / 2, y: foot.y - tall + head * 1.1, width: wide, height: tall * 0.42), cornerRadius: wide * 0.3), with: .color(color))
-        for side in [-1.0, 1.0] {
+        for side: CGFloat in [-1, 1] {
             context.fill(Path(roundedRect: CGRect(x: foot.x + side * wide * 0.25 - wide * 0.16, y: foot.y - tall * 0.42, width: wide * 0.32, height: tall * 0.42), cornerRadius: 3), with: .color(color))
         }
     }
@@ -588,7 +597,7 @@ private struct MatchSim: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .bottom, spacing: 12) {
-                scale("גובה", heights[step]) { Capsule().fill(Loom.sky).frame(width: 26, height: 24 + 96 * force) }
+                scale("גובה", heights[step]) { Capsule().fill(Loom.sky).frame(width: 26, height: CGFloat(24 + 96 * force)) }
                 scale("צבע", ["ורוד", "אדמדם", "אדום", "אדום כהה", "ארגמן"][step]) {
                     Circle().fill(Color(hue: 0.985, saturation: 0.2 + 0.8 * force, brightness: 1 - 0.45 * force)).frame(width: 72, height: 72)
                 }
@@ -606,7 +615,7 @@ private struct MatchSim: View {
         }
     }
 
-    private func scale(_ name: String, _ value: String, @ViewBuilder _ picture: () -> some View) -> some View {
+    private func scale<Picture: View>(_ name: String, _ value: String, @ViewBuilder _ picture: () -> Picture) -> some View {
         VStack(spacing: 6) {
             picture().frame(height: 124, alignment: .bottom)
             Text(value).font(.subheadline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.7)
@@ -632,18 +641,18 @@ private struct AverageSim: View {
             Stage(height: 200) {
                 Canvas { context, size in
                     for (index, length) in lines.enumerated() {
-                        let angle = Double(index) * 1.9, long = size.height * 0.42 * length * 1.5
-                        let mid = CGPoint(x: size.width * (0.1 + 0.133 * Double(index)), y: size.height * (index % 2 == 0 ? 0.32 : 0.55))
+                        let angle = CGFloat(index) * 1.9, long = size.height * 0.63 * CGFloat(length)
+                        let mid = CGPoint(x: size.width * (0.1 + 0.133 * CGFloat(index)), y: size.height * (index % 2 == 0 ? 0.32 : 0.55))
                         var path = Path()
                         path.move(to: CGPoint(x: mid.x - cos(angle) * long / 2, y: mid.y - sin(angle) * long / 2))
                         path.addLine(to: CGPoint(x: mid.x + cos(angle) * long / 2, y: mid.y + sin(angle) * long / 2))
                         context.stroke(path, with: .color(Loom.sky), style: StrokeStyle(lineWidth: 4, lineCap: .round))
                     }
                     // His line, drawn to the same measure; the sum is drawn in tenths of it.
-                    let long = part == 0 ? size.height * 0.63 * mean : (size.width - 40) * sum
+                    let long: CGFloat = part < 2 ? size.height * 0.63 * CGFloat(mean) : (size.width - 40) * CGFloat(sum)
                     bar(&context, y: size.height * 0.88, size, long, Loom.gold)
                     if part == 1 || part == 3 {
-                        let real = part == 1 ? size.height * 0.63 * realMean : (size.width - 40) * realSum / 6
+                        let real: CGFloat = part == 1 ? size.height * 0.63 * CGFloat(realMean) : (size.width - 40) * CGFloat(realSum / 6)
                         bar(&context, y: size.height * 0.95, size, real, Loom.mint)
                     }
                 }
