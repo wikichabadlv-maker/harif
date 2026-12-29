@@ -299,6 +299,10 @@ struct TourHome: View {
             round = TourRound.unit(unit)
         case 30: round = TourRound.reading(tour.units[3])
         case 31: shelving = true
+        case 32...38:
+            var unit = tour.units[3]
+            unit.pages = Dossier.sampleLive(Stagehand.stage - 32)
+            round = TourRound.reading(unit)
         default: break
         }
     }
@@ -499,5 +503,29 @@ private struct TourOpenList: View {
         }
         .background(Gallery.paper)
         .foregroundStyle(Gallery.ink)
+    }
+}
+
+// MARK: Photograph samples
+
+extension Dossier {
+    /// Harmless pieces about space and tea, two to a page, for the photographs.
+    static func sampleLive(_ page: Int) -> [Block] {
+        let all: [Block] = [
+            Block(kind: "journey", title: "הדרך לירח", rows: [["flame.fill", "שיגור", "המנועים נדלקים, והטיל עוזב את הקרקע.", "המנוע לא נדלק."], ["circle.dotted", "מסלול", "מקיפים את ארץ פעם אחת.", "המסלול נמוך מדי."], ["moon.fill", "נחיתה", "נוגעים בקרקע ברכות.", "מהר מדי, והרגל נשברת."], ["house.fill", "חזרה", "שלושה ימים הביתה.", "אין מספיק דלק."]], source: "עבור בין התחנות, או שבור אחת."),
+            Block(kind: "clash", title: "שניהם לוחצים באותה שנייה", source: "הפעל פעם בלי הבדיקה, ופעם איתה."),
+            Block(kind: "sorter", title: "כוכב לכת או ירח?", items: ["כוכב לכת", "ירח"], rows: [["טיטאן", "1", "מקיף את שבתאי."], ["נוגה", "0", "מקיפה את השמש."]], by: "מה הוא מקיף? זו כל השאלה."),
+            Block(kind: "lineup", title: "איך מכינים תה", items: ["מרתיחים מים", "שמים שקיק", "מוזגים", "מחכים", "שותים"], by: "ועכשיו לשתות."),
+            Block(kind: "lanes", title: "שבוע במצפה", items: ["ראשון", "שני", "שלישי", "רביעי"], rows: [["צוות א׳", "תצפית", "0", "1.4", "מביטים בצדק."], ["צוות א׳", "סיכום", "2.2", "0.8", "כותבים מה ראינו."], ["צוות ב׳", "ניקוי עדשה", "0.6", "0.5", "בזמן שהאחרים מביטים."], ["צוות ב׳", "תצפית", "1.6", "2", "מביטים בשבתאי."]]),
+            Block(kind: "keys", title: "שלושה מפתחות לשיגור", rows: [["wind", "חזאי", "אין רוח", "רוח חזקה, והטיל סוטה."], ["fuelpump.fill", "תדלוק", "המכל מלא", "הדלק נגמר באמצע."], ["person.fill", "טייס", "מוכן", "אין מי שינהג."]], by: "כולם אישרו, והוא באוויר."),
+            Block(kind: "flips", title: "מי אני?", rows: [["sun.max.fill", "כולם מקיפים אותי", "השמש", "כוכב."], ["moon.fill", "אני מקיף את ארץ", "הירח", "אחד ויחיד."], ["globe", "יש בי אוקיינוסים", "ארץ", "הבית."], ["sparkles", "יש לי זנב", "שביט", "קרח ואבק."]], source: "נחש, ואז הפוך."),
+            Block(kind: "chat", title: "שיחה עם אסטרונאוטית", rows: [["them", "איבדתי את המברג. הוא מרחף איפשהו."], ["pick", "תחפשי טוב.", "אני מחפשת כבר שעה.", "0"], ["pick", "מתי ראית אותו בפעם האחרונה?", "ליד החלון! מצאתי.", "1"]], by: "שאלה טובה עדיפה על עצה."),
+            Block(kind: "load", title: "מה נכנס לתרמיל?", items: ["10", "מטרייה, כי יורד גשם", "3"], rows: [["אוכל", "4", "9"], ["מצלמה", "3", "5"], ["ספר עבה", "5", "2"]], by: "ויתרת על משהו, וזו הבחירה."),
+            Block(kind: "dial", title: "כמה חם שם?", rows: [["נפטון", "0.1", "קפוא", "רחוק מאוד מהשמש.", "snowflake"], ["ארץ", "0.4", "נעים", "בדיוק באמצע.", "leaf.fill"], ["נוגה", "1", "לוהט", "אטמוספרה סמיכה.", "flame.fill"]]),
+            Block(kind: "linked", title: "מה קורה כשמשנים שם של חדר?", source: "החלף בין שתי השיטות, ושנה את השם."),
+            Block(kind: "faces", title: "מסך אחד, שישה מצבים", source: "עבור על כולם."),
+            Block(kind: "ring", title: "יום במצפה", rows: [["480", "540", "קפה", "מתחילים לאט.", "cup.and.saucer.fill"], ["1200", "1380", "תצפית", "כשחשוך רואים רחוק.", "moon.stars.fill"]]),
+        ]
+        return [Block(kind: "h", text: "כותרת לדוגמה", by: "sparkles")] + all.dropFirst(page * 2).prefix(2)
     }
 }
