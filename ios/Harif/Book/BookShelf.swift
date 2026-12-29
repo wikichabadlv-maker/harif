@@ -82,7 +82,7 @@ final class BookShelf: ObservableObject {
         return chapter
     }
 
-    func figure(_ name: String) -> UIImage? { UIImage(contentsOfFile: home.appending(path: name).path()) }
+    func figure(_ name: String) -> UIImage? { UIImage(contentsOfFile: home.appending(path: name).path(percentEncoded: false)) }
 
     /// A file that was handed over by another app.
     func arrive(_ url: URL) {
@@ -132,11 +132,18 @@ final class BookShelf: ObservableObject {
         let chapters = Guide.numbers.compactMap { number -> BookText.Chapter? in
             guard let guide = Guide.of(number), let last = guide.parts.last?.to.split(separator: ".").last.flatMap({ Int($0) }) else { return nil }
             let body = (1...last).map { step in
-                BookText.Block(id: "\(number).\(step)", k: .p, t: filler[step % 4])
+                step == 4 ? BookText.Block(id: "\(number).\(step)", k: .img, t: "sample.png", cap: "תרשים הדגמה", note: "ריבוע ועיגול.")
+                    : BookText.Block(id: "\(number).\(step)", k: .p, t: filler[step % 4])
             }
             return BookText.Chapter(number: number, title: Book.shared.chapter(number)?.title ?? "", body: body, notes: ["הערת הדגמה."])
         }
-        let sample = BookText(format: "safra-book", title: "הדגמה", chapters: chapters, figures: [:])
+        let picture = UIGraphicsImageRenderer(size: CGSize(width: 600, height: 300)).pngData { canvas in
+            UIColor.black.setStroke()
+            canvas.cgContext.setLineWidth(6)
+            canvas.cgContext.stroke(CGRect(x: 60, y: 60, width: 180, height: 180))
+            canvas.cgContext.strokeEllipse(in: CGRect(x: 350, y: 60, width: 180, height: 180))
+        }
+        let sample = BookText(format: "safra-book", title: "הדגמה", chapters: chapters, figures: ["sample.png": picture.base64EncodedString()])
         let file = URL.temporaryDirectory.appending(path: "sample.safrabook")
         try? JSONEncoder().encode(sample).write(to: file)
         try? bring(file)
