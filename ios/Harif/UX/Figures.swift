@@ -360,7 +360,7 @@ private struct CurveFigure: View {
                     }
                 }
                 .contentShape(.rect)
-                .gesture(DragGesture(minimumDistance: 8).onChanged { move(to: $0.location.x, size) })
+                .simultaneousGesture(DragGesture(minimumDistance: 8).onChanged { move(to: $0.location.x, size) })
                 .onTapGesture { move(to: $0.x, size) }
             }
             .frame(height: 210)
