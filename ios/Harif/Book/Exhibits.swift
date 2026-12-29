@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Things to do with a finger in the middle of the page: guess a number by
 /// pulling a bar, draw the rest of a curve, cut a link and see what falls.
-struct Live: Codable {
+struct Exhibit: Codable {
     var at: String
     var when: Guide.Stop.When
     var kind: Kind
@@ -40,7 +40,7 @@ struct Live: Codable {
 
     var key: String { stop ?? "live|\(at)|\(when.rawValue)" }
 
-    struct Page: Codable { var art: [String?]; var live: [Live] }
+    struct Page: Codable { var art: [String?]; var live: [Exhibit] }
     private static var kept: [Int: Page] = [:]
     @MainActor static func of(_ number: Int) -> Page {
         if let page = kept[number] { return page }
@@ -59,8 +59,8 @@ struct Live: Codable {
 }
 
 /// The frame of every one of them: a lit table in the middle of the page.
-struct LiveCard: View {
-    var live: Live
+struct ExhibitCard: View {
+    var live: Exhibit
     /// The full answer of the guess it stands for.
     var answer: String?
     var paper: Paper
@@ -116,7 +116,7 @@ struct LiveCard: View {
 }
 
 /// The button that commits.
-struct LiveButton: View {
+struct ExhibitButton: View {
     var title: String
     var enabled = true
     var action: () -> Void
@@ -129,7 +129,7 @@ struct LiveButton: View {
 // MARK: Bars
 
 private struct BarsLive: View {
-    var live: Live
+    var live: Exhibit
     var done: Bool
     var finish: () -> Void
 
@@ -138,7 +138,7 @@ private struct BarsLive: View {
     @State private var touched: Set<Int> = []
     @State private var shown = false
 
-    private var rows: [Live.Row] { live.rows ?? [] }
+    private var rows: [Exhibit.Row] { live.rows ?? [] }
     private var top: Double { max(live.max ?? 100, 0.0001) }
     private var free: [Int] { rows.indices.filter { rows[$0].given != true } }
 
@@ -146,7 +146,7 @@ private struct BarsLive: View {
         VStack(alignment: .leading, spacing: 18) {
             ForEach(rows.indices, id: \.self) { index in row(index) }
             if !done {
-                LiveButton(title: "לגלות", enabled: touched.count == free.count) {
+                ExhibitButton(title: "לגלות", enabled: touched.count == free.count) {
                     Sound.play(.build)
                     Juice.success()
                     withAnimation(still ? nil : .spring(response: 0.8, dampingFraction: 0.62)) { shown = true }
@@ -210,7 +210,7 @@ private struct BarsLive: View {
 // MARK: A curve he draws
 
 private struct CurveLive: View {
-    var live: Live
+    var live: Exhibit
     var done: Bool
     var finish: () -> Void
 
@@ -266,7 +266,7 @@ private struct CurveLive: View {
             }
             .environment(\.layoutDirection, .leftToRight)
             if !done {
-                LiveButton(title: "זה הניחוש שלי", enabled: mine.count >= truth.count - given) {
+                ExhibitButton(title: "זה הניחוש שלי", enabled: mine.count >= truth.count - given) {
                     Sound.play(.build)
                     Juice.success()
                     withAnimation(still ? nil : .easeInOut(duration: 1.8)) { shown = 1 }
@@ -302,7 +302,7 @@ private struct CurveLive: View {
 // MARK: A hundred people
 
 private struct CrowdLive: View {
-    var live: Live
+    var live: Exhibit
     var done: Bool
     var finish: () -> Void
 
@@ -332,7 +332,7 @@ private struct CrowdLive: View {
                 if moved { Text("ניחשת \(Int(guess))").font(.subheadline.weight(.bold)).foregroundStyle(Loom.gold) }
             } else {
                 Slider(value: $guess, in: 0...100, step: 1) { _ in moved = true }.tint(Loom.gold).accessibilityLabel("כמה מתוך מאה")
-                LiveButton(title: "לגלות", enabled: moved) { finish(); count() }
+                ExhibitButton(title: "לגלות", enabled: moved) { finish(); count() }
             }
         }
         .onAppear { if done { lit = Int(live.v ?? 0) } }
@@ -355,7 +355,7 @@ private struct CrowdLive: View {
 // MARK: Two sides
 
 private struct SortLive: View {
-    var live: Live
+    var live: Exhibit
     var done: Bool
     var finish: () -> Void
 
@@ -365,7 +365,7 @@ private struct SortLive: View {
     @State private var hits = 0
     @State private var pull: CGSize = .zero
 
-    private var cards: [Live.Card] { live.cards ?? [] }
+    private var cards: [Exhibit.Card] { live.cards ?? [] }
     private var bins: [String] { live.bins ?? ["", ""] }
 
     var body: some View {
@@ -386,7 +386,7 @@ private struct SortLive: View {
                 ForEach(cards.indices, id: \.self) { Capsule().fill($0 < index ? Loom.mint : ($0 == index ? Loom.gold : Loom.cream.opacity(0.15))).frame(height: 4) }
             }
             .accessibilityHidden(true)
-            Text(card.t).font(.title3.weight(.semibold)).lineSpacing(4).foregroundStyle(Loom.night).multilineTextAlignment(.center)
+            Text(card.t).font(.title3.weight(.semibold)).lineSpacing(4).environment(\.layoutDirection, .rightToLeft).foregroundStyle(Loom.night).multilineTextAlignment(.center)
                 .frame(maxWidth: .infinity, minHeight: 104).padding(18)
                 .background(Loom.cream, in: .rect(cornerRadius: 22))
                 .offset(x: pull.width).rotationEffect(.degrees(Double(pull.width) / 18))
@@ -394,23 +394,21 @@ private struct SortLive: View {
                     .onChanged { if picked == nil { pull = $0.translation } }
                     .onEnded { drag in
                         // The first side stands at the right of the screen.
-                        if picked == nil && abs(drag.translation.width) > 90 { choose(throwsRight(drag.translation.width) ? 0 : 1) }
+                        if picked == nil && abs(drag.translation.width) > 90 { choose(drag.translation.width > 0 ? 0 : 1) }
                         withAnimation(Gallery.land) { pull = .zero }
                     })
+                .environment(\.layoutDirection, .leftToRight)
                 .id(index)
                 .transition(still ? .opacity : .scale(scale: 0.8).combined(with: .opacity))
             HStack(spacing: 10) { ForEach(0..<2, id: \.self) { bin($0, card) } }
             if picked != nil {
                 Text(card.why).font(.body).lineSpacing(5).transition(.opacity)
-                LiveButton(title: index + 1 < cards.count ? "הבא" : "סיימתי") { next() }
+                ExhibitButton(title: index + 1 < cards.count ? "הבא" : "סיימתי") { next() }
             }
         }
     }
 
-    /// In a right-to-left layout a horizontal pull is reported mirrored.
-    private func throwsRight(_ width: CGFloat) -> Bool { width < 0 }
-
-    private func bin(_ side: Int, _ card: Live.Card) -> some View {
+    private func bin(_ side: Int, _ card: Exhibit.Card) -> some View {
         let right = card.b == side
         let color = picked == nil ? Loom.sky : (right ? Loom.mint : (picked == side ? Loom.coral : Loom.quiet))
         return Button { choose(side) } label: {
@@ -440,7 +438,7 @@ private struct SortLive: View {
 // MARK: A chain, and scissors
 
 private struct ChainLive: View {
-    var live: Live
+    var live: Exhibit
     var done: Bool
     var finish: () -> Void
 
@@ -448,7 +446,7 @@ private struct ChainLive: View {
     @State private var shown = 1
     @State private var cut: Int?
 
-    private var steps: [Live.Step] { live.steps ?? [] }
+    private var steps: [Exhibit.Step] { live.steps ?? [] }
     private var whole: Bool { shown >= steps.count }
 
     var body: some View {
@@ -457,7 +455,7 @@ private struct ChainLive: View {
                 link(index).transition(still ? .opacity : .move(edge: .top).combined(with: .opacity))
             }
             if !whole {
-                LiveButton(title: "ואז?") {
+                ExhibitButton(title: "ואז?") {
                     Juice.tap()
                     withAnimation(still ? nil : Gallery.land) { shown += 1 }
                 }
@@ -503,7 +501,7 @@ private struct ChainLive: View {
 // MARK: Words that flash
 
 private struct FlashLive: View {
-    var live: Live
+    var live: Exhibit
     var done: Bool
     var finish: () -> Void
 
@@ -575,12 +573,12 @@ private struct FlashLive: View {
 // MARK: A dial
 
 private struct DialLive: View {
-    var live: Live
+    var live: Exhibit
     var finish: () -> Void
     @State private var place = 0.0
     @State private var visited: Set<Int> = [0]
 
-    private var states: [Live.Mood] { live.states ?? [] }
+    private var states: [Exhibit.Mood] { live.states ?? [] }
     private var index: Int { min(states.count - 1, max(0, Int((place * Double(states.count - 1)).rounded()))) }
 
     var body: some View {

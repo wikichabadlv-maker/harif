@@ -98,80 +98,98 @@ private struct FinsSim: View {
 
 // MARK: Two columns
 
+/// Both columns, both tasks, against the clock. A column whose words belong
+/// to the family of the answer is the one that holds him back.
 private struct StroopSim: View {
     var finish: () -> Void
-    private struct Item { var bold: Bool; var right: Bool }
-    /// Round 0 asks how it is printed and the words speak of printing; round 1 asks where, and they speak of places.
-    @State private var round = 0
+    private struct Item { var bold: Bool; var right: Bool; var first: Bool }
+    /// Which words stand in the column, and what he is asked about them.
+    private struct Round { var places: Bool; var askPlace: Bool }
+    private let rounds = [Round(places: true, askPlace: false), Round(places: false, askPlace: false), Round(places: false, askPlace: true), Round(places: true, askPlace: true)]
+    private let length = 8
+
     @State private var step = -1
     @State private var start = Date.now
     @State private var times: [Double] = []
-    @State private var slips = 0
     @State private var slip = 0
 
     private static let items: [Item] = {
         var dice = Seeded(state: 11)
-        return (0..<24).map { _ in Item(bold: Bool.random(using: &dice), right: Bool.random(using: &dice)) }
+        return (0..<32).map { _ in Item(bold: Bool.random(using: &dice), right: Bool.random(using: &dice), first: Bool.random(using: &dice)) }
     }()
-    /// Four rounds: matching and clashing words, in two turns.
-    private var clash: Bool { round == 1 }
-    private var item: Item { Self.items[(round * 10 + max(step, 0)) % 24] }
+    private var over: Bool { times.count >= rounds.count }
+    private var round: Round { rounds[min(times.count, rounds.count - 1)] }
+    private var item: Item { Self.items[min(31, times.count * length + max(step, 0))] }
+    private var word: String { round.places ? (item.first ? "ימין" : "שמאל") : (item.first ? "מודגש" : "רגיל") }
 
     var body: some View {
         VStack(spacing: 14) {
-            Stage(height: 130, light: true) {
-                if step >= 0 && times.count == round {
-                    // What it says agrees with where it stands, or fights it.
-                    let says = clash ? !item.right : item.right
-                    HStack {
-                        if item.right { Spacer() }
-                        Text(says ? "ימין" : "שמאל").font(Gallery.serif(34)).foregroundStyle(Loom.night)
-                        if !item.right { Spacer() }
-                    }
-                    .padding(.horizontal, 26).id(step + round * 100)
-                } else if times.count == 2 { score } else {
-                    Button { step = 0; start = .now; Juice.tap(.medium) } label: {
-                        VStack(spacing: 6) {
-                            Text(round == 0 ? "סיבוב ראשון" : "סיבוב שני").font(Gallery.serif(26))
-                            Text("איפה המילה עומדת? לא מה כתוב בה").font(.subheadline.weight(.semibold))
-                            Text("להתחיל").font(.headline).padding(.top, 2)
-                        }
-                        .foregroundStyle(Loom.night).frame(maxWidth: .infinity, maxHeight: .infinity).contentShape(.rect)
-                    }
-                }
-            }
-            .modifier(Shake(turns: CGFloat(slip))).animation(.linear(duration: 0.3), value: slip)
-            if times.count < 2 {
-                HStack(spacing: 10) { side("שמאל", false); side("ימין", true) }.environment(\.layoutDirection, .leftToRight).opacity(step >= 0 ? 1 : 0.35)
+            Stage(height: 150, light: true) { table }
+                .modifier(Shake(turns: CGFloat(slip))).animation(.linear(duration: 0.3), value: slip)
+            if over {
+                Button("שוב") { step = -1; times = [] }.font(.subheadline.weight(.bold)).foregroundStyle(Loom.gold)
             } else {
-                Button("שוב") { round = 0; step = -1; times = []; slips = 0 }.font(.subheadline.weight(.bold)).foregroundStyle(Loom.gold)
+                HStack(spacing: 10) {
+                    side(round.askPlace ? "שמאל" : "רגיל", false)
+                    side(round.askPlace ? "ימין" : "מודגש", true)
+                }
+                .environment(\.layoutDirection, .leftToRight).opacity(step >= 0 ? 1 : 0.35)
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var table: some View {
+        if over { score } else if step >= 0 {
+            HStack {
+                if item.right { Spacer() }
+                Text(word).font(.system(size: 34, weight: item.bold ? .black : .light)).foregroundStyle(Loom.night)
+                if !item.right { Spacer() }
+            }
+            .padding(.horizontal, 30).id(step)
+        } else {
+            Button { step = 0; start = .now; Juice.tap(.medium) } label: {
+                VStack(spacing: 6) {
+                    Text(round.askPlace ? "איפה היא עומדת, ימין או שמאל?" : "איך היא מודפסת, מודגש או רגיל?").font(Gallery.serif(21))
+                    Text("סיבוב \(times.count + 1) מתוך 4. אל תתייחס למה שכתוב").font(.subheadline.weight(.semibold))
+                    Text("להתחיל").font(.headline).padding(.top, 4)
+                }
+                .multilineTextAlignment(.center).foregroundStyle(Loom.night).padding().frame(maxWidth: .infinity, maxHeight: .infinity).contentShape(.rect)
             }
         }
     }
 
     private var score: some View {
-        HStack(spacing: 26) {
-            ForEach(times.indices, id: \.self) { index in
-                VStack(spacing: 2) {
-                    Text(String(format: "%.1f", times[index])).font(Gallery.display(40)).foregroundStyle(index == 0 ? Color(hex: 0x19705A) : Color(hex: 0xB23A1E))
-                    Text(index == 0 ? "כשהמילה מסכימה" : "כשהמילה מתנגדת").font(.caption.weight(.bold)).foregroundStyle(Loom.night)
-                }
-            }
+        VStack(spacing: 10) {
+            line("איך מודפסת", easy: times[0], hard: times[1])
+            line("איפה עומדת", easy: times[2], hard: times[3])
+            Text("בשניות. האדום: המילים באותו טור הן מאותה משפחה כמו התשובה").font(.caption).foregroundStyle(Loom.night.opacity(0.7))
         }
+        .multilineTextAlignment(.center).padding(10).environment(\.layoutDirection, .rightToLeft)
     }
 
-    private func side(_ name: String, _ right: Bool) -> some View {
-        Button { answer(right) } label: { Text(name).font(.headline).foregroundStyle(Loom.sky).frame(maxWidth: .infinity, minHeight: 58).background(Loom.sky.opacity(0.16), in: .rect(cornerRadius: 18)) }
+    private func line(_ name: String, easy: Double, hard: Double) -> some View {
+        HStack(spacing: 16) {
+            Text(name).font(.subheadline.weight(.bold)).foregroundStyle(Loom.night)
+            Spacer()
+            Text(String(format: "%.1f", easy)).font(Gallery.serif(28)).foregroundStyle(Color(hex: 0x19705A))
+            Text(String(format: "%.1f", hard)).font(Gallery.serif(28)).foregroundStyle(Color(hex: 0xB23A1E))
+        }
+        .padding(.horizontal, 12)
+    }
+
+    private func side(_ name: String, _ yes: Bool) -> some View {
+        Button { answer(yes) } label: { Text(name).font(.headline).foregroundStyle(Loom.sky).frame(maxWidth: .infinity, minHeight: 58).background(Loom.sky.opacity(0.16), in: .rect(cornerRadius: 18)) }
             .buttonStyle(Press()).allowsHitTesting(step >= 0)
     }
 
-    private func answer(_ right: Bool) {
-        guard right == item.right else { slip += 1; slips += 1; Juice.failure(); return }
+    private func answer(_ yes: Bool) {
+        guard yes == (round.askPlace ? item.right : item.bold) else { slip += 1; Juice.failure(); return }
         Juice.tap()
-        if step < 9 { step += 1; return }
+        if step < length - 1 { step += 1; return }
         times.append(Date.now.timeIntervalSince(start))
         step = -1
-        if times.count == 2 { Sound.play(.build); finish() } else { round = 1 }
+        if over { Sound.play(.build); finish() }
     }
 }
 
@@ -218,8 +236,8 @@ private struct PassesSim: View {
                     if noticed == nil {
                         Text("ראית משהו שלא קשור למשחק?").font(.title3.weight(.semibold))
                         HStack(spacing: 10) {
-                            LiveButton(title: "כן") { noticed = true; finish() }
-                            LiveButton(title: "לא. מה היה שם?") { noticed = false; finish() }
+                            ExhibitButton(title: "כן") { noticed = true; finish() }
+                            ExhibitButton(title: "לא. מה היה שם?") { noticed = false; finish() }
                         }
                     } else {
                         Text("ארנבת אפורה חצתה את המגרש לאט, מצד לצד, ונעצרה באמצע. צפה שוב בלי לספור.").font(.body).lineSpacing(5)
@@ -339,7 +357,7 @@ private struct MichotteSim: View {
             }
             .accessibilityLabel("כדור אדום מגיע אל כדור כחול, והכחול יוצא לדרך")
             HStack {
-                LiveButton(title: "לשגר") { launch() }
+                ExhibitButton(title: "לשגר") { launch() }
                 Spacer()
                 Text("השהיה \(Int(delay * 1000)) אלפיות").font(.subheadline.weight(.bold)).foregroundStyle(Loom.quiet).monospacedDigit()
             }
@@ -366,6 +384,7 @@ private struct GolfSim: View {
     @State private var day = 0
     @State private var players: [Player] = []
     @State private var luckShare = 0.6
+    @State private var seed: UInt64 = 40
 
     private func score(_ player: Player, _ day: Int) -> Double {
         72 - 5 * (player.skill * (1 - luckShare).squareRoot() + player.luck[day] * luckShare.squareRoot())
@@ -396,8 +415,9 @@ private struct GolfSim: View {
             HStack {
                 Text(day == 0 ? "יום ראשון" : "יום שני").font(Gallery.serif(22)).foregroundStyle(Loom.gold)
                 Spacer()
-                LiveButton(title: day == 0 ? "ליום השני" : "חזרה ליום הראשון") {
+                ExhibitButton(title: day == 0 ? "ליום השני" : "עוד פעם, מזל חדש") {
                     Sound.play(.build)
+                    if day == 1 { deal() }
                     day = 1 - day
                     if day == 1 { finish() }
                 }
@@ -406,11 +426,14 @@ private struct GolfSim: View {
             HStack { Text("הכול יכולת"); Spacer(); Text("הכול מזל") }.font(.footnote.weight(.bold)).foregroundStyle(Loom.quiet).environment(\.layoutDirection, .leftToRight)
             Slider(value: $luckShare, in: 0...1).tint(Loom.gold).environment(\.layoutDirection, .leftToRight).accessibilityLabel("כמה מהתוצאה היא מזל")
         }
-        .onAppear {
-            guard players.isEmpty else { return }
-            var dice = Seeded(state: 7)
-            players = (0..<30).map { _ in Player(skill: dice.normal(), luck: [dice.normal(), dice.normal()]) }
-        }
+        .onAppear { if players.isEmpty { deal() } }
+    }
+
+    /// The same thirty people, and new luck for both days.
+    private func deal() {
+        var dice = Seeded(state: seed), people = Seeded(state: 7)
+        seed += 1
+        players = (0..<30).map { _ in Player(skill: people.normal(), luck: [dice.normal(), dice.normal()]) }
     }
 
     private var summary: some View {
@@ -533,6 +556,7 @@ private struct CorridorSim: View {
                     figure(&context, CGPoint(x: size.width * x, y: foot), tall, Color(hex: 0xB23A1E).opacity(0.75))
                 }
             }
+            .gesture(DragGesture(minimumDistance: 6).onChanged { slide = min(1, max(0, $0.location.x / 300 - 0.25)) })
             .accessibilityLabel("שלוש דמויות שוות בגובהן במסדרון")
             Text(slide > 0.97 ? "אותו גובה בדיוק" : "החלק את הדמות האדומה אל הרחוקה").font(.headline).foregroundStyle(slide > 0.97 ? Loom.mint : Loom.gold)
             Slider(value: $slide, in: 0...1).tint(Loom.gold).environment(\.layoutDirection, .leftToRight).accessibilityLabel("מיקום הדמות")
@@ -629,14 +653,14 @@ private struct AverageSim: View {
             case 0:
                 Text("אורך ממוצע: כוון את הקו הצהוב").font(.headline)
                 Slider(value: $mean, in: 0.1...1).tint(Loom.gold).environment(\.layoutDirection, .leftToRight)
-                LiveButton(title: "זה הממוצע") { part = 1; Sound.play(.coin) }
+                ExhibitButton(title: "זה הממוצע") { part = 1; Sound.play(.coin) }
             case 1:
                 Text("טעית ב־\(miss(mean, realMean)) אחוז").font(Gallery.serif(24)).foregroundStyle(Loom.mint)
-                LiveButton(title: "ועכשיו הסכום") { part = 2 }
+                ExhibitButton(title: "ועכשיו הסכום") { part = 2 }
             case 2:
                 Text("אורך כולל: מלוא הרוחב הוא שישה קווים ארוכים ברצף").font(.headline)
                 Slider(value: $sum, in: 0.05...1).tint(Loom.gold).environment(\.layoutDirection, .leftToRight)
-                LiveButton(title: "זה הסכום") { part = 3; Sound.play(.coin); finish() }
+                ExhibitButton(title: "זה הסכום") { part = 3; Sound.play(.coin); finish() }
             default:
                 Text("בממוצע טעית ב־\(miss(mean, realMean)) אחוז, ובסכום ב־\(miss(sum, realSum / 6)) אחוז").font(Gallery.serif(22)).foregroundStyle(Loom.mint)
             }

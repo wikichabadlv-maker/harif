@@ -226,7 +226,7 @@ private struct Reading: View {
     @ObservedObject private var shelf = BookShelf.shared
 
     var body: some View {
-        if shelf.has(number) { ChapterReader(number: number, close: close, finish: close) } else {
+        if shelf.has(number) { BookReader(number: number, close: close, finish: close) } else {
             ScrollView { BookGate(skip: close) }.background(Loom.night.ignoresSafeArea())
         }
     }

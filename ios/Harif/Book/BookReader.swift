@@ -40,14 +40,14 @@ struct Paper {
 
 /// A chapter of the book, read whole. The text is Kahneman's; what is in
 /// colour is the teacher. Every part ends with something to explain.
-struct ChapterReader: View {
+struct BookReader: View {
     var number: Int
     var close: () -> Void
     var finish: () -> Void
 
     @ObservedObject private var desk = BookDesk.shared
     @AppStorage("book.dark") private var dark = false
-    @AppStorage("book.margin") private var margin = true
+    @AppStorage("book.margin.open") private var margin = false
     @AppStorage("book.size") private var size = 19.0
     @Environment(\.accessibilityReduceMotion) private var still
     @StateObject private var voice = ReelVoice()
@@ -55,9 +55,13 @@ struct ChapterReader: View {
     @State private var asking = false
     @State private var at: String?
     @State private var page: Int
+    @State private var rebuilt = BookDesk.answered
 
     private let text: BookText.Chapter?
     private let guide: Guide?
+    private let live: Exhibit.Page
+    /// Margin notes he opened by touching the thread.
+    @State private var told: Set<String> = []
 
     init(number: Int, close: @escaping () -> Void, finish: @escaping () -> Void) {
         self.number = number
@@ -65,6 +69,7 @@ struct ChapterReader: View {
         self.finish = finish
         text = BookShelf.shared.chapter(number)
         guide = Guide.of(number)
+        live = Exhibit.of(number)
         let staged = Stagehand.screen == "book"
         _page = State(initialValue: staged ? UserDefaults.standard.integer(forKey: "page") : BookDesk.shared.state.page[number] ?? 0)
     }
@@ -145,7 +150,7 @@ struct ChapterReader: View {
                     .buttonStyle(.glass).accessibilityLabel(speaking == nil ? "להקריא מכאן" : "לעצור את ההקראה")
                 }
                 Menu {
-                    Toggle("הערות המורה", systemImage: "text.alignright", isOn: $margin)
+                    Toggle("לפתוח את כל הערות המורה", systemImage: "text.alignright", isOn: $margin)
                     Toggle("דף כהה", systemImage: "moon.fill", isOn: $dark)
                     Section("גודל האותיות") {
                         Button("גדול יותר", systemImage: "textformat.size.larger") { size = min(size + 2, 27) }
@@ -245,24 +250,32 @@ struct ChapterReader: View {
     @ViewBuilder
     private func section(_ guide: Guide, _ part: Guide.Part) -> some View {
         let (shown, gate) = open(part)
+        if let art = live.art[safe: page - 1] ?? nil {
+            ArtBanner(name: art, height: 230, corner: 26).padding(.bottom, 20)
+                .scrollTransition { view, phase in view.scaleEffect(1 + abs(phase.value) * 0.08).opacity(1 - abs(phase.value) * 0.4) }
+        }
         Text("חלק \(page) מתוך \(parts.count)").font(.subheadline.weight(.heavy)).foregroundStyle(paper.gold)
         Text(part.title).font(Gallery.serif(30)).lineSpacing(2).fixedSize(horizontal: false, vertical: true).padding(.top, 4)
-        teacher(part.lead).padding(.top, 12).padding(.bottom, 26)
+        teacher(part.lead).padding(.top, 12).padding(.bottom, page == 1 && !margin ? 14 : 26)
+        if page == 1 && !margin {
+            Label("לצד כל פסקה עובר חוט. הצבע שלו אומר מה הפסקה עושה בטיעון, והקשה עליו פותחת את דברי המורה.", systemImage: "hand.tap.fill")
+                .font(.footnote.weight(.semibold)).lineSpacing(3).foregroundStyle(paper.gold).padding(.bottom, 24)
+        }
         ForEach(shown) { block in
             VStack(alignment: .leading, spacing: 18) {
-                ForEach(stops(block.id, .before), id: \.q) { stop in StopCard(stop: stop, id: key(stop), paper: paper) }
-                VStack(alignment: .leading, spacing: 8) {
-                    words(block)
-                    if margin, let note = guide.margin[block.id] { side(note) }
-                }
-                ForEach(stops(block.id, .after), id: \.q) { stop in StopCard(stop: stop, id: key(stop), paper: paper) }
+                around(block.id, .before)
+                threaded(block, guide.margin[block.id])
+                around(block.id, .after)
                 ForEach(guide.deep.filter { $0.at == block.id }, id: \.title) { DeepCard(deep: $0, paper: paper) }
             }
             .padding(.bottom, block.k == .li ? 8 : 26)
             .id(block.id)
         }
         if let gate {
-            StopCard(stop: gate, id: key(gate), paper: paper).id("gate")
+            Group {
+                if let exhibit = exhibit(for: gate) { ExhibitCard(live: exhibit, answer: gate.a, paper: paper) } else { StopCard(stop: gate, id: key(gate), paper: paper) }
+            }
+            .id("gate")
             Text("ההמשך ייפתח אחרי שתנחש.").font(.footnote).foregroundStyle(paper.quiet).padding(.top, 12)
         } else {
             VStack(alignment: .leading, spacing: 22) {
@@ -273,6 +286,48 @@ struct ChapterReader: View {
             }
             .padding(.top, 10)
         }
+    }
+
+    private func exhibit(for stop: Guide.Stop) -> Exhibit? { live.live.first { $0.stop == key(stop) } }
+
+    /// Whatever stands beside a paragraph: a question, or something to do.
+    @ViewBuilder
+    private func around(_ id: String, _ when: Guide.Stop.When) -> some View {
+        ForEach(stops(id, when), id: \.q) { stop in
+            if let exhibit = exhibit(for: stop) { ExhibitCard(live: exhibit, answer: stop.a, paper: paper) } else { StopCard(stop: stop, id: key(stop), paper: paper) }
+        }
+        ForEach(live.live.filter { $0.at == id && $0.when == when && $0.stop == nil }, id: \.title) { ExhibitCard(live: $0, answer: nil, paper: paper) }
+    }
+
+    /// The paragraph and the thread that runs beside it. The thread takes the
+    /// colour of what the paragraph does, and a touch opens what the teacher
+    /// wrote there.
+    @ViewBuilder
+    private func threaded(_ block: BookText.Block, _ note: Guide.Margin?) -> some View {
+        if let note {
+            let look = paper.role(note.r)
+            let open = margin || told.contains(block.id)
+            HStack(alignment: .top, spacing: 12) {
+                Button {
+                    Juice.tap()
+                    withAnimation(still ? .easeOut(duration: 0.15) : Gallery.land) { if told.contains(block.id) { told.remove(block.id) } else { told.insert(block.id) } }
+                } label: {
+                    VStack(spacing: 0) {
+                        Image(systemName: look.symbol).font(.system(size: 13, weight: .bold)).foregroundStyle(paper.dark ? Loom.night : .white)
+                            .frame(width: 28, height: 28).background(look.color, in: .circle)
+                        Yarn().stroke(look.color.opacity(open ? 1 : 0.55), style: StrokeStyle(lineWidth: open ? 4 : 2.5, lineCap: .round)).frame(width: 12).frame(maxHeight: .infinity)
+                    }
+                    .frame(width: 30).contentShape(.rect)
+                }
+                .buttonStyle(.plain).padding(.leading, -8)
+                .accessibilityLabel("\(look.name), הערת המורה").accessibilityHint(open ? "לסגור" : "לפתוח")
+                VStack(alignment: .leading, spacing: 12) {
+                    words(block)
+                    if open { side(note).transition(still ? .opacity : .move(edge: .leading).combined(with: .opacity)) }
+                }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        } else { words(block) }
     }
 
     /// The text of the book.
@@ -305,14 +360,15 @@ struct ChapterReader: View {
     /// The teacher's pencil beside the paragraph.
     private func side(_ note: Guide.Margin) -> some View {
         let look = paper.role(note.r)
-        return HStack(alignment: .top, spacing: 12) {
-            Capsule().fill(look.color).frame(width: 3)
+        return HStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 3) {
-                Label(look.name, systemImage: look.symbol).font(.caption.weight(.heavy))
+                Text(look.name).font(.caption.weight(.heavy))
                 Text(note.t).font(.system(size: size * 0.84)).lineSpacing(size * 0.26).fixedSize(horizontal: false, vertical: true)
             }
             .foregroundStyle(look.color)
+            Spacer(minLength: 0)
         }
+        .padding(14).background(look.color.opacity(0.1), in: .rect(cornerRadius: 18))
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
     }
@@ -334,7 +390,17 @@ struct ChapterReader: View {
     @ViewBuilder
     private func gather(_ guide: Guide) -> some View {
         Text("הטיעון כולו").font(Gallery.serif(30))
-        teacher("כך הפרק נראה כשמורידים את הדוגמאות ומשאירים את השלד. נסה לומר כל צעד לפני שאתה קורא אותו.").padding(.top, 8).padding(.bottom, 20)
+        if !rebuilt {
+            teacher("הנה השלד של הפרק, מפורק. הרכב אותו מחדש, צעד אחר צעד.").padding(.top, 8).padding(.bottom, 20)
+            OrderGame(links: guide.outline, paper: paper) { withAnimation(still ? nil : Gallery.land) { rebuilt = true } }
+        } else {
+            skeleton(guide)
+        }
+    }
+
+    @ViewBuilder
+    private func skeleton(_ guide: Guide) -> some View {
+        teacher("כך הפרק נראה כשמורידים את הדוגמאות. נסה לומר כל צעד לפני שאתה קורא אותו.").padding(.top, 8).padding(.bottom, 20)
         ForEach(guide.outline.indices, id: \.self) { index in
             HStack(alignment: .top, spacing: 14) {
                 VStack(spacing: 0) {
@@ -422,4 +488,18 @@ struct ChapterReader: View {
     }
 
     private func hush() { speaking = nil; voice.hush() }
+}
+
+/// A strand that wavers a little on its way down the page.
+struct Yarn: Shape {
+    func path(in rect: CGRect) -> Path {
+        Path { path in
+            path.move(to: CGPoint(x: rect.midX, y: rect.minY))
+            var y: CGFloat = 0
+            while y < rect.height {
+                y += 4
+                path.addLine(to: CGPoint(x: rect.midX + sin(y / 17) * 3.2, y: rect.minY + min(y, rect.height)))
+            }
+        }
+    }
 }

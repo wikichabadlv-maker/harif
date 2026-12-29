@@ -325,7 +325,7 @@ struct BookContents: View {
     var close: () -> Void
     @ObservedObject private var shelf = BookShelf.shared
     @ObservedObject private var desk = BookDesk.shared
-    @State private var reading: Int?
+    @State private var reading: BookShelf.Entry?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -346,24 +346,25 @@ struct BookContents: View {
             }
         }
         .background(Loom.night.ignoresSafeArea()).foregroundStyle(Loom.cream)
-        .fullScreenCover(item: Binding(get: { reading.map { Page(id: $0) } }, set: { reading = $0?.id })) { page in
-            ChapterReader(number: page.id, close: { reading = nil }) { reading = nil }
+        .fullScreenCover(item: $reading) { entry in
+            BookReader(number: entry.number, close: { reading = nil }, finish: { reading = nil })
         }
     }
 
-    private struct Page: Identifiable { var id: Int }
-
     private func row(_ entry: BookShelf.Entry) -> some View {
         let taught = Guide.numbers.contains(entry.number)
-        return Button { Juice.tap(); reading = entry.number } label: {
+        let read = desk.finished(entry.number)
+        let label: String = (1...38).contains(entry.number) ? "\(entry.number)" : "·"
+        let tone: Color = taught ? Loom.gold : Loom.quiet
+        return Button { Juice.tap(); reading = entry } label: {
             HStack(spacing: 14) {
-                Text((1...38).contains(entry.number) ? "\(entry.number)" : "·").font(Gallery.serif(20)).foregroundStyle(taught ? Loom.gold : Loom.quiet).frame(width: 34)
+                Text(label).font(Gallery.serif(20)).foregroundStyle(tone).frame(width: 34)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(entry.title).font(.headline).multilineTextAlignment(.leading)
-                    Text(status(entry, taught)).font(.footnote).foregroundStyle(taught ? Loom.gold : Loom.quiet)
+                    Text(status(entry, taught)).font(.footnote).foregroundStyle(tone)
                 }
                 Spacer(minLength: 0)
-                Image(systemName: desk.finished(entry.number) ? "checkmark.circle.fill" : "chevron.backward").foregroundStyle(desk.finished(entry.number) ? Loom.mint : Loom.quiet)
+                Image(systemName: read ? "checkmark.circle.fill" : "chevron.backward").foregroundStyle(read ? Loom.mint : Loom.quiet)
             }
             .padding(16).background(Loom.table, in: .rect(cornerRadius: 20))
         }

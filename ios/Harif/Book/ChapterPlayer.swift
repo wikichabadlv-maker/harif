@@ -32,7 +32,7 @@ struct ChapterPlayer: View {
 
     var body: some View {
         if part == 2, shelf.has(chapter.number) {
-            ChapterReader(number: chapter.number, close: close, finish: advance)
+            BookReader(number: chapter.number, close: close, finish: advance)
         } else { frame }
     }
 
