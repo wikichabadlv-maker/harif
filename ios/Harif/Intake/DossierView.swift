@@ -375,7 +375,7 @@ struct DossierBlock: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if let title = block.title {
+            if let title = block.title, !LivePiece.kinds.contains(block.kind) {
                 Text(title.clear).font(.subheadline.weight(.heavy)).padding(.top, 4)
             }
             content
@@ -388,7 +388,13 @@ struct DossierBlock: View {
     @ViewBuilder private var content: some View {
         switch block.kind {
         case "h":
-            Text(text).font(Gallery.serif(22, black: false)).padding(.top, 12)
+            if let icon = block.by {
+                SectionPlate(icon: icon, text: text)
+            } else {
+                Text(text).font(Gallery.serif(22, black: false)).padding(.top, 12)
+            }
+        case _ where LivePiece.kinds.contains(block.kind):
+            LivePiece(block: block)
         case "list":
             list
         case "pairs":

@@ -14,7 +14,7 @@ struct TourStage: View {
             case .terms(let places): TermDeck(terms: places.filter(tour.terms.indices.contains).map { tour.terms[$0] }) { dismiss() }
             case .paper(let unit): PaperRound(tour: tour, unit: unit) { dismiss() }
             case .read(let unit):
-                UnitReader(unit: unit, button: "סיימתי לקרוא") {
+                TourUnitReader(unit: unit, button: "סיימתי לקרוא") {
                     DossierStore.shared.finish("t-" + unit.id)
                     dismiss()
                 }
@@ -393,7 +393,7 @@ struct PaperRound: View {
     var body: some View {
         Group {
             if !(unit.pages ?? []).isEmpty, !store.read.contains("t-" + unit.id) {
-                UnitReader(unit: unit) { withAnimation(Gallery.land) { store.finish("t-" + unit.id) } }
+                TourUnitReader(unit: unit) { withAnimation(Gallery.land) { store.finish("t-" + unit.id) } }
             } else if termsLeft, !terms.isEmpty {
                 TermDeck(terms: terms) { withAnimation(Gallery.land) { termsLeft = false; began = .now } }
             } else if asking {
