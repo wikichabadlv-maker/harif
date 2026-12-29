@@ -122,7 +122,8 @@ struct ExhibitButton: View {
     var action: () -> Void
     var body: some View {
         Button(action: action) { Text(title).font(.headline).padding(.horizontal, 10).padding(.vertical, 5) }
-            .prominent(Loom.gold, text: Loom.night).disabled(!enabled)
+            .prominent(enabled ? Loom.gold : Loom.quiet.opacity(0.45), text: enabled ? Loom.night : Loom.cream.opacity(0.75))
+            .allowsHitTesting(enabled).accessibilityHint(enabled ? "" : "קודם צריך לנחש")
     }
 }
 

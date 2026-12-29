@@ -316,6 +316,7 @@ struct MasterRound: View {
             .scrollDismissesKeyboard(.interactively)
         }
         .foregroundStyle(paper.ink).background(paper.ground.ignoresSafeArea())
+        .statusBarHidden(!dark)
         .environment(\.colorScheme, dark ? .dark : .light)
     }
 }
