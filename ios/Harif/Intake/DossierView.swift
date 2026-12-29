@@ -426,6 +426,12 @@ struct DossierBlock: View {
             PlainTiles(block: block)
         case "chain":
             RoleChain(block: block)
+        case "think":
+            ThinkCard(block: block)
+        case "side":
+            SideCard(block: block)
+        case "origin":
+            OriginCard(block: block)
         default:
             Text(text).font(.body).lineSpacing(5)
         }

@@ -38,6 +38,10 @@ extension Dossier {
         var cards: [[String]]?
         /// Short cases on this unit alone. `time` is a small heading here.
         var scenes: [Scene]?
+        /// The full chapter: its name, its opening line and its text.
+        var name: String?
+        var lead: String?
+        var pages: [Block]?
 
         /// The unit that is learnt by playing the whole day.
         var isDay: Bool { (cards ?? []).isEmpty && acts.isEmpty }
@@ -82,6 +86,17 @@ extension Dossier {
             if index == 3 {
                 unit.cards = [["כדור הארץ", "הבית שלנו, השלישי בתור.", "השלישי מהשמש\nרוב פני השטח הם מים\nיש לו ירח אחד\nמקיף את השמש בשנה אחת, ומסתובב סביב עצמו ביממה אחת"]]
                 unit.scenes = [Scene(time: "מי זה?", text: "מהחלון רואים ימים כחולים וירח אחד. איפה אתה?", options: ["ליד ארץ", "ליד מאדים", "ליד צדק"], rule: "לארץ יש ירח אחד.")]
+            }
+            if index == 3 {
+                unit.name = "הבית השלישי מהשמש"
+                unit.lead = "למה דווקא כאן יש אוקיינוסים, ומה הירח עושה בשבילנו."
+                unit.pages = [Block(kind: "h", text: "מרחק נכון"),
+                              Block(kind: "p", text: "ארץ מקיפה את השמש במרחק שבו מים יכולים להישאר נוזליים. קרוב יותר הם היו מתאדים, ורחוק יותר היו קופאים. המרחק לבדו לא מספיק: האטמוספרה שומרת על החום, ובלעדיה הלילות היו קרים בהרבה."),
+                              Block(kind: "pairs", rows: [["נוגה", "קרובה יותר, עם אטמוספרה סמיכה. חם מאוד."], ["מאדים", "רחוק יותר, עם אטמוספרה דלילה. קר ויבש."]]),
+                              Block(kind: "think", text: "אם המרחק מהשמש הוא מה שקובע, למה נוגה חמה ממרקורי?", by: "כי לנוגה יש אטמוספרה סמיכה שלוכדת חום, ולמרקורי כמעט אין."),
+                              Block(kind: "side", text: "כך נראית הערה שמסבירה את העניין מהצד של הלומד עצמו."),
+                              Block(kind: "tip", text: "לא רק כמה קרוב, אלא גם מה עוטף."),
+                              Block(kind: "origin", items: ["שורה ראשונה מהמקור לדוגמה.", "שורה שנייה מהמקור לדוגמה."])]
             }
             return unit
         }
@@ -165,6 +180,10 @@ extension DossierStore {
         if cold.count >= 3 {
             return TourRound(.commander(draw(5, from: cold)), title: "המפקד שואל", why: "עברו כמה שעות. עכשיו השליפה באמת מקבעת.", minutes: 8)
         }
+        // A unit that was practised before its full chapter existed.
+        if let unit = met.first(where: { !($0.pages ?? []).isEmpty && !read.contains("t-" + $0.id) }) {
+            return TourRound.reading(unit)
+        }
         // Units still to meet, spread over the days that are left.
         let today = met.filter { unit in calendar.isDate(recalls["u:" + unit.id]?.first?.at ?? .distantPast, inSameDayAs: now) }.count
         let span = max(1, days ?? 3)
@@ -187,7 +206,7 @@ extension DossierStore {
 struct TourRound: Identifiable {
     enum Kind {
         case clock, shift, exam, terms([Int])
-        case paper(Dossier.Unit)
+        case paper(Dossier.Unit), read(Dossier.Unit)
         case commander([Dossier.Ask])
     }
 
@@ -206,8 +225,18 @@ struct TourRound: Identifiable {
         self.page = page
     }
 
-    static func unit(_ unit: Dossier.Unit) -> TourRound {
+    /// The chapter alone.
+    static func reading(_ unit: Dossier.Unit) -> TourRound {
+        TourRound(.read(unit), title: unit.name ?? unit.title, why: "הפרק המלא, עם ההסבר וההיגיון. בלי שאלות בסוף.", minutes: unit.readingMinutes)
+    }
+
+    @MainActor static func unit(_ unit: Dossier.Unit) -> TourRound {
         let cards = unit.cards ?? []
+        if !(unit.pages ?? []).isEmpty {
+            let unread = !DossierStore.shared.read.contains("t-" + unit.id)
+            let minutes = (unread ? unit.readingMinutes : 0) + cards.count + ((unit.scenes ?? []).count + 1) / 2 + 3
+            return TourRound(.paper(unit), title: unit.title, why: unread ? "קודם קוראים את הפרק המלא. אחר כך אומרים בקול, פותרים מצבים ועונים למפקד." : "את הפרק כבר קראת. עכשיו אומרים בקול, פותרים מצבים ועונים למפקד.", minutes: minutes)
+        }
         if !cards.isEmpty {
             let minutes = cards.count + ((unit.scenes ?? []).count + 1) / 2 + (unit.terms == nil ? 3 : 5)
             return TourRound(.paper(unit), title: unit.title, why: "כרטיס, מכסים, אומרים בקול. ואז כמה מצבים ושלוש שאלות.", minutes: minutes)
@@ -229,6 +258,7 @@ struct TourHome: View {
     @AppStorage("dossier.exam") private var examStamp = 0.0
     @State private var round: TourRound?
     @State private var asking = false
+    @State private var shelving = false
     @State private var staged = false
 
     private var exam: Date? { examStamp > 0 ? Date(timeIntervalSince1970: examStamp) : nil }
@@ -248,10 +278,11 @@ struct TourHome: View {
         }
         .fullScreenCover(item: $round) { TourStage(tour: tour, round: $0) }
         .sheet(isPresented: $asking) { TourOpenList(items: tour.open) }
+        .sheet(isPresented: $shelving) { TourShelf(tour: tour) }
         .onAppear(perform: stage)
     }
 
-    /// Photograph hooks: `-screen dossier -stage 22..29`.
+    /// Photograph hooks: `-screen dossier -stage 22..31`.
     private func stage() {
         guard Stagehand.screen == "dossier", !staged else { return }
         staged = true
@@ -262,7 +293,12 @@ struct TourHome: View {
         case 26: round = TourRound(.shift, title: "יום", why: "", minutes: 3)
         case 27: round = TourRound(.terms([0, 1]), title: "מילון", why: "", minutes: 3)
         case 28: asking = true
-        case 29: round = TourRound.unit(tour.units[3])
+        case 29:
+            var unit = tour.units[3]
+            unit.pages = nil
+            round = TourRound.unit(unit)
+        case 30: round = TourRound.reading(tour.units[3])
+        case 31: shelving = true
         default: break
         }
     }
@@ -332,6 +368,7 @@ struct TourHome: View {
         let pool = tour.asks.filter { ask in (paper || ask.a != nil) && store.recalls["u:" + ask.unit] != nil }
         let asks = pool.isEmpty ? tour.asks.filter { $0.a != nil } : pool
         return VStack(spacing: 10) {
+            if tour.units.contains(where: { !($0.pages ?? []).isEmpty }) { chapters }
             choice("person.fill.questionmark", "המפקד שואל", "חמש שאלות בעל פה, עם שאלת המשך") {
                 TourRound(.commander(store.draw(5, from: asks)), title: "המפקד שואל", why: "", minutes: 8)
             }
@@ -354,6 +391,23 @@ struct TourHome: View {
                 TourRound(.exam, title: "סימולציה מלאה", why: "", minutes: 45)
             }
         }
+    }
+
+    private var chapters: some View {
+        Button { shelving = true } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "books.vertical.fill").font(.title3.weight(.bold)).foregroundStyle(Gallery.red).frame(width: 34)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("הפרקים המלאים").font(.headline)
+                    Text("לקרוא ולהבין, בלי שאלות").font(.caption).foregroundStyle(Gallery.quiet)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.backward").foregroundStyle(Gallery.quiet)
+            }
+            .padding(14)
+            .background(Gallery.raised, in: .rect(cornerRadius: 22))
+        }
+        .buttonStyle(.plain)
     }
 
     private var best: String {
