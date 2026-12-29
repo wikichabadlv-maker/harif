@@ -49,6 +49,7 @@ targets:
         UILaunchScreen:
           UIColorName: LaunchGround
         NSMicrophoneUsageDescription: המיקרופון משמש לתרגול דיבור. ההקלטה מעובדת על המכשיר.
+        NSMotionUsageDescription: חיישן התנועה סופר את הצעדים שלך בהדגמה אחת בספר, ומרגיש שניערת את הטלפון. המדידה לא נשמרת ולא יוצאת מהמכשיר.
         NSSpeechRecognitionUsageDescription: זיהוי הדיבור הופך את מה שאמרת לטקסט, על המכשיר עצמו.
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait

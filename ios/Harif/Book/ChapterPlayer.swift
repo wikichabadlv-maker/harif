@@ -363,15 +363,24 @@ struct TickRow: View {
 
 // MARK: The knot
 
-/// The thread is pulled tight, and the word joins the map.
+/// He takes the two loose ends and pulls. When the thread is tight the knot
+/// flies to its place, and only then does the chapter say its word.
 private struct KnotEnd: View {
     var chapter: Book.Chapter
     var close: () -> Void
 
     @ObservedObject private var progress = BookProgress.shared
     @Environment(\.accessibilityReduceMotion) private var still
-    @State private var tight = false
-    @State private var there = false
+    /// How far each hand has pulled, and how tight that makes the thread.
+    @State private var left: CGFloat = 0
+    @State private var right: CGFloat = 0
+    @State private var pull: CGFloat = Stagehand.demo ? 1 : 0
+    @State private var tight = Stagehand.demo
+    @State private var there = Stagehand.demo
+    @State private var told = Stagehand.demo
+    @State private var helped = false
+    @State private var creaks = 0
+    @State private var grain = Grain()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -381,39 +390,139 @@ private struct KnotEnd: View {
                         LoomMap(tied: Set(progress.knots.keys).subtracting(there ? [] : [chapter.number]))
                             .frame(width: box.size.width)
                             .offset(y: 150 - LoomMap.place(chapter.number, width: 1).y)
+                            .opacity(tight ? 1 : 0.35)
                     }
                     .frame(height: 300).clipped()
-                    .overlay {
-                        KnotShape(slack: tight ? 0 : 1)
-                            .stroke(Loom.gold, style: StrokeStyle(lineWidth: 6, lineCap: .round, lineJoin: .round))
-                            .frame(width: 210, height: 130)
-                            .shadow(color: Loom.gold.opacity(0.7), radius: 14)
-                            .opacity(there ? 0 : 1)
-                            .scaleEffect(there ? 0.25 : 1)
-                    }
+                    .overlay { GeometryReader { box in thread(box.size.width) }.environment(\.layoutDirection, .leftToRight) }
                     .mask { LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.14), .init(color: .black, location: 0.86), .init(color: .clear, location: 1)], startPoint: .top, endPoint: .bottom) }
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text(chapter.word).font(Gallery.display(62)).foregroundStyle(Loom.gold)
-                        Text(chapter.gain).font(Gallery.serif(22)).fixedSize(horizontal: false, vertical: true)
-                        if let habit = chapter.habit {
-                            card("הרגל לחיים", habit, Loom.mint)
-                        }
-                        card("מה עדיין פתוח", chapter.next, Loom.lilac)
-                    }
-                    .padding(.horizontal, 20)
+                    if told { words.transition(still ? .opacity : .move(edge: .bottom).combined(with: .opacity)) } else { ask }
                 }
             }
-            CourseButton(title: "חזרה למפה", action: close)
+            .scrollDisabled(!told)
+            if told { CourseButton(title: "חזרה למפה", action: close) }
         }
-        .task {
-            if !still { try? await Task.sleep(for: .milliseconds(350)) }
-            withAnimation(still ? nil : .spring(response: 0.9, dampingFraction: 0.7)) { tight = true }
-            if !still { try? await Task.sleep(for: .milliseconds(900)) }
-            Sound.play(.build)
-            Juice.success()
-            withAnimation(Gallery.land) { there = true }
-        }
+        // Everything was read by now, so leaving in the middle does not undo it.
         .onAppear { progress.tie(chapter.number) }
+        .onDisappear { grain.stop() }
+    }
+
+    private var ask: some View {
+        VStack(spacing: 14) {
+            Text("קשור את הפרק").font(Gallery.serif(28))
+            Text("אחוז בשני הקצוות ומשוך אותם החוצה, עד הסוף. גם אצבע אחת תספיק.").font(.body).foregroundStyle(Loom.quiet).multilineTextAlignment(.center)
+            Button("לקשור בשבילי") { help() }.font(.headline).foregroundStyle(Loom.gold).padding(.vertical, 10).disabled(helped || tight)
+        }
+        .frame(maxWidth: .infinity).padding(.horizontal, 24).opacity(tight ? 0 : 1)
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(chapter.word).font(Gallery.display(62)).foregroundStyle(Loom.gold)
+            Text(chapter.gain).font(Gallery.serif(22)).fixedSize(horizontal: false, vertical: true)
+            if let habit = chapter.habit { card("הרגל לחיים", habit, Loom.mint) }
+            card("מה עדיין פתוח", chapter.next, Loom.lilac)
+        }
+        .padding(.horizontal, 20)
+    }
+
+    // MARK: Two ends
+
+    private let near: CGFloat = 84
+
+    /// From where an end hangs loose to where it is pulled all the way.
+    private func reach(_ width: CGFloat) -> CGFloat { max(40, width / 2 - 36 - near) }
+
+    private func thread(_ width: CGFloat) -> some View {
+        let half: CGFloat = near + reach(width) * pull
+        let home: CGFloat = LoomMap.place(chapter.number, width: width).x - width / 2
+        let sag: CGFloat = 8 * (1 - pull)
+        return ZStack {
+            KnotShape(slack: 1 - pull)
+                .stroke(Loom.gold, style: StrokeStyle(lineWidth: 7 - 1.5 * pull, lineCap: .round, lineJoin: .round))
+                .frame(width: half * 2, height: 130)
+                .shadow(color: Loom.gold.opacity(0.3 + 0.5 * Double(pull)), radius: 14)
+                .accessibilityHidden(true)
+            if !tight {
+                end(-1, width).offset(x: -half, y: sag)
+                end(1, width).offset(x: half, y: sag)
+            }
+        }
+        .frame(width: width, height: 300)
+        .scaleEffect(there ? 0.2 : 1)
+        .offset(x: there ? home : 0)
+        .opacity(there ? 0 : 1)
+        .allowsHitTesting(!tight && !helped)
+    }
+
+    /// A tuft at the end of the thread, big enough for a thumb.
+    private func end(_ side: CGFloat, _ width: CGFloat) -> some View {
+        Circle().fill(Loom.gold)
+            .overlay { Circle().inset(by: 5).stroke(Loom.night.opacity(0.5), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3])) }
+            .overlay { Image(systemName: side < 0 ? "chevron.left" : "chevron.right").font(.system(size: 15, weight: .black)).foregroundStyle(Loom.night) }
+            .frame(width: 42, height: 42)
+            .padding(18).contentShape(.circle)
+            .gesture(DragGesture(minimumDistance: 0, coordinateSpace: .global)
+                .onChanged { drag in
+                    let out: CGFloat = max(0, drag.translation.width * side) / reach(width)
+                    if side < 0 { left = out } else { right = out }
+                    tug(min(1, max(left, right)))
+                }
+                .onEnded { _ in
+                    if side < 0 { left = 0 } else { right = 0 }
+                    loosen()
+                })
+            .accessibilityHidden(true)
+    }
+
+    private func tug(_ now: CGFloat) {
+        guard !tight else { return }
+        pull = now
+        let strain = Double(now)
+        if now > 0.03 { grain.feel(0.1 + 0.9 * strain * strain) }
+        // One creak for every tenth of the way, louder as it tightens.
+        let mark = Int(now * 10)
+        if mark > creaks { Sound.play(.creak, volume: Float(0.2 + 0.8 * strain)) }
+        creaks = mark
+        if now >= 1 { snap() }
+    }
+
+    /// Let go too early and the thread gives back.
+    private func loosen() {
+        guard !tight else { return }
+        let held = min(1, max(left, right))
+        if held == 0 { grain.stop() }
+        creaks = Int(held * 10)
+        withAnimation(still ? nil : .spring(response: 0.45, dampingFraction: 0.6)) { pull = held }
+    }
+
+    private func help() {
+        guard !helped, !tight else { return }
+        helped = true
+        Task { @MainActor in
+            if !still {
+                for step in 1..<40 {
+                    tug(CGFloat(step) / 40)
+                    try? await Task.sleep(for: .milliseconds(24))
+                }
+            }
+            tug(1)
+        }
+    }
+
+    private func snap() {
+        guard !tight else { return }
+        grain.stop()
+        withAnimation(still ? nil : .spring(response: 0.25, dampingFraction: 0.45)) { tight = true }
+        Sound.play(.snap)
+        Juice.success()
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(still ? 150 : 520))
+            withAnimation(still ? .easeOut(duration: 0.15) : .spring(response: 0.6, dampingFraction: 0.85)) { there = true }
+            if !still { try? await Task.sleep(for: .milliseconds(420)) }
+            Sound.play(.build)
+            Juice.tap(.medium)
+            withAnimation(still ? .easeOut(duration: 0.15) : Gallery.land) { told = true }
+        }
     }
 
     private func card(_ title: String, _ text: String, _ color: Color) -> some View {

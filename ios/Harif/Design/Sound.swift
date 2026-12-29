@@ -6,7 +6,7 @@ import AVFoundation
 final class Sound {
     static let shared = Sound()
 
-    enum Effect: CaseIterable { case coin, jump, slide, crash, build, cheer, power, bag }
+    enum Effect: CaseIterable { case coin, jump, slide, crash, build, cheer, power, bag, tock, creak, snap, beads }
 
     private let engine = AVAudioEngine()
     private var players: [AVAudioPlayerNode] = []
@@ -35,7 +35,14 @@ final class Sound {
         try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation)
     }
 
-    static func play(_ effect: Effect) { shared.play(effect) }
+    static func play(_ effect: Effect, volume: Float = 1) { shared.play(effect, volume: volume) }
+
+    /// Gets the speakers ready, for a sound that has to land on an exact moment.
+    static func warm() {
+        guard !quiet, !muted else { return }
+        shared.prepare()
+        if !shared.engine.isRunning { try? shared.engine.start() }
+    }
 
     // MARK: The crier's voice
 
@@ -85,6 +92,13 @@ final class Sound {
         case .build: [Note(from: 180, to: 70, length: 0.16, volume: 0.6, noise: 0.15), Note(from: 520, to: 520, length: 0.1, volume: 0.2)]
         case .cheer: [523, 659, 784, 1047, 1319].map { Note(from: $0, to: $0, length: $0 > 1300 ? 0.32 : 0.09, volume: 0.32) }
         case .power: [Note(from: 440, to: 1560, length: 0.32, volume: 0.3)]
+        // Felt on wood: low, short, almost no ring.
+        case .tock: [Note(from: 230, to: 120, length: 0.1, volume: 0.75, noise: 0.1)]
+        // Yarn under strain: dry little grains, no two of the same height.
+        case .creak: [172.0, 236, 188, 262, 204, 248].map { Note(from: $0, to: $0 * 0.82, length: 0.026, volume: 0.24, noise: 0.42) }
+        case .snap: [Note(from: 2100, to: 600, length: 0.03, volume: 0.5, noise: 0.6), Note(from: 250, to: 90, length: 0.14, volume: 0.6, noise: 0.1)]
+        // Glass on glass in a wooden tray.
+        case .beads: [2350.0, 3100, 2700, 3400, 2500, 2950, 3250, 2600].map { Note(from: $0, to: $0 * 0.98, length: 0.034, volume: 0.14, noise: 0.16) }
         }
     }
 
@@ -128,7 +142,7 @@ final class Sound {
         engine.mainMixerNode.outputVolume = 0.8
     }
 
-    private func play(_ effect: Effect) {
+    private func play(_ effect: Effect, volume: Float) {
         guard !Self.quiet, !Self.muted else { return }
         prepare()
         guard let buffer = buffers[effect], !players.isEmpty else { return }
@@ -138,6 +152,7 @@ final class Sound {
         let player = players[turn % players.count]
         turn += 1
         player.stop()
+        player.volume = volume
         player.scheduleBuffer(buffer, at: nil, options: [])
         player.play()
     }

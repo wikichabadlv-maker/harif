@@ -19,6 +19,7 @@ struct SimLive: View {
         case "corridor": CorridorSim(finish: finish)
         case "match": MatchSim(finish: finish)
         case "average": AverageSim(finish: finish)
+        case "walk": WalkCard(finish: finish)
         default: EmptyView()
         }
     }
@@ -33,6 +34,13 @@ private struct Stage<Content: View>: View {
         content.frame(maxWidth: .infinity).frame(height: height)
             .background(light ? Loom.cream : Loom.cream.opacity(0.07), in: .rect(cornerRadius: 22)).clipShape(.rect(cornerRadius: 22))
             .environment(\.layoutDirection, .leftToRight)
+    }
+}
+
+private extension View {
+    /// Nothing moves on a table that is scrolled away.
+    func awake(_ on: Binding<Bool>) -> some View {
+        onScrollVisibilityChange(threshold: 0.05) { on.wrappedValue = $0 }
     }
 }
 
@@ -201,6 +209,7 @@ private struct PassesSim: View {
     @State private var start: Date?
     @State private var guess: Int?
     @State private var noticed: Bool?
+    @State private var awake = true
     private let length = 15.0
     /// Who holds the bright ball after each pass.
     private let hands = [0, 2, 1, 2, 0, 1, 0, 2, 0, 1, 2, 1, 0]
@@ -210,7 +219,7 @@ private struct PassesSim: View {
         VStack(alignment: .leading, spacing: 14) {
             Stage(height: 230, light: true) {
                 if let start {
-                    TimelineView(.animation) { clock in
+                    TimelineView(.animation(paused: !awake)) { clock in
                         Canvas { context, size in draw(&context, size, min(length, clock.date.timeIntervalSince(start))) }
                     }
                 } else {
@@ -223,6 +232,7 @@ private struct PassesSim: View {
                     }
                 }
             }
+            .awake($awake)
             if start == nil, let guess {
                 if guess < 0 {
                     Text("כמה מסירות ספרת?").font(.headline)
@@ -265,14 +275,13 @@ private struct PassesSim: View {
 
     private func draw(_ context: inout GraphicsContext, _ size: CGSize, _ time: Double) {
         // It walks through the middle, slowly, and stops there for a moment.
-        var walk = -0.1
+        var walk: Double = -0.1
         if time > 8.7 { walk = 0.5 + (time - 8.7) / 4 } else if time > 7.5 { walk = 0.5 } else if time > 5 { walk = -0.1 + (time - 5) * 0.24 }
-        let hare = context.resolve(Text(Image(systemName: "hare.fill")).font(.system(size: 40)).foregroundStyle(Color(hex: 0x8D8778)))
-        context.draw(hare, at: CGPoint(x: size.width * CGFloat(walk), y: size.height * 0.52 + CGFloat(3 * sin(time * 7))))
+        let moving = time < 7.5 || time > 8.7
+        let hop: CGFloat = moving ? CGFloat(abs(sin(time * 6))) * 5 : 0
+        hare(&context, CGPoint(x: size.width * CGFloat(walk), y: size.height * 0.56 - hop), sits: !moving)
         for index in 0..<6 {
-            let spot = player(index, time, size)
-            let person = context.resolve(Text(Image(systemName: "figure.stand")).font(.system(size: 34, weight: .bold)).foregroundStyle(index < 3 ? Color(hex: 0xB23A1E) : Loom.night))
-            context.draw(person, at: spot)
+            felt(&context, player(index, time, size), red: index < 3, step: sin(time * 5 + Double(index) * 1.3))
         }
         let balls: [([Int], Color, Double)] = [(hands, Color(hex: 0xE0321C), 0), (others, Color(hex: 0x2A5DB0), 0.4)]
         for (chain, color, lag) in balls {
@@ -284,13 +293,70 @@ private struct PassesSim: View {
             context.fill(Path(ellipseIn: CGRect(x: ball.x - 8, y: ball.y - 8, width: 16, height: 16)), with: .color(color))
         }
     }
+
+    /// A doll of felt: a round body with a stitched edge, a head, two feet.
+    private func felt(_ context: inout GraphicsContext, _ spot: CGPoint, red: Bool, step: Double) {
+        let cloth = red ? Color(hex: 0xB23A1E) : Color(hex: 0x2B2D42)
+        let face = red ? Color(hex: 0xF0C9A4) : Color(hex: 0xC98F63)
+        var doll = context
+        doll.translateBy(x: spot.x, y: spot.y)
+        doll.rotate(by: .degrees(step * 4))
+        for side: CGFloat in [-1, 1] {
+            let lift: CGFloat = max(0, side * CGFloat(step)) * 3
+            doll.fill(Path(ellipseIn: CGRect(x: side * 6 - 5, y: 17 - lift, width: 10, height: 7)), with: .color(Loom.night))
+            let arm = CGRect(x: side * 13 - 3.5, y: -3 + side * CGFloat(step) * 2, width: 7, height: 14)
+            doll.fill(Path(roundedRect: arm, cornerRadius: 3.5), with: .color(cloth))
+        }
+        let body = CGRect(x: -12, y: -7, width: 24, height: 28)
+        doll.fill(Path(roundedRect: body, cornerRadius: 11), with: .color(cloth))
+        let thread = StrokeStyle(lineWidth: 1.2, lineCap: .round, dash: [2.5, 3])
+        doll.stroke(Path(roundedRect: body.insetBy(dx: 2.5, dy: 2.5), cornerRadius: 8.5), with: .color(Loom.cream.opacity(0.8)), style: thread)
+        let head = CGRect(x: -8.5, y: -23, width: 17, height: 17)
+        doll.fill(Path(ellipseIn: head), with: .color(face))
+        doll.stroke(Path(ellipseIn: head.insetBy(dx: 1.5, dy: 1.5)), with: .color(cloth.opacity(0.5)), style: StrokeStyle(lineWidth: 0.8, dash: [2, 2.5]))
+        for side: CGFloat in [-1, 1] {
+            doll.fill(Path(ellipseIn: CGRect(x: side * 3 - 1.1, y: -16, width: 2.2, height: 2.6)), with: .color(Loom.night))
+        }
+    }
+
+    /// Grey as the floor of the game, and larger than anyone in it. Whoever
+    /// counts looks past it; whoever knows cannot miss it.
+    private func hare(_ context: inout GraphicsContext, _ spot: CGPoint, sits: Bool) {
+        let wool = Color(hex: 0x9B9484), dark = Color(hex: 0x6E685B)
+        var doll = context
+        doll.translateBy(x: spot.x, y: spot.y)
+        let thread = StrokeStyle(lineWidth: 1.2, lineCap: .round, dash: [2.5, 3])
+        for (lean, back) in [(-22.0, true), (-6.0, false)] {
+            var ear = doll
+            ear.translateBy(x: back ? 13 : 18, y: -14)
+            ear.rotate(by: .degrees(sits ? lean + 10 : lean - 14))
+            let shape = CGRect(x: -4, y: -25, width: 8, height: 27)
+            ear.fill(Path(ellipseIn: shape), with: .color(back ? dark : wool))
+            ear.stroke(Path(ellipseIn: shape.insetBy(dx: 1.8, dy: 2.5)), with: .color(Loom.cream.opacity(0.7)), style: thread)
+        }
+        doll.fill(Path(ellipseIn: CGRect(x: -31, y: -5, width: 13, height: 13)), with: .color(Loom.cream))
+        doll.stroke(Path(ellipseIn: CGRect(x: -31, y: -5, width: 13, height: 13)), with: .color(dark), style: StrokeStyle(lineWidth: 1, dash: [2, 2]))
+        for x: CGFloat in [-18, 6] {
+            doll.fill(Path(roundedRect: CGRect(x: x, y: 11, width: 15, height: 7), cornerRadius: 3.5), with: .color(dark))
+        }
+        let body = CGRect(x: -25, y: -13, width: 44, height: 29)
+        doll.fill(Path(ellipseIn: body), with: .color(wool))
+        doll.stroke(Path(ellipseIn: body.insetBy(dx: 2.5, dy: 2.5)), with: .color(Loom.cream.opacity(0.75)), style: thread)
+        let head = CGRect(x: 7, y: -19, width: 23, height: 19)
+        doll.fill(Path(ellipseIn: head), with: .color(wool))
+        doll.stroke(Path(ellipseIn: head.insetBy(dx: 2, dy: 2)), with: .color(Loom.cream.opacity(0.6)), style: thread)
+        doll.fill(Path(ellipseIn: CGRect(x: 20, y: -13, width: 3.4, height: 3.8)), with: .color(Loom.night))
+        doll.fill(Path(ellipseIn: CGRect(x: 28, y: -10, width: 3, height: 3)), with: .color(dark))
+    }
 }
 
 // MARK: The pupil
 
 private struct PupilSim: View {
     var finish: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var still
     @State private var digits = 1.0
+    @State private var awake = true
 
     private var load: Int { Int(digits.rounded()) }
     private var open: Double { load <= 7 ? 0.24 + Double(load) * 0.058 : max(0.3, 0.64 - Double(load - 7) * 0.12) }
@@ -298,7 +364,7 @@ private struct PupilSim: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Stage(height: 200) {
-                TimelineView(.animation) { clock in
+                TimelineView(.animation(paused: !awake || still)) { clock in
                     let time = clock.date.timeIntervalSinceReferenceDate
                     let hole = CGFloat(132 * open * (1 + 0.025 * sin(time * 3)))
                     let blink = max(0.06, 1 - pow(max(0, sin(time * 0.9)), 90) * 0.95)
@@ -311,6 +377,7 @@ private struct PupilSim: View {
                     .clipShape(Eye()).frame(width: 260, height: 140).scaleEffect(y: blink)
                 }
             }
+            .awake($awake)
             .animation(.spring(response: 0.5, dampingFraction: 0.6), value: load)
             HStack(alignment: .firstTextBaseline) {
                 Text("\(load)").font(Gallery.display(46)).foregroundStyle(load > 7 ? Loom.coral : Loom.gold).contentTransition(.numericText())
@@ -342,15 +409,19 @@ private struct MichotteSim: View {
     @State private var delay = 0.0
     @State private var start = Date.distantPast
     @State private var tried: Set<Int> = []
+    @State private var running = false
+    @State private var awake = true
+    @State private var beats: Task<Void, Never>?
+    /// Seconds from the launch to the touch.
+    private let reach = 0.7
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Stage(height: 130, light: true) {
-                TimelineView(.animation) { clock in
+                TimelineView(.animation(paused: !running || !awake)) { clock in
                     Canvas { context, size in
-                        let time = clock.date.timeIntervalSince(start)
+                        let time: Double = running ? clock.date.timeIntervalSince(start) : 60
                         let meet: CGFloat = size.width * 0.5, r: CGFloat = 17
-                        let reach = 0.7
                         let first = CGFloat(min(1, max(0, time / reach)))
                         let second = CGFloat(min(1, max(0, (time - reach - delay) / reach)))
                         let a: CGFloat = 24 + (meet - r - 24) * first
@@ -362,6 +433,7 @@ private struct MichotteSim: View {
                     }
                 }
             }
+            .awake($awake)
             .accessibilityLabel("כדור אדום מגיע אל כדור כחול, והכחול יוצא לדרך")
             HStack {
                 ExhibitButton(title: "לשגר") { launch() }
@@ -370,88 +442,247 @@ private struct MichotteSim: View {
             }
             Slider(value: $delay, in: 0...1, step: 0.05) { editing in if !editing { launch() } }.tint(Loom.gold).environment(\.layoutDirection, .leftToRight).accessibilityLabel("השהיה אחרי המגע")
         }
+        .onDisappear { beats?.cancel() }
     }
 
     private func launch() {
+        // The ear is stricter than the eye about when two things touch.
+        Sound.warm()
         start = .now
-        Juice.tap()
+        running = true
         tried.insert(Int(delay * 4))
-        if tried.count >= 3 || (tried.contains(0) && delay > 0.3) {
-            Task { @MainActor in try? await Task.sleep(for: .seconds(2)); finish() }
+        let enough = tried.count >= 3 || (tried.contains(0) && delay > 0.3)
+        let wait = delay
+        beats?.cancel()
+        beats = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(reach))
+            guard !Task.isCancelled else { return }
+            Sound.play(.tock)
+            Juice.tap(.rigid)
+            if wait > 0 {
+                try? await Task.sleep(for: .seconds(wait))
+                guard !Task.isCancelled else { return }
+                Sound.play(.tock, volume: 0.7)
+                Juice.tap(.soft)
+            }
+            try? await Task.sleep(for: .seconds(reach + 0.2))
+            guard !Task.isCancelled else { return }
+            running = false
+            if enough { finish() }
         }
     }
 }
 
 // MARK: Two days of golf
 
+/// A tray that can be shaken. Every player is a felt peg, and its height is
+/// skill: it stays where it is. The glass beads on it are the luck of the day.
 private struct GolfSim: View {
     var finish: () -> Void
     @Environment(\.accessibilityReduceMotion) private var still
-    private struct Player { var skill: Double; var luck: [Double] }
     @State private var day = 0
-    @State private var players: [Player] = []
+    /// How many beads lie on every peg: on the first day, before the last shake, and now.
+    @State private var first: [Int] = []
+    @State private var before: [Int] = []
+    @State private var beads: [Int] = []
     @State private var luckShare = 0.6
     @State private var seed: UInt64 = 40
+    @State private var began: Date?
+    @State private var shaker = Shaker()
 
-    private func score(_ player: Player, _ day: Int) -> Double {
-        72 - 5 * (player.skill * (1 - luckShare).squareRoot() + player.luck[day] * luckShare.squareRoot())
+    private static let count = 24
+    private static let skill: [Double] = {
+        var people = Seeded(state: 7)
+        return (0..<GolfSim.count).map { _ in min(2.2, max(-2.2, people.normal())) }
+    }()
+    /// The beads rattle for this long, and then the new ones land.
+    private let rattle = 0.65
+    private let whole = 1.5
+
+    /// Steps above the average player, in skill and in beads together.
+    private func worth(_ index: Int, _ luck: [Int]) -> Double {
+        let own: Double = Self.skill[index] * (1 - luckShare).squareRoot()
+        let lucky: Double = (Double(luck[safe: index] ?? 4) - 4) * 0.6 * luckShare.squareRoot()
+        return own + lucky
+    }
+
+    /// The best and the worst of the first day. They are marked, and stay marked.
+    private var ends: (best: [Int], worst: [Int]) {
+        guard first.count == Self.count else { return ([], []) }
+        let order = (0..<Self.count).sorted { a, b in
+            let left = worth(a, first), right = worth(b, first)
+            return left == right ? a < b : left > right
+        }
+        return (Array(order.prefix(5)), Array(order.suffix(5)))
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Stage(height: 250) {
-                GeometryReader { box in
-                    let order = players.indices.sorted { score(players[$0], 0) < score(players[$1], 0) }
-                    ZStack {
-                        Rectangle().fill(Loom.quiet.opacity(0.5)).frame(height: 1.5).position(x: box.size.width / 2, y: box.size.height / 2)
-                        Text("72").font(.caption.weight(.bold)).foregroundStyle(Loom.quiet).position(x: 16, y: box.size.height / 2 - 11)
-                        ForEach(players.indices, id: \.self) { index in
-                            let place = order.firstIndex(of: index) ?? 0
-                            let color = place < 5 ? Loom.mint : (place >= players.count - 5 ? Loom.coral : Loom.quiet.opacity(0.45))
-                            let x = 34 + CGFloat(place) * (box.size.width - 52) / CGFloat(max(players.count - 1, 1))
-                            let y = box.size.height / 2 + CGFloat(score(players[index], day) - 72) * 8.5
-                            Circle().fill(color).frame(width: place < 5 || place >= players.count - 5 ? 17 : 11)
-                                .position(x: x, y: min(box.size.height - 10, max(10, y)))
-                                .animation(still ? nil : .spring(response: 0.9, dampingFraction: 0.65).delay(Double(place) * 0.02), value: day)
-                                .animation(Gallery.snap, value: luckShare)
-                        }
+                TimelineView(.animation(paused: began == nil)) { clock in
+                    Canvas { context, size in
+                        let time: Double = began.map { clock.date.timeIntervalSince($0) } ?? whole
+                        draw(&context, size, time)
                     }
                 }
             }
-            .accessibilityLabel("כל נקודה היא שחקן. למעלה טובים, למטה חלשים")
+            .accessibilityLabel("מגש עם 24 יתדות לבד. גובה היתד הוא היכולת, וחרוזי הזכוכית שעליה הם המזל של היום")
             HStack {
-                Text(day == 0 ? "יום ראשון" : "יום שני").font(Gallery.serif(22)).foregroundStyle(Loom.gold)
+                Text(day == 0 ? "יום ראשון" : (day == 1 ? "יום שני" : "יום \(day + 1)")).font(Gallery.serif(22)).foregroundStyle(Loom.gold)
                 Spacer()
-                ExhibitButton(title: day == 0 ? "ליום השני" : "עוד פעם, מזל חדש") {
-                    Sound.play(.build)
-                    if day == 1 { deal() }
-                    day = 1 - day
-                    if day == 1 { finish() }
-                }
+                ExhibitButton(title: day == 0 ? "ליום השני" : "עוד יום") { shake() }
             }
+            Text(day == 0 ? "נער את הטלפון, או הקש. היתדות יישארו במקומן, והחרוזים יתחלפו." : "הקו המקווקו מעל כל יתד מסומנת הוא המקום שלה ביום הראשון.")
+                .font(.subheadline).foregroundStyle(Loom.quiet)
             summary
             HStack { Text("הכול יכולת"); Spacer(); Text("הכול מזל") }.font(.footnote.weight(.bold)).foregroundStyle(Loom.quiet).environment(\.layoutDirection, .leftToRight)
             Slider(value: $luckShare, in: 0...1).tint(Loom.gold).environment(\.layoutDirection, .leftToRight).accessibilityLabel("כמה מהתוצאה היא מזל")
+            if day > 0 {
+                Button("מהתחלה, עם יום ראשון חדש") { deal() }.font(.subheadline.weight(.bold)).foregroundStyle(Loom.gold)
+            }
         }
-        .onAppear { if players.isEmpty { deal() } }
+        .onAppear { if beads.isEmpty { deal() } }
+        .onScrollVisibilityChange(threshold: 0.4) { seen in
+            if seen { shaker.start { shake() } } else { shaker.stop() }
+        }
+        .onDisappear { shaker.stop() }
     }
 
-    /// The same thirty people, and new luck for both days.
-    private func deal() {
-        var dice = Seeded(state: seed), people = Seeded(state: 7)
+    private func roll() -> [Int] {
+        var dice = Seeded(state: seed)
         seed += 1
-        players = (0..<30).map { _ in Player(skill: people.normal(), luck: [dice.normal(), dice.normal()]) }
+        return (0..<Self.count).map { _ in min(8, max(0, Int((dice.normal() / 0.6 + 4).rounded()))) }
     }
 
-    private var summary: some View {
-        let order = players.indices.sorted { score(players[$0], 0) < score(players[$1], 0) }
-        func mean(_ list: ArraySlice<Int>) -> String { list.isEmpty ? "" : String(format: "%.1f", list.map { score(players[$0], day) }.reduce(0, +) / Double(list.count)) }
-        return HStack {
-            Label("חמשת הראשונים \(mean(order.prefix(5)))", systemImage: "circle.fill").foregroundStyle(Loom.mint)
-            Spacer()
-            Label("האחרונים \(mean(order.suffix(5)))", systemImage: "circle.fill").foregroundStyle(Loom.coral)
+    private func deal() {
+        guard began == nil else { return }
+        let luck = roll()
+        first = luck
+        before = luck
+        beads = luck
+        day = 0
+    }
+
+    private func shake() {
+        guard began == nil, !beads.isEmpty else { return }
+        before = beads
+        beads = roll()
+        day += 1
+        Sound.play(.beads)
+        Juice.tap(.rigid)
+        guard !still else {
+            finish()
+            return
         }
-        .font(.subheadline.weight(.bold)).monospacedDigit()
+        began = .now
+        Task { @MainActor in
+            for step in 0..<4 {
+                try? await Task.sleep(for: .milliseconds(130))
+                Juice.tap(step % 2 == 0 ? .light : .rigid)
+            }
+            try? await Task.sleep(for: .milliseconds(330))
+            Sound.play(.beads, volume: 0.6)
+            Juice.tap(.soft)
+            try? await Task.sleep(for: .milliseconds(700))
+            began = nil
+            finish()
+        }
+    }
+
+    private func draw(_ context: inout GraphicsContext, _ size: CGSize, _ time: Double) {
+        let column: CGFloat = (size.width - 20) / CGFloat(Self.count)
+        let floor: CGFloat = size.height - 14
+        let unit: CGFloat = 21
+        let pitch: CGFloat = unit * 0.6 * CGFloat(luckShare.squareRoot())
+        let grip: CGFloat = unit * CGFloat((1 - luckShare).squareRoot())
+        let base: CGFloat = 62
+        let marks = ends
+        let shaking = time < rattle
+        let luck = shaking ? before : beads
+
+        let middle: CGFloat = floor - base - 4 * pitch
+        var line = Path()
+        line.move(to: CGPoint(x: 8, y: middle))
+        line.addLine(to: CGPoint(x: size.width - 8, y: middle))
+        context.stroke(line, with: .color(Loom.cream.opacity(0.4)), style: StrokeStyle(lineWidth: 1.2, dash: [2, 5]))
+
+        for index in 0..<Self.count {
+            let x: CGFloat = 10 + (CGFloat(index) + 0.5) * column
+            let good = marks.best.contains(index), bad = marks.worst.contains(index)
+            let color: Color = good ? Loom.mint : (bad ? Loom.coral : Loom.quiet.opacity(0.6))
+            let tall: CGFloat = base + CGFloat(Self.skill[index]) * grip
+            peg(&context, x, floor, tall, column * 0.62, color)
+
+            let count = luck[safe: index] ?? 0
+            let wide: CGFloat = max(2, min(column - 2, pitch))
+            if pitch > 1 {
+                for bead in 0..<count {
+                    let rest: CGFloat = floor - tall - (CGFloat(bead) + 0.5) * pitch
+                    let away = shaking ? jitter(index, bead, time) : drop(index, bead, time)
+                    self.bead(&context, CGPoint(x: x + away.width, y: rest + away.height), wide, good ? Loom.mint : (bad ? Loom.coral : Loom.sky))
+                }
+            }
+            // Where the first day left the ones that are marked.
+            if (good || bad) && day > 0 {
+                let was: CGFloat = floor - tall - CGFloat(first[safe: index] ?? 0) * pitch
+                var cap = Path()
+                cap.move(to: CGPoint(x: x - column * 0.5, y: was))
+                cap.addLine(to: CGPoint(x: x + column * 0.5, y: was))
+                context.stroke(cap, with: .color(color), style: StrokeStyle(lineWidth: 2.5, lineCap: .round, dash: [2, 4]))
+            }
+        }
+    }
+
+    private func peg(_ context: inout GraphicsContext, _ x: CGFloat, _ floor: CGFloat, _ tall: CGFloat, _ wide: CGFloat, _ color: Color) {
+        let box = CGRect(x: x - wide / 2, y: floor - tall, width: wide, height: tall)
+        context.fill(Path(roundedRect: box, cornerRadius: wide * 0.4), with: .color(color))
+        var seam = Path()
+        seam.move(to: CGPoint(x: x, y: floor - tall + 5))
+        seam.addLine(to: CGPoint(x: x, y: floor - 4))
+        context.stroke(seam, with: .color(Loom.night.opacity(0.45)), style: StrokeStyle(lineWidth: 1, dash: [3, 3]))
+    }
+
+    private func bead(_ context: inout GraphicsContext, _ spot: CGPoint, _ wide: CGFloat, _ color: Color) {
+        let box = CGRect(x: spot.x - wide / 2, y: spot.y - wide / 2, width: wide, height: wide)
+        context.fill(Path(ellipseIn: box), with: .color(color.opacity(0.55)))
+        context.stroke(Path(ellipseIn: box), with: .color(color), lineWidth: 1)
+        let shine = CGRect(x: spot.x - wide * 0.26, y: spot.y - wide * 0.3, width: wide * 0.28, height: wide * 0.28)
+        context.fill(Path(ellipseIn: shine), with: .color(.white.opacity(0.85)))
+    }
+
+    /// Loose glass: every bead hops to its own beat, higher the higher it lies.
+    private func jitter(_ index: Int, _ bead: Int, _ time: Double) -> CGSize {
+        let own = Double(index * 7 + bead * 3)
+        let up: Double = abs(sin(time * 24 + own)) * (4 + Double(bead) * 3)
+        let side: Double = sin(time * 31 + own * 1.7) * 2.5
+        return CGSize(width: side, height: -up)
+    }
+
+    /// The new ones fall from above, the lower ones first.
+    private func drop(_ index: Int, _ bead: Int, _ time: Double) -> CGSize {
+        let late: Double = Double(bead) * 0.035 + Double((index * 5) % 7) * 0.02
+        let part: Double = min(1, max(0, (time - rattle - late) / 0.36))
+        return CGSize(width: 0, height: -230 * (1 - part * part))
+    }
+
+    /// The scores change on the board only after the beads have landed.
+    private var summary: some View {
+        let marks = ends
+        let luck = began == nil ? beads : before
+        func mean(_ list: [Int]) -> String {
+            guard !list.isEmpty else { return "" }
+            let sum: Double = list.reduce(0.0) { $0 + worth($1, luck) }
+            return String(format: "%.1f", 72 - 5 * sum / Double(list.count))
+        }
+        return VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Label("חמשת הראשונים \(mean(marks.best))", systemImage: "circle.fill").foregroundStyle(Loom.mint)
+                Spacer()
+                Label("האחרונים \(mean(marks.worst))", systemImage: "circle.fill").foregroundStyle(Loom.coral)
+            }
+            .font(.subheadline.weight(.bold)).monospacedDigit()
+            Text("ממוצע חבטות, ובגולף מעט זה טוב. הקו לרוחב המגש הוא 72, האמצע.").font(.caption).foregroundStyle(Loom.quiet)
+        }
     }
 }
 
@@ -540,6 +771,7 @@ private struct FadeSim: View {
 private struct CorridorSim: View {
     var finish: () -> Void
     @State private var slide = 0.0
+    @State private var wide: CGFloat = 320
     private let places: [CGFloat] = [0.2, 0.47, 0.73]
 
     var body: some View {
@@ -564,13 +796,22 @@ private struct CorridorSim: View {
                     let x = places[0] + (places[2] - places[0]) * way, foot = feet[0] + (feet[2] - feet[0]) * way
                     figure(&context, CGPoint(x: size.width * x, y: foot), tall, Color(hex: 0xB23A1E).opacity(0.75))
                 }
+                .contentShape(.rect)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { wide = $0 }
+                .gesture(Sideways(changed: { drag(to: $0) }))
             }
-            .gesture(DragGesture(minimumDistance: 6).onChanged { slide = Double(min(1, max(0, $0.location.x / 300 - 0.25))) })
             .accessibilityLabel("שלוש דמויות שוות בגובהן במסדרון")
             Text(slide > 0.97 ? "אותו גובה בדיוק" : "החלק את הדמות האדומה אל הרחוקה").font(.headline).foregroundStyle(slide > 0.97 ? Loom.mint : Loom.gold)
             Slider(value: $slide, in: 0...1).tint(Loom.gold).environment(\.layoutDirection, .leftToRight).accessibilityLabel("מיקום הדמות")
         }
         .onChange(of: slide > 0.97) { if slide > 0.97 { Juice.success(); finish() } }
+    }
+
+    /// The red figure stands under the finger, between the nearest and the farthest.
+    private func drag(to spot: CGPoint) {
+        let across: CGFloat = spot.x / max(wide, 1)
+        let way: CGFloat = (across - places[0]) / (places[2] - places[0])
+        slide = Double(min(1, max(0, way)))
     }
 
     private func figure(_ context: inout GraphicsContext, _ foot: CGPoint, _ tall: CGFloat, _ color: Color) {
@@ -588,7 +829,8 @@ private struct CorridorSim: View {
 private struct MatchSim: View {
     var finish: () -> Void
     @State private var force = 0.2
-    @State private var moved = false
+    @State private var held = false
+    @State private var tone = Tone()
     private let heights = ["1.60 מ׳", "1.75 מ׳", "1.88 מ׳", "1.98 מ׳", "2.12 מ׳"]
     private let deeds = ["חנה במקום אסור", "גנב אופניים", "פרץ לבית", "שדד באיומים", "רצח"]
     private let sounds = ["לחישה", "שיחה", "קריאה", "צעקה", "צרחה"]
@@ -606,14 +848,25 @@ private struct MatchSim: View {
                 }
             }
             Text(deeds[step]).font(Gallery.serif(28)).foregroundStyle(Loom.coral).frame(maxWidth: .infinity).contentTransition(.opacity)
-            Slider(value: $force, in: 0...1) { _ in moved = true }.tint(Loom.coral).environment(\.layoutDirection, .leftToRight).accessibilityLabel("עוצמה").accessibilityValue(deeds[step])
+            Slider(value: $force, in: 0...1) { editing in
+                held = editing
+                if editing { sing() } else {
+                    tone.hush()
+                    if step == 4 { finish() }
+                }
+            }
+            .tint(Loom.coral).environment(\.layoutDirection, .leftToRight).accessibilityLabel("עוצמה").accessibilityValue(deeds[step])
         }
         .animation(Gallery.snap, value: step)
         .onChange(of: step) {
             UIImpactFeedbackGenerator(style: .heavy).impactOccurred(intensity: 0.2 + 0.8 * force)
-            if step == 4 { finish() }
+            if step == 4 && !held { finish() }
         }
+        .onChange(of: force) { if held { sing() } }
+        .onDisappear { tone.hush() }
     }
+
+    private func sing() { tone.sound(force, pitch: 130 + 210 * force) }
 
     private func scale<Picture: View>(_ name: String, _ value: String, @ViewBuilder _ picture: () -> Picture) -> some View {
         VStack(spacing: 6) {
@@ -683,5 +936,32 @@ private struct AverageSim: View {
         path.move(to: CGPoint(x: size.width / 2 - long / 2, y: y))
         path.addLine(to: CGPoint(x: size.width / 2 + long / 2, y: y))
         context.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: 6, lineCap: .round))
+    }
+}
+
+// MARK: Up from the chair
+
+/// The one exhibit that cannot be done sitting still, though it can be done sitting.
+private struct WalkCard: View {
+    var finish: () -> Void
+    @State private var open = false
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 16) {
+            Image(systemName: "figure.walk").font(.system(size: 34, weight: .bold)).foregroundStyle(Loom.night)
+                .frame(width: 72, height: 72).background(Loom.gold, in: .circle).accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 8) {
+                Text("קום מהכיסא").font(Gallery.serif(22))
+                Text("חצי דקה של הליכה, והטלפון סופר. אפשר גם בישיבה.").font(.subheadline).foregroundStyle(Loom.quiet)
+                ExhibitButton(title: "לצאת לדרך") { open = true }
+            }
+            Spacer(minLength: 0)
+        }
+        .fullScreenCover(isPresented: $open) {
+            WalkPlay {
+                open = false
+                finish()
+            }
+        }
     }
 }

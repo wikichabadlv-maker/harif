@@ -130,83 +130,7 @@ struct PlainChoice: View {
     }
 }
 
-// MARK: Situations
-
-/// Repetition that is never the same question: a new moment from life, and
-/// he names the chapter at work in it.
-struct SituationRound: View {
-    var numbers: [Int]
-    var close: () -> Void
-
-    @ObservedObject private var progress = BookProgress.shared
-    @State private var queue: [Int] = []
-    @State private var index = 0
-    @State private var text = ""
-    @State private var open = false
-    @State private var held = 0
-
-    var body: some View {
-        VStack(spacing: 0) {
-            RoundBar(index: index, count: queue.count, close: close)
-            if queue.indices.contains(index), let chapter = Book.shared.chapter(queue[index]) {
-                card(chapter).id(index)
-            } else {
-                RoundEnd(title: held == queue.count ? "הכול תפוס" : "\(held) מתוך \(queue.count)",
-                         text: held == queue.count ? "הקשרים מתוחים שוב. בפעם הבאה הם יחזרו מאוחר יותר." : "מה שלא עלה יחזור בעוד יומיים, במצב אחר.", close: close)
-            }
-        }
-        .background(Loom.night.ignoresSafeArea()).foregroundStyle(Loom.cream)
-        .onAppear {
-            guard queue.isEmpty else { return }
-            queue = numbers
-            if Stagehand.demo { open = true }
-        }
-    }
-
-    private func card(_ chapter: Book.Chapter) -> some View {
-        let turn = (progress.knots[chapter.number]?.situations ?? 0) % chapter.situations.count
-        let item = chapter.situations[turn]
-        return VStack(spacing: 0) {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text(item.t).font(Gallery.serif(27)).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
-                        .padding(22).frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Loom.table, in: .rect(cornerRadius: 28))
-                    Text("מה פועל כאן? ואיזו הוכחה הולכת איתו?").font(.headline)
-                    ThoughtField(text: $text)
-                    if open {
-                        VStack(alignment: .leading, spacing: 8) {
-                            ArtBanner(name: Film.proof(chapter.number), height: 170, corner: 16)
-                            Text("פרק \(chapter.number) · \(chapter.word)").font(Gallery.serif(24)).foregroundStyle(Loom.gold)
-                            Text(item.a).font(.body).lineSpacing(3)
-                            Text("ההוכחה: \(chapter.proof.name)").font(.callout.weight(.bold)).foregroundStyle(Loom.mint)
-                        }
-                        .fixedSize(horizontal: false, vertical: true)
-                        .padding(20).frame(maxWidth: .infinity, alignment: .leading)
-                        .background(Loom.table, in: .rect(cornerRadius: 24)).transition(.opacity)
-                    }
-                }
-                .padding(20)
-            }
-            .scrollDismissesKeyboard(.interactively)
-            if open {
-                HStack(spacing: 10) {
-                    Button { mark(chapter, false) } label: { Text("לא עלה לי").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8) }.buttonStyle(.glass)
-                    Button { mark(chapter, true) } label: { Text("ידעתי").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8) }.prominent(Gallery.green)
-                }
-                .padding(.horizontal, 20).padding(.vertical, 12)
-            } else {
-                CourseButton(title: "לראות") { Juice.tap(); withAnimation(Gallery.land) { open = true } }
-            }
-        }
-    }
-
-    private func mark(_ chapter: Book.Chapter, _ right: Bool) {
-        progress.situation(chapter.number, right: right)
-        if right { held += 1; Sound.play(.coin); Juice.success() } else { Juice.tap() }
-        withAnimation(Gallery.land) { index += 1; open = false; text = "" }
-    }
-}
+// MARK: The frame of a round
 
 struct RoundBar: View {
     var index: Int
@@ -226,7 +150,7 @@ struct RoundBar: View {
     }
 }
 
-private struct RoundEnd: View {
+struct RoundEnd: View {
     var title: String
     var text: String
     var close: () -> Void

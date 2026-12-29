@@ -79,13 +79,21 @@ struct AskCard: View {
     @State private var open = BookDesk.answered
     @State private var held: Set<Int> = []
     @State private var marked: Int?
+    @State private var draft = ""
+
+    /// What he said the last time. It stays shut until he answered again.
+    private var before: BookDesk.Try? { desk.state.tries?[id]?.last }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             Label(graded ? "שאלת עומק" : "עכשיו אתה מסביר", systemImage: graded ? "bubble.left.and.text.bubble.right.fill" : "mouth.fill")
                 .font(.subheadline.weight(.heavy)).foregroundStyle(paper.lilac)
             Text(question.q).font(.title3.weight(.semibold)).lineSpacing(5)
-            WordsField(id: id, hint: "בקול, או כאן בכתב", dark: paper.dark)
+            if graded {
+                EchoBar(key: "q\(id)", ask: "להסביר בקול", ground: paper.ink.opacity(0.07), ink: paper.ink)
+                TextField("או כאן בכתב", text: $draft, prompt: Text("או כאן בכתב").foregroundStyle(paper.ink.opacity(0.55)), axis: .vertical)
+                    .lineLimit(2...10).font(.body).padding(14).background(paper.ink.opacity(0.07), in: .rect(cornerRadius: 16))
+            } else { WordsField(id: id, hint: "בקול, או כאן בכתב", dark: paper.dark) }
             if open {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("תשובה שלמה").font(.caption.weight(.heavy)).foregroundStyle(paper.mint)
@@ -106,6 +114,13 @@ struct AskCard: View {
                     }
                     .buttonStyle(Press()).accessibilityAddTraits(held.contains(index) ? .isSelected : [])
                 }
+                if graded, let before, marked == nil, !before.text.isEmpty {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("כך ענית ב־\(before.at.formatted(.dateTime.day().month(.wide))) · \(before.held) מתוך \(before.of)").font(.caption.weight(.heavy)).foregroundStyle(paper.gold)
+                        Text(before.text).font(.callout).lineSpacing(5)
+                    }
+                    .padding(14).frame(maxWidth: .infinity, alignment: .leading).background(paper.gold.opacity(0.1), in: .rect(cornerRadius: 16))
+                }
                 if graded { grades }
             } else {
                 Button {
@@ -121,22 +136,30 @@ struct AskCard: View {
         .overlay { RoundedRectangle(cornerRadius: 26).strokeBorder(paper.lilac.opacity(0.35), lineWidth: 1.5) }
     }
 
+    /// What the points he ticked say about it.
+    private var fair: Int? {
+        guard !held.isEmpty else { return nil }
+        return held.count == question.points.count ? 2 : (held.count * 2 >= question.points.count ? 1 : 0)
+    }
+
     private var grades: some View {
         VStack(alignment: .leading, spacing: 10) {
             if let marked {
                 Label(["תחזור מחר", "תחזור בעוד יומיים", "תחזור כשהיא כמעט תישכח"][marked], systemImage: "calendar").font(.subheadline.weight(.bold)).foregroundStyle(paper.mint)
             } else {
-                Text("הייתי מסביר את זה לאדם זר").font(.subheadline.weight(.bold)).foregroundStyle(paper.quiet)
+                Text(held.isEmpty ? "הייתי מסביר את זה לאדם זר" : "סימנת \(held.count) מתוך \(question.points.count). היית מסביר את זה לאדם זר?").font(.subheadline.weight(.bold)).foregroundStyle(paper.quiet)
                 HStack(spacing: 8) {
                     ForEach(Array(["עוד לא", "בערך", "כן"].enumerated()), id: \.offset) { level, name in
                         Button {
                             if level == 2 { Sound.play(.coin); Juice.success() } else { Juice.tap() }
+                            desk.attempt(id, draft, held: held.count, of: question.points.count)
                             desk.mark(id, level)
                             withAnimation(Gallery.land) { marked = level }
                             done?()
                         } label: {
                             Text(name).font(.headline).foregroundStyle([paper.coral, paper.gold, paper.mint][level]).frame(maxWidth: .infinity).padding(.vertical, 13)
                                 .background([paper.coral, paper.gold, paper.mint][level].opacity(0.14), in: .rect(cornerRadius: 16))
+                                .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder([paper.coral, paper.gold, paper.mint][level].opacity(level == fair ? 1 : 0), lineWidth: 2) }
                         }
                         .buttonStyle(Press())
                     }
@@ -171,7 +194,7 @@ struct DeepCard: View {
     var paper: Paper
 
     @Environment(\.accessibilityReduceMotion) private var still
-    @State private var open = BookDesk.answered
+    @State var open = BookDesk.answered
 
     var body: some View {
         let look = paper.deep(deep.kind)
@@ -214,6 +237,62 @@ struct DeepCard: View {
         .fixedSize(horizontal: false, vertical: true)
         .padding(16).frame(maxWidth: .infinity, alignment: .leading)
         .background(paper.card, in: .rect(cornerRadius: 24))
+    }
+}
+
+/// The way to it from the page: a line, not a card, so that the reading goes on.
+struct DeepLine: View {
+    var deep: Guide.Deep
+    var paper: Paper
+    @State private var open = false
+
+    var body: some View {
+        let look = paper.deep(deep.kind)
+        Button { Juice.tap(); open = true } label: {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Image(systemName: look.symbol).font(.footnote.weight(.bold))
+                Text(deep.title).font(.subheadline.weight(.bold)).multilineTextAlignment(.leading).underline(pattern: .dot)
+                Spacer(minLength: 0)
+            }
+            .foregroundStyle(look.color).padding(.vertical, 5).contentShape(.rect)
+        }
+        .buttonStyle(Press()).accessibilityHint("נפתח בגיליון")
+        .sheet(isPresented: $open) {
+            ScrollView { DeepCard(deep: deep, paper: paper, open: true).padding(16).padding(.top, 14) }
+                .foregroundStyle(paper.ink).background(paper.ground.ignoresSafeArea())
+                .environment(\.colorScheme, paper.dark ? .dark : .light)
+                .presentationDetents([.medium, .large]).presentationDragIndicator(.visible)
+        }
+    }
+}
+
+/// Something to do that waits its turn beside the thread. Two in a row would
+/// break the reading, so the second one is a bead until he wants it.
+struct Bead<Inside: View>: View {
+    var symbol: String
+    var title: String
+    var paper: Paper
+    @ViewBuilder var inside: Inside
+    @Environment(\.accessibilityReduceMotion) private var still
+    @State private var open = false
+
+    var body: some View {
+        if open { inside } else {
+            Button {
+                Juice.tap()
+                withAnimation(still ? .easeOut(duration: 0.15) : Gallery.land) { open = true }
+            } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: symbol).font(.system(size: 14, weight: .bold)).foregroundStyle(Loom.night).frame(width: 34, height: 34).background(Loom.gold, in: .circle)
+                    Text(title).font(.subheadline.weight(.bold)).multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                    Image(systemName: "plus").font(.footnote.weight(.heavy)).foregroundStyle(paper.quiet)
+                }
+                .padding(.trailing, 14).padding(6).contentShape(.capsule)
+                .overlay { Capsule().strokeBorder(paper.gold.opacity(0.7), style: StrokeStyle(lineWidth: 1.5, dash: [5, 5])) }
+            }
+            .buttonStyle(Press()).accessibilityHint("לפתוח")
+        }
     }
 }
 
@@ -279,47 +358,6 @@ struct FigureView: View {
 }
 
 // MARK: Around the reader
-
-/// Deep questions that came back, a couple at a time.
-struct MasterRound: View {
-    var keys: [String]
-    var close: () -> Void
-    @AppStorage("book.dark") private var dark = false
-    @State private var index = 0
-    @State private var marked = false
-
-    var body: some View {
-        let paper = Paper(dark: dark)
-        VStack(spacing: 0) {
-            HStack {
-                Button(action: close) { Image(systemName: "xmark").font(.headline).frame(width: 26, height: 26) }.buttonStyle(.glass).accessibilityLabel("סגירה")
-                Spacer()
-                Text("\(index + 1) מתוך \(keys.count)").font(.subheadline.weight(.bold)).foregroundStyle(paper.quiet)
-            }
-            .padding(.horizontal, 16).padding(.vertical, 8)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 20) {
-                    if keys.indices.contains(index), let (number, question) = BookDesk.question(keys[index]) {
-                        Text("מפרק \(number)").font(.subheadline.weight(.heavy)).foregroundStyle(paper.gold)
-                        AskCard(question: question, id: keys[index], paper: paper, graded: true) { marked = true }.id(keys[index])
-                    }
-                    if marked {
-                        Button {
-                            Juice.tap()
-                            if index + 1 < keys.count { marked = false; index += 1 } else { close() }
-                        } label: { Text(index + 1 < keys.count ? "לשאלה הבאה" : "סיום").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 7) }
-                            .prominent(Gallery.red)
-                    }
-                }
-                .padding(20)
-            }
-            .scrollDismissesKeyboard(.interactively)
-        }
-        .foregroundStyle(paper.ink).background(paper.ground.ignoresSafeArea())
-        .statusBarHidden(!dark)
-        .environment(\.colorScheme, dark ? .dark : .light)
-    }
-}
 
 /// The whole book, from its first page to its last.
 struct BookContents: View {

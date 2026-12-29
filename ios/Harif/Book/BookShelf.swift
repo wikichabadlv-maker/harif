@@ -163,6 +163,8 @@ struct Guide: Codable {
     var outline: [Link]
     var terms: [Term]
     var master: [Question]
+    /// A word the scan lost: paragraph, what stands there, what was printed.
+    var fix: [[String]]?
 
     struct Open: Codable { var q: String; var text: [String]; var carry: String }
     struct Part: Codable { var title: String; var from: String; var to: String; var lead: String; var ask: [Question] }
@@ -212,6 +214,8 @@ final class BookDesk: ObservableObject {
     private static let key = "book.desk"
 
     struct Card: Codable { var stage: Int; var due: Date }
+    /// One answer he gave on one day. They are kept, so that he can see himself change.
+    struct Try: Codable { var at: Date; var text: String; var held: Int; var of: Int }
     struct State: Codable {
         /// The page of each chapter he is on, and the paragraph in it.
         var page: [Int: Int] = [:]
@@ -220,6 +224,11 @@ final class BookDesk: ObservableObject {
         var picked: [String: Int] = [:]
         var words: [String: String] = [:]
         var cards: [String: Card] = [:]
+        // Added later, so an older file may not have them.
+        var tries: [String: [Try]]?
+        var told: Set<String>?
+        var seen: [Int: Date]?
+        var round: Date?
     }
 
     @Published private(set) var state: State
@@ -250,6 +259,18 @@ final class BookDesk: ObservableObject {
     func finish(_ number: Int) { change { $0.done.insert(number); $0.page[number] = 0; $0.spot[number] = nil } }
     func pick(_ key: String, _ choice: Int) { change { $0.picked[key] = choice } }
     func write(_ key: String, _ text: String) { if state.words[key, default: ""] != text { change { $0.words[key] = text } } }
+
+    func tell(_ id: String) { change { var all = $0.told ?? []; if all.remove(id) == nil { all.insert(id) }; $0.told = all } }
+    func visit(_ number: Int) { change { var all = $0.seen ?? [:]; all[number] = .now; $0.seen = all } }
+    /// He was here on another day, and the thread of thought has cooled.
+    func away(_ number: Int) -> Bool { (state.seen?[number]).map { Date.now.timeIntervalSince($0) > 16 * 3_600 } ?? false }
+    func attempt(_ key: String, _ text: String, held: Int, of: Int) {
+        change { var all = $0.tries ?? [:]; all[key, default: []].append(Try(at: .now, text: text, held: held, of: of)); $0.tries = all }
+    }
+    func rounded() { change { $0.round = .now } }
+    var roundDone: Bool { state.round.map { Calendar.current.isDateInToday($0) } ?? false }
+    /// A question he did not reach comes on a day of its own.
+    func plan(_ key: String, days: Double) { change { if $0.cards[key] == nil { $0.cards[key] = Card(stage: 0, due: .now.addingTimeInterval(days * 86_400 - 6 * 3_600)) } } }
 
     /// How well he explained: 0 not at all, 1 in part, 2 the whole of it.
     func mark(_ key: String, _ level: Int, at now: Date = .now) {

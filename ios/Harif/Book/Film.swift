@@ -414,10 +414,12 @@ final class Echo: NSObject, ObservableObject, AVAudioPlayerDelegate {
     private var player: AVAudioPlayer?
     private var watch: Task<Void, Never>?
 
-    init(number: Int) {
+    convenience init(number: Int) { self.init(key: "\(number)") }
+
+    init(key: String) {
         let folder = URL.documentsDirectory.appending(path: "book-voice")
         try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        url = folder.appending(path: "\(number).m4a")
+        url = folder.appending(path: "\(key).m4a")
         exists = FileManager.default.fileExists(atPath: url.path)
     }
 
@@ -480,6 +482,8 @@ struct EchoBar: View {
     var ask: String
     /// In the sheet of a chapter the old recording is only heard.
     var only = false
+    var ground = Loom.table
+    var ink = Loom.cream
 
     @StateObject private var echo: Echo
 
@@ -487,6 +491,14 @@ struct EchoBar: View {
         self.ask = ask
         self.only = only
         _echo = StateObject(wrappedValue: Echo(number: number))
+    }
+
+    /// One recording for one question, on the paper it stands on.
+    init(key: String, ask: String, ground: Color = Loom.table, ink: Color = Loom.cream) {
+        self.ask = ask
+        self.ground = ground
+        self.ink = ink
+        _echo = StateObject(wrappedValue: Echo(key: key))
     }
 
     var body: some View {
@@ -511,7 +523,7 @@ struct EchoBar: View {
                 Text(echo.state == .recording ? "מקליט · \(echo.seconds / 60):\(String(format: "%02d", echo.seconds % 60))" : (echo.exists && !only ? "ההסבר שלך נשמר" : ask))
                     .font(.headline).monospacedDigit()
                 Text(echo.refused ? "אין גישה למיקרופון. אפשר לאשר בהגדרות הטלפון." : (echo.exists ? "ההקלטה נשארת רק בטלפון" : "חצי דקה מספיקה. ההקלטה נשארת רק בטלפון"))
-                    .font(.footnote).foregroundStyle(echo.refused ? Loom.coral : Loom.quiet)
+                    .font(.footnote).foregroundStyle(echo.refused ? Loom.coral : ink.opacity(0.65))
             }
             .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
@@ -527,7 +539,8 @@ struct EchoBar: View {
                 .accessibilityLabel(echo.state == .playing ? "עצירה" : "לשמוע את עצמי")
             }
         }
-        .padding(16).background(Loom.table, in: .rect(cornerRadius: 24))
+        .foregroundStyle(ink)
+        .padding(16).background(ground, in: .rect(cornerRadius: 24))
         .onDisappear { echo.stop() }
     }
 }

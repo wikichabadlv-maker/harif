@@ -58,63 +58,6 @@ struct Exhibit: Codable {
     }
 }
 
-/// The frame of every one of them: a lit table in the middle of the page.
-struct ExhibitCard: View {
-    var live: Exhibit
-    /// The full answer of the guess it stands for.
-    var answer: String?
-    var paper: Paper
-
-    @ObservedObject private var desk = BookDesk.shared
-    @Environment(\.accessibilityReduceMotion) private var still
-    private var done: Bool { desk.state.picked[live.key] != nil }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            VStack(alignment: .leading, spacing: 5) {
-                Text(live.title).font(Gallery.serif(24)).foregroundStyle(Loom.gold)
-                Text(live.ask).font(.body).lineSpacing(4)
-            }
-            stage
-            if done {
-                VStack(alignment: .leading, spacing: 12) {
-                    Text(live.note).font(.body).lineSpacing(6)
-                    if let answer { Text(answer).font(.body).lineSpacing(6).foregroundStyle(Loom.cream.opacity(0.85)) }
-                }
-                .transition(still ? .opacity : .move(edge: .bottom).combined(with: .opacity))
-            }
-        }
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(20).frame(maxWidth: .infinity, alignment: .leading)
-        .foregroundStyle(Loom.cream)
-        .background {
-            RoundedRectangle(cornerRadius: 30).fill(paper.dark ? Color(hex: 0x24243A) : Loom.night)
-                .overlay { RoundedRectangle(cornerRadius: 30).strokeBorder(Loom.gold.opacity(0.35), lineWidth: 1.5) }
-        }
-        .environment(\.colorScheme, .dark)
-        .padding(.horizontal, -8)
-    }
-
-    @ViewBuilder
-    private var stage: some View {
-        switch live.kind {
-        case .bars: BarsLive(live: live, done: done, finish: finish)
-        case .curve: CurveLive(live: live, done: done, finish: finish)
-        case .crowd: CrowdLive(live: live, done: done, finish: finish)
-        case .sort: SortLive(live: live, done: done, finish: finish)
-        case .chain: ChainLive(live: live, done: done, finish: finish)
-        case .flash: FlashLive(live: live, done: done, finish: finish)
-        case .dial: DialLive(live: live, finish: finish)
-        case .sim: SimLive(name: live.sim ?? "", done: done, finish: finish)
-        }
-    }
-
-    private func finish() {
-        guard !done else { return }
-        withAnimation(still ? .easeOut(duration: 0.15) : Gallery.land) { desk.pick(live.key, 0) }
-    }
-}
-
 /// The button that commits.
 struct ExhibitButton: View {
     var title: String
@@ -129,7 +72,7 @@ struct ExhibitButton: View {
 
 // MARK: Bars
 
-private struct BarsLive: View {
+struct BarsLive: View {
     var live: Exhibit
     var done: Bool
     var finish: () -> Void
@@ -188,13 +131,8 @@ private struct BarsLive: View {
                     }
                 }
                 .contentShape(.rect)
-                .gesture(DragGesture(minimumDistance: 6).onChanged { drag in
-                    guard !fixed, !shown, guess.indices.contains(index) else { return }
-                    let part = Double(min(1, Swift.max(0, 1 - drag.location.x / Swift.max(width, 1))))
-                    if Int(part * 20) != Int(guess[index] / top * 20) { Juice.tap(.soft) }
-                    guess[index] = part * top
-                    touched.insert(index)
-                })
+                .onTapGesture { pull(index, to: $0.x, width) }
+                .gesture(Sideways(changed: { pull(index, to: $0.x, width) }))
             }
             .frame(height: 34)
             .environment(\.layoutDirection, .leftToRight)
@@ -207,11 +145,20 @@ private struct BarsLive: View {
             touched.insert(index)
         }
     }
+
+    private func pull(_ index: Int, to x: CGFloat, _ width: CGFloat) {
+        guard rows[index].given != true, !shown, guess.indices.contains(index) else { return }
+        let across: CGFloat = 1 - x / Swift.max(width, 1)
+        let part = Double(min(1, Swift.max(0, across)))
+        if Int(part * 20) != Int(guess[index] / top * 20) { Juice.tap(.soft) }
+        guess[index] = part * top
+        touched.insert(index)
+    }
 }
 
 // MARK: A curve he draws
 
-private struct CurveLive: View {
+struct CurveLive: View {
     var live: Exhibit
     var done: Bool
     var finish: () -> Void
@@ -257,7 +204,8 @@ private struct CurveLive: View {
                     }
                 }
                 .contentShape(.rect)
-                .highPriorityGesture(DragGesture(minimumDistance: 3).onChanged { drag in draw(drag.location, width) }, including: done ? .subviews : .all)
+                .onTapGesture { draw($0, width) }
+                .gesture(Sideways(changed: { draw($0, width) }))
             }
             .frame(height: height)
             .environment(\.layoutDirection, .leftToRight)
@@ -267,6 +215,9 @@ private struct CurveLive: View {
                 }
             }
             .environment(\.layoutDirection, .leftToRight)
+            if !done && mine.isEmpty {
+                Button("להתחיל מקו ישר, ולשנות אותו בהקשות") { flat() }.font(.footnote.weight(.bold)).foregroundStyle(Loom.gold)
+            }
             if !done {
                 ExhibitButton(title: "זה הניחוש שלי", enabled: mine.count >= truth.count - given) {
                     Sound.play(.build)
@@ -278,6 +229,12 @@ private struct CurveLive: View {
         }
         .onAppear { if done { shown = 1 } }
         .accessibilityElement(children: .contain)
+    }
+
+    private func flat() {
+        guard given > 0, given <= truth.count else { return }
+        Juice.tap()
+        for index in given..<truth.count { mine[index] = truth[given - 1] }
     }
 
     private func drawn(_ width: CGFloat) -> Path {
@@ -303,7 +260,7 @@ private struct CurveLive: View {
 
 // MARK: A hundred people
 
-private struct CrowdLive: View {
+struct CrowdLive: View {
     var live: Exhibit
     var done: Bool
     var finish: () -> Void
@@ -356,7 +313,7 @@ private struct CrowdLive: View {
 
 // MARK: Two sides
 
-private struct SortLive: View {
+struct SortLive: View {
     var live: Exhibit
     var done: Bool
     var finish: () -> Void
@@ -436,7 +393,9 @@ private struct SortLive: View {
 
 // MARK: A chain, and scissors
 
-private struct ChainLive: View {
+/// Links that hang from one another on yarn. A finger that crosses a link
+/// cuts under it, and whatever hung from it falls.
+struct ChainLive: View {
     var live: Exhibit
     var done: Bool
     var finish: () -> Void
@@ -459,8 +418,10 @@ private struct ChainLive: View {
                     withAnimation(still ? nil : Gallery.land) { shown += 1 }
                 }
             } else {
-                Text(cut == nil ? "עכשיו חתוך. הקש על חוליה וראה מה נופל בלעדיה." : "הקש עליה שוב כדי להחזיר, או חתוך אחרת.")
+                Text(cut == nil ? "עכשיו חתוך. העבר אצבע לרוחב חוליה, או הקש עליה, וראה מה נופל בלעדיה." : "הקש עליה שוב כדי לקשור בחזרה, או חתוך במקום אחר.")
                     .font(.subheadline.weight(.semibold)).foregroundStyle(Loom.quiet)
+                    // Room for what has fallen.
+                    .padding(.top, cut == nil || still ? 0 : 54)
             }
         }
         .onAppear { if done { shown = steps.count } }
@@ -468,38 +429,78 @@ private struct ChainLive: View {
 
     private func link(_ index: Int) -> some View {
         let gone = cut == index
-        let fallen = cut.map { index > $0 } ?? false
-        let color = gone ? Loom.coral : (fallen ? Loom.quiet : Loom.gold)
-        return Button {
-            guard whole else { return }
-            Juice.tap(.medium)
-            withAnimation(still ? nil : .spring(response: 0.5, dampingFraction: 0.6)) { cut = gone ? nil : index }
-            finish()
-        } label: {
-            HStack(alignment: .top, spacing: 14) {
-                VStack(spacing: 0) {
-                    Image(systemName: gone ? "scissors" : steps[index].i).font(.system(size: 20, weight: .bold)).foregroundStyle(Loom.night)
-                        .frame(width: 48, height: 48).background(color, in: .circle)
-                    if index < shown - 1 || !whole { Capsule().fill(color.opacity(gone || fallen ? 0.15 : 0.7)).frame(width: 4).frame(minHeight: 22, maxHeight: .infinity) }
+        // How far below the cut it hangs; nothing for what still holds.
+        let under: Int? = cut.flatMap { index > $0 ? index - $0 : nil }
+        let color = gone ? Loom.coral : (under != nil ? Loom.quiet : Loom.gold)
+        return HStack(alignment: .top, spacing: 14) {
+            VStack(spacing: 0) {
+                Ply(color: color).frame(height: 14)
+                Image(systemName: gone ? "scissors" : steps[index].i).font(.system(size: 20, weight: .bold)).foregroundStyle(Loom.night)
+                    .frame(width: 48, height: 48).background(color, in: .circle)
+                    .overlay { Circle().inset(by: 4).stroke(Loom.night.opacity(0.35), style: StrokeStyle(lineWidth: 1.2, dash: [3, 3])) }
+                if index < shown - 1 || !whole {
+                    Ply(color: color, cut: gone).frame(minHeight: 26, maxHeight: .infinity)
                 }
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(steps[index].t).font(.headline).strikethrough(gone).opacity(fallen ? 0.45 : 1)
-                    if gone { Text(steps[index].cut).font(.callout).lineSpacing(4).foregroundStyle(Loom.coral) }
-                }
-                .multilineTextAlignment(.leading).padding(.top, 12).padding(.bottom, 16)
-                Spacer(minLength: 0)
             }
-            .rotationEffect(.degrees(fallen ? (index % 2 == 0 ? 4 : -5) : 0), anchor: .trailing)
-            .offset(y: fallen ? CGFloat(6 * (index - (cut ?? 0))) : 0)
-            .contentShape(.rect)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(steps[index].t).font(.headline).strikethrough(gone)
+                if gone { Text(steps[index].cut).font(.callout).lineSpacing(4).foregroundStyle(Loom.coral).transition(.opacity) }
+            }
+            .multilineTextAlignment(.leading).padding(.top, 26).padding(.bottom, 16)
+            Spacer(minLength: 0)
         }
-        .buttonStyle(.plain)
+        .contentShape(.rect)
+        .onTapGesture { if gone { tie() } else { snip(index) } }
+        .gesture(Sideways(changed: { _ in if cut != index { snip(index) } }))
+        .modifier(Fall(under: under, still: still))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityHint(whole ? (gone ? "לקשור בחזרה" : "לחתוך כאן") : "")
+        .accessibilityAction { if gone { tie() } else { snip(index) } }
+    }
+
+    private func snip(_ index: Int) {
+        guard whole else { return }
+        Sound.play(.snap)
+        Juice.tap(.rigid)
+        withAnimation(still ? nil : Gallery.snap) { cut = index }
+        finish()
+    }
+
+    private func tie() {
+        Sound.play(.creak, volume: 0.6)
+        Juice.tap(.soft)
+        withAnimation(still ? nil : Gallery.land) { cut = nil }
+    }
+}
+
+/// What hung from a cut thread drops, the nearest first, each a little crooked.
+private struct Fall: ViewModifier {
+    var under: Int?
+    var still: Bool
+
+    func body(content: Content) -> some View {
+        let depth = under ?? 0
+        let down: CGFloat = depth == 0 || still ? 0 : 30 + 7 * CGFloat(depth)
+        let turn: Double = depth == 0 || still ? 0 : (depth % 2 == 0 ? 4 : -5)
+        return content
+            .rotationEffect(.degrees(turn), anchor: .center)
+            .offset(y: down)
+            .opacity(depth == 0 ? 1 : 0.32)
+            .animation(motion(depth), value: under)
+    }
+
+    /// Falling gathers speed all the way down; coming back is a spring.
+    private func motion(_ depth: Int) -> Animation? {
+        if still { return nil }
+        if depth == 0 { return Gallery.land }
+        return .timingCurve(0.55, 0, 1, 0.75, duration: 0.42).delay(Double(depth - 1) * 0.08)
     }
 }
 
 // MARK: Words that flash
 
-private struct FlashLive: View {
+struct FlashLive: View {
     var live: Exhibit
     var done: Bool
     var finish: () -> Void
@@ -571,11 +572,12 @@ private struct FlashLive: View {
 
 // MARK: A dial
 
-private struct DialLive: View {
+struct DialLive: View {
     var live: Exhibit
     var finish: () -> Void
     @State private var place = 0.0
     @State private var visited: Set<Int> = [0]
+    @State private var held = false
 
     private var states: [Exhibit.Mood] { live.states ?? [] }
     private var index: Int { min(states.count - 1, max(0, Int((place * Double(states.count - 1)).rounded()))) }
@@ -594,7 +596,11 @@ private struct DialLive: View {
                     Spacer(minLength: 0)
                 }
                 Text(mood.x).font(.body).lineSpacing(5).frame(minHeight: 74, alignment: .topLeading).contentTransition(.opacity)
-                Slider(value: $place, in: 0...1).tint(tone).environment(\.layoutDirection, .leftToRight).accessibilityLabel(live.title).accessibilityValue(mood.t)
+                Slider(value: $place, in: 0...1) { editing in
+                    held = editing
+                    if !editing { settle() }
+                }
+                .tint(tone).environment(\.layoutDirection, .leftToRight).accessibilityLabel(live.title).accessibilityValue(mood.t)
                 HStack {
                     Text(live.ends?.first ?? "")
                     Spacer()
@@ -606,9 +612,14 @@ private struct DialLive: View {
             .onChange(of: index) {
                 Juice.tap(.medium)
                 visited.insert(index)
-                if visited.count == states.count || index == states.count - 1 { finish() }
+                if !held { settle() }
             }
         }
+    }
+
+    /// The page grows when he is done, so it waits until the finger is off the slider.
+    private func settle() {
+        if visited.count == states.count || index == states.count - 1 { finish() }
     }
 
     private var tone: Color { place < 0.34 ? Loom.mint : (place < 0.67 ? Loom.gold : Loom.coral) }

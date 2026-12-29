@@ -11,18 +11,18 @@ struct BookView: View {
     @State private var showing: Showing?
 
     enum Showing: Identifiable {
-        case opening, chapter(Book.Chapter), sheet(Book.Chapter), review, blank(exam: Bool), cafe, contents, read(Book.Chapter), masters([String])
+        case opening, chapter(Book.Chapter), sheet(Book.Chapter), round([Drill], daily: Bool), room, blank(exam: Bool), cafe, contents, read(Book.Chapter)
         var id: String {
             switch self {
             case .opening: "opening"
             case .chapter(let chapter): "chapter\(chapter.number)"
             case .sheet(let chapter): "sheet\(chapter.number)"
-            case .review: "review"
+            case .round(let items, _): "round" + (items.first?.id ?? "")
+            case .room: "room"
             case .blank(let exam): "blank\(exam)"
             case .cafe: "cafe"
             case .contents: "contents"
             case .read(let chapter): "read\(chapter.number)"
-            case .masters: "masters"
             }
         }
     }
@@ -67,21 +67,18 @@ struct BookView: View {
                         .tracked("book", "\(chapter.number)") { progress.tied(chapter.number) }
                 case .sheet(let chapter):
                     ChapterSheet(chapter: chapter, read: { showing = .read(chapter) }, again: { showing = .chapter(chapter) }) { showing = nil }
-                case .review: SituationRound(numbers: situations) { showing = nil }.tracked("book", "review") { true }
+                case .round(let items, let daily): DailyRound(items: items, daily: daily) { showing = nil }.tracked("book", daily ? "round" : "training") { true }
+                case .room: TrainingRoom(start: { items in showing = .round(items, daily: false) }) { showing = nil }
                 case .blank(let exam): BlankMap(numbers: exam ? Book.trunk : Array(progress.knots.keys).sorted(), exam: exam) { showing = nil }.tracked("book", "map") { true }
                 case .cafe: Cafe { showing = nil }
                 case .contents: BookContents { showing = nil }
                 case .read(let chapter): Reading(number: chapter.number) { showing = nil }.tracked("book", "read\(chapter.number)") { desk.finished(chapter.number) }
-                case .masters(let keys): MasterRound(keys: keys) { showing = nil }.tracked("book", "deep") { true }
                 }
             }
             .preferredColorScheme(.dark)
         }
         .onAppear(perform: stage)
     }
-
-    /// Chapters young enough to come back as a new situation, a few at a time.
-    private var situations: [Int] { Array(due.filter { (progress.knots[$0]?.stage ?? 0) < 2 }.prefix(5)) }
 
     private var chips: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -108,18 +105,10 @@ struct BookView: View {
         }
     }
 
-    /// The one thing to do now. What has gone slack comes before new weaving,
-    /// and never more than a few minutes of it.
+    /// The one thing to do now. The next chapter is always open: what comes
+    /// back waits beside it, and never stands in the way.
     private var step: (small: String, big: String, button: String, go: Showing)? {
         if !progress.opened { return ("לפני הכול", "סרט קצר, והודעה אחת שלא נענתה", "להתחיל · 4 דק׳", .opening) }
-        if !situations.isEmpty {
-            return (situations.count == 1 ? "קשר אחד התרופף" : "\(situations.count) קשרים התרופפו", "מצבים מהחיים. איזה פרק זה?", "לחזק · כ־\(max(1, situations.count)) דק׳", .review)
-        }
-        if !due.isEmpty { return ("המפה מתרופפת", "לשחזר אותה מהראש", "מפה ריקה", .blank(exam: false)) }
-        if !desk.due().isEmpty {
-            let keys = Array(desk.due().prefix(2))
-            return (keys.count == 1 ? "שאלת עומק חזרה" : "שתי שאלות עומק חזרו", keys.first.flatMap { BookDesk.question($0)?.question.q } ?? "", "להסביר · כ־\(keys.count * 3) דק׳", .masters(keys))
-        }
         if !shelf.stands { return ("הספר עצמו", "לטעון פעם אחת את הטקסט המלא של כהנמן", "לטעון את הספר", .contents) }
         // In the order of the book: a chapter counts once it was read and tied.
         if let next = book.chapters.first(where: { !progress.tied($0.number) || !desk.finished($0.number) }) {
@@ -134,6 +123,16 @@ struct BookView: View {
         return nil
     }
 
+    /// Four things from different chapters, once a day.
+    private var second: (text: String, go: Showing)? {
+        guard progress.opened else { return nil }
+        if !desk.roundDone {
+            let items = DailyMix.today()
+            if !items.isEmpty { return ("הסיבוב של היום · כ־\(items.count * 2) דק׳", .round(items, daily: true)) }
+        }
+        return due.isEmpty ? nil : ("לשחזר את המפה מהראש", .blank(exam: false))
+    }
+
     @ViewBuilder
     private var nextStep: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -144,6 +143,13 @@ struct BookView: View {
                     Text(step.button).font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
                 }
                 .prominent(Gallery.red, text: .white)
+                if let second {
+                    Button { Juice.tap(); showing = second.go } label: {
+                        Label(second.text, systemImage: "arrow.triangle.2.circlepath").font(.headline).foregroundStyle(Loom.mint).frame(maxWidth: .infinity).padding(.vertical, 9)
+                            .background(Loom.mint.opacity(0.13), in: .capsule)
+                    }
+                    .buttonStyle(Press())
+                }
             } else {
                 Text("הכול קשור").font(Gallery.serif(21))
                 Text(waiting).font(.subheadline).foregroundStyle(Loom.quiet)
@@ -171,6 +177,7 @@ struct BookView: View {
         VStack(spacing: 10) {
             if progress.opened { row("play.rectangle.fill", "הסרט הראשון", "על מה כל זה, בחצי דקה", Loom.coral) { showing = .opening } }
             row("books.vertical.fill", "הספר", shelf.stands ? "הטקסט המלא, מהמבוא ועד המסקנות" : "לטעון את הטקסט המלא", Loom.mint) { showing = .contents }
+            row("dumbbell.fill", "חדר האימונים", "לזהות, להוכיח ולהתווכח, בלי הספר ביד", Loom.sky) { showing = .room }
             if progress.trunkDone {
                 row("cup.and.saucer.fill", "קפה רימון", "שלושה אנשים שלא מסכימים איתך", Loom.gold) { showing = .cafe }
             }
@@ -205,13 +212,17 @@ struct BookView: View {
         guard Stagehand.screen == "book", showing == nil else { return }
         switch Stagehand.stage {
         case 1, 7: showing = .opening
-        case 2: showing = .review
+        case 2: showing = .round([.situation(4)], daily: true)
         case 3: showing = .cafe
         case 4: showing = book.chapter(4).map { .sheet($0) }
         case 5: showing = .blank(exam: false)
         case 6: idea = 1
         case 8: showing = .contents
-        case 9: showing = .masters(["1.0", "5.1"])
+        case 9: showing = .round([.master("1.0")], daily: true)
+        case 201: showing = .round([.scene("s01")], daily: false)
+        case 202: showing = .round([.bench("b01")], daily: false)
+        case 203: showing = .round([.table("t01")], daily: false)
+        case 204: showing = .room
         case 10...: showing = book.chapter(Stagehand.stage / 10).map { .chapter($0) }
         default: break
         }
