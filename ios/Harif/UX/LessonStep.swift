@@ -27,7 +27,7 @@ struct LessonStep: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                ArtBanner(name: art, height: 220, corner: 28)
+                LivingArt(name: art)
                     .visualEffect { [still] content, box in
                         let y = still ? 0 : box.frame(in: .scrollView).minY
                         return content

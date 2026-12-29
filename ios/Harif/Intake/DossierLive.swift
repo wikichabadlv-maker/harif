@@ -69,10 +69,6 @@ private enum Live {
     static var staged: Bool { Stagehand.screen == "dossier" && Stagehand.demo }
 }
 
-private extension Array where Element == String {
-    func at(_ index: Int) -> String { indices.contains(index) ? self[index] : "" }
-}
-
 private struct LiveButton: View {
     var title: String
     var icon: String = ""
