@@ -14,12 +14,16 @@ packages:
   GLTFKit2:
     url: https://github.com/warrenm/GLTFKit2
     from: 0.5.15
+  Lottie:
+    url: https://github.com/airbnb/lottie-spm
+    from: 4.6.0
 targets:
   Harif:
     type: application
     platform: iOS
     dependencies:
       - package: GLTFKit2
+      - package: Lottie
     sources:
       - Harif
     info:
