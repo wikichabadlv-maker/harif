@@ -5,11 +5,13 @@ struct BookView: View {
     var close: () -> Void
 
     @ObservedObject private var progress = BookProgress.shared
+    @ObservedObject private var shelf = BookShelf.shared
+    @ObservedObject private var desk = BookDesk.shared
     @State private var idea: Int?
     @State private var showing: Showing?
 
     enum Showing: Identifiable {
-        case opening, chapter(Book.Chapter), sheet(Book.Chapter), review, blank(exam: Bool), cafe
+        case opening, chapter(Book.Chapter), sheet(Book.Chapter), review, blank(exam: Bool), cafe, contents, read(Book.Chapter), masters([String])
         var id: String {
             switch self {
             case .opening: "opening"
@@ -18,6 +20,9 @@ struct BookView: View {
             case .review: "review"
             case .blank(let exam): "blank\(exam)"
             case .cafe: "cafe"
+            case .contents: "contents"
+            case .read(let chapter): "read\(chapter.number)"
+            case .masters: "masters"
             }
         }
     }
@@ -61,10 +66,13 @@ struct BookView: View {
                     ChapterPlayer(chapter: chapter) { showing = nil }
                         .tracked("book", "\(chapter.number)") { progress.tied(chapter.number) }
                 case .sheet(let chapter):
-                    ChapterSheet(chapter: chapter, again: { showing = .chapter(chapter) }) { showing = nil }
+                    ChapterSheet(chapter: chapter, read: { showing = .read(chapter) }, again: { showing = .chapter(chapter) }) { showing = nil }
                 case .review: SituationRound(numbers: situations) { showing = nil }.tracked("book", "review") { true }
                 case .blank(let exam): BlankMap(numbers: exam ? Book.trunk : Array(progress.knots.keys).sorted(), exam: exam) { showing = nil }.tracked("book", "map") { true }
                 case .cafe: Cafe { showing = nil }
+                case .contents: BookContents { showing = nil }
+                case .read(let chapter): Reading(number: chapter.number) { showing = nil }.tracked("book", "read\(chapter.number)") { desk.finished(chapter.number) }
+                case .masters(let keys): MasterRound(keys: keys) { showing = nil }.tracked("book", "deep") { true }
                 }
             }
             .preferredColorScheme(.dark)
@@ -108,8 +116,17 @@ struct BookView: View {
             return (situations.count == 1 ? "קשר אחד התרופף" : "\(situations.count) קשרים התרופפו", "מצבים מהחיים. איזה פרק זה?", "לחזק · כ־\(max(1, situations.count)) דק׳", .review)
         }
         if !due.isEmpty { return ("המפה מתרופפת", "לשחזר אותה מהראש", "מפה ריקה", .blank(exam: false)) }
-        if let next = progress.next {
-            return ("פרק \(next.number)", next.ask, "לקשור · כ־\(next.minutes) דק׳", .chapter(next))
+        if !desk.due().isEmpty {
+            let keys = Array(desk.due().prefix(2))
+            return (keys.count == 1 ? "שאלת עומק חזרה" : "שתי שאלות עומק חזרו", keys.first.flatMap { BookDesk.question($0)?.question.q } ?? "", "להסביר · כ־\(keys.count * 3) דק׳", .masters(keys))
+        }
+        if !shelf.stands { return ("הספר עצמו", "לטעון פעם אחת את הטקסט המלא של כהנמן", "לטעון את הספר", .contents) }
+        // In the order of the book: a chapter counts once it was read and tied.
+        if let next = book.chapters.first(where: { !progress.tied($0.number) || !desk.finished($0.number) }) {
+            let middle = desk.begun(next.number) && !desk.finished(next.number)
+            let small = middle ? "פרק \(next.number) · באמצע הקריאה" : "פרק \(next.number)"
+            if progress.tied(next.number) { return (small, next.ask, middle ? "להמשיך לקרוא" : "לקרוא את הפרק המלא", .read(next)) }
+            return (small, next.ask, middle ? "להמשיך לקרוא" : "חוויה, סרט, ואז הפרק המלא", .chapter(next))
         }
         if let date = progress.examDate, progress.examScore == nil, date <= .now {
             return ("עברו שבועיים", "כמה מהגזע נשאר לך?", "למבחן המפה", .blank(exam: true))
@@ -153,6 +170,7 @@ struct BookView: View {
     private var footer: some View {
         VStack(spacing: 10) {
             if progress.opened { row("play.rectangle.fill", "הסרט הראשון", "על מה כל זה, בחצי דקה", Loom.coral) { showing = .opening } }
+            row("books.vertical.fill", "הספר", shelf.stands ? "הטקסט המלא, מהמבוא ועד המסקנות" : "לטעון את הטקסט המלא", Loom.mint) { showing = .contents }
             if progress.trunkDone {
                 row("cup.and.saucer.fill", "קפה רימון", "שלושה אנשים שלא מסכימים איתך", Loom.gold) { showing = .cafe }
             }
@@ -192,8 +210,24 @@ struct BookView: View {
         case 4: showing = book.chapter(4).map { .sheet($0) }
         case 5: showing = .blank(exam: false)
         case 6: idea = 1
+        case 8: showing = .contents
+        case 9: showing = .masters(["1.0", "5.1"])
         case 10...: showing = book.chapter(Stagehand.stage / 10).map { .chapter($0) }
         default: break
+        }
+    }
+}
+
+/// The full chapter for someone who already tied it, with the way in to the
+/// file when the book is not on the phone yet.
+private struct Reading: View {
+    var number: Int
+    var close: () -> Void
+    @ObservedObject private var shelf = BookShelf.shared
+
+    var body: some View {
+        if shelf.has(number) { ChapterReader(number: number, close: close, finish: close) } else {
+            ScrollView { BookGate(skip: close) }.background(Loom.night.ignoresSafeArea())
         }
     }
 }

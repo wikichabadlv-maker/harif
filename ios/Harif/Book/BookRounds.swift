@@ -349,6 +349,7 @@ private struct RecallSheet: View {
 /// when one of its studies is pulled away.
 struct ChapterSheet: View {
     var chapter: Book.Chapter
+    var read: () -> Void
     var again: () -> Void
     var close: () -> Void
 
@@ -382,6 +383,10 @@ struct ChapterSheet: View {
                     .rotationEffect(.degrees(carrying ? 2.5 : 0), anchor: .topTrailing)
                     .opacity(carrying ? 0.6 : 1)
                     .modifier(Shake(turns: shakes))
+                    Button(action: read) {
+                        Label(BookDesk.shared.finished(chapter.number) ? "לקרוא שוב את הפרק המלא" : "לקרוא את הפרק המלא, עם מורה", systemImage: "book.fill").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 6)
+                    }
+                    .prominent(Loom.gold, text: Loom.night)
                     Text("שולפים מחקר").font(Gallery.serif(22)).padding(.top, 6)
                     Text("משוך סיב הצידה, או הקש עליו, וראה מה קורה לפרק.").font(.callout).foregroundStyle(Loom.quiet)
                     ForEach(chapter.studies, id: \.name) { study in

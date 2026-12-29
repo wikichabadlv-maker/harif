@@ -30,6 +30,18 @@ targets:
         CFBundleLocalizations: [he]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSSupportsOpeningDocumentsInPlace: false
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: app.harif.book
+            UTTypeDescription: ספר לקריאה ב־Safra
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [safrabook]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: ספר לקריאה ב־Safra
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [app.harif.book]
         UILaunchScreen:
           UIColorName: LaunchGround
         NSMicrophoneUsageDescription: המיקרופון משמש לתרגול דיבור. ההקלטה מעובדת על המכשיר.

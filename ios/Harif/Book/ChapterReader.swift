@@ -1,0 +1,425 @@
+import SwiftUI
+
+/// The page he reads from: warm paper by day, a night table by night.
+struct Paper {
+    var dark: Bool
+    var ground: Color { dark ? Loom.night : Color(hex: 0xF7F0E3) }
+    var ink: Color { dark ? Loom.cream : Color(hex: 0x231F1A) }
+    var quiet: Color { dark ? Loom.quiet : Color(hex: 0x6E655A) }
+    var card: Color { dark ? Loom.table : .white }
+    var gold: Color { dark ? Loom.gold : Color(hex: 0x8A5B00) }
+    var mint: Color { dark ? Loom.mint : Color(hex: 0x19705A) }
+    var coral: Color { dark ? Loom.coral : Color(hex: 0xB23A1E) }
+    var sky: Color { dark ? Loom.sky : Color(hex: 0x2A5DB0) }
+    var lilac: Color { dark ? Loom.lilac : Color(hex: 0x7440B0) }
+
+    func role(_ role: Guide.Role) -> (name: String, symbol: String, color: Color) {
+        switch role {
+        case .claim: ("הטענה", "flag.fill", gold)
+        case .proof: ("ראיה", "checkmark.seal.fill", mint)
+        case .example: ("דוגמה", "eye.fill", sky)
+        case .term: ("מושג", "character.book.closed.fill", lilac)
+        case .limit: ("סייג", "exclamationmark.triangle.fill", coral)
+        case .turn: ("תפנית", "arrow.triangle.turn.up.right.diamond.fill", coral)
+        case .step: ("צעד בטיעון", "arrow.down.circle.fill", gold)
+        case .aside: ("הערת אגב", "text.bubble.fill", quiet)
+        }
+    }
+
+    func deep(_ kind: Guide.Deep.Kind) -> (name: String, symbol: String, color: Color) {
+        switch kind {
+        case .study: ("המחקר מבפנים", "flask.fill", mint)
+        case .term: ("המושג לעומק", "character.book.closed.fill", lilac)
+        case .person: ("האיש מאחורי הרעיון", "person.fill", sky)
+        case .link: ("החוט לפרקים אחרים", "link", gold)
+        case .doubt: ("ומה אם הוא טועה?", "questionmark.diamond.fill", coral)
+        case .life: ("בחיים עצמם", "figure.walk", sky)
+        }
+    }
+}
+
+/// A chapter of the book, read whole. The text is Kahneman's; what is in
+/// colour is the teacher. Every part ends with something to explain.
+struct ChapterReader: View {
+    var number: Int
+    var close: () -> Void
+    var finish: () -> Void
+
+    @ObservedObject private var desk = BookDesk.shared
+    @AppStorage("book.dark") private var dark = false
+    @AppStorage("book.margin") private var margin = true
+    @AppStorage("book.size") private var size = 19.0
+    @Environment(\.accessibilityReduceMotion) private var still
+    @StateObject private var voice = ReelVoice()
+    @State private var speaking: String?
+    @State private var asking = false
+    @State private var at: String?
+    @State private var page: Int
+
+    private let text: BookText.Chapter?
+    private let guide: Guide?
+
+    init(number: Int, close: @escaping () -> Void, finish: @escaping () -> Void) {
+        self.number = number
+        self.close = close
+        self.finish = finish
+        text = BookShelf.shared.chapter(number)
+        guide = Guide.of(number)
+        let staged = Stagehand.screen == "book"
+        _page = State(initialValue: staged ? UserDefaults.standard.integer(forKey: "page") : BookDesk.shared.state.page[number] ?? 0)
+    }
+
+    private var paper: Paper { Paper(dark: dark) }
+    private var parts: [Guide.Part] { guide?.parts ?? [] }
+    /// The opening, the parts, the chapter in one view, and its questions.
+    private var pages: Int { guide == nil ? 1 : parts.count + 3 }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            bar
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    if let guide {
+                        switch page {
+                        case 0: opening(guide)
+                        case 1...parts.count: section(guide, parts[page - 1])
+                        case parts.count + 1: gather(guide)
+                        default: questions(guide)
+                        }
+                    } else { plain }
+                }
+                .scrollTargetLayout()
+                .padding(.horizontal, 22).padding(.top, 14).padding(.bottom, 40)
+            }
+            .id(page)
+            .scrollPosition(id: $at, anchor: .top)
+            .scrollDismissesKeyboard(.interactively)
+        }
+        .foregroundStyle(paper.ink)
+        .background(paper.ground.ignoresSafeArea())
+        .environment(\.colorScheme, dark ? .dark : .light)
+        .tint(paper.gold)
+        .statusBarHidden(!dark)
+        .onAppear(perform: settle)
+        .onChange(of: at) { if let at, at.hasPrefix("\(number).") { desk.rest(number, at: at) } }
+        .onDisappear { hush() }
+        .confirmationDialog("מצב שקט פעיל", isPresented: $asking, titleVisibility: .visible) {
+            Button("להשמיע בכל זאת") { voice.overQuiet = true; read(from: at) }
+            Button("לא עכשיו", role: .cancel) {}
+        }
+    }
+
+    /// Back to the paragraph he left, once the page exists.
+    private func settle() {
+        let spot = Stagehand.screen == "book" ? UserDefaults.standard.string(forKey: "spot") : desk.state.spot[number]
+        guard let spot else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(350))
+            at = spot
+        }
+    }
+
+    private func go(_ next: Int) {
+        hush()
+        Juice.tap()
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        at = nil
+        desk.turn(number, to: next)
+        withAnimation(still ? nil : Gallery.land) { page = next }
+    }
+
+    // MARK: The bar
+
+    private var bar: some View {
+        VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                Button { hush(); close() } label: { Image(systemName: "xmark").font(.headline).frame(width: 26, height: 26) }
+                    .buttonStyle(.glass).accessibilityLabel("סגירה, המקום נשמר")
+                Spacer(minLength: 4)
+                Text(text?.title ?? "").font(.subheadline.weight(.bold)).lineLimit(1).minimumScaleFactor(0.8)
+                Spacer(minLength: 4)
+                if guide == nil || (1...max(parts.count, 1)).contains(page) {
+                    Button { speaking == nil ? speak() : hush() } label: {
+                        Image(systemName: speaking == nil ? "speaker.wave.2.fill" : "pause.fill").frame(width: 26, height: 26)
+                    }
+                    .buttonStyle(.glass).accessibilityLabel(speaking == nil ? "להקריא מכאן" : "לעצור את ההקראה")
+                }
+                Menu {
+                    Toggle("הערות המורה", systemImage: "text.alignright", isOn: $margin)
+                    Toggle("דף כהה", systemImage: "moon.fill", isOn: $dark)
+                    Section("גודל האותיות") {
+                        Button("גדול יותר", systemImage: "textformat.size.larger") { size = min(size + 2, 27) }
+                        Button("קטן יותר", systemImage: "textformat.size.smaller") { size = max(size - 2, 15) }
+                    }
+                    if guide != nil {
+                        Section("לעבור אל") {
+                            ForEach(0..<pages, id: \.self) { index in Button(name(of: index)) { go(index) } }
+                        }
+                    }
+                } label: { Image(systemName: "textformat.size").frame(width: 26, height: 26) }
+                    .buttonStyle(.glass).accessibilityLabel("תצוגה ומעבר בין חלקים")
+            }
+            if pages > 1 {
+                HStack(spacing: 4) {
+                    ForEach(0..<pages, id: \.self) { index in
+                        Capsule().fill(index < page ? paper.mint : (index == page ? paper.gold : paper.quiet.opacity(0.25))).frame(height: 5)
+                    }
+                }
+                .accessibilityElement().accessibilityLabel("דף \(page + 1) מתוך \(pages)")
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 8)
+    }
+
+    private func name(of index: Int) -> String {
+        switch index {
+        case 0: "פתיחה"
+        case 1...max(parts.count, 1): "\(index). \(parts[index - 1].title)"
+        case parts.count + 1: "הפרק במבט אחד"
+        default: "שאלות עומק"
+        }
+    }
+
+    // MARK: The opening
+
+    @ViewBuilder
+    private func opening(_ guide: Guide) -> some View {
+        ArtBanner(name: Film.face(number), height: 210, corner: 26).padding(.bottom, 22)
+        Text("פרק \(number)").font(.subheadline.weight(.heavy)).foregroundStyle(paper.gold)
+        Text(guide.open.q).font(Gallery.serif(31)).lineSpacing(3).padding(.top, 4).padding(.bottom, 18)
+            .fixedSize(horizontal: false, vertical: true)
+        ForEach(guide.open.text, id: \.self) { teacher($0).padding(.bottom, 16) }
+        VStack(alignment: .leading, spacing: 8) {
+            Label("להחזיק בראש בזמן הקריאה", systemImage: "hand.point.up.left.fill").font(.subheadline.weight(.heavy)).foregroundStyle(paper.gold)
+            Text(guide.open.carry).font(.title3.weight(.semibold)).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(18).frame(maxWidth: .infinity, alignment: .leading)
+        .background(paper.card, in: .rect(cornerRadius: 24))
+        VStack(alignment: .leading, spacing: 0) {
+            Text("הדרך").font(Gallery.serif(22)).padding(.bottom, 8)
+            ForEach(parts.indices, id: \.self) { index in
+                Button { go(index + 1) } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 14) {
+                        Text("\(index + 1)").font(Gallery.serif(19)).foregroundStyle(paper.gold).frame(width: 24, alignment: .leading)
+                        Text(parts[index].title).font(.body.weight(.semibold)).multilineTextAlignment(.leading)
+                        Spacer(minLength: 0)
+                        Text("\(minutes(parts[index])) דק׳").font(.footnote).foregroundStyle(paper.quiet)
+                    }
+                    .padding(.vertical, 12).contentShape(.rect)
+                }
+                .buttonStyle(Press())
+                if index < parts.count - 1 { Divider() }
+            }
+        }
+        .padding(.top, 28).padding(.bottom, 24)
+        forward("להתחיל לקרוא")
+    }
+
+    private func minutes(_ part: Guide.Part) -> Int {
+        let words = blocks(part).reduce(0) { $0 + ($1.k == .img ? 0 : $1.t.split(separator: " ").count) + (guide?.margin[$1.id]?.t.split(separator: " ").count ?? 0) }
+        return max(2, Int((Double(words) / 170).rounded()) + 2)
+    }
+
+    // MARK: A part of the chapter
+
+    private func blocks(_ part: Guide.Part) -> ArraySlice<BookText.Block> {
+        guard let body = text?.body, let from = body.firstIndex(where: { $0.id == part.from }), let to = body.firstIndex(where: { $0.id == part.to }), from <= to else { return [] }
+        return body[from...to]
+    }
+
+    private func key(_ stop: Guide.Stop) -> String { "\(stop.at)|\(stop.when.rawValue)" }
+    private func stops(_ id: String, _ when: Guide.Stop.When) -> [Guide.Stop] { guide?.stops.filter { $0.at == id && $0.when == when } ?? [] }
+
+    /// What is open to him now. A guess closes the page behind it until he
+    /// has committed to an answer.
+    private func open(_ part: Guide.Part) -> (blocks: ArraySlice<BookText.Block>, gate: Guide.Stop?) {
+        let all = blocks(part)
+        for index in all.indices {
+            if let gate = stops(all[index].id, .before).first(where: { $0.kind == .guess && desk.state.picked[key($0)] == nil }) {
+                return (all[all.startIndex..<index], gate)
+            }
+        }
+        return (all, nil)
+    }
+
+    @ViewBuilder
+    private func section(_ guide: Guide, _ part: Guide.Part) -> some View {
+        let (shown, gate) = open(part)
+        Text("חלק \(page) מתוך \(parts.count)").font(.subheadline.weight(.heavy)).foregroundStyle(paper.gold)
+        Text(part.title).font(Gallery.serif(30)).lineSpacing(2).fixedSize(horizontal: false, vertical: true).padding(.top, 4)
+        teacher(part.lead).padding(.top, 12).padding(.bottom, 26)
+        ForEach(shown) { block in
+            VStack(alignment: .leading, spacing: 18) {
+                ForEach(stops(block.id, .before), id: \.q) { stop in StopCard(stop: stop, id: key(stop), paper: paper) }
+                VStack(alignment: .leading, spacing: 8) {
+                    words(block)
+                    if margin, let note = guide.margin[block.id] { side(note) }
+                }
+                ForEach(stops(block.id, .after), id: \.q) { stop in StopCard(stop: stop, id: key(stop), paper: paper) }
+                ForEach(guide.deep.filter { $0.at == block.id }, id: \.title) { DeepCard(deep: $0, paper: paper) }
+            }
+            .padding(.bottom, block.k == .li ? 8 : 26)
+            .id(block.id)
+        }
+        if let gate {
+            StopCard(stop: gate, id: key(gate), paper: paper).id("gate")
+            Text("ההמשך ייפתח אחרי שתנחש.").font(.footnote).foregroundStyle(paper.quiet).padding(.top, 12)
+        } else {
+            VStack(alignment: .leading, spacing: 22) {
+                ForEach(part.ask.indices, id: \.self) { index in
+                    AskCard(question: part.ask[index], id: "\(number).p\(page).\(index)", paper: paper)
+                }
+                forward(page < parts.count ? "הלאה: \(parts[page].title)" : "הפרק במבט אחד")
+            }
+            .padding(.top, 10)
+        }
+    }
+
+    /// The text of the book.
+    @ViewBuilder
+    private func words(_ block: BookText.Block) -> some View {
+        switch block.k {
+        case .h:
+            Text(block.t).font(Gallery.serif(size + 5)).fixedSize(horizontal: false, vertical: true).padding(.top, 8)
+                .accessibilityAddTraits(.isHeader)
+        case .img: FigureView(block: block, paper: paper)
+        case .li:
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                Circle().fill(paper.gold).frame(width: 6, height: 6).alignmentGuide(.firstTextBaseline) { $0[.bottom] + 4 }
+                running(block)
+            }
+        case .p: running(block)
+        }
+    }
+
+    private func running(_ block: BookText.Block) -> some View {
+        Text(block.t).font(.system(size: size)).lineSpacing(size * 0.46)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 10).padding(.vertical, 6)
+            .background(speaking == block.id ? paper.gold.opacity(0.16) : .clear, in: .rect(cornerRadius: 12))
+            .padding(.horizontal, -10).padding(.vertical, -6)
+            .textSelection(.enabled)
+    }
+
+    /// The teacher's pencil beside the paragraph.
+    private func side(_ note: Guide.Margin) -> some View {
+        let look = paper.role(note.r)
+        return HStack(alignment: .top, spacing: 12) {
+            Capsule().fill(look.color).frame(width: 3)
+            VStack(alignment: .leading, spacing: 3) {
+                Label(look.name, systemImage: look.symbol).font(.caption.weight(.heavy))
+                Text(note.t).font(.system(size: size * 0.84)).lineSpacing(size * 0.26).fixedSize(horizontal: false, vertical: true)
+            }
+            .foregroundStyle(look.color)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func teacher(_ text: String) -> some View {
+        Text(text).font(.system(size: size * 0.95)).lineSpacing(size * 0.42).foregroundStyle(paper.ink.opacity(0.82))
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func forward(_ title: String) -> some View {
+        Button { page == pages - 1 ? end() : go(page + 1) } label: {
+            Text(title).font(.headline).multilineTextAlignment(.center).frame(maxWidth: .infinity).padding(.vertical, 7)
+        }
+        .prominent(Gallery.red)
+    }
+
+    // MARK: The chapter in one view
+
+    @ViewBuilder
+    private func gather(_ guide: Guide) -> some View {
+        Text("הטיעון כולו").font(Gallery.serif(30))
+        teacher("כך הפרק נראה כשמורידים את הדוגמאות ומשאירים את השלד. נסה לומר כל צעד לפני שאתה קורא אותו.").padding(.top, 8).padding(.bottom, 20)
+        ForEach(guide.outline.indices, id: \.self) { index in
+            HStack(alignment: .top, spacing: 14) {
+                VStack(spacing: 0) {
+                    Text("\(index + 1)").font(Gallery.serif(15)).foregroundStyle(paper.ground).frame(width: 30, height: 30).background(paper.gold, in: .circle)
+                    if index < guide.outline.count - 1 { Capsule().fill(paper.gold.opacity(0.35)).frame(width: 3).frame(maxHeight: .infinity) }
+                }
+                .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    if !guide.outline[index].j.isEmpty { Text(guide.outline[index].j).font(.subheadline.weight(.heavy)).foregroundStyle(paper.gold) }
+                    Text(guide.outline[index].t).font(.system(size: size * 0.95)).lineSpacing(size * 0.34)
+                }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 4).padding(.bottom, 20)
+            }
+            .accessibilityElement(children: .combine)
+        }
+        Text("המושגים").font(Gallery.serif(26)).padding(.top, 18).padding(.bottom, 12)
+        VStack(spacing: 12) { ForEach(guide.terms, id: \.he) { TermCard(term: $0, paper: paper) } }
+        if let notes = text?.notes, !notes.isEmpty {
+            DisclosureGroup("ההערות והמקורות של כהנמן") {
+                VStack(alignment: .leading, spacing: 10) {
+                    Text("כאן נשארו טעויות סריקה.").font(.footnote.weight(.semibold)).foregroundStyle(paper.quiet)
+                    ForEach(notes.indices, id: \.self) { Text(notes[$0]).font(.footnote).fixedSize(horizontal: false, vertical: true) }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading).padding(.top, 10)
+            }
+            .font(.headline).padding(18).background(paper.card, in: .rect(cornerRadius: 22)).padding(.top, 22)
+        }
+        forward("לשאלות העומק").padding(.top, 26)
+    }
+
+    // MARK: The deep questions
+
+    @ViewBuilder
+    private func questions(_ guide: Guide) -> some View {
+        let marked = guide.master.indices.filter { desk.state.cards["\(number).\($0)"] != nil }.count
+        Text("להסביר, להוכיח, להתווכח").font(Gallery.serif(30)).fixedSize(horizontal: false, vertical: true)
+        teacher("ענה בקול או בכתב, ורק אז השווה. כל שאלה שתסמן תחזור אליך בימים הבאים, במרווחים שהולכים וגדלים. אין חובה לעבור על כולן עכשיו.").padding(.top, 8).padding(.bottom, 20)
+        VStack(alignment: .leading, spacing: 22) {
+            ForEach(guide.master.indices, id: \.self) { index in
+                AskCard(question: guide.master[index], id: "\(number).\(index)", paper: paper, graded: true)
+            }
+            forward(marked == 0 ? "לסיים את הפרק" : "לסיים את הפרק · \(marked) שאלות יחזרו")
+        }
+    }
+
+    private func end() {
+        hush()
+        // What he did not mark still comes back, as if it were not known yet.
+        for index in guide?.master.indices ?? 0..<0 where desk.state.cards["\(number).\(index)"] == nil { desk.mark("\(number).\(index)", 1) }
+        desk.finish(number)
+        finish()
+    }
+
+    // MARK: A chapter without a teacher yet
+
+    @ViewBuilder
+    private var plain: some View {
+        Text(text?.title ?? "").font(Gallery.serif(32)).fixedSize(horizontal: false, vertical: true)
+        Text("המורה עוד לא הגיע לפרק הזה, והטקסט כאן עדיין עם טעויות סריקה פה ושם.").font(.callout).foregroundStyle(paper.quiet).padding(.top, 8).padding(.bottom, 24)
+        ForEach(text?.body ?? []) { block in words(block).padding(.bottom, block.k == .li ? 10 : 20).id(block.id) }
+        Button { hush(); close() } label: { Text("חזרה לתוכן העניינים").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 7) }
+            .prominent(Gallery.red).padding(.top, 10)
+    }
+
+    // MARK: Reading aloud
+
+    private var audible: [BookText.Block] {
+        let list = guide == nil ? (text?.body ?? [])[...] : (1...max(parts.count, 1)).contains(page) ? open(parts[page - 1]).blocks : []
+        return list.filter { $0.k != .img }
+    }
+
+    private func speak() {
+        if Sound.quiet && !voice.overQuiet { asking = true } else { read(from: at) }
+    }
+
+    private func read(from id: String?) {
+        guard let block = audible.first(where: { $0.id == id }) ?? audible.first else { return }
+        speaking = block.id
+        withAnimation(still ? nil : .easeInOut(duration: 0.5)) { at = block.id }
+        voice.say(block.t) {
+            guard speaking == block.id else { return }
+            if let index = audible.firstIndex(where: { $0.id == block.id }), index + 1 < audible.count { read(from: audible[index + 1].id) } else { speaking = nil }
+        }
+    }
+
+    private func hush() { speaking = nil; voice.hush() }
+}

@@ -68,6 +68,12 @@ struct Book: Codable {
         return book
     }()
 
+    static func read<T: Decodable>(_ type: T.Type, _ data: Data) -> T? {
+        guard let raw = try? JSONSerialization.jsonObject(with: data),
+              let tidy = try? JSONSerialization.data(withJSONObject: clear(raw)) else { return nil }
+        return try? JSONDecoder().decode(type, from: tidy)
+    }
+
     private static func clear(_ value: Any) -> Any {
         if let text = value as? String { return text.clear }
         if let list = value as? [Any] { return list.map(clear) }
