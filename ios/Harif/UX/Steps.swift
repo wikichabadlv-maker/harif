@@ -521,6 +521,16 @@ struct RecallStep: View {
                     if open {
                         Text("סמן מה באמת נזכרת").font(.headline).padding(.top, 4)
                         ForEach(items.indices, id: \.self) { index in point(index) }
+                        if let full = step.truth {
+                            VStack(alignment: .leading, spacing: 10) {
+                                Text("כך הייתה נשמעת תשובה מלאה").font(.headline)
+                                Text(full).font(.body).lineSpacing(6).fixedSize(horizontal: false, vertical: true)
+                                Text("מה היה חסר בשלך, ומה היה טוב יותר?").font(.subheadline.weight(.semibold)).foregroundStyle(Gallery.quiet)
+                            }
+                            .padding(18)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Gallery.color(of: .ux).opacity(0.12), in: .rect(cornerRadius: 22))
+                        }
                     } else {
                         Label("הניסיון להיזכר הוא מה שמחזק את הזיכרון, גם כשלא הכול עולה.", systemImage: "brain.head.profile")
                             .font(.footnote).foregroundStyle(Gallery.quiet)

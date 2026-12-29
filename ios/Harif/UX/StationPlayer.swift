@@ -71,6 +71,7 @@ struct StationPlayer: View {
         case .tune: TuneStep(step: step, next: advance)
         case .blind: BlindStep(step: step, next: advance)
         case .race: RaceStep(step: step, next: advance)
+        case .lesson: LessonStep(step: step, station: station.id, art: step.art ?? station.art, next: advance)
         }
     }
 
