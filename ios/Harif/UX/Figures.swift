@@ -12,6 +12,7 @@ extension Array where Element == String {
 struct Figure: View {
     var part: Chapter.Part
 
+    @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var still
     /// Comes to life when it is first seen, so nothing plays off the screen.
     @State private var seen = false
@@ -58,7 +59,7 @@ struct Figure: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
-                Label(look.call, systemImage: look.sign).font(.caption.weight(.heavy)).foregroundStyle(look.tint.mix(with: Gallery.ink, by: 0.25))
+                Label(look.call, systemImage: look.sign).font(.caption.weight(.heavy)).foregroundStyle(look.tint.mix(with: Gallery.ink, by: scheme == .dark ? 0.6 : 0.25))
                 Text(part.h ?? "").font(Gallery.serif(23)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 4)
