@@ -25,6 +25,28 @@ final class OwnPage: ObservableObject {
 
     private init() {
         stands = FileManager.default.fileExists(atPath: URL.applicationSupportDirectory.appending(path: "own-page/index.html").path(percentEncoded: false))
+        if Self.staged { bringSample() }
+    }
+
+    /// Photograph hook: a harmless page takes the same way in as his own, and
+    /// reports from inside whether a film, storage and script work there.
+    static var staged: Bool { Stagehand.screen == "ux" && UserDefaults.standard.bool(forKey: "own") }
+
+    private func bringSample() {
+        let film = Bundle.main.url(forResource: "ux-1-1", withExtension: "mp4").flatMap { try? Data(contentsOf: $0) } ?? Data()
+        let html = """
+        <!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+        <style>body{margin:0;padding:24px;background:#13203a;color:#f8f4ea;font:22px/1.6 Arial}video{width:100%}</style>
+        <h1>עמוד הדגמה</h1><video controls playsinline muted></video><p id="o"></p><script>
+        const o=document.getElementById('o'),v=document.querySelector('video'),say=t=>o.innerHTML+=t+'<br>';
+        try{localStorage.setItem('a','1');say('זיכרון: '+localStorage.getItem('a'))}catch(e){say('זיכרון נכשל '+e)}
+        const b=atob('\(film.base64EncodedString())'),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
+        v.onloadeddata=()=>say('סרטון: '+v.duration.toFixed(1)+' שניות');v.onerror=()=>say('סרטון נכשל '+v.error.code);
+        v.src=URL.createObjectURL(new Blob([u],{type:'video/mp4'}));say('העתקה מאובטחת: '+isSecureContext);</script></html>
+        """
+        let file = URL.temporaryDirectory.appending(path: "sample.\(Self.ending)")
+        try? Data(html.utf8).write(to: file)
+        try? bring(file)
     }
 
     /// A file that was handed over by another app. Gives back what to say.
@@ -79,6 +101,7 @@ struct OwnPageCard: View {
                 trouble = nil
             } catch { trouble = error.localizedDescription }
         }
+        .onAppear { if OwnPage.staged, Stagehand.demo { reading = true } }
         .fullScreenCover(isPresented: $reading) {
             VStack(spacing: 0) {
                 HStack {
