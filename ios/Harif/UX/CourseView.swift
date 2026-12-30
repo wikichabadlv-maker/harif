@@ -10,6 +10,8 @@ struct CourseView: View {
     @ObservedObject private var progress = CourseProgress.shared
     /// He is in the third chapter of the course, so that is where it opens.
     @AppStorage("ux.chapter") private var number = 3
+    /// The statistics chapter opens by itself once, when it is new.
+    @AppStorage("ux.stats.met") private var met = false
     @State private var playing: Chapter.Station?
     @State private var reviewing: StudyPlan?
 
@@ -24,6 +26,7 @@ struct CourseView: View {
                     hero(chapter)
                     picker
                     nextCard(chapter).padding(.horizontal, 16)
+                    if chapter.number == 11 { OwnPageCard().padding(.horizontal, 16) }
                     if !due.isEmpty || progress.done.count >= 2 { memory.padding(.horizontal, 16) }
                     Text("התחנות").font(Gallery.serif(24)).padding(.horizontal, 22).padding(.top, 4)
                     CourseRoad(chapter: chapter, done: progress.done, next: progress.next(in: chapter)?.id) { playing = $0 }
@@ -48,7 +51,10 @@ struct CourseView: View {
                 .tracked("course", station.id, world: .ux) { progress.done.contains(station.id) || station.id == "ux-mix" }
         }
         .fullScreenCover(item: $reviewing) { StudyView(plan: $0) }
-        .onAppear(perform: stage)
+        .onAppear {
+            if !met, Stagehand.screen != "ux", chapters.contains(where: { $0.number == 11 }) { number = 11; met = true }
+            stage()
+        }
     }
 
     private func hero(_ chapter: Chapter) -> some View {
@@ -166,7 +172,7 @@ struct CourseView: View {
     private func stage() {
         guard Stagehand.screen == "ux", playing == nil else { return }
         let code = Stagehand.stage
-        if (1...10).contains(code) { number = code }
+        if (1...chapters.count).contains(code) { number = code }
         guard code >= 100, let chapter = chapters.first(where: { $0.number == code / 100 }) else { return }
         number = chapter.number
         let index = code / 10 % 10 - 1

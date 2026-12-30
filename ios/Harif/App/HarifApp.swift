@@ -10,7 +10,9 @@ struct HarifApp: App {
             RootView()
                 .environment(\.layoutDirection, .rightToLeft)
                 .environment(\.locale, Locale(identifier: "he"))
-                .onOpenURL { shelf.arrive($0) }
+                .onOpenURL { url in
+                    if url.pathExtension.lowercased() == OwnPage.ending { shelf.news = OwnPage.shared.arrive(url) } else { shelf.arrive(url) }
+                }
                 .alert(shelf.news ?? "", isPresented: Binding(get: { shelf.news != nil }, set: { if !$0 { shelf.news = nil } })) { Button("מצוין") {} }
         }
     }

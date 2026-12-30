@@ -53,7 +53,13 @@ struct Figure: View {
         "hues": ("eye.trianglebadge.exclamationmark.fill", "ראה בעיניים אחרות", Gallery.green),
         "grow": ("textformat.size", "הגדל את הטקסט", Gallery.blue),
         "wave": ("waveform", "הקשב למה שמתחת", Gallery.red),
-        "squares": ("square.grid.2x2.fill", "מלא ריבוע ועוד ריבוע", Gallery.violet)
+        "squares": ("square.grid.2x2.fill", "מלא ריבוע ועוד ריבוע", Gallery.violet),
+        "pot": ("fork.knife", "טעם, ערבב וטעם שוב", Color(hex: 0x24566B)),
+        "seesaw": ("hand.draw.fill", "גרור את המחכה האחרון", Gallery.blue),
+        "net": ("arrow.left.and.right", "הוסף אנשים למדגם", Gallery.violet),
+        "shots": ("scope", "ירה בשתי הדרכים", Color(hex: 0x24566B)),
+        "luck": ("dice.fill", "תן למזל לשחק", Gallery.blue),
+        "rain": ("cloud.rain.fill", "גלה מי עומד מאחור", Gallery.violet)
     ]
 
     var body: some View {
@@ -118,6 +124,12 @@ struct Figure: View {
         case "grow": GrowFigure()
         case "wave": WaveFigure(rows: rows, seen: seen)
         case "squares": SquaresFigure(rows: rows)
+        case "pot": PotFigure()
+        case "seesaw": SeesawFigure()
+        case "net": NetFigure()
+        case "shots": ShotsFigure()
+        case "luck": LuckFigure()
+        case "rain": RainFigure()
         default: EmptyView()
         }
     }
