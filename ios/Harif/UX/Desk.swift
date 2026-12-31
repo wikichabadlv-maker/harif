@@ -269,13 +269,20 @@ struct DeskStep: View {
         case .oval: body = AnyView(Ellipse().fill(DeskLayer.paints[layer.fill]).frame(width: layer.w, height: layer.h))
         case .text:
             body = AnyView(Text(layer.text).font(.system(size: layer.size, weight: layer.size >= 22 ? .heavy : .medium))
-                .foregroundStyle(layer.parent == nil && layer.fill != 0 ? .white : DeskLayer.paints[layer.fill])
+                .foregroundStyle(layer.fill != 0 && bare(layer) ? .white : DeskLayer.paints[layer.fill])
                 .multilineTextAlignment(layer.right ? .leading : .center)
                 .environment(\.layoutDirection, .rightToLeft)
                 .frame(width: layer.w, height: layer.h, alignment: layer.right ? .topTrailing : .top)
                 .clipped())
         }
         return AnyView(body.offset(x: layer.x, y: layer.y))
+    }
+
+    /// Loose words on the bare table are light. Over a frame they stay dark, even when they are not inside it.
+    private func bare(_ layer: DeskLayer) -> Bool {
+        guard layer.parent == nil else { return false }
+        let middle = CGPoint(x: layer.x + layer.w / 2, y: layer.y + layer.h / 2)
+        return !board.children(nil).contains { $0.shape == .frame && $0.page == layer.page && board.box($0.id).contains(middle) }
     }
 
     /// What is chosen, and the lines that light up when things meet.

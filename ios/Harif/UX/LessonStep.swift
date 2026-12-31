@@ -191,6 +191,7 @@ struct LessonStep: View {
                 ForEach(headings, id: \.self) { index in
                     Button(parts[index].t) { withAnimation(still ? nil : Gallery.land) { at = index } }
                 }
+                if let source { Section { Link(destination: source) { Label("השיעור באתר", systemImage: "safari") } } }
             } label: {
                 Image(systemName: "list.bullet").frame(width: 44, height: 44).contentShape(.rect)
             }

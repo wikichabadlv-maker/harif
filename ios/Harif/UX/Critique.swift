@@ -275,7 +275,7 @@ private struct MockPiece: View {
                 Text(text).font(.caption2.weight(.semibold)).foregroundStyle(.black.opacity(0.5))
             }
         case "cardA": listing(text, "bag.fill", Gallery.coral).padding(.bottom, 34)
-        case "stray": Label(text, systemImage: "clock.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Gallery.teal).padding(.leading, 56).padding(.bottom, -8)
+        case "stray": Label(text, systemImage: "clock.fill").font(.subheadline.weight(.semibold)).foregroundStyle(Gallery.teal).padding(.leading, 56).padding(.top, 10).padding(.bottom, -4)
         case "cardB": listing(text, "fork.knife", Gallery.ochre).padding(.top, -4)
         case "arrow": Image(systemName: "arrow.turn.up.left").font(.title3.weight(.bold)).foregroundStyle(Gallery.teal).frame(width: 46, height: 40).background(Gallery.teal.opacity(0.12), in: .rect(cornerRadius: 12)).frame(maxWidth: .infinity, alignment: .trailing).accessibilityLabel("סמל חץ")
         case "banner": Text(text).font(.title3.weight(.heavy)).frame(maxWidth: .infinity, minHeight: 90).background(Gallery.ochre.opacity(0.5), in: .rect(cornerRadius: 16))

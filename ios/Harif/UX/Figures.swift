@@ -88,7 +88,7 @@ struct Figure: View {
         VStack(alignment: .leading, spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
                 Label(look.call, systemImage: look.sign).font(.caption.weight(.heavy)).foregroundStyle(look.tint.mix(with: Gallery.ink, by: scheme == .dark ? 0.6 : 0.25))
-                Text(part.h ?? "").font(Gallery.serif(23)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+                if let title = part.h, !title.isEmpty { Text(title).font(Gallery.serif(23)).lineSpacing(2).fixedSize(horizontal: false, vertical: true) }
             }
             .padding(.horizontal, 4)
             content
