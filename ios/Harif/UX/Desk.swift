@@ -271,13 +271,20 @@ struct DeskStep: View {
         case .oval: body = AnyView(Ellipse().fill(DeskLayer.paints[layer.fill]).frame(width: layer.w, height: layer.h))
         case .text:
             body = AnyView(Text(layer.text).font(.system(size: layer.size, weight: layer.size >= 22 ? .heavy : .medium))
-                .foregroundStyle(layer.fill != 0 && bare(layer) ? .white : DeskLayer.paints[layer.fill])
+                .foregroundStyle(layer.fill != 0 && (bare(layer) || onButton(layer)) ? .white : DeskLayer.paints[layer.fill])
                 .multilineTextAlignment(layer.right ? .leading : .center)
                 .environment(\.layoutDirection, .rightToLeft)
                 .frame(width: layer.w, height: layer.h, alignment: layer.right ? .topTrailing : .top)
                 .clipped())
         }
         return AnyView(body.offset(x: layer.x, y: layer.y))
+    }
+
+    /// The words of a button turn light once its dark background is under them.
+    private func onButton(_ layer: DeskLayer) -> Bool {
+        guard layer.role == "label", layer.fill == 5 else { return false }
+        let box = board.box(layer.id)
+        return board.layers.contains { $0.role == "bg" && [1, 5].contains($0.fill) && board.box($0.id).contains(CGPoint(x: box.midX, y: box.midY)) }
     }
 
     /// Loose words on the bare table are light. Over a frame they stay dark, even when they are not inside it.
@@ -584,6 +591,8 @@ struct DeskStep: View {
         withAnimation(still ? nil : Gallery.land) {
             let id = board.add(made)
             if made.shape == .rect { settleIn(id) }
+            // The first frame goes under what is already on the table, so that things dragged over it stay in sight.
+            if made.shape == .frame, board.frames.count == 1, let at = board.layers.firstIndex(where: { $0.id == id }) { board.layers.insert(board.layers.remove(at: at), at: 0) }
             chosen = [id]; tool = .select; panel = 1
         }
         Sound.play(.snap)
@@ -850,7 +859,7 @@ struct DeskStep: View {
         case "fit": return fitted
         case "page": return wandered && page == 1
         case "frame": return board.frames.contains { $0.w == 360 && $0.h == 640 }
-        case "inside": return frame.map { f in ["title", "time", "place"].allSatisfy { board.inside(f.id, $0) != nil } } ?? false
+        case "inside": return frame.map { f in ["title", "time", "place", "label"].allSatisfy { board.inside(f.id, $0) != nil } } ?? false
         case "near": return frame.map { grouped($0.id) } ?? false
         case "center": return board.frames.contains { centred($0.id) }
         case "move": return pulled && (frame.map { board.inside($0.id, "label") != nil } ?? false)
