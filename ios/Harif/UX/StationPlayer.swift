@@ -146,7 +146,7 @@ private struct StationEnd: View {
                     if let source = station.source.flatMap(URL.init) {
                         Link(destination: source) {
                             HStack(spacing: 12) {
-                                Image(systemName: "safari.fill").font(.title2).foregroundStyle(Gallery.course)
+                                Image(systemName: "safari.fill").font(.title2).foregroundStyle(Gallery.courseWords)
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("השיעור המקביל בקורס המקורי").font(.subheadline.weight(.bold))
                                     Text("נפתח בדפדפן").font(.caption).foregroundStyle(Gallery.quiet)

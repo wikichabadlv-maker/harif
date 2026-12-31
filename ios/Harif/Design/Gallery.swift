@@ -22,6 +22,11 @@ enum Gallery {
     /// The colour of the course that is open now.
     @MainActor static var course: Color { color(of: CourseTrack.open.world) }
 
+    /// The same colour for words, light enough to be read at night.
+    @MainActor static var courseWords: Color {
+        CourseTrack.open == .studio ? Color(light: 0x12707A, dark: 0x7FCBD2) : Color(light: 0x7A4BA8, dark: 0xC3A3E6)
+    }
+
     /// The accent of controls: vermilion by day, ochre by night.
     static let accent = Color(light: 0xE8452C, dark: 0xF2C14E)
 

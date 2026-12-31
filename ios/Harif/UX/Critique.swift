@@ -33,7 +33,7 @@ struct CritiqueStep: View {
             ScrollViewReader { reader in
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        Text(step.title ?? "").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.course)
+                        Text(step.title ?? "").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.courseWords)
                         Text(step.text ?? "").font(.title3.weight(.semibold)).lineSpacing(4).fixedSize(horizontal: false, vertical: true)
                         tally
                         if screens.count > 1 { tabs }

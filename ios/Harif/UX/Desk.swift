@@ -120,6 +120,8 @@ struct DeskStep: View {
     @State private var guides: (x: Double?, y: Double?) = (nil, nil)
     @State private var fromList = false
     @State private var fitted = false
+    /// The whole board is in view and he has not moved it, so it may follow the size of the table.
+    @State private var snug = true
     @State private var wandered = false
     @State private var pulled = false
     @State private var photo: Photo?
@@ -187,7 +189,7 @@ struct DeskStep: View {
                         .symbolEffect(.bounce, value: ok)
                 }
                 Spacer(minLength: 0)
-                Text(step.title ?? "").font(.caption.weight(.heavy)).foregroundStyle(Gallery.course).lineLimit(1)
+                Text(step.title ?? "").font(.caption.weight(.heavy)).foregroundStyle(Gallery.courseWords).lineLimit(1)
             }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("הושלמו \(done.count) מתוך \(tasks.count) משימות")
@@ -239,7 +241,7 @@ struct DeskStep: View {
                 magnify(to: (pinch ?? zoom) * value.magnification, around: value.startLocation)
             }.onEnded { _ in pinch = nil; judge() })
             .onAppear { view = box.size; if past.isEmpty { fit(nil, animated: false) } }
-            .onChange(of: box.size) { view = box.size }
+            .onChange(of: box.size) { view = box.size; if snug { fit(nil, animated: false) } }
         }
         .environment(\.layoutDirection, .leftToRight)
         .overlay(alignment: .topTrailing) { if let photo { polaroid(photo) } }
@@ -618,7 +620,7 @@ struct DeskStep: View {
         guard let drag else { return }
         let dx = value.translation.width / zoom, dy = value.translation.height / zoom
         switch drag.way {
-        case .pan: pan = CGSize(width: drag.pan.width + value.translation.width, height: drag.pan.height + value.translation.height)
+        case .pan: snug = false; pan = CGSize(width: drag.pan.width + value.translation.width, height: drag.pan.height + value.translation.height)
         case .draw:
             guard let id = drag.fresh, var layer = drag.board[id] else { return }
             let x = layer.x, y = layer.y
@@ -685,6 +687,7 @@ struct DeskStep: View {
 
     private func magnify(to value: Double, around point: CGPoint, slow: Bool = false) {
         let goal = min(3, max(0.12, value)), spot = place(point)
+        snug = false
         withAnimation(slow && !still ? Gallery.snap : nil) {
             zoom = goal
             pan = CGSize(width: point.x - spot.x * goal, height: point.y - spot.y * goal)
@@ -693,6 +696,7 @@ struct DeskStep: View {
     }
 
     private func fit(_ ids: Set<Int>?, animated: Bool) {
+        snug = ids == nil
         let wanted = ids.map(Array.init) ?? board.layers.filter { $0.page == page && $0.parent == nil }.map(\.id)
         guard var all = wanted.first.map(board.box) else { zoom = 0.6; return }
         for id in wanted { all = all.union(board.box(id)) }

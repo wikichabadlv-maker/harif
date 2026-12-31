@@ -151,7 +151,7 @@ struct CaseStep: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     if let art = step.art { ArtBanner(name: art, height: 180, corner: 28) }
-                    Text(step.title ?? "").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.course)
+                    Text(step.title ?? "").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.courseWords)
                     Text(step.text ?? "").font(Gallery.serif(24)).lineSpacing(3)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.bottom, 6)
@@ -418,7 +418,7 @@ struct OrderStep: View {
                     if let text = step.text { Text(text).font(.callout).foregroundStyle(Gallery.quiet).padding(.bottom, 6) }
                     ForEach(items.indices, id: \.self) { index in slot(index) }
                     if !pool.isEmpty {
-                        Text("מה בא עכשיו?").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.course).padding(.top, 12)
+                        Text("מה בא עכשיו?").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.courseWords).padding(.top, 12)
                         ForEach(pool, id: \.self) { index in tile(index) }
                     }
                 }
@@ -511,7 +511,7 @@ struct RecallStep: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(step.title ?? "").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.course)
+                    Text(step.title ?? "").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.courseWords)
                     Text(step.text ?? "").font(Gallery.serif(26)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                     TextField("כתוב כאן, הכתב, או פשוט אמור בקול", text: $note, axis: .vertical)
                         .lineLimit(open ? 2...6 : 6...12)
