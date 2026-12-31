@@ -3,21 +3,29 @@ import SwiftUI
 /// The home of the course: which question the chapter answers, the one next
 /// station, and the road of stations below it.
 struct CourseView: View {
+    var track = CourseTrack.ux
     /// Given when the course covers the screen by itself.
     var close: (() -> Void)?
 
     @EnvironmentObject private var mind: Mind
     @ObservedObject private var progress = CourseProgress.shared
-    /// He is in the third chapter of the course, so that is where it opens.
-    @AppStorage("ux.chapter") private var number = 3
+    @AppStorage private var number: Int
     /// The statistics chapter opens by itself once, when it is new.
     @AppStorage("ux.stats.met") private var met = false
     @State private var playing: Chapter.Station?
     @State private var reviewing: StudyPlan?
 
-    private var chapters: [Chapter] { Chapter.all }
+    /// The UX course opens in its third chapter, where he was when it began here.
+    init(track: CourseTrack = .ux, close: (() -> Void)? = nil) {
+        self.track = track
+        self.close = close
+        _number = AppStorage(wrappedValue: track == .ux ? 3 : 1, "\(track.rawValue).chapter")
+        CourseTrack.open = track
+    }
+
+    private var chapters: [Chapter] { track.chapters }
     private var chapter: Chapter? { chapters.first { $0.number == number } ?? chapters.last }
-    private var due: [Atom] { mind.due().filter { $0.world == .ux } }
+    private var due: [Atom] { mind.due().filter { $0.world == track.world } }
 
     var body: some View {
         ScrollView {
@@ -26,10 +34,10 @@ struct CourseView: View {
                     hero(chapter)
                     picker
                     nextCard(chapter).padding(.horizontal, 16)
-                    if chapter.number == 11 { OwnPageCard().padding(.horizontal, 16) }
-                    if !due.isEmpty || progress.done.count >= 2 { memory.padding(.horizontal, 16) }
+                    if track == .ux, chapter.number == 11 { OwnPageCard().padding(.horizontal, 16) }
+                    if !due.isEmpty || walked >= 2 { memory.padding(.horizontal, 16) }
                     Text("התחנות").font(Gallery.serif(24)).padding(.horizontal, 22).padding(.top, 4)
-                    CourseRoad(chapter: chapter, done: progress.done, next: progress.next(in: chapter)?.id) { playing = $0 }
+                    CourseRoad(track: track, chapter: chapter, done: progress.done, next: progress.next(in: chapter)?.id) { playing = $0 }
                         .id(chapter.id)
                 }
                 .padding(.bottom, 120)
@@ -48,11 +56,11 @@ struct CourseView: View {
         }
         .fullScreenCover(item: $playing) { station in
             StationPlayer(station: station)
-                .tracked("course", station.id, world: .ux) { progress.done.contains(station.id) || station.id == "ux-mix" }
+                .tracked("course", station.id, world: track.world) { progress.done.contains(station.id) || station.isMix }
         }
         .fullScreenCover(item: $reviewing) { StudyView(plan: $0) }
         .onAppear {
-            if !met, Stagehand.screen != "ux", chapters.contains(where: { $0.number == 11 }) { number = 11; met = true }
+            if track == .ux, !met, !Stagehand.course, chapters.contains(where: { $0.number == 11 }) { number = 11; met = true }
             stage()
         }
     }
@@ -65,10 +73,10 @@ struct CourseView: View {
                     .overlay { ArtHeader(image: art, height: 380) }
                     .clipped()
             } else {
-                LinearGradient(colors: [Gallery.color(of: .ux), Gallery.paper], startPoint: .top, endPoint: .bottom).frame(height: 380)
+                LinearGradient(colors: [track.color, Gallery.paper], startPoint: .top, endPoint: .bottom).frame(height: 380)
             }
             VStack(alignment: .leading, spacing: 6) {
-                Text("קורס UX · פרק \(chapter.number)".clear)
+                Text("\(track.name) · פרק \(chapter.number)".clear)
                     .font(.footnote.weight(.bold))
                     .padding(.horizontal, 12).padding(.vertical, 6)
                     .glassEffect(.regular, in: .capsule)
@@ -104,7 +112,7 @@ struct CourseView: View {
                     .background(Gallery.raised, in: .rect(cornerRadius: 18))
                     .overlay {
                         RoundedRectangle(cornerRadius: 18)
-                            .strokeBorder(item.number == number ? Gallery.color(of: .ux) : .clear, lineWidth: 2.5)
+                            .strokeBorder(item.number == number ? track.color : .clear, lineWidth: 2.5)
                     }
                 }
                 .buttonStyle(.plain)
@@ -142,23 +150,25 @@ struct CourseView: View {
         .contentTransition(.opacity)
     }
 
+    private var walked: Int { chapters.flatMap(\.stations).filter { progress.done.contains($0.id) }.count }
+
     private var memory: some View {
         HStack(spacing: 10) {
             Button { reviewing = StudyPlan(atoms: Array(due.prefix(12))) } label: {
                 tile("brain.head.profile", due.isEmpty ? "הכול טרי" : "\(due.count) לחיזוק", "לפני שזה נשכח")
             }
             .disabled(due.isEmpty)
-            Button { playing = progress.mix() } label: {
+            Button { playing = progress.mix(track) } label: {
                 tile("shuffle", "ערבוב", "תרגילים מכל התחנות")
             }
-            .disabled(progress.done.count < 2)
+            .disabled(walked < 2)
         }
         .buttonStyle(.plain)
     }
 
     private func tile(_ symbol: String, _ title: String, _ detail: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Image(systemName: symbol).font(.title2).foregroundStyle(Gallery.color(of: .ux))
+            Image(systemName: symbol).font(.title2).foregroundStyle(track.color)
             Text(title).font(.headline)
             Text(detail).font(.caption).foregroundStyle(Gallery.quiet)
         }
@@ -170,7 +180,7 @@ struct CourseView: View {
     /// Photograph hook: stage 0 is this page; stage 100 and up opens a
     /// station at a step: chapter, station and step, one digit each.
     private func stage() {
-        guard Stagehand.screen == "ux", playing == nil else { return }
+        guard Stagehand.screen == track.rawValue, playing == nil else { return }
         let code = Stagehand.stage
         if (1...chapters.count).contains(code) { number = code }
         guard code >= 100, let chapter = chapters.first(where: { $0.number == code / 100 }) else { return }
@@ -183,6 +193,7 @@ struct CourseView: View {
 /// The stations as stops on a winding road. Nothing is locked: he chooses,
 /// and the next one only stands out.
 private struct CourseRoad: View {
+    var track: CourseTrack
     var chapter: Chapter
     var done: Set<String>
     var next: String?
@@ -251,7 +262,7 @@ private struct CourseRoad: View {
                         Circle().stroke(Gallery.red.opacity(pulse ? 0.15 : 0.6), lineWidth: 5)
                             .frame(width: disc, height: disc).scaleEffect(pulse ? 1.2 : 1.04)
                     }
-                    Circle().fill(Gallery.color(of: .ux)).frame(width: disc, height: disc)
+                    Circle().fill(track.color).frame(width: disc, height: disc)
                     if let art = station.art, Juice.has(art) {
                         Image(art).resizable().scaledToFill().frame(width: disc, height: disc).clipShape(.circle)
                     }
@@ -286,20 +297,26 @@ private struct CourseRoad: View {
 
 /// The way in from the other screens.
 struct CourseBanner: View {
+    var track: CourseTrack
     @ObservedObject private var progress = CourseProgress.shared
-    @AppStorage("ux.chapter") private var number = 3
+    @AppStorage private var number: Int
+
+    init(track: CourseTrack = .ux) {
+        self.track = track
+        _number = AppStorage(wrappedValue: track == .ux ? 3 : 1, "\(track.rawValue).chapter")
+    }
 
     var body: some View {
-        let chapter = Chapter.all.first { $0.number == number } ?? Chapter.all.last
+        let chapter = track.chapters.first { $0.number == number } ?? track.chapters.last
         let next = chapter.flatMap { progress.next(in: $0) }
         ZStack(alignment: .bottomLeading) {
-            Gallery.color(of: .ux)
+            track.color
             if let art = chapter?.art, Juice.has(art) {
                 Color.clear.overlay { Image(art).resizable().scaledToFill() }.clipped()
             }
             LinearGradient(colors: [.clear, .black.opacity(0.8)], startPoint: .top, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 4) {
-                Text("קורס UX · פרק \(chapter?.number ?? 1)".clear).font(.caption.weight(.heavy)).opacity(0.9)
+                Text("\(track.name) · פרק \(chapter?.number ?? 1)".clear).font(.caption.weight(.heavy)).opacity(0.9)
                 Text(next?.ask ?? chapter?.title ?? "").font(Gallery.serif(24)).lineLimit(2)
                 Text(next.map { "\($0.title) · כ־\($0.minutes) דק׳" } ?? "הפרק הושלם").font(.subheadline).opacity(0.9)
             }

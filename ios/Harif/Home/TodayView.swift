@@ -18,6 +18,7 @@ struct TodayView: View {
     /// The sealed dossier of material for a test (see Intake/).
     @State private var intake = false
     @State private var course = false
+    @State private var studio = false
     @State private var book = false
 
     var body: some View {
@@ -45,6 +46,10 @@ struct TodayView: View {
                         .padding(.horizontal, 16)
 
                     Button { course = true } label: { CourseBanner() }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 16)
+
+                    Button { studio = true } label: { CourseBanner(track: .studio) }
                         .buttonStyle(.plain)
                         .padding(.horizontal, 16)
 
@@ -95,7 +100,7 @@ struct TodayView: View {
             .background(Gallery.paper)
             .foregroundStyle(Gallery.ink)
             .navigationDestination(for: Atom.World.self) { world in
-                if world == .ux { CourseView() } else { WorldView(world: world) }
+                if world.isCourse { CourseView(track: world == .studio ? .studio : .ux) } else { WorldView(world: world) }
             }
             .navigationDestination(for: String.self) { id in
                 if let unit = mind.units.first(where: { $0.id == id }) {
@@ -115,6 +120,7 @@ struct TodayView: View {
         .fullScreenCover(isPresented: $placing) { PlacementView().tracked("place", "math") }
         .fullScreenCover(isPresented: $intake) { DossierView().tracked("intake", "dossier") }
         .fullScreenCover(isPresented: $course) { CourseView { course = false } }
+        .fullScreenCover(isPresented: $studio) { CourseView(track: .studio) { studio = false } }
         .fullScreenCover(isPresented: $book) { BookView { book = false } }
         .task { mind.maintain() }
         .onAppear {

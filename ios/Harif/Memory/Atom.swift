@@ -49,7 +49,10 @@ struct Atom: Codable, Identifiable, Equatable {
     }
 
     enum World: String, Codable, CaseIterable {
-        case history, chabad, english, math, ux
+        case history, chabad, english, math, ux, studio
+
+        /// Taught in a course of its own: it is met there first, and only then comes back in the sittings.
+        var isCourse: Bool { self == .ux || self == .studio }
     }
 
     enum Kind: String, Codable, CaseIterable {

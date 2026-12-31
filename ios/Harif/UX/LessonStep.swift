@@ -7,6 +7,7 @@ struct LessonStep: View {
     var step: Chapter.Step
     var station: String
     var art: String?
+    var source: URL? = nil
     var next: () -> Void
 
     @Environment(\.accessibilityReduceMotion) private var still
@@ -22,7 +23,7 @@ struct LessonStep: View {
         return UserDefaults.standard.bool(forKey: "figs") ? all.filter { $0.k == .fig || $0.k == .story } : all
     }
     private var place: String { "ux.place.\(station)" }
-    private var tint: Color { Gallery.color(of: .ux) }
+    private var tint: Color { Gallery.course }
 
     var body: some View {
         ScrollView {
@@ -51,7 +52,7 @@ struct LessonStep: View {
         .overlay(alignment: .bottom) { bar }
         .onAppear {
             if Stagehand.demo { open = Set(parts.indices) }
-            let saved = Stagehand.screen == "ux" ? UserDefaults.standard.integer(forKey: "part") : UserDefaults.standard.integer(forKey: place)
+            let saved = Stagehand.course ? UserDefaults.standard.integer(forKey: "part") : UserDefaults.standard.integer(forKey: place)
             guard saved > 0, saved < parts.count else { return }
             // The layout has to exist before it can be scrolled.
             Task { @MainActor in
@@ -60,7 +61,7 @@ struct LessonStep: View {
             }
         }
         .onChange(of: at) {
-            guard let at, at < parts.count, Stagehand.screen != "ux" else { return }
+            guard let at, at < parts.count, !Stagehand.course else { return }
             UserDefaults.standard.set(at, forKey: place)
         }
         .onDisappear { voice.hush() }

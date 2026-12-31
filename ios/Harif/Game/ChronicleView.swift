@@ -167,6 +167,7 @@ struct ChronicleCard: View {
         case .english: "text.bubble.fill"
         case .math: "function"
         case .ux: "person.and.background.dotted"
+        case .studio: "pencil.and.ruler.fill"
         }
     }
 

@@ -68,7 +68,7 @@ struct InterviewStep: View {
                 Image(uiImage: picture).resizable().scaledToFill().frame(width: 76, height: 76).clipShape(.rect(cornerRadius: 22))
             } else {
                 Image(systemName: "person.fill").font(.largeTitle).foregroundStyle(.white)
-                    .frame(width: 76, height: 76).background(Gallery.color(of: .ux), in: .rect(cornerRadius: 22))
+                    .frame(width: 76, height: 76).background(Gallery.course, in: .rect(cornerRadius: 22))
             }
             VStack(alignment: .leading, spacing: 5) {
                 Text(step.who ?? "").font(Gallery.serif(22))
@@ -95,7 +95,7 @@ struct InterviewStep: View {
             Text(line.text).font(.body).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 16).padding(.vertical, 12)
                 .foregroundStyle(line.mine ? .white : Gallery.ink)
-                .background(line.mine ? Gallery.color(of: .ux) : Gallery.raised, in: .rect(cornerRadius: 22))
+                .background(line.mine ? Gallery.course : Gallery.raised, in: .rect(cornerRadius: 22))
             if line.mine { Spacer(minLength: 44) }
         }
     }
@@ -490,7 +490,7 @@ struct GaugeStep: View {
                 Button { ask() } label: {
                     Text(past.isEmpty ? "לשאול אותם" : "לשאול אחרים").font(.headline).frame(maxWidth: .infinity).padding(.vertical, 8)
                 }
-                .prominent(Gallery.color(of: .ux), text: .white)
+                .prominent(Gallery.course, text: .white)
                 .disabled(asking)
                 .padding(.leading, 20).padding(.top, 8).padding(.bottom, 12)
                 CourseButton(enabled: past.count >= 2 && !asking, action: next)
@@ -543,7 +543,7 @@ struct GaugeStep: View {
                 let said = answers.indices.contains(index) ? answers[index] : nil
                 Image(systemName: said == false ? "person" : "person.fill")
                     .font(.system(size: 20))
-                    .foregroundStyle(said == nil ? Gallery.quiet.opacity(0.35) : (said == true ? Gallery.color(of: .ux) : Gallery.ink))
+                    .foregroundStyle(said == nil ? Gallery.quiet.opacity(0.35) : (said == true ? Gallery.course : Gallery.ink))
                     .scaleEffect(said == nil ? 0.85 : 1)
                     .frame(height: 28)
             }
@@ -577,7 +577,7 @@ struct GaugeStep: View {
                     GeometryReader { box in
                         ZStack(alignment: .leading) {
                             Capsule().fill(Gallery.quiet.opacity(0.18))
-                            Capsule().fill(Gallery.color(of: .ux)).frame(width: box.size.width * CGFloat(item.share) / 100)
+                            Capsule().fill(Gallery.course).frame(width: box.size.width * CGFloat(item.share) / 100)
                         }
                     }
                     .frame(height: 10)

@@ -6,7 +6,7 @@ import SwiftUI
 extension Mind {
     func gamePool(minimum: Int, where fits: (Atom) -> Bool) -> [Atom] {
         // The course is met in its own stations first, never as a surprise in a game.
-        let all = atoms.filter { fits($0) && ($0.world != .ux || state($0.id).mastery > .new) }
+        let all = atoms.filter { fits($0) && (!$0.world.isCourse || state($0.id).mastery > .new) }
         let known = all.filter { state($0.id).mastery > .new }
         return known.count >= minimum ? known : all
     }

@@ -66,7 +66,7 @@ struct TuneStep: View {
                 .foregroundStyle(contrast ? .white : (loud ? Gallery.red : Gallery.ink))
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, airy ? 14 : 8)
-                .background(contrast ? Gallery.color(of: .ux) : Gallery.quiet.opacity(0.18), in: .rect(cornerRadius: 14))
+                .background(contrast ? Gallery.course : Gallery.quiet.opacity(0.18), in: .rect(cornerRadius: 14))
                 .padding(.top, airy ? 12 : 2)
             Text("לבטל את ההזמנה")
                 .font(.system(size: 15, weight: loud ? .bold : .regular))
@@ -112,7 +112,7 @@ struct TuneStep: View {
                     }
                     .foregroundStyle(active ? .white : Gallery.ink)
                     .padding(.horizontal, 14).padding(.vertical, 14)
-                    .background(active ? Gallery.color(of: .ux) : Gallery.raised, in: .rect(cornerRadius: 16))
+                    .background(active ? Gallery.course : Gallery.raised, in: .rect(cornerRadius: 16))
                 }
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(active ? .isSelected : [])

@@ -21,6 +21,11 @@ struct Chapter: Codable, Identifiable {
         var steps: [Step]
         /// Something to look for in the real world until the next time.
         var notice: String?
+        /// The public lesson this station follows.
+        var source: String?
+
+        var track: CourseTrack { id.hasPrefix("ds") ? .studio : .ux }
+        var isMix: Bool { id.hasSuffix("-mix") }
     }
 
     struct Step: Codable {
@@ -38,6 +43,28 @@ struct Chapter: Codable, Identifiable {
         var truth: String?
         var turns: [[Option]]?
         var parts: [Part]?
+        /// The board a desk opens with, the figure of a lab, and how many remarks a review asks for.
+        var start: String?
+        var lab: String?
+        var count: Int?
+        var screens: [Screen]?
+    }
+
+    /// One state of a mock screen in a design review, and what can be said about each thing on it.
+    struct Screen: Codable {
+        var name: String
+        var spots: [Spot]
+    }
+
+    struct Spot: Codable {
+        var k: String
+        var t: String
+        var why: String?
+        var good: Bool?
+        /// Two spots of one group are the same difficulty, counted once.
+        var group: String?
+        var note: String?
+        var options: [Option]?
     }
 
     /// One block of a lesson: a paragraph, a heading, a worked case, a
@@ -52,7 +79,7 @@ struct Chapter: Codable, Identifiable {
         var d: [[String]]?
     }
 
-    enum Kind: String, Codable { case idea, sort, order, `case`, recall, interview, levers, gauge, sprint, tune, blind, race, lesson }
+    enum Kind: String, Codable { case idea, sort, order, `case`, recall, interview, levers, gauge, sprint, tune, blind, race, lesson, desk, critique, lab }
 
     /// One link in a chain of reasoning: how it joins the one before, and what it says.
     struct Beat: Codable {
@@ -62,6 +89,7 @@ struct Chapter: Codable, Identifiable {
     }
 
     struct Item: Codable {
+        var id: String?
         var t: String
         var b: Int?
         var why: String?
@@ -75,13 +103,16 @@ struct Chapter: Codable, Identifiable {
         var says: String?
     }
 
-    static let all: [Chapter] = {
-        guard let url = Bundle.main.url(forResource: "course-ux", withExtension: "json"),
+    static let all = load("course-ux")
+    static let studio = load("course-studio")
+
+    private static func load(_ file: String) -> [Chapter] {
+        guard let url = Bundle.main.url(forResource: file, withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let raw = try? JSONSerialization.jsonObject(with: data),
               let tidy = try? JSONSerialization.data(withJSONObject: clear(raw)) else { return [] }
         return (try? JSONDecoder().decode([Chapter].self, from: tidy)) ?? []
-    }()
+    }
 
     /// Every text is put in reading order once, here. Names and keys have no
     /// Hebrew in them, and pass through untouched.
@@ -101,6 +132,19 @@ extension Chapter.Station {
     }
 }
 
+/// The two courses. They share every screen, and differ in their matter and their colour.
+enum CourseTrack: String {
+    case ux, studio
+
+    /// The one that is on the screen now, for the colour of the steps.
+    @MainActor static var open = Stagehand.screen == "studio" ? CourseTrack.studio : .ux
+
+    var world: Atom.World { self == .studio ? .studio : .ux }
+    var color: Color { Gallery.color(of: world) }
+    var name: String { self == .studio ? "עיצוב מוצר" : "קורס UX" }
+    var chapters: [Chapter] { self == .studio ? Chapter.studio : Chapter.all }
+}
+
 /// Which stations were walked through to the end.
 @MainActor
 final class CourseProgress: ObservableObject {
@@ -111,12 +155,12 @@ final class CourseProgress: ObservableObject {
 
     private init() {
         done = Set(UserDefaults.standard.stringArray(forKey: Self.key) ?? [])
-        if Stagehand.screen == "ux", Stagehand.demo { done = ["ux1-1", "ux1-2", "ux1-3", "ux2-1", "ux2-2", "ux3-1", "ux3-2"] }
+        if Stagehand.course, Stagehand.demo { done = ["ds1-1", "ds1-2", "ds2-1", "ds3-1", "ux1-1", "ux1-2", "ux1-3", "ux2-1", "ux2-2", "ux3-1", "ux3-2"] }
     }
 
     func finish(_ id: String) {
         done.insert(id)
-        guard Stagehand.screen != "ux" else { return }
+        guard !Stagehand.course else { return }
         UserDefaults.standard.set(Array(done), forKey: Self.key)
     }
 
@@ -124,11 +168,11 @@ final class CourseProgress: ObservableObject {
 
     /// A mixed round: exercises of every kind from what was already learned,
     /// in no order, so each one starts with working out what it is about.
-    func mix(count: Int = 6) -> Chapter.Station? {
-        let stations = Chapter.all.flatMap(\.stations).filter { done.contains($0.id) }
+    func mix(_ track: CourseTrack, count: Int = 6) -> Chapter.Station? {
+        let stations = track.chapters.flatMap(\.stations).filter { done.contains($0.id) }
         let steps = stations.flatMap(\.steps).filter { [.sort, .order, .case].contains($0.kind) }.shuffled()
         guard steps.count >= 4 else { return nil }
-        return Chapter.Station(id: "ux-mix", title: "ערבוב", ask: "מה שייך לאן?", minutes: 5,
-                               art: "ux-market", steps: Array(steps.prefix(count)), notice: nil)
+        return Chapter.Station(id: "\(track == .studio ? "ds" : "ux")-mix", title: "ערבוב", ask: "מה שייך לאן?", minutes: 5,
+                               art: track == .studio ? "ds4-3" : "ux-market", steps: Array(steps.prefix(count)), notice: nil)
     }
 }

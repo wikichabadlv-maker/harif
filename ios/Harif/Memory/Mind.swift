@@ -94,7 +94,7 @@ final class Mind: ObservableObject {
     func fresh(limit: Int) -> [Atom] {
         let waiting = Set(units.filter { $0.isDeep && !read.contains($0.id) }.flatMap { $0.atoms.map(\.id) })
         // What belongs to the course arrives through its stations, and only then comes back here.
-        let worlds = Atom.World.allCases.filter { $0 != .ux }
+        let worlds = Atom.World.allCases.filter { !$0.isCourse }
         var queues = worlds.map { world in
             atoms.filter { $0.world == world && state($0.id).mastery == .new && !waiting.contains($0.id) && heard($0) }
         }

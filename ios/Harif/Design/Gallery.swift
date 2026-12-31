@@ -16,6 +16,11 @@ enum Gallery {
     static let ochre = Color(hex: 0xF2C14E)
     static let green = Color(hex: 0x1E8C5A)
     static let violet = Color(hex: 0x7A4BA8)
+    static let teal = Color(hex: 0x12707A)
+    static let coral = Color(hex: 0xF0785A)
+
+    /// The colour of the course that is open now.
+    @MainActor static var course: Color { color(of: CourseTrack.open.world) }
 
     /// The accent of controls: vermilion by day, ochre by night.
     static let accent = Color(light: 0xE8452C, dark: 0xF2C14E)
@@ -31,6 +36,7 @@ enum Gallery {
         case .english: green
         case .math: ochre
         case .ux: violet
+        case .studio: teal
         }
     }
 
@@ -41,6 +47,7 @@ enum Gallery {
         case .english: "אנגלית"
         case .math: "חשבון"
         case .ux: "חוויית משתמש"
+        case .studio: "עיצוב מוצר"
         }
     }
 
@@ -52,6 +59,7 @@ enum Gallery {
         case .english: "art-world-english"
         case .math: "art-world-math"
         case .ux: "ux-market"
+        case .studio: "ds1-1"
         }
     }
 

@@ -92,7 +92,7 @@ struct SprintStep: View {
                         .background(Gallery.raised, in: .rect(cornerRadius: 8))
                         .overlay {
                             RoundedRectangle(cornerRadius: 8)
-                                .strokeBorder(index == square ? Gallery.color(of: .ux) : Gallery.quiet.opacity(0.25), lineWidth: index == square ? 2.5 : 1)
+                                .strokeBorder(index == square ? Gallery.course : Gallery.quiet.opacity(0.25), lineWidth: index == square ? 2.5 : 1)
                         }
                 }
             }
@@ -107,7 +107,7 @@ struct SprintStep: View {
     private var clock: some View {
         Capsule().fill(Gallery.quiet.opacity(0.2)).frame(height: 8)
             .overlay {
-                Capsule().fill(left <= 5 ? Gallery.red : Gallery.color(of: .ux))
+                Capsule().fill(left <= 5 ? Gallery.red : Gallery.course)
                     .scaleEffect(x: max(0, left / Self.pace), anchor: .leading)
             }
             .clipShape(.capsule)
@@ -156,7 +156,7 @@ struct SprintStep: View {
                                     if chosen == index {
                                         Image(systemName: "star.circle.fill").font(.title2)
                                             .symbolRenderingMode(.palette)
-                                            .foregroundStyle(.white, Gallery.color(of: .ux))
+                                            .foregroundStyle(.white, Gallery.course)
                                             .padding(6).transition(.scale.combined(with: .opacity))
                                     }
                                 }
@@ -185,7 +185,7 @@ struct SprintStep: View {
                     .background(Gallery.raised, in: .rect(cornerRadius: 16))
                     .overlay {
                         RoundedRectangle(cornerRadius: 16)
-                            .strokeBorder(chosen == index ? Gallery.color(of: .ux) : Gallery.quiet.opacity(0.3), lineWidth: chosen == index ? 3 : 1)
+                            .strokeBorder(chosen == index ? Gallery.course : Gallery.quiet.opacity(0.3), lineWidth: chosen == index ? 3 : 1)
                     }
             }
         }

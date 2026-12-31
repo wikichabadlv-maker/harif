@@ -8,11 +8,16 @@ struct StationPlayer: View {
     @EnvironmentObject private var mind: Mind
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var still
-    @State private var index = Stagehand.screen == "ux" && Stagehand.stage >= 100 ? Stagehand.stage % 10 : 0
+    @State private var index = Stagehand.course && Stagehand.stage >= 100 ? Stagehand.stage % 10 : 0
     /// What was got right on a first try, by atom. Recall overrules a pick.
     @State private var picked: [String: Bool] = [:]
     @State private var recalled: [String: Bool] = [:]
     @State private var saved = false
+
+    init(station: Chapter.Station) {
+        self.station = station
+        CourseTrack.open = station.track
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -24,7 +29,7 @@ struct StationPlayer: View {
                         insertion: .move(edge: .leading).combined(with: .opacity),
                         removal: .move(edge: .trailing).combined(with: .opacity)))
             } else {
-                StationEnd(station: station, held: Stagehand.screen == "ux" ? station.atoms.compactMap(mind.atom) : held, slipped: slipped) { dismiss() }
+                StationEnd(station: station, held: Stagehand.course ? station.atoms.compactMap(mind.atom) : held, slipped: slipped) { dismiss() }
                     .transition(.opacity)
             }
         }
@@ -39,7 +44,7 @@ struct StationPlayer: View {
                 .accessibilityLabel("יציאה מהתחנה")
             HStack(spacing: 4) {
                 ForEach(station.steps.indices, id: \.self) { step in
-                    Capsule().fill(step < index ? Gallery.green : (step == index ? Gallery.color(of: .ux) : Gallery.quiet.opacity(0.25)))
+                    Capsule().fill(step < index ? Gallery.green : (step == index ? Gallery.course : Gallery.quiet.opacity(0.25)))
                         .frame(height: 7)
                 }
             }
@@ -71,7 +76,10 @@ struct StationPlayer: View {
         case .tune: TuneStep(step: step, next: advance)
         case .blind: BlindStep(step: step, next: advance)
         case .race: RaceStep(step: step, next: advance)
-        case .lesson: LessonStep(step: step, station: station.id, art: step.art ?? station.art, next: advance)
+        case .lesson: LessonStep(step: step, station: station.id, art: step.art ?? station.art, source: station.source.flatMap(URL.init), next: advance)
+        case .desk: DeskStep(step: step, next: advance)
+        case .critique: CritiqueStep(step: step, next: advance)
+        case .lab: LabStep(step: step, next: advance)
         }
     }
 
@@ -93,14 +101,14 @@ struct StationPlayer: View {
     /// Each fact is marked once for the whole station. A station walked
     /// again is practice, and does not push the schedule ahead.
     private func save() {
-        guard !saved, Stagehand.screen != "ux" else { return }
+        guard !saved, !Stagehand.course else { return }
         saved = true
-        let again = CourseProgress.shared.done.contains(station.id) || station.id == "ux-mix"
+        let again = CourseProgress.shared.done.contains(station.id) || station.isMix
         // Ticking a list says nothing about speed, so his usual pace is reported.
         for (atom, result) in results where mind.atom(atom) != nil {
             _ = mind.answer(atom, correct: result.right, latency: mind.personal.medianLatency[result.probe] ?? 6, probe: result.probe, inGame: again)
         }
-        if station.id != "ux-mix" { CourseProgress.shared.finish(station.id) }
+        if !station.isMix { CourseProgress.shared.finish(station.id) }
     }
 }
 
@@ -116,8 +124,8 @@ private struct StationEnd: View {
     @State private var shown = 0
 
     private var chapterDone: Bool {
-        if Stagehand.screen == "ux", Stagehand.demo { return true }
-        guard let chapter = Chapter.all.first(where: { $0.stations.contains { $0.id == station.id } }) else { return false }
+        if Stagehand.course, Stagehand.demo { return true }
+        guard let chapter = station.track.chapters.first(where: { $0.stations.contains { $0.id == station.id } }) else { return false }
         return CourseProgress.shared.next(in: chapter) == nil
     }
 
@@ -131,10 +139,26 @@ private struct StationEnd: View {
                         .frame(maxWidth: .infinity).frame(height: 250)
                         .background(Color(hex: 0xF6EFE2), in: .rect(cornerRadius: 30))
                         .clipShape(.rect(cornerRadius: 30))
-                    Text(station.id == "ux-mix" ? "ערבבת היטב" : (chapterDone ? "פרק שלם אצלך" : "זה אצלך")).font(Gallery.display(56))
+                    Text(station.isMix ? "ערבבת היטב" : (chapterDone ? "פרק שלם אצלך" : "זה אצלך")).font(Gallery.display(56))
                     Text(station.ask).font(.title3.weight(.medium)).foregroundStyle(Gallery.quiet)
                     if !held.isEmpty { list("נזכרת לבד", held, symbol: "checkmark.circle.fill", tint: Gallery.green, from: 0) }
                     if !slipped.isEmpty { list("יחזור אליך מוקדם יותר", slipped, symbol: "arrow.uturn.backward.circle.fill", tint: Gallery.ochre, from: held.count) }
+                    if let source = station.source.flatMap(URL.init) {
+                        Link(destination: source) {
+                            HStack(spacing: 12) {
+                                Image(systemName: "safari.fill").font(.title2).foregroundStyle(Gallery.course)
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("השיעור המקביל בקורס המקורי").font(.subheadline.weight(.bold))
+                                    Text("נפתח בדפדפן").font(.caption).foregroundStyle(Gallery.quiet)
+                                }
+                                Spacer(minLength: 0)
+                                Image(systemName: "arrow.up.forward").font(.footnote.weight(.bold)).foregroundStyle(Gallery.quiet)
+                            }
+                            .foregroundStyle(Gallery.ink)
+                            .padding(16)
+                            .background(Gallery.raised, in: .rect(cornerRadius: 22))
+                        }
+                    }
                     if let notice = station.notice {
                         VStack(alignment: .leading, spacing: 8) {
                             Label("עד הפעם הבאה", systemImage: "eyes").font(.caption.weight(.heavy))
@@ -143,7 +167,7 @@ private struct StationEnd: View {
                         .padding(20)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .foregroundStyle(.white)
-                        .background(Gallery.color(of: .ux), in: .rect(cornerRadius: 26))
+                        .background(Gallery.course, in: .rect(cornerRadius: 26))
                     }
                 }
                 .padding(20)

@@ -59,7 +59,29 @@ struct Figure: View {
         "net": ("arrow.left.and.right", "הוסף אנשים למדגם", Gallery.violet),
         "shots": ("scope", "ירה בשתי הדרכים", Color(hex: 0x24566B)),
         "luck": ("dice.fill", "תן למזל לשחק", Gallery.blue),
-        "rain": ("cloud.rain.fill", "גלה מי עומד מאחור", Gallery.violet)
+        "rain": ("cloud.rain.fill", "גלה מי עומד מאחור", Gallery.violet),
+        "states": ("gearshape.2.fill", "אתה המערכת, תחליט", Gallery.teal),
+        "squint": ("eye.fill", "סדר, ואז טשטש", Color(hex: 0xB4472F)),
+        "interrupt": ("phone.fill", "התחל להזמין", Gallery.teal),
+        "slots": ("clock.fill", "נסה את שלוש הדרכים", Gallery.blue),
+        "strike": ("strikethrough", "הקש על מה שצריך למחוק", Color(hex: 0xB4472F)),
+        "zoom": ("plus.magnifyingglass", "משוך את שני הסרגלים", Gallery.teal),
+        "box": ("shippingbox.fill", "הוצא והחזר", Gallery.teal),
+        "rtl": ("arrow.right.arrow.left", "הזז כל מתג לבד", Gallery.blue),
+        "groups": ("arrow.up.and.down", "משוך את הרווח", Gallery.teal),
+        "center": ("equal.circle.fill", "שנה את הגובה", Color(hex: 0xB4472F)),
+        "stretch": ("text.append", "משוך את הכתובת", Gallery.teal),
+        "photo": ("camera.fill", "צלם, ואז שנה", Color(hex: 0xB4472F)),
+        "gestalt": ("circle.grid.3x3.fill", "החלף את הכלל", Gallery.teal),
+        "ground": ("square.2.layers.3d.fill", "הרחק את הרקע", Color(hex: 0x24566B)),
+        "back": ("arrow.uturn.backward", "בחר, ואז חזור", Gallery.teal),
+        "secret": ("hand.draw.fill", "מצא מה אפשר כאן", Gallery.teal),
+        "sorted": ("list.bullet", "חפש פעמיים", Gallery.blue),
+        "steal": ("arrow.up.and.down", "הזז את השעה", Gallery.teal),
+        "nest": ("hand.draw.fill", "גרור כל מסגרת", Gallery.teal),
+        "door": ("door.left.hand.closed", "פתח את הדלת", Color(hex: 0xB4472F)),
+        "hick": ("stopwatch.fill", "מצא מהר", Gallery.blue),
+        "fitts": ("scope", "פגע במטרה", Gallery.teal)
     ]
 
     var body: some View {
@@ -130,7 +152,7 @@ struct Figure: View {
         case "shots": ShotsFigure()
         case "luck": LuckFigure()
         case "rain": RainFigure()
-        default: EmptyView()
+        default: StudioFigure(name: name, rows: rows, seen: seen)
         }
     }
 }

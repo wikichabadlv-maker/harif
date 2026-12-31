@@ -15,6 +15,7 @@ struct LibraryView: View {
     @State private var speaking: TalkTopic?
     @State private var road = false
     @State private var course = false
+    @State private var studio = false
     @State private var book = false
     @State private var shelf: Shelf = .all
 
@@ -70,12 +71,14 @@ struct LibraryView: View {
             }
         }
         .fullScreenCover(isPresented: $course) { CourseView { course = false } }
+        .fullScreenCover(isPresented: $studio) { CourseView(track: .studio) { studio = false } }
         .fullScreenCover(isPresented: $book) { BookView { book = false } }
         .onAppear {
             switch Stagehand.screen {
             case "library": shelf = Shelf.allCases[min(Stagehand.stage, 3)]
             case "road": road = true
             case "ux": course = true
+            case "studio": studio = true
             case "book": book = true
             case "speech": speaking = TalkTopic.all.first
             default: break
@@ -93,9 +96,12 @@ struct LibraryView: View {
 
     /// What he is learning right now stands above the shelves.
     private var courseBanner: some View {
-        Button { course = true } label: { CourseBanner() }
-            .buttonStyle(.plain)
-            .padding(.horizontal, 16)
+        VStack(spacing: 14) {
+            Button { course = true } label: { CourseBanner() }
+            Button { studio = true } label: { CourseBanner(track: .studio) }
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 16)
     }
 
     private var roadBanner: some View {

@@ -105,7 +105,7 @@ final class Journal: ObservableObject {
         case "picture": "תיאור תמונה"
         case "speech": "נאום דקה"
         case "place": "מבחן מיקום"
-        case "course": "קורס חוויית משתמש"
+        case "course": "קורסי העיצוב"
         case "book": "לחשוב מהר, לחשוב לאט"
         case "intake": "קליטה לגדוד"
         default: kind

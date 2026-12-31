@@ -6,6 +6,8 @@ import Foundation
 enum Stagehand {
     static var screen: String { UserDefaults.standard.string(forKey: "screen") ?? "" }
     static var stage: Int { UserDefaults.standard.integer(forKey: "stage") }
+    /// One of the two courses is being photographed.
+    static var course: Bool { ["ux", "studio"].contains(screen) }
     static var turned: Bool { UserDefaults.standard.bool(forKey: "turned") }
     static var demo: Bool { UserDefaults.standard.bool(forKey: "demo") }
     static var skipCurtain: Bool { UserDefaults.standard.bool(forKey: "nocurtain") }

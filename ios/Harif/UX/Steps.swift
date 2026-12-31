@@ -106,7 +106,7 @@ struct IdeaStep: View {
         let word = (join ?? "").filter { ("א"..."ת").contains($0) }
         if ["אבל", "ובכלזאת"].contains(word) { return Gallery.red }
         if ["לכן", "ולכן", "ומכאן", "ובכולן", "ובעיקר", "ומכיווןש"].contains(word) { return Gallery.green }
-        return Gallery.color(of: .ux)
+        return Gallery.course
     }
 
     private func grow() {
@@ -151,7 +151,7 @@ struct CaseStep: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     if let art = step.art { ArtBanner(name: art, height: 180, corner: 28) }
-                    Text(step.title ?? "").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.color(of: .ux))
+                    Text(step.title ?? "").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.course)
                     Text(step.text ?? "").font(Gallery.serif(24)).lineSpacing(3)
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.bottom, 6)
@@ -269,7 +269,7 @@ struct SortStep: View {
         // laid out from the left, and only its texts read from the right.
         .environment(\.layoutDirection, .leftToRight)
         .onAppear {
-            if deck.isEmpty { deck = Stagehand.screen == "ux" ? step.items ?? [] : (step.items ?? []).shuffled() }
+            if deck.isEmpty { deck = Stagehand.course ? step.items ?? [] : (step.items ?? []).shuffled() }
             if Stagehand.demo, let place = deck.first?.b { send(to: place) }
         }
     }
@@ -418,7 +418,7 @@ struct OrderStep: View {
                     if let text = step.text { Text(text).font(.callout).foregroundStyle(Gallery.quiet).padding(.bottom, 6) }
                     ForEach(items.indices, id: \.self) { index in slot(index) }
                     if !pool.isEmpty {
-                        Text("מה בא עכשיו?").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.color(of: .ux)).padding(.top, 12)
+                        Text("מה בא עכשיו?").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.course).padding(.top, 12)
                         ForEach(pool, id: \.self) { index in tile(index) }
                     }
                 }
@@ -511,7 +511,7 @@ struct RecallStep: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(step.title ?? "").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.color(of: .ux))
+                    Text(step.title ?? "").font(.subheadline.weight(.heavy)).foregroundStyle(Gallery.course)
                     Text(step.text ?? "").font(Gallery.serif(26)).lineSpacing(3).fixedSize(horizontal: false, vertical: true)
                     TextField("כתוב כאן, הכתב, או פשוט אמור בקול", text: $note, axis: .vertical)
                         .lineLimit(open ? 2...6 : 6...12)
@@ -529,7 +529,7 @@ struct RecallStep: View {
                             }
                             .padding(18)
                             .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Gallery.color(of: .ux).opacity(0.12), in: .rect(cornerRadius: 22))
+                            .background(Gallery.course.opacity(0.12), in: .rect(cornerRadius: 22))
                         }
                     } else {
                         Label("הניסיון להיזכר הוא מה שמחזק את הזיכרון, גם כשלא הכול עולה.", systemImage: "brain.head.profile")
