@@ -191,7 +191,12 @@ private struct StatesFigure: View {
         guard !pressed else { return }
         Juice.tap(.medium); Sound.play(.jump)
         withAnimation(still ? nil : Gallery.land) { pressed = true }
-        if !still { withAnimation(.linear(duration: 1.4).repeatForever(autoreverses: false)) { spin = true } }
+        // The loop starts apart from the layout, so the layout does not loop with it.
+        guard !still else { return }
+        Task { @MainActor in
+            try? await Task.sleep(for: .milliseconds(350))
+            withAnimation(.linear(duration: 1.4).repeatForever(autoreverses: false)) { spin = true }
+        }
     }
 
     private func decide(_ index: Int) {
@@ -309,7 +314,9 @@ private struct InterruptFigure: View {
             try? await Task.sleep(for: .milliseconds(420))
             Juice.failure(); Sound.play(.beads)
             withAnimation(still ? nil : Gallery.land) { ringing = true }
-            if !still { withAnimation(.easeInOut(duration: 0.16).repeatForever(autoreverses: true)) { shake = true } }
+            guard !still else { return }
+            try? await Task.sleep(for: .milliseconds(350))
+            withAnimation(.easeInOut(duration: 0.16).repeatForever(autoreverses: true)) { shake = true }
         }
     }
 

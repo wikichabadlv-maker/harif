@@ -51,7 +51,13 @@ struct CritiqueStep: View {
         }
         .overlay { if done, !still { Confetti(pieces: 60) } }
         .onAppear {
-            if !still { withAnimation(.easeInOut(duration: 3.2).repeatForever(autoreverses: true)) { float = true } }
+            // Only once the page has settled, or the headings would float along.
+            if !still {
+                Task { @MainActor in
+                    try? await Task.sleep(for: .milliseconds(700))
+                    withAnimation(.easeInOut(duration: 3.2).repeatForever(autoreverses: true)) { float = true }
+                }
+            }
             guard Stagehand.demo else { return }
             let all = screens.indices.flatMap { s in screens[s].spots.indices.map { (s, $0) } }
             if let first = all.first(where: { screens[$0.0].spots[$0.1].options != nil }) {
