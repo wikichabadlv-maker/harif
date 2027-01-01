@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: shots
+  group: shots-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
