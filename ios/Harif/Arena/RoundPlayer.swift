@@ -105,7 +105,7 @@ struct RoundPlayer: View {
         case .board: BoardStep(debate: debate, round: round, reel: reel, next: forward)
         case .hot: HearingStep(debate: debate, round: round, reel: reel, felt: $last, before: first, next: forward)
         case .duel: DuelStep(debate: debate, round: round, reel: reel, next: forward)
-        case .end: RoundEnd(round: round, first: first, last: last, from: first.share(in: spans), to: last.share(in: spans), caught: caught) { dismiss() }
+        case .end: ArenaRoundEnd(round: round, first: first, last: last, from: first.share(in: spans), to: last.share(in: spans), caught: caught) { dismiss() }
         }
     }
 

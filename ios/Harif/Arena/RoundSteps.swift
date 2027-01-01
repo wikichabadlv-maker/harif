@@ -368,7 +368,7 @@ struct DuelStep: View {
 
 // MARK: The end
 
-struct RoundEnd: View {
+struct ArenaRoundEnd: View {
     var round: Arena.Round
     var first: Understanding
     var last: Understanding
