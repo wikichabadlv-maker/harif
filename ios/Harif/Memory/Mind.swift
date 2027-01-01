@@ -96,7 +96,9 @@ final class Mind: ObservableObject {
         // What belongs to the course arrives through its stations, and only then comes back here.
         let worlds = Atom.World.allCases.filter { !$0.isCourse }
         var queues = worlds.map { world in
-            atoms.filter { $0.world == world && state($0.id).mastery == .new && !waiting.contains($0.id) && heard($0) }
+            atoms.filter { $0.world == world && state($0.id).mastery == .new && !waiting.contains($0.id) && heard($0)
+                // An expression from a debate is first met on its stage.
+                && !$0.id.hasPrefix("ar-") }
         }
         // A world he is struggling in (under 70% right this month) brings new
         // material at half the pace: its reviews need the room first.

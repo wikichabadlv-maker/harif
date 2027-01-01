@@ -1,0 +1,559 @@
+{
+ "unit": 21,
+ "title": "דיבייט: מכונה עם תודעה",
+ "years": "24 ביטויים מתוך דיבייט, כל אחד כפי שנאמר על הבמה",
+ "atoms": [
+  {
+   "id": "ar-ai1-1",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nסיימתי, רשות הדיבור שלך.",
+   "answer": "I'm done. The floor is yours.",
+   "lures": [
+    "I'm done. The floor is to you.",
+    "I'm done. The right to speak is yours.",
+    "I'm done. The stage is for you now."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "the floor is yours: רשות הדיבור שלך. אומרים למי שתורו לדבר, בדיון או בישיבה.",
+   "variants": [
+    {
+     "he": "עכשיו רשות הדיבור של דנה.",
+     "en": "Now the floor is Dana's."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai1-2",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלסיים את זה עד מחר? זו דרישה קשה.",
+   "answer": "Finish it by tomorrow? That's a tall order.",
+   "lures": [
+    "Finish it by tomorrow? That's a high order.",
+    "Finish it by tomorrow? That's a heavy demand order.",
+    "Finish it by tomorrow? It's a tall ask from me."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "That's a tall order: זו דרישה קשה מאוד. הזמנה ״גבוהה״: משהו שקשה מאוד לספק.",
+   "variants": [
+    {
+     "he": "להוכיח שזה בלתי אפשרי זו דרישה קשה.",
+     "en": "Proving it's impossible is a tall order."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai1-3",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהכול מסתכם בשאלה של אמון.",
+   "answer": "It all boils down to trust.",
+   "lures": [
+    "It all boils to trust.",
+    "It all summarizes in trust.",
+    "It all comes out to trust."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "boils down to: מסתכם ב־. מרתיחים נוזל עד שנשאר רק העיקר.",
+   "variants": [
+    {
+     "he": "הוויכוח מסתכם במילה אחת.",
+     "en": "The argument boils down to one word."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai1-4",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאם כך הדבר, אנחנו צריכים תוכנית אחרת.",
+   "answer": "If that's the case, we need another plan.",
+   "lures": [
+    "If it's like this, we need another plan.",
+    "If so is the thing, we need another plan.",
+    "If that the case, we need another plan."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "if that's the case: אם כך הדבר. גשר קצר: לוקחים את מה שנאמר כנכון, ומסיקים.",
+   "variants": [
+    {
+     "he": "אם כך הדבר, למה חיכית?",
+     "en": "If that's the case, why did you wait?"
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai1-5",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nיש לו רקורד גרוע של עמידה בזמנים.",
+   "answer": "He has a terrible track record with deadlines.",
+   "lures": [
+    "He has a terrible history record on deadlines.",
+    "He has a bad track of deadlines.",
+    "He did a terrible record with deadlines."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "a terrible track record: רקורד גרוע. track record: מה שהאדם או השיטה השיגו עד היום.",
+   "variants": [
+    {
+     "he": "לחברה הזאת יש רקורד מצוין.",
+     "en": "This company has a great track record."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai1-6",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nצריך למתוח את הקו איפשהו.",
+   "answer": "We have to draw the line somewhere.",
+   "lures": [
+    "We have to pull the line somewhere.",
+    "We have to put the border somewhere there.",
+    "We have to stretch the line somewhere."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "drew the line: מתחנו את הקו. to draw the line: לקבוע היכן עובר הגבול.",
+   "variants": [
+    {
+     "he": "מתחנו את הקו במקום הלא נכון.",
+     "en": "We drew the line in the wrong place."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai2-1",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה החלק שלי. עכשיו אתה.",
+   "answer": "That's my part. Over to you.",
+   "lures": [
+    "That's my part. It's over for you.",
+    "That's my part. Pass to you.",
+    "That's my part. Now on you."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "Over to you: עכשיו אתה. מעבירים את המיקרופון או את האחריות.",
+   "variants": [
+    {
+     "he": "תודה, יוסי. עכשיו את, רותי.",
+     "en": "Thanks, Yossi. Over to you, Ruti."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai2-2",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא אומר שזה בחינם. אני לא נופל בפח.",
+   "answer": "He says it's free. I'm not falling for that.",
+   "lures": [
+    "He says it's free. I'm not falling in this.",
+    "He says it's free. I'm not falling to that.",
+    "He says it's free. I don't fall on it."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "I'm not falling for that: אני לא נופל בפח הזה. to fall for: להאמין לתרגיל. להבדיל מ־fall in love with.",
+   "variants": [
+    {
+     "he": "איך נפלת בפח הזה?",
+     "en": "How did you fall for that?"
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai2-3",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבשום שלב הוא לא ביקש סליחה.",
+   "answer": "At no point did he apologise.",
+   "lures": [
+    "At no point he apologised.",
+    "In no stage he did apologise.",
+    "At none point did he apologise."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "at no point: בשום שלב. בתחילת משפט הסדר מתהפך: At no point do you understand.",
+   "variants": [
+    {
+     "he": "בשום שלב לא הבטחנו את זה.",
+     "en": "At no point did we promise that."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai2-4",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nעם כל היתרונות שלה, התוכנית יקרה מדי.",
+   "answer": "For all its benefits, the plan is too expensive.",
+   "lures": [
+    "With all its benefits, the plan is too much expensive.",
+    "For all the benefits of it is, the plan is too expensive.",
+    "As all its benefits, the plan is too expensive."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "for all its charm: עם כל הקסם שבדבר. for all its...: מודים במשהו, ומיד מסתייגים.",
+   "variants": [
+    {
+     "he": "עם כל החוכמה שלו, הוא טעה.",
+     "en": "For all his wisdom, he was wrong."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai2-5",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nברור שהיא כועסת. היה מוזר אילו לא.",
+   "answer": "Of course she's angry. It'd be odd if she wasn't.",
+   "lures": [
+    "Of course she's angry. It will be odd if she wouldn't.",
+    "Of course she's angry. It was odd if she isn't.",
+    "Of course she's angry. It'd be odd if she won't."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "It'd be odd if they didn't: היה מוזר אילו לא. תנאי דמיוני: It would be ... if they didn't.",
+   "variants": [
+    {
+     "he": "היה מוזר אילו הוא הסכים.",
+     "en": "It'd be odd if he agreed."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai2-6",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאנשים חושבים בטעות ששקט הוא הסכמה.",
+   "answer": "People mistake silence for agreement.",
+   "lures": [
+    "People mistake silence to agreement.",
+    "People confuse silence as agreement.",
+    "People are mistaking silence in agreement."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "mistakes the echo for the voice: מחליף את ההד בקול. to mistake A for B: לחשוב בטעות ש־A הוא B.",
+   "variants": [
+    {
+     "he": "חשבתי בטעות שהוא אחיך.",
+     "en": "I mistook him for your brother."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai3-1",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nתשאל מה שתרצה, בגבול הסביר.",
+   "answer": "Ask me anything, within reason.",
+   "lures": [
+    "Ask me anything, in the reason.",
+    "Ask me anything, with reason.",
+    "Ask me anything, by reasonable limit."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "Within reason: בגבול הסביר. מרשים, אבל לא הכול.",
+   "variants": [
+    {
+     "he": "אעשה הכול, בגבול הסביר.",
+     "en": "I'll do anything, within reason."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai3-2",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא איחר, אבל אתן לו ליהנות מהספק.",
+   "answer": "He was late, but I'll give him the benefit of the doubt.",
+   "lures": [
+    "He was late, but I'll let him enjoy from the doubt.",
+    "He was late, but I'll give him the profit of doubt.",
+    "He was late, but I'll give to him a benefit of doubts."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "the benefit of the doubt: ליהנות מהספק. give someone the benefit of the doubt: להאמין לו כשאין הוכחה לכאן או לכאן.",
+   "variants": [
+    {
+     "he": "תן לה ליהנות מהספק.",
+     "en": "Give her the benefit of the doubt."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai3-3",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nקל לו לדבר. אין לו מה להפסיד.",
+   "answer": "It's easy for him to talk. He has no skin in the game.",
+   "lures": [
+    "It's easy for him to talk. He has nothing in the game to lose it.",
+    "It's easy for him to talk. He has no skin on the game.",
+    "It's easy for him to talk. His skin isn't at game."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "skin in the game: יש לו מה להפסיד. ״עור במשחק״: מי שמסכן משהו משלו.",
+   "variants": [
+    {
+     "he": "אני רוצה שותפים שיש להם מה להפסיד.",
+     "en": "I want partners with skin in the game."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai3-4",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה חכם, בזה אני מודה.",
+   "answer": "It's clever, I'll give you that.",
+   "lures": [
+    "It's clever, I give it to you.",
+    "It's clever, I'll admit you that.",
+    "It's clever, I'll give you this thing."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "give you that: בזה אני מודה. I'll give you that: ויתור קטן באמצע ויכוח, בלי להיכנע.",
+   "variants": [
+    {
+     "he": "הוא עובד קשה, בזה אני מודה.",
+     "en": "He works hard, I'll give him that."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai3-5",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבישלתי פעם אחת. זה לא הופך אותי לשף.",
+   "answer": "I cooked once. That doesn't make me a chef.",
+   "lures": [
+    "I cooked once. This is not turning me to a chef.",
+    "I cooked once. That doesn't make me to chef.",
+    "I cooked once. That doesn't do me a chef."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "That doesn't make me an astronaut: זה לא הופך אותי ל־. that doesn't make me a...: מפריכים קפיצה במסקנה.",
+   "variants": [
+    {
+     "he": "קראתי ספר אחד. זה לא הופך אותי למומחה.",
+     "en": "I read one book. That doesn't make me an expert."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai3-6",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nכולם אמרו שאי אפשר לעשות את זה.",
+   "answer": "Everyone said it couldn't be done.",
+   "lures": [
+    "Everyone said it couldn't to do.",
+    "Everyone said it's impossible to be do.",
+    "Everyone said that couldn't done."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "it couldn't be done: שאי אפשר לעשות את זה. סביל: be done. בעברית ״אי אפשר״, באנגלית הדבר הוא הנושא.",
+   "variants": [
+    {
+     "he": "את זה אפשר לעשות עד מחר.",
+     "en": "It can be done by tomorrow."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai4-1",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני לא בטוח, אז עדיף לטעות לצד הזהירות.",
+   "answer": "I'm not sure, so let's err on the side of caution.",
+   "lures": [
+    "I'm not sure, so let's mistake to the caution side.",
+    "I'm not sure, so let's err in the side of careful.",
+    "I'm not sure, so let's wrong on the side of caution."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "err on the side of caution: לטעות לצד הזהירות. כשלא בטוחים, בוחרים את הטעות הבטוחה יותר.",
+   "variants": [
+    {
+     "he": "הרופאים טעו לצד הזהירות.",
+     "en": "The doctors erred on the side of caution."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai4-2",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nחופש הוא נפלא, אבל יש לו מחיר.",
+   "answer": "Freedom is wonderful, but it comes at a cost.",
+   "lures": [
+    "Freedom is wonderful, but there is to it a price.",
+    "Freedom is wonderful, but it comes in a cost.",
+    "Freedom is wonderful, but it has cost at it."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "it comes at a cost: יש לזה מחיר. לא כסף דווקא: משהו אחר נפגע.",
+   "variants": [
+    {
+     "he": "לכל החלטה יש מחיר.",
+     "en": "Every decision comes at a cost."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai4-3",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאתה אומר שהוא זקוק לנו. אני הייתי הופך את זה.",
+   "answer": "You say he needs us. I'd put it the other way round.",
+   "lures": [
+    "You say he needs us. I'd turn it over.",
+    "You say he needs us. I would say it opposite way.",
+    "You say he needs us. I'd put it on the other side."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "I'd put it the other way round: אני הייתי הופך את זה. put it: לנסח. the other way round: להפך.",
+   "variants": [
+    {
+     "he": "לא, זה בדיוק להפך.",
+     "en": "No, it's the other way round."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai4-4",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nנטל ההוכחה מוטל עליך.",
+   "answer": "The burden of proof is on you.",
+   "lures": [
+    "The weight of proof is over you.",
+    "The burden of proving is at you.",
+    "The proof burden is for you."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "The burden of proof: נטל ההוכחה. על מי מוטל להוכיח. תמיד is on someone.",
+   "variants": [
+    {
+     "he": "במשפט, נטל ההוכחה מוטל על המדינה.",
+     "en": "In court, the burden of proof is on the state."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai4-5",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nלא החלטנו. אנחנו משאירים את הדלת פתוחה.",
+   "answer": "We haven't decided. We're keeping the door open.",
+   "lures": [
+    "We haven't decided. We're leaving the door opened for it.",
+    "We didn't decided. We keep the door open.",
+    "We haven't decided. We're staying the door open."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "keep the door open: להשאיר את הדלת פתוחה. לא לשלול אפשרות.",
+   "variants": [
+    {
+     "he": "תשאיר את הדלת פתוחה, ליתר ביטחון.",
+     "en": "Keep the door open, just in case."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  },
+  {
+   "id": "ar-ai4-6",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני אמרתי את דעתי. עכשיו זה תלוי בך.",
+   "answer": "I've said what I think. It's up to you now.",
+   "lures": [
+    "I've said what I think. It's depend on you now.",
+    "I've said what I think. It's in you now.",
+    "I said what I think. Now it's depends you."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "It's up to you now: עכשיו זה תלוי בך. up to you: ההחלטה שלך.",
+   "variants": [
+    {
+     "he": "זה לא תלוי בי.",
+     "en": "It's not up to me."
+    }
+   ],
+   "source": "This house believes a machine could be conscious."
+  }
+ ]
+}

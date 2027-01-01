@@ -20,6 +20,7 @@ struct TodayView: View {
     @State private var course = false
     @State private var studio = false
     @State private var book = false
+    @State private var arena = false
 
     var body: some View {
         let due = mind.due().count
@@ -42,6 +43,10 @@ struct TodayView: View {
                 VStack(alignment: .leading, spacing: 18) {
                     // What has a deadline comes before everything else.
                     Button { intake = true } label: { DossierCard() }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 16)
+
+                    Button { arena = true } label: { ArenaBanner() }
                         .buttonStyle(.plain)
                         .padding(.horizontal, 16)
 
@@ -120,6 +125,7 @@ struct TodayView: View {
         .fullScreenCover(isPresented: $placing) { PlacementView().tracked("place", "math") }
         .fullScreenCover(isPresented: $intake) { DossierView().tracked("intake", "dossier") }
         .fullScreenCover(isPresented: $course) { CourseView { course = false } }
+        .fullScreenCover(isPresented: $arena) { ArenaView { arena = false } }
         .fullScreenCover(isPresented: $studio) { CourseView(track: .studio) { studio = false } }
         .fullScreenCover(isPresented: $book) { BookView { book = false } }
         .task { mind.maintain() }

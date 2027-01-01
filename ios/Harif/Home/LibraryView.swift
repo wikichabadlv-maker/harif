@@ -17,6 +17,7 @@ struct LibraryView: View {
     @State private var course = false
     @State private var studio = false
     @State private var book = false
+    @State private var arena = false
     @State private var shelf: Shelf = .all
 
     enum Shelf: String, CaseIterable, Identifiable {
@@ -32,6 +33,9 @@ struct LibraryView: View {
                     Text("מה שבוחרים לפי מצב הרוח. מה שעוד לא עשית מופיע ראשון.")
                         .font(.subheadline).foregroundStyle(Gallery.quiet).padding(.horizontal, 22)
 
+                    Button { arena = true } label: { ArenaBanner() }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 16)
                     courseBanner
                     Button { book = true } label: { BookBanner() }
                         .buttonStyle(.plain)
@@ -72,6 +76,7 @@ struct LibraryView: View {
         }
         .fullScreenCover(isPresented: $course) { CourseView { course = false } }
         .fullScreenCover(isPresented: $studio) { CourseView(track: .studio) { studio = false } }
+        .fullScreenCover(isPresented: $arena) { ArenaView { arena = false } }
         .fullScreenCover(isPresented: $book) { BookView { book = false } }
         .onAppear {
             switch Stagehand.screen {
@@ -80,6 +85,7 @@ struct LibraryView: View {
             case "ux": course = true
             case "studio": studio = true
             case "book": book = true
+            case "arena": arena = true
             case "speech": speaking = TalkTopic.all.first
             default: break
             }
