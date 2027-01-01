@@ -46,6 +46,11 @@ targets:
             UTTypeConformsTo: [public.data]
             UTTypeTagSpecification:
               public.filename-extension: [safrapage]
+          - UTTypeIdentifier: app.harif.faces
+            UTTypeDescription: תמונות פנים ב־Safra
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [safrafaces]
         CFBundleDocumentTypes:
           - CFBundleTypeName: ספר לקריאה ב־Safra
             CFBundleTypeRole: Viewer
@@ -55,6 +60,10 @@ targets:
             CFBundleTypeRole: Viewer
             LSHandlerRank: Owner
             LSItemContentTypes: [app.harif.page]
+          - CFBundleTypeName: תמונות פנים ב־Safra
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [app.harif.faces]
         UILaunchScreen:
           UIColorName: LaunchGround
         NSMicrophoneUsageDescription: המיקרופון משמש לתרגול דיבור. ההקלטה מעובדת על המכשיר.

@@ -20,6 +20,7 @@ struct TodayView: View {
     @State private var course = false
     @State private var studio = false
     @State private var book = false
+    @State private var faces = false
 
     var body: some View {
         let due = mind.due().count
@@ -54,6 +55,10 @@ struct TodayView: View {
                         .padding(.horizontal, 16)
 
                     Button { book = true } label: { BookBanner() }
+                        .buttonStyle(.plain)
+                        .padding(.horizontal, 16)
+
+                    Button { faces = true } label: { FacesBanner() }
                         .buttonStyle(.plain)
                         .padding(.horizontal, 16)
 
@@ -122,6 +127,7 @@ struct TodayView: View {
         .fullScreenCover(isPresented: $course) { CourseView { course = false } }
         .fullScreenCover(isPresented: $studio) { CourseView(track: .studio) { studio = false } }
         .fullScreenCover(isPresented: $book) { BookView { book = false } }
+        .fullScreenCover(isPresented: $faces) { FacesView { faces = false } }
         .task { mind.maintain() }
         .onAppear {
             // Photograph hook: open straight onto one kind of question.
