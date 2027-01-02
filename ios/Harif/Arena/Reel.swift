@@ -37,6 +37,7 @@ final class Reel: ObservableObject {
             asking = true
             return
         }
+        waiting = nil
         pause()
         guard let next = load(name) else { then?(); return }
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
@@ -52,6 +53,8 @@ final class Reel: ObservableObject {
     }
 
     func resume() {
+        // Sound was refused before: the same button asks again.
+        if let waiting { return waiting() }
         guard let player, !playing else { return }
         playing = player.play()
         tick()
@@ -65,7 +68,8 @@ final class Reel: ObservableObject {
         next?()
     }
 
-    func refuse() { waiting = nil }
+    /// What was to be heard is kept, for when he changes his mind.
+    func refuse() { asking = false }
 
     func pause() {
         player?.pause()

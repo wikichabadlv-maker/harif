@@ -7,9 +7,9 @@ struct TubeVideo: Codable, Identifiable, Equatable {
     var title: String
     var note: String
 
-    /// Found by search on 2027-01-01; what is said in them was not checked yet.
+    /// Found by search on 2027-01-01; only their names were checked, not yet what is said in them.
     static let found: [TubeVideo] = [
-        TubeVideo(id: "06-iq-0yJNM", title: "השיח ששלחת", note: "הקישור שממנו התחיל הרעיון"),
+        TubeVideo(id: "06-iq-0yJNM", title: "What Creates Consciousness?", note: "השיח ששלחת, World Science Festival"),
         TubeVideo(id: "NqJAZaxKCzg", title: "Is AI Conscious? Two Theories, One Live Debate", note: "AI ותודעה"),
         TubeVideo(id: "ZYA8lqbXkqk", title: "Blaise Agüera y Arcas: Can AI Become Conscious?", note: "AI ותודעה"),
         TubeVideo(id: "Crc1gH64yyc", title: "Nick Matau vs Ben Burgis", note: "ישראל ועזה"),
