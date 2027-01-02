@@ -277,6 +277,7 @@ struct PersonCard: View {
                 }
                 Text(person.name).font(Gallery.display(38)).minimumScaleFactor(0.6).lineLimit(2)
                 Text([person.role, person.years].compactMap { $0 }.joined(separator: " · ")).font(.headline).foregroundStyle(Dark.amber)
+                TellButton(person: person)
                 if let story = person.story { Text(story).font(.body).lineSpacing(5) }
                 ForEach(person.facts) { fact in
                     VStack(alignment: .leading, spacing: 3) {

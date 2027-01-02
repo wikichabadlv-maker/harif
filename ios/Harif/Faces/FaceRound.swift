@@ -294,6 +294,7 @@ private struct MeetStep: View {
                                 .padding(14).frame(maxWidth: .infinity, alignment: .leading)
                                 .background(Dark.light.opacity(0.28), in: .rect(cornerRadius: 18))
                         }
+                        TellButton(person: person)
                         if let story = person.story {
                             Text(story).font(.body).lineSpacing(5).frame(maxWidth: .infinity, alignment: .leading)
                         }
