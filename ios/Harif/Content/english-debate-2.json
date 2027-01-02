@@ -1,0 +1,559 @@
+{
+ "unit": 22,
+ "title": "דיבייט: יהודית ודמוקרטית",
+ "years": "24 ביטויים מתוך דיבייט, כל אחד כפי שנאמר על הבמה",
+ "atoms": [
+  {
+   "id": "ar-il1-1",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nמי ראשון? אתה ראשון.",
+   "answer": "Who's up first? You're up first.",
+   "lures": [
+    "Who's first up? You go to be first.",
+    "Who is the first on? You're first on.",
+    "Who's up the first? You're in first."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "you're up first: אתה ראשון. be up: תורך עכשיו.",
+   "variants": [
+    {
+     "he": "אתה הבא בתור.",
+     "en": "You're up next."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il1-2",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבוא נגמור עם העניין של הכסף קודם.",
+   "answer": "Let's get the money out of the way first.",
+   "lures": [
+    "Let's take the money from the way first.",
+    "Let's get out the money of the road first.",
+    "Let's finish with the money away first."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "get one thing out of the way: להוריד דבר אחד מהשולחן. מסיימים עם עניין קטן כדי להתפנות לעיקר.",
+   "variants": [
+    {
+     "he": "בואו נוריד דבר אחד מהשולחן.",
+     "en": "Let's get one thing out of the way."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il1-3",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nעד כמה שידוע לי, זו הייתה מדינה חופשית.",
+   "answer": "Last time I checked, this was a free country.",
+   "lures": [
+    "In the last time that I checked, this was a free country.",
+    "Until what I know, this was a free country.",
+    "Last time I check, this is been a free country."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "last time I checked: עד כמה שידוע לי. עוקצני: ״אלא אם משהו השתנה מאתמול״.",
+   "variants": [
+    {
+     "he": "עד כמה שידוע לי, אתה עובד כאן.",
+     "en": "Last time I checked, you worked here."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il1-4",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני לא מפסיק לחשוב על זה.",
+   "answer": "I can't stop thinking about it.",
+   "lures": [
+    "I can't stop to think about it.",
+    "I don't stop to thinking about it.",
+    "I can't stop think about it."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "can't stop telling: לא מפסיקים לומר. can't stop + ing. אחרי stop בא פועל עם ing.",
+   "variants": [
+    {
+     "he": "היא לא מפסיקה לצחוק.",
+     "en": "She can't stop laughing."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il1-5",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני כועס? רחוק מזה.",
+   "answer": "Am I angry? Far from it.",
+   "lures": [
+    "Am I angry? Far from this thing.",
+    "Am I angry? It's far.",
+    "Am I angry? I'm far of it."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "Far from it: רחוק מזה. תשובה קצרה וחזקה במקום ״ממש לא״.",
+   "variants": [
+    {
+     "he": "זה לא נגמר. רחוק מזה.",
+     "en": "It's not over. Far from it."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il1-6",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהתוצאות לא עמדו בציפיות.",
+   "answer": "The results fell short of expectations.",
+   "lures": [
+    "The results fell down of expectations.",
+    "The results were short from expectations.",
+    "The results didn't stand in expectations."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "falls short: לא עומד ברף. החץ נוחת לפני המטרה. fall short of: לא מגיע ל־.",
+   "variants": [
+    {
+     "he": "הממשלה לא עמדה בהבטחות שלה.",
+     "en": "The government fell short of its promises."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il2-1",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nעם כל הכבוד, אתה טועה.",
+   "answer": "With all due respect, you're wrong.",
+   "lures": [
+    "With all the respect, you're wrong.",
+    "In all due respect, you wrong.",
+    "With all honor, you're mistaken you."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "with all due respect: עם כל הכבוד. אזהרה מנומסת: עכשיו באה אי הסכמה.",
+   "variants": [
+    {
+     "he": "עם כל הכבוד, זאת לא השאלה.",
+     "en": "With all due respect, that's not the question."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il2-2",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאני צריך לומר לך את זה במפורש?",
+   "answer": "Do I have to spell it out for you?",
+   "lures": [
+    "Do I have to say it out for you explicit?",
+    "Do I have to spell you it?",
+    "Do I must to spell it out to you?"
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "spelled it out: אמר את זה במפורש. מאייתים אות אחר אות, עד שאי אפשר לטעות.",
+   "variants": [
+    {
+     "he": "החוזה אומר את זה במפורש.",
+     "en": "The contract spells it out."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il2-3",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nתיכנס לנעליים שלי לרגע.",
+   "answer": "Put yourself in my shoes for a moment.",
+   "lures": [
+    "Enter to my shoes for a moment.",
+    "Put you in my shoes for a moment.",
+    "Go inside my shoes for a moment."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "put yourself in the shoes of: להיכנס לנעליים של. ביטוי זהה לעברית, אבל באנגלית put yourself in, לא enter.",
+   "variants": [
+    {
+     "he": "היא נכנסה לנעליו.",
+     "en": "She put herself in his shoes."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il2-4",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nזה הפירוש של הבטחה.",
+   "answer": "That's what a promise means.",
+   "lures": [
+    "That's what does a promise mean.",
+    "This is what means a promise.",
+    "That's the what a promise means."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "That's what full means: זה הפירוש של ״מלאה״. That's what X means: סדר רגיל, בלי does.",
+   "variants": [
+    {
+     "he": "זה הפירוש של להיות אבא.",
+     "en": "That's what being a father means."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il2-5",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהשמטת את החלק החשוב ביותר.",
+   "answer": "You left out the most important part.",
+   "lures": [
+    "You left the most important part from out.",
+    "You dropped out the most important part.",
+    "You have left outside the most important part."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "left that out: השמטת את זה. leave out: לא לכלול. הכינוי נכנס באמצע: leave it out.",
+   "variants": [
+    {
+     "he": "למה השמטת את זה?",
+     "en": "Why did you leave that out?"
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il2-6",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאו שאתה בפנים או שאתה בחוץ. אי אפשר גם וגם.",
+   "answer": "You're either in or out. You can't have it both ways.",
+   "lures": [
+    "You're either in or out. You can't have the two ways.",
+    "You're either in or out. You can't hold both sides of stick.",
+    "You're either in or out. It's impossible to both."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "you can't have it both ways: אי אפשר לאחוז במקל בשני קצותיו. רוצים שני דברים שסותרים זה את זה.",
+   "variants": [
+    {
+     "he": "הוא רוצה גם וגם.",
+     "en": "He wants to have it both ways."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il3-1",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nשאלה אחת בכל פעם, בבקשה.",
+   "answer": "One question at a time, please.",
+   "lures": [
+    "One question in every time, please.",
+    "One one question, please.",
+    "One question in a time, please."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "one at a time: אחד אחד. לא כולם יחד. at a time: בכל פעם.",
+   "variants": [
+    {
+     "he": "קח אותם אחד אחד.",
+     "en": "Take them one at a time."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il3-2",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nיכולתי לענות, אבל בחרתי שלא.",
+   "answer": "I could have answered, but I chose not to.",
+   "lures": [
+    "I could answer, but I chose no.",
+    "I could have answered, but I chose to not it.",
+    "I could have answered, but I didn't chose."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "chose not to: בחרו שלא. not to בסוף, בלי לחזור על הפועל.",
+   "variants": [
+    {
+     "he": "הם ביקשו ממני לא לבוא.",
+     "en": "They asked me not to come."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il3-3",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבזה אני איתך, אבל לא על המחיר.",
+   "answer": "I'm with you on that, but not on the price.",
+   "lures": [
+    "I'm with you in this, but not in the price.",
+    "I'm with you at that, but not about price.",
+    "I agree you on that, but not on the price."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "I'm with you on that: בזה אני איתך. מסכימים על נקודה אחת, וממשיכים לחלוק על השאר.",
+   "variants": [
+    {
+     "he": "אתה איתי בעניין הזה?",
+     "en": "Are you with me on this?"
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il3-4",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nסלח לי אם אני לא מתרגש.",
+   "answer": "Forgive me if I'm not excited.",
+   "lures": [
+    "Forgive to me if I'm not excited.",
+    "Sorry me if I'm not excited.",
+    "Forgive me that if I'm not exciting."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "forgive me if: סלח לי אם. בדרך כלל אירוני: ״אל תצפה ממני ש...״.",
+   "variants": [
+    {
+     "he": "סלחי לי אם שמעתי את זה כבר.",
+     "en": "Forgive me if I've heard that before."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il3-5",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nבדיוק! זאת כל הנקודה שלי.",
+   "answer": "Exactly! That's my whole point.",
+   "lures": [
+    "Exactly! That's all my point.",
+    "Exactly! This is the all point of me.",
+    "Exactly! It's my point whole."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "That's my whole point: זאת כל הנקודה שלי. כשהיריב אומר משהו שמחזק אותך.",
+   "variants": [
+    {
+     "he": "פספסת את כל הנקודה.",
+     "en": "You've missed the whole point."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il3-6",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהבטחתי יותר מדי, ודחקתי את עצמי לפינה.",
+   "answer": "I promised too much and painted myself into a corner.",
+   "lures": [
+    "I promised too much and pushed me to a corner.",
+    "I promised too much and painted me in the corner.",
+    "I promised too much and draw myself into a corner."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "You've painted yourself into a corner: דחקת את עצמך לפינה. צבעת את הרצפה סביבך, ועכשיו אין לך איפה לדרוך.",
+   "variants": [
+    {
+     "he": "אל תדחוק את עצמך לפינה.",
+     "en": "Don't paint yourself into a corner."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il4-1",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nאנחנו מדברים זה ליד זה כבר שעה.",
+   "answer": "We've been talking past each other for an hour.",
+   "lures": [
+    "We're talking near each other for an hour.",
+    "We've been talking beside one to other for an hour.",
+    "We talk past the other since an hour."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "talking past each other: מדברים זה ליד זה. שני מונולוגים במקום שיחה. past: על פני, בלי להיפגש.",
+   "variants": [
+    {
+     "he": "בני זוג מדברים לפעמים זה ליד זה.",
+     "en": "Couples sometimes talk past each other."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il4-2",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nקשה לי להאמין לזה.",
+   "answer": "I have a hard time believing that.",
+   "lures": [
+    "I have a hard time to believe that.",
+    "It's hard to me to believe that.",
+    "I have hard to believe that."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "a much harder time: היה לי הרבה יותר קשה. have a hard time + ing: להתקשות.",
+   "variants": [
+    {
+     "he": "היה לו קשה להסביר את זה.",
+     "en": "He had a hard time explaining it."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il4-3",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהתשובה עוד לא הגיעה.",
+   "answer": "The answer hasn't come yet.",
+   "lures": [
+    "The answer didn't came yet.",
+    "The answer doesn't come yet.",
+    "The answer isn't came yet."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "hasn't come: לא הגיע (עדיין). present perfect: עד עכשיו לא קרה, והחלון עוד פתוח.",
+   "variants": [
+    {
+     "he": "היום הזה עוד לא הגיע.",
+     "en": "That day hasn't come yet."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il4-4",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא מדבר כאילו הוא המנהל.",
+   "answer": "He talks as if he were the manager.",
+   "lures": [
+    "He talks like if he is the manager.",
+    "He talks as he would the manager.",
+    "He talks as if he will be the manager."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "as if it were: כאילו זה היה. אחרי as if באנגלית מוקפדת: were, גם ביחיד.",
+   "variants": [
+    {
+     "he": "היא אמרה את זה כאילו זאת בדיחה.",
+     "en": "She said it as if it were a joke."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il4-5",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nידעתי את זה מהיום הראשון.",
+   "answer": "I knew it from day one.",
+   "lures": [
+    "I knew it from the day one.",
+    "I knew it since the one day.",
+    "I know it from first day."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "from day one: מהיום הראשון. בלי the, ובלי first.",
+   "variants": [
+    {
+     "he": "הוא עזר לי מהיום הראשון.",
+     "en": "He's helped me from day one."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  },
+  {
+   "id": "ar-il4-6",
+   "world": "english",
+   "kind": "phrase",
+   "cue": "איך אומרים באנגלית?\nהוא איחר שוב. אין לי מה להוסיף.",
+   "answer": "He's late again. I rest my case.",
+   "lures": [
+    "He's late again. I finish my case.",
+    "He's late again. I have rest my case.",
+    "He's late again. My case is resting me."
+   ],
+   "tags": [
+    "דיבייט"
+   ],
+   "why": "I rest my case: אין לי מה להוסיף. מהמשפט: התביעה סיימה. בשיחה: ״הוכחתי את שלי״.",
+   "variants": [
+    {
+     "he": "אתה רואה? אין לי מה להוסיף.",
+     "en": "You see? I rest my case."
+    }
+   ],
+   "source": "This house believes a Jewish state can be a full democracy."
+  }
+ ]
+}
