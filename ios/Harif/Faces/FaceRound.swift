@@ -77,7 +77,7 @@ enum FacePlanner {
 
     /// A mixed round over what is already known, the weakest first.
     static func mix(_ shelf: FaceShelf, _ mind: Mind, hall: FacePack.Hall? = nil) -> FacePlan {
-        let people = (hall?.people.compactMap(shelf.person) ?? shelf.pack?.people ?? []).filter { mind.knows($0) }
+        let people = (hall?.people.compactMap(shelf.person) ?? shelf.pack?.people ?? []).filter { mind.knows($0) && !shelf.photos(of: $0.id).isEmpty }
             .sorted { mind.strength($0.key) < mind.strength($1.key) }
         var tasks: [FaceTask] = people.prefix(8).shuffled().flatMap { ask($0, shelf, mind) }
         for person in people.shuffled().prefix(2) {

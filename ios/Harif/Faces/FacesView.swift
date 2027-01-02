@@ -72,7 +72,7 @@ struct FacesView: View {
 
     private func hall(_ pack: FacePack) -> some View {
         let due = mind.dueFaces(pack).count
-        let known = known
+        let known = self.known
         return ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 FaceFan(people: fan(pack)).frame(height: 230).padding(.top, 58)

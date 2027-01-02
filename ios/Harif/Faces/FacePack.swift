@@ -171,7 +171,7 @@ final class FaceShelf: ObservableObject {
     /// One man's face cut out of a photograph, with the hat and the beard around it.
     func face(_ id: String, in photo: FacePack.Photo, tight: Bool = false) -> UIImage? {
         let key = "\(photo.id)|\(id)|\(tight)" as NSString
-        if let image = kept.object(forKey: key) { return image }
+        if let tile = kept.object(forKey: key) { return tile }
         guard let whole = image(photo)?.cgImage, let spot = photo.faces.first(where: { $0.p == id })?.box, spot.width > 0 else { return nil }
         let size = CGSize(width: whole.width, height: whole.height)
         let wide = spot.width * size.width, high = spot.height * size.height
@@ -184,9 +184,9 @@ final class FaceShelf: ObservableObject {
         cut.origin.x = min(max(cut.minX, 0), size.width - cut.width)
         cut.origin.y = min(max(cut.minY, 0), size.height - cut.height)
         guard let part = whole.cropping(to: cut.integral) else { return nil }
-        let image = UIImage(cgImage: part)
-        kept.setObject(image, forKey: key)
-        return image
+        let tile = UIImage(cgImage: part)
+        kept.setObject(tile, forKey: key)
+        return tile
     }
 
     /// Who could be mistaken for him: first those of his own hall, then the rest.
@@ -250,7 +250,7 @@ extension Mind {
 
     /// Faces whose time to return has come, the most overdue first.
     func dueFaces(_ pack: FacePack?, at now: Date = .now) -> [FacePack.Person] {
-        (pack?.people ?? []).filter { knows($0) && state($0.key).trace.due <= now }
+        (pack?.people ?? []).filter { knows($0) && !FaceShelf.shared.photos(of: $0.id).isEmpty && state($0.key).trace.due <= now }
             .sorted { state($0.key).trace.due < state($1.key).trace.due }
     }
 
