@@ -265,13 +265,15 @@ struct PersonCard: View {
                             VStack(spacing: 8) {
                                 Print { FaceTile(person: person.id, photo: photo) }.frame(maxHeight: 290)
                                 Text([photo.year, photo.place].compactMap { $0 }.joined(separator: " · ")).font(.footnote)
-                                Text("צילום: " + photo.credit).font(.caption2).foregroundStyle(Dark.quiet)
+                                Text("צילום: " + photo.credit).font(.caption2).foregroundStyle(Dark.quiet).lineLimit(1)
+                                Spacer(minLength: 0)
                             }
+                            .padding(.bottom, photos.count > 1 ? 44 : 0)
                             .tag(index)
                         }
                     }
                     .tabViewStyle(.page(indexDisplayMode: photos.count > 1 ? .always : .never))
-                    .frame(height: 390)
+                    .frame(height: photos.count > 1 ? 412 : 372)
                 }
                 Text(person.name).font(Gallery.display(38)).minimumScaleFactor(0.6).lineLimit(2)
                 Text([person.role, person.years].compactMap { $0 }.joined(separator: " · ")).font(.headline).foregroundStyle(Dark.amber)
