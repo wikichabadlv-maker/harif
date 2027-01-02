@@ -183,7 +183,7 @@ struct HearingStep: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text(hot ? "אותו קטע, אוזן אחרת" : round.ask).font(Gallery.serif(28)).fixedSize(horizontal: false, vertical: true)
                     Text(hot ? "בלי טקסט ובלי עצירות. החזק את הכפתור כל עוד אתה מבין, ובסוף נשווה לפעם הראשונה."
-                             : "תשמע את כל הסיבוב פעם אחת, בלי טקסט. החזק את הכפתור כל עוד אתה מבין, והרם את האצבע ברגע שאתה מאבד אותם. לאבד זה בסדר: משם נבנה השיעור.")
+                             : "הקשב לכל הסיבוב פעם אחת, בלי טקסט. החזק את הכפתור כל עוד אתה מבין, והרם את האצבע ברגע שאתה מאבד אותם. לאבד זה בסדר: משם נבנה השיעור.")
                         .font(.body).lineSpacing(5).fixedSize(horizontal: false, vertical: true)
                     if !hot {
                         ForEach(debate.speakers.filter { speaker in round.lines.contains { $0.who == speaker.id } }) { speaker in
@@ -654,7 +654,11 @@ struct PhraseStep: View {
     }
 
     private func sentence(_ chunk: Arena.Chunk) -> String {
-        round.bits.first { $0.line == chunk.line && $0.words.contains(chunk.w[0]) }?.text ?? ""
+        let bits = round.bits
+        guard let at = bits.firstIndex(where: { $0.line == chunk.line && $0.words.contains(chunk.w[0]) }) else { return "" }
+        // An expression that is a whole sentence is shown with the one before it.
+        guard bits[at].words.count <= chunk.w[1] - chunk.w[0] + 1, at > 0, bits[at - 1].line == chunk.line else { return bits[at].text }
+        return bits[at - 1].text + " " + bits[at].text
     }
 
     private func hear(_ chunk: Arena.Chunk) {

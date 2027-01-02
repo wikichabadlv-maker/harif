@@ -7,6 +7,7 @@ struct StageScene: View {
     var who: String?
     var level: Double
     var height: CGFloat = 270
+    var names = true
 
     @Environment(\.accessibilityReduceMotion) private var still
 
@@ -18,7 +19,7 @@ struct StageScene: View {
     private var guest: Arena.Speaker? { debate.speakers.first { $0.role == .guest && $0.id == who } }
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1 / 30, paused: still)) { clock in
+        TimelineView(.animation(minimumInterval: level > 0 || who != nil ? 1 / 30 : 1 / 12, paused: still)) { clock in
             let t = clock.date.timeIntervalSinceReferenceDate
             Canvas { context, size in
                 paint(&context, size, t)
@@ -28,7 +29,7 @@ struct StageScene: View {
         .frame(maxWidth: .infinity)
         .overlay(alignment: .top) {
             HStack(spacing: 0) {
-                ForEach(cast) { speaker in
+                ForEach(names ? cast : []) { speaker in
                     VStack(spacing: 1) {
                         Text(speaker.first).font(.footnote.weight(.heavy))
                         Text(label(speaker.role)).font(.caption2.weight(.semibold)).opacity(0.75)

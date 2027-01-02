@@ -63,7 +63,7 @@ struct ArenaView: View {
     private var hero: some View {
         ZStack(alignment: .bottomLeading) {
             if let debate = arena.debates.first {
-                StageScene(debate: debate, who: nil, level: 0, height: 400)
+                StageScene(debate: debate, who: nil, level: 0, height: 400, names: false)
             }
             LinearGradient(colors: [.clear, Gallery.paper], startPoint: .center, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 4) {
@@ -209,7 +209,7 @@ struct ArenaBanner: View {
         let rounds = Arena.shared.debates.flatMap { debate in debate.rounds.map { (debate, $0) } }
         let next = rounds.first { progress.marks[$0.1.id] == nil } ?? rounds.first
         ZStack(alignment: .bottomLeading) {
-            if let debate = next?.0 { StageScene(debate: debate, who: nil, level: 0, height: 210) }
+            if let debate = next?.0 { StageScene(debate: debate, who: nil, level: 0, height: 210, names: false) }
             LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .center, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 3) {
                 Text("הזירה · אנגלית מדיבייטים").font(.caption.weight(.heavy)).opacity(0.9)
